@@ -19,6 +19,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
 - [`one-way/`](https://david-i-schwartz.github.io/web-mobile-apps/one-way/): ONE, One Way
 - [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
+- [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
 
 ### Crafts
 
