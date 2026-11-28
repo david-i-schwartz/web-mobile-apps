@@ -16,7 +16,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
 
 ## Add an app
 
-1. **Get the app as one HTML file** that follows `HOUSE-RULES.md`: one file, no outside code, fonts or pictures, no network calls (apart from an optional AI helper the person sets up, as rule 1 allows), and it works in a browser by itself. Open it in a browser and check that the console shows no errors.
+1. **Get the app as one HTML file** that follows `HOUSE-RULES.md`: one file, no outside code, fonts or pictures, no network calls (apart from an optional AI helper the person sets up, or a file the person gets from a pasted link, as rule 1 allows), and it works in a browser by itself. Open it in a browser and check that the console shows no errors.
 2. **Choose a folder name**: lowercase letters, digits and hyphens, for example `milspeak`. This becomes the web address `.../web-mobile-apps/milspeak/`.
 3. **Save the file** as `src/<folder>.html`.
 4. **Add it to `site.json`**, inside `"apps"`:
