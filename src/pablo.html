@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2f6f3e">
 <title>Pablo vs. Oakley</title>
 <!--
-  Pablo vs. Oakley — v0.4, 2026-11-27
+  Pablo vs. Oakley — v0.5, 2026-11-28
   Game idea by Sam: Pablo, who is 14, runs a spike course with 3 lives, puts Oakley the dinosaur
   to sleep with sleepy darts, and rescues the man Oakley grabbed.
   One self-contained file: no outside code, fonts, pictures or sounds. All art is drawn
@@ -56,7 +56,8 @@ body.touch #touch:not(.hide){display:block}
 #joyZone.idle .joy{opacity:.6}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #bJ{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px;background:rgba(251,191,36,.92);color:#2b1d12;border:3px solid rgba(255,255,255,.8)}
-#bD{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px;background:rgba(167,139,250,.92);color:#1e1240;border:3px solid rgba(255,255,255,.7)}
+#bS{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;background:rgba(134,239,172,.92);color:#14532d;border:3px solid rgba(255,255,255,.7);font-size:15px}
+#bD{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;background:rgba(167,139,250,.92);color:#1e1240;border:3px solid rgba(255,255,255,.7);font-size:15px}
 .tb.on{transform:scale(.92);filter:brightness(1.15)}
 #bD.hot{animation:hot .5s ease-in-out infinite alternate}
 @keyframes hot{to{transform:scale(1.07);border-color:#fde047}}
@@ -105,13 +106,14 @@ li{margin:0 0 7px}
     <p id="progLbl">Spike Course</p>
     <div id="bar" role="progressbar" aria-label="How far along the course" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
   </div>
-  <div id="hearts" role="img" aria-label="Hearts: 4 of 4. Lives: 3."></div>
+  <div id="hearts" role="img" aria-label="Hearts: 3 of 3. Lives: 3."></div>
 </div>
 
 <div id="touch" class="hide" aria-hidden="true">
   <div id="joyZone" class="idle"><div id="joyBase" class="joy"></div><div id="joyKnob" class="joy"></div></div>
   <button id="bD" class="tb" type="button" tabindex="-1"><span>SHOOT</span></button>
   <button id="bJ" class="tb" type="button" tabindex="-1"><span>JUMP</span></button>
+  <button id="bS" class="tb" type="button" tabindex="-1"><span>SPEAR</span></button>
 </div>
 <div id="safe"></div>
 
@@ -122,15 +124,17 @@ li{margin:0 0 7px}
 <script>
 (() => {
 'use strict';
-const VERSION = '0.4', DATE = '27 November 2026';
+const VERSION = '0.5', DATE = '28 November 2026';
 
 /* ---------- things that are easy to change ---------- */
 const CONFIG = {
   LIVES: 3,          // lose them all and Pablo goes back to the very beginning (Sam's rule)
-  HEARTS: 4,         // hearts in each life; when they run out, Pablo loses a life
+  HEARTS: 3,         // hearts in each life; when they run out, Pablo loses a life
   SPIKE_HURT: 1,     // hearts a spike takes
   PIT_HURT: 2,       // hearts a spike pit takes (Pablo is put back on the edge)
   OAKLEY_HURT: 2,    // hearts a chomp or a charge takes
+  TOSS_AT: 1,        // Gertrude tosses a snack when Pablo is down to this many hearts
+  SPEAR_COUNTS: 2,   // a poke with the sleepy spear counts as this many darts
   SLEEPY_DARTS: 10,  // sleepy darts it takes to put Oakley to sleep
   SHAKE_EVERY: 3,    // after this many darts Oakley shakes it off, roars and charges
   DART_WAIT: 0.45    // seconds between sleepy darts
@@ -153,9 +157,8 @@ const LV = {
   balls: [{ x: 2150, r: 18, h: 150, per: 1.5, ph: 0 }, { x: 3740, r: 18, h: 150, per: 1.3, ph: 0.5 }],
   pops: [{ x: 3300, w: 80, per: 2.0, ph: 0 }, { x: 3880, w: 90, per: 1.8, ph: 0.3 }],
   flags: [1760, 3150, 4790],
-  snacks: [{ x: 540, y: 34, k: 'apple' }, { x: 910, y: 120, k: 'carrot' }, { x: 1180, y: 34, k: 'banana' }, { x: 1520, y: 128, k: 'strawberry' },
-    { x: 2272, y: 34, k: 'broccoli' }, { x: 2440, y: 112, k: 'grapes' }, { x: 2985, y: 196, k: 'watermelon' }, { x: 3420, y: 34, k: 'apple' },
-    { x: 4200, y: 132, k: 'carrot' }, { x: 4600, y: 34, k: 'banana' }, { x: 4860, y: 34, k: 'strawberry' }],
+  snacks: [{ x: 910, y: 120, k: 'apple' }, { x: 1520, y: 128, k: 'strawberry' }, { x: 2440, y: 112, k: 'grapes' },
+    { x: 2985, y: 196, k: 'watermelon' }, { x: 4200, y: 132, k: 'broccoli' }],          // only in tricky spots: over a pit, a log, a platform
   signs: [{ x: 300, t: 'Jump the spikes!' }, { x: 790, t: 'Jump the gap!' }, { x: 1330, t: 'Hop up!' }, { x: 2075, t: 'Wait for it…' },
     { x: 2235, t: 'Ride the log!' }, { x: 3220, t: 'Spikes pop up!' }, { x: 4890, t: 'DANGER: DINO!', red: true }]
 };
@@ -237,6 +240,7 @@ const sfx = {
   win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => A.tone(f, f, 0.22, 'triangle', 0.3, i * 0.13)); },
   over() { [392, 330, 262].forEach((f, i) => A.tone(f, f * 0.98, 0.3, 'triangle', 0.25, i * 0.22)); },
   go() { A.tone(880, 880, 0.12, 'sine', 0.16); },
+  swish() { A.noise(0.12, 0.25, 1600); A.tone(500, 900, 0.1, 'triangle', 0.08); },
   eat() { A.noise(0.08, 0.3, 2200); A.noise(0.06, 0.25, 2000, 0.09); A.tone(660, 990, 0.18, 'triangle', 0.2, 0.12); },
   help() { A.tone(700, 900, 0.12, 'sine', 0.07); A.tone(900, 700, 0.14, 'sine', 0.07, 0.13); }
 };
@@ -355,7 +359,7 @@ function hurt(kind) {                      // spikes, pits and Oakley take heart
   const dmg = kind === 'pit' ? CONFIG.PIT_HURT : (kind === 'chomp' || kind === 'charge') ? CONFIG.OAKLEY_HURT : CONFIG.SPIKE_HURT;
   G.health = Math.max(0, G.health - dmg); updHearts();
   if (G.health <= 0) { loseLife(kind); return; }
-  G.inv = 1.4; G.shake = 0.2; G.frozen = 0.3; G.darts = []; sfx.ouch();
+  G.inv = 1.1; G.shake = 0.2; G.frozen = 0.3; G.darts = []; sfx.ouch();
   const left = G.health === 1 ? ' One heart left. Find some fruit!' : ' ' + G.health + ' hearts left.';
   if (kind === 'pit') {                    // back onto the last safe ground
     P.x = G.safeX; P.y = 0; P.vx = 0; P.vy = 0; P.onG = true; P.plat = -1; G.frozen = 0.45; G.cam = camGoal();
@@ -390,10 +394,10 @@ function loseLife(kind) {
 function won() {
   G.state = 'won'; G.wonT = 0; clearInput();
   sfx.open();
-  manTalk('Thanks, Pablo! I was almost a dino snack!', 4);
+  manTalk('Thanks, Pablo! Gertrude was almost a dino snack!', 4);
   const t = G.time; G.newBest = !best || t < best;
   if (G.newBest) { best = t; store.set('best', t.toFixed(1)); }
-  say('You opened the cage. The man is free! You won!');
+  say('You opened the cage. Gertrude is free! You won!');
 }
 const airborne = () => !P.onG;
 function fire() {
@@ -403,7 +407,7 @@ function fire() {
 }
 const SNACK = { apple: 'Apple', banana: 'Banana', carrot: 'Carrot', strawberry: 'Strawberry', broccoli: 'Broccoli', grapes: 'Grapes', watermelon: 'Watermelon' };
 function eat(k, x, y) {
-  const heal = k === 'watermelon' ? 2 : 1, was = G.health;
+  const heal = 1, was = G.health;
   G.health = Math.min(CONFIG.HEARTS, G.health + heal); G.snacks++; updHearts(); sfx.eat();
   const got = G.health - was;
   floatText(SNACK[k] + (got ? '! +' + got : '! Yum!'), x, y + 40, 22, '#bbf7d0');
@@ -411,6 +415,12 @@ function eat(k, x, y) {
   say(SNACK[k] + '! ' + (got ? 'Pablo got ' + (got === 1 ? 'a heart' : got + ' hearts') + ' back.' : 'His hearts were already full.') + ' Hearts: ' + G.health + ' of ' + CONFIG.HEARTS + '.');
 }
 const snackY = (s, i) => s.y + (reduce ? 0 : Math.sin(G.t * 3 + i) * 4);
+// The sleepy spear: a quick poke for up close. It counts as more than a dart, but Pablo has to get near Oakley.
+function jab() {
+  if (G.state !== 'run' || G.spearCd > 0 || G.frozen > 0) return;
+  G.spearT = 0.24; G.spearCd = 0.7; G.spearHit = false; sfx.swish();
+}
+const spearReach = () => G.spearT > 0 ? 64 * Math.sin(Math.PI * (1 - G.spearT / 0.24)) : 0;
 function floatText(str, x, y, px, color) { G.texts.push({ str, x, y, px, color, life: 0, max: 1.0 }); }
 function manTalk(str, dur) { G.manSay = { str, t: dur || 2.6 }; }
 function puff(x, y, n, color) {
@@ -431,9 +441,9 @@ function oakBoxes() {               // [x0, x1, y0, y1]; head is the biting part
   return { body, head: null };
 }
 function dartBox() { const o = OAK, b = oakBoxes(), h = [Math.min(o.x + o.f * 40, o.x + o.f * 112), Math.max(o.x + o.f * 40, o.x + o.f * 112)]; return [b.body, b.head || [h[0], h[1], o.state === 'charge' ? 20 : 80, o.state === 'charge' ? 75 : 140]]; }
-function oakHit() {
+function oakHit(n) {
   const o = OAK; if (!oakAwake()) return;
-  o.hits++; o.flash = 0.12; sfx.zz();
+  const prev = o.hits; o.hits = Math.min(CONFIG.SLEEPY_DARTS, o.hits + (n || 1)); o.flash = 0.12; sfx.zz();
   zzz(o.x + o.f * 60, 140, 2);
   setProg(o.hits / CONFIG.SLEEPY_DARTS);
   if (o.hits >= CONFIG.SLEEPY_DARTS) {
@@ -441,11 +451,11 @@ function oakHit() {
     floatText('Yaaawn…', o.x + o.f * 60, 170, 26, '#ede9fe');
     manTalk('Shh! He’s falling asleep!', 2.4);
     say('Oakley is so sleepy. He is falling asleep!');
-  } else if (o.hits % CONFIG.SHAKE_EVERY === 0 && (o.state === 'walk' || o.state === 'recover' || o.state === 'dazed' || o.state === 'turn')) {
+  } else if (Math.floor(o.hits / CONFIG.SHAKE_EVERY) > Math.floor(prev / CONFIG.SHAKE_EVERY) && (o.state === 'walk' || o.state === 'recover' || o.state === 'dazed' || o.state === 'turn')) {
     o.state = 'shake'; o.st = 0; o.lunge = 0; sfx.roar(0.7);
     floatText('ROAR!', o.x + o.f * 70, 200, 34, '#fde047');
     say('Oakley shook it off, and he’s mad! Get ready to jump.');
-  } else if (o.hits === Math.ceil(CONFIG.SLEEPY_DARTS / 2)) {
+  } else if (prev < Math.ceil(CONFIG.SLEEPY_DARTS / 2) && o.hits >= Math.ceil(CONFIG.SLEEPY_DARTS / 2)) {
     floatText('Getting sleepy…', o.x, 190, 22, '#ede9fe');
     say('Oakley is getting sleepy. Keep going!');
   } else if (Math.random() < 0.35) manTalk(['Nice shot!', 'Again! Again!', 'Go, Pablo!'][Math.floor(Math.random() * 3)], 1.6);
@@ -582,6 +592,7 @@ function update(dt) {
   // ---- running ----
   G.time += dt;
   G.inv = Math.max(0, G.inv - dt); G.dartCd = Math.max(0, G.dartCd - dt); G.shootT = Math.max(0, G.shootT - dt);
+  G.spearCd = Math.max(0, (G.spearCd || 0) - dt); G.spearT = Math.max(0, (G.spearT || 0) - dt);
   let inp = { l: keys.l, r: keys.r, x: keys.x, j: G.jumpQ }; G.jumpQ = false;
   if (G.frozen > 0) { G.frozen -= dt; inp = { l: false, r: false, j: false }; }
   P.lo = G.arena ? ARENA_L + 12 : -20; P.hi = CAGE_L - 12;
@@ -604,10 +615,10 @@ function update(dt) {
   }
   // in the den, the man tosses Pablo a snack when he's low on hearts
   G.tossT = Math.max(0, G.tossT - dt);
-  if (G.arena && oakAwake() && OAK.state !== 'intro' && G.health <= CONFIG.HEARTS - 2 && G.tossT <= 0 && !G.tossed.length) {
+  if (G.arena && oakAwake() && OAK.state !== 'intro' && G.health <= CONFIG.TOSS_AT && G.tossT <= 0 && !G.tossed.length) {
     const to = clamp(P.x + rnd(-40, 40), ARENA_L + 30, CAGE_L - 40);       // he aims it at Pablo (it's in the air about 0.63 s)
     G.tossed.push({ x: CAGE_L - 8, y: 100, vx: (to - (CAGE_L - 8)) / 0.632, vy: 300, k: ['apple', 'banana', 'carrot', 'strawberry'][Math.floor(Math.random() * 4)] });
-    G.tossT = 9; manTalk('Catch, Pablo! A snack!', 2.4); say('The man tossed Pablo a snack. Grab it to get a heart back.');
+    G.tossT = 15; manTalk('Catch, Pablo! A snack!', 2.4); say('Gertrude tossed Pablo a snack. Grab it to get a heart back.');
   }
   for (const f of G.tossed) {
     if (f.vy || f.y > 14) { f.vy -= GRAV * 0.6 * dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.x < ARENA_L + 30) { f.x = ARENA_L + 30; f.vx = 0; } if (f.y <= 14) { f.y = 14; f.vy = 0; f.vx = 0; } }
@@ -622,14 +633,14 @@ function update(dt) {
     say('Flag reached. If you lose a life, you start again here.');
   }
   // the man calls for help as Pablo gets close
-  if (!G.arena && P.x > ARENA_L - 420) { G.manNext -= dt; if (G.manNext <= 0) { G.manNext = 4.5; manTalk('Help! Somebody!', 2); sfx.help(); } }
+  if (!G.arena && P.x > ARENA_L - 420) { G.manNext -= dt; if (G.manNext <= 0) { G.manNext = 4.5; manTalk(Math.random() < 0.5 ? 'Help! Somebody!' : 'It\u2019s me, Gertrude! Help!', 2); sfx.help(); } }
 
   // into Oakley's den
   if (!G.arena && P.x > ARENA_L + 40) {
     G.arena = true; G.cp = LV.flags.length; sfx.clang();
     OAK.state = 'intro'; OAK.st = 0; OAK.f = -1; sfx.roar(1);
     floatText('ROAR!', OAK.x - 60, 190, 38, '#fde047');
-    manTalk('Help! Oakley wants to eat me!', 3); G.manNext = 6;
+    manTalk('Help! I\u2019m Gertrude, and Oakley wants to eat me!', 3.4); G.manNext = 6;
     setLabel(); setProg(OAK.hits / CONFIG.SLEEPY_DARTS, true);
     say('The gate slammed shut. It’s Oakley! Shoot him with sleepy darts. Don’t touch him!');
   }
@@ -649,6 +660,15 @@ function update(dt) {
     if ((G.arena && (d.x < ARENA_L || d.x > CAGE_L)) || (!G.arena && d.x > ARENA_L - 20)) d.life = -1;
   }
   G.darts = G.darts.filter(d => d.life > 0);
+  if (G.spearT > 0 && !G.spearHit && G.arena && oakAwake()) {          // the spear's tip, a little in front of Pablo
+    const tx = P.x + P.f * (30 + spearReach()), ty = P.y + 32;
+    for (const b of db) if (tx > b[0] && tx < b[1] && ty > b[2] && ty < b[3]) {
+      G.spearHit = true;
+      if (OAK.state === 'shake' || OAK.state === 'charge' || OAK.state === 'intro') { floatText('Ping!', tx, ty + 20, 18, '#e5e7eb'); sfx.land(); }
+      else { floatText('Sleepy poke!', tx, ty + 46, 20, '#bbf7d0'); oakHit(CONFIG.SPEAR_COUNTS); }
+      break;
+    }
+  }
 
   // Oakley
   if (G.arena) {
@@ -741,9 +761,9 @@ function drawBackground() {
   g.fillStyle = C.mid;
   for (let i = -1; i < W / span2 + 2; i++) { const bx = i * span2 - o2; ell(bx + 120 * S, groundY, 210 * S, 90 * S); ell(bx + 330 * S, groundY, 160 * S, 64 * S); }
   // near jungle: palm trees and ferns
-  const span3 = 300 * S, o3 = ((G.cam * S * 0.6) % span3 + span3) % span3;
+  const span3 = 300 * S, p3 = G.cam * S * 0.6, k3 = Math.floor(p3 / span3), o3 = p3 - k3 * span3;
   for (let i = -1; i < W / span3 + 2; i++) {
-    const bx = i * span3 - o3, n = Math.floor((G.cam * S * 0.6 + bx) / span3), hh = (110 + hash(n) * 60) * S, tx = bx + 80 * S;
+    const bx = i * span3 - o3, n = k3 + i, hh = (110 + hash(n) * 60) * S, tx = bx + 80 * S;   // n is whole by construction, so a tree keeps its height
     g.strokeStyle = C.near; g.lineWidth = 9 * S; g.lineCap = 'round';
     g.beginPath(); g.moveTo(tx, groundY); g.quadraticCurveTo(tx + 14 * S, groundY - hh * 0.6, tx + 4 * S, groundY - hh); g.stroke();
     g.fillStyle = C.near;
@@ -822,6 +842,11 @@ function drawPablo(x, y, f, o) {
   if (o.air) { ax = 7; ay = -9; bx = -6; by = -4; }
   else { ax = ph * 9; ay = -1 - Math.max(0, -ph) * 5; bx = -ph * 9; by = -1 - Math.max(0, ph) * 5; }
   g.lineCap = 'round';
+  const reach = o.spear || 0;
+  if (!reach) {                                     // the sleepy spear, carried on his back
+    g.strokeStyle = '#a16207'; g.lineWidth = 3.5; ln(-10, -16, 2, -78);
+    g.fillStyle = '#c4b5fd'; ell(3, -82, 4.5, 6.5, 0.2); g.fillStyle = '#ede9fe'; circ(2, -84, 1.6);
+  }
   // back leg, back arm
   g.strokeStyle = '#2c4a85'; g.lineWidth = 8; ln(-2, -24, bx, by - 3);
   g.fillStyle = '#e5e7eb'; ell(bx + 3, by, 6.5, 3.6);
@@ -840,6 +865,11 @@ function drawPablo(x, y, f, o) {
   g.fillStyle = '#c4b5fd'; circ(14, -44, 3);
   if (o.shoot > 0) { g.fillStyle = 'rgba(255,255,255,.9)'; circ(33, -38, 5); }
   g.strokeStyle = skin; g.lineWidth = 6; ln(0, -44, 10, -38);
+  if (reach) {                                      // poking: the spear sticks out in front, with a fluffy sleepy tip
+    g.strokeStyle = '#a16207'; g.lineWidth = 3.5; ln(-6, -31, 26 + reach, -31);
+    g.fillStyle = '#c4b5fd'; ell(31 + reach, -31, 7, 5); g.fillStyle = '#ede9fe'; circ(30 + reach, -33, 2);
+    g.strokeStyle = skin; g.lineWidth = 6; ln(-2, -42, 6, -32);
+  }
   // head
   g.fillStyle = skin; circ(1, -58, 11);
   g.fillStyle = '#2a1a0e';
@@ -1017,6 +1047,8 @@ function drawCage(front) {
   const lift = G.doorT * (h - 10);
   for (let i = 0; i < 1; i++) rr(x0 - 2, -h - lift, 5, h, 2);
   g.fillStyle = '#6b7280'; rr(x0 - 4, -h - 8, w + 8, 12, 4);
+  g.fillStyle = C.wood2; rr(x0 - 2, -h - 30, w + 4, 20, 5); g.fillStyle = C.wood; rr(x0, -h - 28, w, 16, 4);
+  txt('GERTRUDE', x0 + w / 2, -h - 20, 10.5, C.ink);
   if (G.doorT === 0) {
     g.fillStyle = '#facc15'; rr(x0 - 9, -56, 16, 14, 3);
     g.strokeStyle = '#a16207'; g.lineWidth = 3; g.beginPath(); g.arc(x0 - 1, -56, 5, Math.PI, 0); g.stroke();
@@ -1100,7 +1132,7 @@ function draw() {
   // Pablo
   if (G.state !== 'menu' || true) {
     const blink = G.state === 'run' && G.inv > 0 && Math.floor(G.t * 14) % 2 === 0;
-    drawPablo(P.x, P.y, P.f, { run: G.runT, air: !P.onG, blink, shoot: G.shootT, hurt: G.state === 'hurt', spin: G.state === 'hurt' ? G.spin : 0 });
+    drawPablo(P.x, P.y, P.f, { run: G.runT, air: !P.onG, blink, shoot: G.shootT, hurt: G.state === 'hurt', spin: G.state === 'hurt' ? G.spin : 0, spear: G.state === 'run' ? spearReach() : 0 });
     if (G.key === 'held' && G.state === 'run') drawKey(P.x - P.f * 12, -P.y - 70, 0.7);
   }
   // darts: a little syringe with a fluffy purple tail
@@ -1144,7 +1176,7 @@ function draw() {
     g.globalAlpha = Math.min(1, (7 - G.time) / 1.5);
     if (touchUI) {
       if (joy.id === null) { const r = joyBase.getBoundingClientRect(); txt('Slide to run', r.left + r.width / 2, r.top + 18, 15, '#fff', OUT); }
-    } else txt('\u2190 \u2192 run    Space: jump    X: shoot', W / 2, hudB + 34, 17, '#fff', OUT);
+    } else txt('\u2190 \u2192 run    Space: jump    X: shoot    C: spear', W / 2, hudB + 34, 17, '#fff', OUT);
     g.globalAlpha = 1;
   }
   if (G.state === 'run' && G.arena && G.key !== 'collar') {
@@ -1206,16 +1238,17 @@ function showPanel(name) {
   const N = CONFIG.SLEEPY_DARTS, LIV = CONFIG.LIVES;
   let h = '';
   if (name === 'menu') {
-    h = '<h1 id="pt">Pablo vs. Oakley</h1><p class="lead">Oakley the dinosaur grabbed a man in a wheelchair, and he wants to eat him! Help Pablo get through the spike course, put Oakley to sleep with sleepy darts, and get the man out.</p>'
+    h = '<h1 id="pt">Pablo vs. Oakley</h1><p class="lead">Oakley the dinosaur grabbed Gertrude, a 48-year-old man in a wheelchair, and he wants to eat him! Help Pablo get through the spike course, put Oakley to sleep with sleepy darts and the sleepy spear, and get Gertrude out.</p>'
       + '<div class="row"><button class="b go" data-a="play">Play</button></div>'
       + (best > 0 ? '<p class="muted">Fastest rescue so far: ' + fmt(best) + '.</p>' : '')
       + (store.ok ? '' : '<p class="muted">This browser isn’t saving your fastest time, so it starts over each time.</p>')
       + det('how', 'How to Play', '<ul><li><b>Run:</b> put your thumb on the lower left of the screen and slide it left or right. The farther you slide, the faster Pablo runs.</li><li><b>Jump:</b> hop over spikes, pits and bouncing spike balls. Wait for the pop-up spikes to go down.</li>'
-        + '<li><b>Hearts:</b> a spike takes ' + CONFIG.SPIKE_HURT + ' heart, a spike pit takes ' + CONFIG.PIT_HURT + ' and Oakley takes ' + CONFIG.OAKLEY_HURT + '. Eat the fruit and veggies along the way to get hearts back (a watermelon gives 2).</li>'
+        + '<li><b>Hearts:</b> a spike takes ' + CONFIG.SPIKE_HURT + ' heart, a spike pit takes ' + CONFIG.PIT_HURT + ' and Oakley takes ' + CONFIG.OAKLEY_HURT + '. Each fruit or veggie gives one back, but they\u2019re in tricky spots. Down to your last heart in Oakley\u2019s den? Gertrude tosses you a snack.</li>'
         + '<li><b>' + LIV + ' lives:</b> when your hearts run out you lose a life and start again at the last flag, with full hearts. Lose all ' + LIV + ' lives and Pablo goes back to the very beginning.</li>'
+        + '<li><b>Spear:</b> a sleepy spear for up close. One poke counts as ' + CONFIG.SPEAR_COUNTS + ' darts, but you have to get near Oakley. Keyboard: C.</li>'
         + '<li><b>Shoot:</b> fires a sleepy dart. Hit Oakley ' + N + ' times and he falls asleep. Hold the button to keep shooting. Darts bounce off him while he roars or charges. Every ' + CONFIG.SHAKE_EVERY + ' darts or so he gets mad, roars, and comes after you.</li>'
         + '<li><b>Don’t get chomped!</b> When a red <b>!</b> shows and Oakley opens his mouth, back away. When he crouches down, he’s about to charge, so jump over him. You can bounce off his back.</li>'
-        + '<li>When he’s asleep, grab the key from his collar and open the cage.</li></ul>'
+        + '<li>When he’s asleep, grab the key from his collar and open the cage to let Gertrude out.</li></ul>'
         + '<p>With a keyboard: arrow keys or A and D to run, Space, W or Up to jump, X or F for a sleepy dart, P to pause.</p><p class="muted">No sound on a phone? Turn off its silent switch.</p>')
       + det('facts', 'Dinosaur Facts', '<ul><li>Oakley is made up. Real dinosaurs like <i>T. rex</i> died out about 66 million years ago, long before there were people, so no dinosaur ever chased anyone.</li>'
         + '<li><i>T. rex</i> had tiny arms for its size: about as long as a grown-up’s arm, on an animal about as long as a school bus.</li>'
@@ -1223,11 +1256,11 @@ function showPanel(name) {
       + det('make', 'Make Your Own Game', '<p>An AI helped build this game. You don’t need one to make your own. These tools are free to start with, and you build with blocks or simple pieces, with little or no code to type.</p><ul class="links">'
         + TOOLS.map(t => '<li><a href="' + t[1] + '" target="_blank" rel="noopener noreferrer"><b>' + t[0] + '</b>' + t[2] + '<small>Opens ' + t[1].replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + '</small></a></li>').join('')
         + '</ul><p class="muted">These links go to other websites, run by other people. Ask a grown-up before you open one.</p>')
-      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.</p><p>Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley\u2019s den the man tosses Pablo a snack when he\u2019s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there\u2019s more room between the spikes that were close together.</p><p>Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.</p><p>Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; ' + LIV + ' lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after ' + N + ' sleepy darts.</p>')
+      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. Harder: 3 hearts instead of 4, fewer snacks and only in tricky spots, one heart each, and Gertrude tosses a snack only when you\u2019re down to your last heart. The man in the cage is Gertrude now. New: the sleepy spear, for up close (one poke counts as two darts). Fixed a background tree that flickered.</p><p>Version 0.4, 27 November 2026. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.</p><p>Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley\u2019s den the man tosses Pablo a snack when he\u2019s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there\u2019s more room between the spikes that were close together.</p><p>Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.</p><p>Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; ' + LIV + ' lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after ' + N + ' sleepy darts.</p>')
       + det('credits', 'Credits', '<p>Game idea by Sam. Built by Claude, an AI from Anthropic, with Dave Schwartz.</p><p>Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing comes from another game or site. Nothing you do here is sent anywhere.</p><p class="muted">Code licensed under GPL-3.0.</p>')
       + '<div class="row" style="margin-top:12px"><button class="b" data-a="sound" aria-pressed="' + soundOn + '">' + soundLabel() + '</button></div>';
   } else if (name === 'win') {
-    h = '<h2 id="pt">You Saved Him!</h2><p class="lead">Oakley is taking a nice long nap. He’ll wake up in a better mood.</p>'
+    h = '<h2 id="pt">You Saved Gertrude!</h2><p class="lead">Oakley is taking a nice long nap. He’ll wake up in a better mood.</p>'
       + '<p>Time: <b>' + fmt(G.time) + '</b>. Lives left: <b>' + G.lives + '</b>. Snacks eaten: <b>' + G.snacks + '</b>.' + (G.newBest ? ' That’s your fastest rescue yet!' : ' Fastest so far: ' + fmt(best) + '.') + '</p>'
       + '<div class="row"><button class="b go" data-a="play">Play Again</button><button class="b" data-a="menu">Menu</button></div>';
   } else if (name === 'over') {
@@ -1296,6 +1329,7 @@ function holdBtn(el, on, off) {
 }
 holdBtn($('bJ'), () => { if (G.state === 'run') G.jumpQ = true; }, () => {});
 holdBtn($('bD'), () => { keys.d = true; fire(); }, () => { keys.d = false; });
+holdBtn($('bS'), () => jab(), () => {});
 $('touch').addEventListener('contextmenu', e => e.preventDefault());
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches) { touchUI = true; document.body.classList.add('touch'); }
 window.addEventListener('touchstart', () => { setTouch(); A.init(); }, { passive: true });
@@ -1311,6 +1345,7 @@ window.addEventListener('keydown', e => {
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = true;
     else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ' || k === 'z' || k === 'Z') { if (!e.repeat && G.state === 'run') G.jumpQ = true; }
     else if (k === 'x' || k === 'X' || k === 'f' || k === 'F') { keys.d = true; if (!e.repeat) fire(); }
+    else if (k === 'c' || k === 'C' || k === 'v' || k === 'V') { if (!e.repeat) jab(); }
     else if (k === 'p' || k === 'P' || k === 'Escape') pause();
     else used = false;
     if (used) { e.preventDefault(); A.init(); }
@@ -1344,12 +1379,12 @@ requestAnimationFrame(frame);
 window.__pablo = {
   get G() { return G; }, get P() { return P; }, get OAK() { return OAK; }, LV, CONFIG, movePablo, hazardAt, moverAt, ballY, popK, newPablo,
   K: { RUN, JUMPV, GRAV, ARENA_L, ARENA_R, CAGE_L, OAK_MIN, OAK_MAX },
-  keys, start, fire, oakBoxes,
+  keys, start, fire, jab, oakBoxes,
   manual(on) { G.manual = !!on; },
   tick(dt, n) { for (let i = 0; i < (n || 1); i++) update(dt); },
   jump() { G.jumpQ = true; },
   ground() { return groundY; },
-  warp(x, cp) { P.x = x; P.y = 0; P.vx = 0; P.vy = 0; P.onG = true; if (cp != null) G.cp = cp; zoomW = zoomGoal(); fitZoom(); G.cam = camGoal(); }
+  warp(x, cp, y) { P.x = x; P.y = y || 0; P.vx = 0; P.vy = 0; P.onG = !y; if (cp != null) G.cp = cp; zoomW = zoomGoal(); fitZoom(); G.cam = camGoal(); }
 };
 })();
 </script>
