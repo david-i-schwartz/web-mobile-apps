@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3b3561">
 <title>Miko Finds Hazel</title>
 <!--
-  Miko Finds Hazel — v0.4, 2026-11-27
+  Miko Finds Hazel — v0.5, 2026-11-28
   A cosy castle game: Miko the cat climbs an old castle to find Hazel, another cat.
   Game idea by Sam, Beth and Dave. Inspired by the feel of an old NES castle game they loved
   (Milon's Secret Castle, Hudson Soft, 1986). No code, pictures, sounds, music or levels come
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;max-width:640px;margin:0 auto;
 padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
 .ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+body.hub #hud{padding-top:calc(58px + var(--sat))}
 #stats{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--pad);border:2px solid var(--padLine);border-radius:15px;min-height:48px;padding:4px 8px;color:var(--padInk);font-weight:800;font-size:16px;line-height:1}
 #hearts{display:flex;gap:1px;flex-wrap:wrap;max-width:118px}
 #hearts svg{width:15px;height:15px}
@@ -174,12 +175,12 @@ const solidCode = c => c === STONE || c === CRUMB || c === CUSH;
    D  door   L  locked door (needs this room's key)
    K  key   P  pie   F  fish   N  catnip   ?  sign
    S  start   H  Hazel   R  Pierre   O  Olive the owl
-   b  dust bunny   m  toy mouse   g  sheet ghost   v  vacuum bot   j  drip
+   b  dust bunny   m  toy mouse   g  sheet ghost   v  vacuum bot   j  drip   e  Miko's snack bowl
    t  candle   w  window   y  books   x  picture   u  plant            */
 function parseRoom(def) {
   const rows = def.map, h = rows.length, w = rows[0].length;
   const r = { id: def.id, name: def.name, theme: def.theme, w, h, tiles: new Uint8Array(w * h), hold: {}, items: [], doors: [], signs: [],
-    foes: [], decor: [], start: null, hazel: null, pierre: null, owl: null, drips: [] };
+    foes: [], decor: [], start: null, hazel: null, pierre: null, owl: null, drips: [], snacks: [] };
   let di = 0, si = 0, ii = 0;
   for (let y = 0; y < h; y++) {
     if (rows[y].length !== w) throw new Error(def.id + ' row ' + y + ' is ' + rows[y].length + ' wide, not ' + w);
@@ -213,6 +214,7 @@ function parseRoom(def) {
         case 'O': r.owl = { tx: x, ty: y }; break;
         case 'b': case 'm': case 'g': case 'v': r.foes.push({ kind: ch, tx: x, ty: y }); break;
         case 'j': r.drips.push({ tx: x, ty: y }); break;
+        case 'e': r.snacks.push({ tx: x, ty: y }); break;
         case 't': case 'w': case 'y': case 'x': case 'u': r.decor.push({ kind: ch, tx: x, ty: y }); break;
         case '.': break;
         default: throw new Error(def.id + ': unknown map letter "' + ch + '" at ' + x + ',' + y);
@@ -366,7 +368,7 @@ const ROOM_DEFS = [
 "#...............======.#",
 "#........t.............#",
 "#......##.....3.....t..#",
-"#.S.?..##..?.1%........#",
+"#.S.?.e##..?.1%........#",
 "########################",
 "########################"
 ],
@@ -412,7 +414,7 @@ const ROOM_DEFS = [
 "#.....======.......##..#",
 "#..................##..#",
 "#..y...yy..........##.%#",
-"#.D.?......b.....?.##.6#",
+"#.D.?.e....b.....?.##.6#",
 "########################",
 "########################"
 ],
@@ -482,7 +484,7 @@ const ROOM_DEFS = [
 "#.....====......====.....#",
 "#........................#",
 "#....................t...#",
-"#.D.?...........R......L.#",
+"#.D.?.e.........R......L.#",
 "##########################",
 "##########################"
 ],
@@ -528,7 +530,7 @@ const ROOM_DEFS = [
 "#..u..............=====#",
 "#......................#",
 "#......................#",
-"#.D.?.......3.......g..#",
+"#.D.?e......3.......g..#",
 "#######~~~~###~~~~######",
 "########################"
 ],
@@ -572,7 +574,7 @@ const ROOM_DEFS = [
 "#........................#",
 "#........................#",
 "#...........x.........%..#",
-"#.D.?......m......5%..6..#",
+"#.D.?.e....m......5%..6..#",
 "########c#################",
 "##########################"
 ],
@@ -660,7 +662,7 @@ const ROOM_DEFS = [
 "#.........u..=====.#",
 "#..................#",
 "#..................#",
-"#.D.?.......v......#",
+"#.D.?.e.....v......#",
 "####################",
 "####################"
 ],
@@ -708,7 +710,7 @@ const ROOM_DEFS = [
 "#.............=====....#",
 "#......................#",
 "#......................#",
-"#.D....................#",
+"#.D.e..................#",
 "######c#################",
 "########################"
 ],
@@ -756,7 +758,7 @@ const ROOM_DEFS = [
 "#......=====.........#",
 "#....................#",
 "#....................#",
-"#.D.?................#",
+"#.D.?.e..............#",
 "#############c########",
 "######################"
 ],
@@ -774,7 +776,7 @@ const ROOM_DEFS = [
 ];
 
 /* ================= Miko Finds Hazel: the game ================= */
-const VERSION = '0.4', DATE = '27 November 2026';
+const VERSION = '0.5', DATE = '28 November 2026';
 const PIES_TOTAL = 10;
 const $ = id => document.getElementById(id);
 const cv = $('c'), g = cv.getContext('2d');
@@ -824,11 +826,14 @@ const COATS = {
   black:   { name: 'Black',        fur: '#2a2830', dark: '#121117', light: '#403c47', eye: '#a6d84b', pat: 'plain' },
   white:   { name: 'White',        fur: '#f8f6f1', dark: '#d8d2c6', light: '#ffffff', eye: '#6db7ea', pat: 'plain' },
   calico:  { name: 'Calico',       fur: '#f7f1e7', dark: '#2c2723', light: '#e58b3b', eye: '#549f40', pat: 'calico' },
-  siamese: { name: 'Siamese',      fur: '#efe3ce', dark: '#5b4435', light: '#fbf5ea', eye: '#59a9e8', pat: 'points' }
+  siamese: { name: 'Siamese',      fur: '#efe3ce', dark: '#5b4435', light: '#fbf5ea', eye: '#59a9e8', pat: 'points' },
+  bicolor: { name: 'Black and White', fur: '#f5f2ea', dark: '#26252c', light: '#26252c', eye: '#d9c34a', pat: 'calico' }
 };
-const coats = Object.assign({ miko: 'tux', hazel: 'brown' }, readJSON('coats') || {});
+// Miko is a big black and white cat, and Hazel is his smaller sister with the same sort of colours (Dave, 28 Nov 2026)
+const MIKO_SIZE = 1.18, HAZEL_SIZE = 0.8;
+const coats = Object.assign({ miko: 'tux', hazel: 'tux' }, readJSON('coats') || {});
 if (!COATS[coats.miko]) coats.miko = 'tux';
-if (!COATS[coats.hazel]) coats.hazel = 'brown';
+if (!COATS[coats.hazel]) coats.hazel = 'tux';
 
 /* ---------- the saved game ---------- */
 function freshSave() {
@@ -858,7 +863,7 @@ function tidySave(s) {
   o.visited = Array.isArray(s.visited) ? [...new Set(s.visited.filter(k => ROOMS_BY_ID[k]))] : ['hall'];
   if (!o.visited.includes(o.room)) o.visited.push(o.room);
   o.pierre = num(s.pierre, 0, 3, 0);
-  ['pierreDone', 'hazel', 'party', 'bell', 'nose', 'piemap', 'hat', 'intro', 'bonusPie'].forEach(k => { o[k] = bool(s[k]); });
+  ['pierreDone', 'hazel', 'party', 'bell', 'nose', 'piemap', 'hat', 'intro', 'bonusPie', 'snackTip'].forEach(k => { o[k] = bool(s[k]); });
   o.naps = num(s.naps, 0, 99999, 0);
   o.time = (typeof s.time === 'number' && isFinite(s.time) && s.time >= 0) ? s.time : 0;
   o.catnip = num(s.catnip, 0, 2, 0);
@@ -969,7 +974,9 @@ const sfx = {
   splat() { A.noise(0.2, 700, 0.28, 0.9); },
   squeak() { A.tone(1400, 0.06, 'square', 0.08, 1900); A.tone(1700, 0.06, 'square', 0.08, 1300, 0.07); },
   win() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => A.tone(f, 0.24, 'triangle', 0.2, null, i * 0.13)); },
-  bell() { A.tone(1568, 0.5, 'sine', 0.22); A.tone(2093, 0.4, 'sine', 0.12, null, 0.02); }
+  bell() { A.tone(1568, 0.5, 'sine', 0.22); A.tone(2093, 0.4, 'sine', 0.12, null, 0.02); },
+  munch() { for (let i = 0; i < 4; i++) A.noise(0.07, 1300 + i * 120, 0.22, 2, i * 0.11); A.tone(620, 0.12, 'triangle', 0.12, 880, 0.48); },
+  rumble() { A.tone(70, 0.5, 'sawtooth', 0.12, 52); A.noise(0.45, 160, 0.18, 1.2, 0.05, 90); }
 };
 /* a calm little tune, made up for this game, played softly in a loop */
 const TUNE = {
@@ -1019,6 +1026,7 @@ let ctxAction = 'swat';
 let trail = [];           // Miko's recent steps, for Hazel to follow
 let roomBanner = 0;
 let pierreMet = false, metOlive = false;
+let belly = 0;            // Miko eats a LOT: 0 to 3 snacks' worth, shown as a rounder tummy
 
 const pieCount = () => SAVE ? SAVE.pies.length : 0;
 const SURPRISES = { 'hall:21,11': 'cucumber', 'library:15,10': 'butterfly', 'toys:18,19': 'yarn', 'toys:12,7': 'hat', 'laundry:2,14': 'box', 'clock:21,15': 'confetti' };
@@ -1041,6 +1049,7 @@ function loadRoom(id, doorAt) {
   R.doors.forEach(d => { d.open = d.kind !== 'locked' || opened.includes(d.id); });
   R.foes.forEach((f, i) => W.foes.push(makeFoe(f, i)));
   R.drips.forEach((d, i) => W.drops.push({ tx: d.tx, ty: d.ty, t: 40 + i * 37, drop: null }));
+  W.snacks = R.snacks.map(sn => ({ tx: sn.tx, ty: sn.ty, full: true }));   // the bowls fill up again each visit
   if (R.pierre) W.pierre = { x: R.pierre.tx * TS - 5, y: (R.pierre.ty + 1) * TS - 26, w: 22, h: 26, dir: -1, st: SAVE.pierreDone ? 'happy' : pierreMet ? 'walk' : 'wait', t: 0, throws: 0, hp: 3 - SAVE.pierre, wind: 0, talked: false };
   if (R.owl) W.owl = { x: R.owl.tx * TS + 8, y: (R.owl.ty + 1) * TS };
   if (id === 'bonus') W.bonus = { t: 0, on: true, spawn: 0, caught: 0 };
@@ -1193,6 +1202,14 @@ function surprise(it) {
     SAVE.fish += 5; sfx.surprise(); confetti(cx, cy, 40); toast('Surprise! Five fish!'); floatText(cx, cy - 6, '+5');
   }
   save(); updateHud();
+}
+function eatSnack(x, y) {
+  belly = Math.min(3, belly + 1);
+  sfx.munch(); W.parts.push({ k: 'text', x, y: y - 14, vx: 0, vy: -0.45, life: 70, max: 70, t: 'Nom nom nom!', c: '#ffe8a3' });
+  for (let i = 0; i < 6; i++) W.parts.push({ k: 'crumb', x: x + rnd(-4, 4), y: y - 2, vx: rnd(-1, 1), vy: rnd(-2.2, -0.6), life: 30, max: 30, c: '#b9773a', s: 1.6, rot: rnd(0, 6) });
+  if (M.hearts < SAVE.max) { M.hearts++; W.parts.push({ k: 'heart', x, y: y - 6, vx: 0, vy: -0.7, life: 60, max: 60, c: '#ff7aa8', s: 3 }); updateHud(); }
+  if (!SAVE.snackTip) { SAVE.snackTip = true; toast('Miko eats a LOT.', 'Snack bowls fill a heart.'); save(); }
+  else say('Miko eats a snack.');
 }
 function startle() {
   sfx.eek(); M.vy = -5.4; M.vx = -M.face * 2.2; M.onGround = false; M.lock = 10; M.spin = 0; W.startle = 40;
@@ -1402,6 +1419,15 @@ function step() {
     }
   }
   W.items = W.items.filter(it => !it.got);
+  // snack bowls: Miko eats a LOT
+  for (const sn of W.snacks) {
+    if (!sn.full || !M.onGround || !overlap(M, tileBox(sn.tx, sn.ty, 2))) continue;
+    sn.full = false; eatSnack(sn.tx * TS + 8, sn.ty * TS + 10);
+  }
+  if (belly > 0 && frame % 900 === 0) belly--;
+  if (M.idle === 420 || (M.idle > 420 && (M.idle - 420) % 1500 === 0)) {
+    sfx.rumble(); W.parts.push({ k: 'text', x: M.x + 6, y: M.y - 8, vx: 0, vy: -0.3, life: 110, max: 110, t: 'Rumble\u2026 snack?', c: '#ffe8a3' });
+  }
   // signs
   const sg = R.signs.find(s => M.onGround && overlap(M, tileBox(s.tx, s.ty, 2)));
   if (sg) showHint(sg.text);
@@ -1587,7 +1613,7 @@ function stepFade() {
 function foundHazel() {
   sfx.win(); A.meow(1.4, 0.5);
   confetti(R.hazel.tx * TS + 8, R.hazel.ty * TS, 50);
-  talk([['Hazel', 'Miko! You found me!'], ['Hazel', 'I chased a butterfly all the way up here. Then I looked down. Eek!'], ['Miko', 'Stay close to me. We’ll go home together.']], () => {
+  talk([['Hazel', 'Miko! Big brother, you found me!'], ['Hazel', 'I chased a butterfly all the way up here. Then I looked down. Eek!'], ['Miko', 'Stay close to me. We’ll go home together.'], ['Hazel', 'Can we stop for a snack on the way?'], ['Miko', 'Always.']], () => {
     SAVE.hazel = true; save(); updateHud();
     for (let i = 0; i < 30; i++) trail[i] = { x: R.hazel.tx * TS + 2, y: R.hazel.ty * TS + 4, face: -1, pose: 'stand' };
     showOverlay('ending');
@@ -1628,7 +1654,7 @@ function buy(id) {
   showOverlay('shop', id);
 }
 function talkPierre() {
-  const tips = [['Pierre', 'Want a tip? Cats can climb walls. Hold toward a wall and keep tapping Jump.'], ['Pierre', 'I’m baking a new pie. Blueberry. Don’t tell anyone.'], ['Pierre', 'Hamsters carry food in their cheeks. That’s how I got the pies up here. Mostly.'], ['Pierre', 'Olive the owl has a shop somewhere in the Library. Behind a cracked wall, I think.'], ['Pierre', 'Sorry about the pie in your face. A little bit.']];
+  const tips = [['Pierre', 'Want a tip? Cats can climb walls. Hold toward a wall and keep tapping Jump.'], ['Pierre', 'You’re a big cat, aren’t you? Leave some pie for the rest of us.'], ['Pierre', 'I’m baking a new pie. Blueberry. Don’t tell anyone.'], ['Pierre', 'Hamsters carry food in their cheeks. That’s how I got the pies up here. Mostly.'], ['Pierre', 'Olive the owl has a shop somewhere in the Library. Behind a cracked wall, I think.'], ['Pierre', 'Sorry about the pie in your face. A little bit.']];
   W.pierre.tip = ((W.pierre.tip || 0) + 1) % tips.length;
   talk([tips[W.pierre.tip]]);
 }
@@ -1801,13 +1827,14 @@ function render() {
   if (W.squish && W.squish.t > 0) W.squish.t--;
   // things
   W.drops.forEach(d => drawDrip(d));
+  W.snacks.forEach(sn => drawSnack(sn));
   W.props.forEach(p => drawProp(p));
   W.items.forEach(it => { if (it.vis && it.kind !== 'surprise') drawItem(it); });
   if (W.owl) drawOwl(W.owl);
   if (W.pierre) drawPierre(W.pierre);
-  if (R.hazel && !SAVE.hazel) drawCat(g, R.hazel.tx * TS + 8, (R.hazel.ty + 1) * TS, -1, coats.hazel, 'sit', frame, { hat: false });
+  if (R.hazel && !SAVE.hazel) drawCat(g, R.hazel.tx * TS + 8, (R.hazel.ty + 1) * TS, -1, coats.hazel, 'sit', frame, { hat: false, scale: HAZEL_SIZE });
   W.foes.forEach(f => { if (!f.gone) drawFoe(f); });
-  if (SAVE.hazel && trail.length && R.id !== 'bonus') { const h = trail[0]; drawCat(g, h.x + 6, h.y + 12, h.face, coats.hazel, h.pose, frame + 40, { scale: 0.92 }); }
+  if (SAVE.hazel && trail.length && R.id !== 'bonus') { const h = trail[0]; drawCat(g, h.x + 6, h.y + 12, h.face, coats.hazel, h.pose, frame + 40, { scale: HAZEL_SIZE }); }
   drawMiko();
   W.shots.forEach(s => drawShot(s));
   if (W.butterfly) drawButterfly(W.butterfly.x, W.butterfly.y, frame);
@@ -1918,6 +1945,18 @@ function drawWater(tx, ty) {
   for (let i = 0; i <= 16; i += 2) g.lineTo(x + i, y + 6 + Math.sin(frame * 0.08 + (x + i) * 0.4) * 0.9);
   g.stroke();
   g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 3 + (frame * 0.1 + tx * 5) % 10, y + 10, 2.4, 0.8);
+}
+function drawSnack(sn) {
+  const x = sn.tx * TS + 8, y = (sn.ty + 1) * TS;
+  if (sn.full) {
+    g.fillStyle = '#b9773a';
+    for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(x - 4.5 + (i % 5) * 2.2 + (i > 4 ? 1.1 : 0), y - 5.6 - (i > 4 ? 1.6 : 0) - Math.sin(i) * 0.3, 1.3, 0, 6.3); g.fill(); }
+    g.fillStyle = 'rgba(255,240,170,' + (0.35 + 0.3 * Math.sin(frame * 0.08 + sn.tx)) + ')'; star(x + 5, y - 9, 1.6);
+  }
+  g.fillStyle = '#d9464f'; g.strokeStyle = '#7a1f2a'; g.lineWidth = 0.6;
+  g.beginPath(); g.moveTo(x - 7, y - 5); g.lineTo(x + 7, y - 5); g.lineTo(x + 5, y - 0.3); g.lineTo(x - 5, y - 0.3); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x - 5, y - 4.2, 10, 0.8);
+  g.fillStyle = '#fff'; g.font = '900 3.2px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MIKO', x, y - 2.3);
 }
 function drawDrip(d) {
   const x = d.tx * TS + 8, y = d.ty * TS;
@@ -2055,8 +2094,8 @@ function drawMiko() {
   if (m.inv > 0 && !m.nap && m.inv % 8 < 4) return;   // blinks while it can't be bumped
   const pose = catPose(m);
   const box = W.props.find(p => p.kind === 'box' && overlap(m, p) && m.onGround && Math.abs(m.vx) < 0.3);
-  if (box) { drawCat(g, box.x + 8, box.y + 6, m.face, coats.miko, 'sit', frame, { hat: SAVE.hat, bell: SAVE.bell, scale: 0.8 }); drawProp(box); return; }
-  const o = { hat: SAVE.hat, bell: SAVE.bell, hurt: m.hurtT > 0 };
+  if (box) { drawCat(g, box.x + 8, box.y + 6, m.face, coats.miko, 'sit', frame, { hat: SAVE.hat, bell: SAVE.bell, scale: 0.95, belly }); drawProp(box); return; }
+  const o = { hat: SAVE.hat, bell: SAVE.bell, hurt: m.hurtT > 0, scale: MIKO_SIZE, belly };
   let x = m.x + m.w / 2, y = m.y + m.h;
   if (pose === 'cling') { o.rot = -1.2; x += m.wall * 3; y -= 2; }
   if (m.spin) o.rot = (m.spin / 22) * Math.PI * 2 * -1;
@@ -2140,8 +2179,9 @@ function drawCat(c, x, y, face, coatId, pose, t, o) {
   leg(-4.4, Math.PI, false); leg(2.6, 0, false);
   // body
   c.fillStyle = C.fur; c.strokeStyle = OL; c.lineWidth = lw;
-  c.beginPath(); c.ellipse(-0.5, -5.6, 6.4, 3.9, 0, 0, 6.3); c.fill(); c.stroke();
-  c.save(); c.beginPath(); c.ellipse(-0.5, -5.6, 6.3, 3.8, 0, 0, 6.3); c.clip();
+  const bl = o.belly || 0, bx = 6.4 * (1 + bl * 0.05), by = 3.9 * (1 + bl * 0.13), bc = -5.6 + bl * 0.35;   // a fuller tummy after snacks
+  c.beginPath(); c.ellipse(-0.5, bc, bx, by, 0, 0, 6.3); c.fill(); c.stroke();
+  c.save(); c.beginPath(); c.ellipse(-0.5, bc, bx - 0.1, by - 0.1, 0, 0, 6.3); c.clip();
   if (C.pat === 'tux') { c.fillStyle = C.light; c.beginPath(); c.ellipse(2, -2.6, 4.6, 2.2, 0, 0, 6.3); c.fill(); }
   else if (C.pat === 'tabby') { c.strokeStyle = C.dark; c.lineWidth = 1.1; c.beginPath(); for (let i = 0; i < 3; i++) { const sx = -4.4 + i * 2.7; c.moveTo(sx, -9.6); c.quadraticCurveTo(sx + 1.2, -7.2, sx + 0.4, -5); } c.stroke(); }
   else if (C.pat === 'calico') { c.fillStyle = C.light; c.beginPath(); c.ellipse(-3.2, -7.4, 2.8, 2.2, 0.3, 0, 6.3); c.fill(); c.fillStyle = C.dark; c.beginPath(); c.ellipse(2, -8.4, 2.2, 1.8, 0, 0, 6.3); c.fill(); }
@@ -2346,8 +2386,8 @@ function drawTitleBackdrop() {
   g.restore();
   // Hazel at the top, Miko at the bottom
   const S = s * 3.2;
-  g.save(); g.translate(cx, by - 242 * s); g.scale(S / 3.2 * 3.2, S / 3.2 * 3.2); drawCat(g, 0, 0, -1, coats.hazel, 'sit', frame, {}); g.restore();
-  g.save(); g.translate(cx - 40 * s, by); g.scale(S, S); drawCat(g, 0, 0, 1, coats.miko, 'stand', frame, { hat: SAVE && SAVE.hat }); g.restore();
+  g.save(); g.translate(cx, by - 242 * s); g.scale(S, S); drawCat(g, 0, 0, -1, coats.hazel, 'sit', frame, { scale: HAZEL_SIZE }); g.restore();
+  g.save(); g.translate(cx - 40 * s, by); g.scale(S, S); drawCat(g, 0, 0, 1, coats.miko, 'stand', frame, { hat: SAVE && SAVE.hat, scale: MIKO_SIZE }); g.restore();
 }
 /* ---------- the pie party ---------- */
 function drawParty() {
@@ -2365,7 +2405,7 @@ function drawParty() {
   for (let i = 0; i < 10; i++) drawPie(-50 + i * 11, -1 - (i % 2) * 3, 0.7);
   g.restore();
   g.save(); g.translate(cx, cy); g.scale(s, s);
-  drawCat(g, -28, 4, 1, coats.miko, 'sit', frame, { hat: true }); drawCat(g, -12, 4, 1, coats.hazel, 'sit', frame + 50, { hat: true });
+  drawCat(g, -29, 4, 1, coats.miko, 'sit', frame, { hat: true, scale: MIKO_SIZE }); drawCat(g, -13, 4, 1, coats.hazel, 'sit', frame + 50, { hat: true, scale: HAZEL_SIZE });
   g.restore();
   g.save(); g.translate(cx, cy); g.scale(s, s);
   drawOwlSmall(18, 4);
@@ -2421,17 +2461,17 @@ function showOverlay(name, focusId) {
   if (name === 'menu') {
     setPlaying(false); state = 'menu';
     const has = !!SAVE;
-    h = '<h1 id="pt">Miko Finds Hazel</h1><p class="lead">Hazel climbed to the top of an old castle and can’t get down. Help Miko the cat find her!</p>'
+    h = '<h1 id="pt">Miko Finds Hazel</h1><p class="lead">Hazel, Miko’s little sister, climbed to the top of an old castle and can’t get down. Help big Miko find her!</p>'
       + '<div class="row">' + (has ? '<button class="b go" data-a="cont">Keep Playing</button><button class="b" data-a="new">New Game</button>' : '<button class="b go" data-a="start">Start</button>') + '</div>'
       + (has ? '<p class="muted">Saved: ' + esc(ROOMS_BY_ID[SAVE.room].name) + ' · ' + pieCount() + ' of ' + PIES_TOTAL + ' pies' + (SAVE.hazel ? ' · Hazel is safe!' : '') + '. Your game saves by itself.</p>' : '<p class="muted">Your game saves by itself, so you can stop any time and keep going later.</p>')
       + (store.ok ? '' : '<p class="muted"><b>This browser isn’t keeping saved games</b> (private browsing can do this), so progress is lost when you close it.</p>')
-      + det('how', 'How to Play', '<ul><li><b>Walk:</b> on a phone or tablet, put your thumb on the stick in the bottom-left corner and slide it left or right. The further you slide, the faster Miko goes. Push up at a door to go in.</li><li><b>Jump</b> hops. Tap Jump again in the air for a cat twist that goes higher.</li><li><b>Climb walls:</b> jump at a wall, keep pushing toward it, and keep tapping Jump.</li><li><b>Swat</b> breaks cracked blocks. Keys, fish, pies and surprises hide inside. It also boops dust bunnies and ghosts. You can pounce on them from above, too.</li><li>A locked door needs that room’s key. Stand at a door and push up, or tap <b>Go In</b>.</li><li>Pies are bonus treats. There are ' + PIES_TOTAL + ' in the castle.</li><li>Bumps cost a heart. With no hearts left, Miko takes a cat nap at the last door and wakes up with full hearts. Nothing is lost, ever.</li></ul><p>With a keyboard: arrow keys or A and D to walk, Space or Z to jump, X to swat, Up to go in a door, P to pause, M for the map.</p><p class="muted">No sound on a phone? Turn off its silent switch.</p>')
+      + det('how', 'How to Play', '<ul><li><b>Walk:</b> on a phone or tablet, put your thumb on the stick in the bottom-left corner and slide it left or right. The further you slide, the faster Miko goes. Push up at a door to go in.</li><li><b>Jump</b> hops. Tap Jump again in the air for a cat twist that goes higher.</li><li><b>Climb walls:</b> jump at a wall, keep pushing toward it, and keep tapping Jump.</li><li><b>Swat</b> breaks cracked blocks. Keys, fish, pies and surprises hide inside. It also boops dust bunnies and ghosts. You can pounce on them from above, too.</li><li>A locked door needs that room’s key. Stand at a door and push up, or tap <b>Go In</b>.</li><li>Pies are bonus treats. There are ' + PIES_TOTAL + ' in the castle.</li><li>Miko eats a LOT. Each room has a snack bowl near the way in, and a snack fills a heart.</li><li>Bumps cost a heart. With no hearts left, Miko takes a cat nap at the last door and wakes up with full hearts. Nothing is lost, ever.</li></ul><p>With a keyboard: arrow keys or A and D to walk, Space or Z to jump, X to swat, Up to go in a door, P to pause, M for the map.</p><p class="muted">No sound on a phone? Turn off its silent switch.</p>')
       + det('coats', 'Cat Colours', coatPicker())
       + det('facts', 'Cat Facts', '<ul><li>Cats can jump about five times their own height, and they twist in the air to land on their feet.</li><li>A cat’s claws hook into bark and wood, so climbing up is easy. Climbing down is harder, which is why cats get stuck up high, like Hazel.</li><li>Whiskers feel tiny changes in the air, which helps cats find their way in the dark.</li><li>Many cats leap away from a cucumber that appears behind them. Nobody is quite sure why.</li><li>Cats sleep 12 to 16 hours a day. Cat naps are serious business.</li></ul>')
       + det('make', 'Make Your Own Game', '<p>Miss the old 8-bit games? An AI helped build this one, but you don\u2019t need one to make your own. These tools let you make NES-style games, listed from no code at all to real NES programming, with two for pixel art and chiptune music along the way.</p><ul class="links">'
         + TOOLS.map(t => '<li><a href="' + t[1] + '" target="_blank" rel="noopener noreferrer"><b>' + t[0] + '</b>' + t[2] + '<small>Opens ' + t[1].replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + '</small></a></li>').join('')
         + '</ul><p class="muted">These links go to other websites, run by other people. Prices and systems can change, so check each site.</p>')
-      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. New: Make Your Own Game, for grown-ups who miss NES-style games, with links to tools for making your own, from no code at all to real NES programming.</p><p>Version 0.3.2, 27 November 2026. The thumb stick stays put in the bottom-left corner instead of following your thumb, and only touches near it move Miko.</p><p>Version 0.3.1, 27 November 2026. Small wording changes in these notes.</p><p>Version 0.3, 27 November 2026. Easier walking on phones, with a thumbstick: slide your thumb anywhere on the left side of the screen, and push up at a door to go in. Jump and Swat are big round buttons on the right, and the game fills the screen.</p><p>Version 0.2, 26 November 2026. Pierre is now a hamster with stuffed cheeks, and the credits name Sam, Beth and Dave, who came up with the game.</p><p>Version 0.1, 26 November 2026. The first version: ten rooms to climb, Pierre’s pie fight, Olive’s hidden shop, Fish Rain, ' + PIES_TOTAL + ' pies, six surprises, cat colours, and a game that saves itself.</p>')
+      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. Miko is now a big black and white cat, and Hazel is his little sister, with the same sort of colours but smaller (a new Black and White coat is in Cat Colours too). Miko eats a LOT: a snack bowl in each room fills a heart and rounds out his tummy, and he gets rumbly when he stands still. On the Home Screen launcher, the game\u2019s top bar moves down so its buttons don\u2019t cover Pause.</p><p>Version 0.4, 27 November 2026. New: Make Your Own Game, for grown-ups who miss NES-style games, with links to tools for making your own, from no code at all to real NES programming.</p><p>Version 0.3.2, 27 November 2026. The thumb stick stays put in the bottom-left corner instead of following your thumb, and only touches near it move Miko.</p><p>Version 0.3.1, 27 November 2026. Small wording changes in these notes.</p><p>Version 0.3, 27 November 2026. Easier walking on phones, with a thumbstick: slide your thumb anywhere on the left side of the screen, and push up at a door to go in. Jump and Swat are big round buttons on the right, and the game fills the screen.</p><p>Version 0.2, 26 November 2026. Pierre is now a hamster with stuffed cheeks, and the credits name Sam, Beth and Dave, who came up with the game.</p><p>Version 0.1, 26 November 2026. The first version: ten rooms to climb, Pierre’s pie fight, Olive’s hidden shop, Fish Rain, ' + PIES_TOTAL + ' pies, six surprises, cat colours, and a game that saves itself.</p>')
       + det('credits', 'Credits', '<p>Game idea by Sam, Beth and Dave: a cat named Miko rescues a cat named Hazel, pies to find, Pierre the hamster as a boss, no final boss, and lives that never run out.</p><p>Inspired by the feel of <i>Milon’s Secret Castle</i> (Hudson Soft, 1986), a castle full of secrets they loved playing. Nothing comes from that game: the code, pictures, sounds, music and rooms are all new.</p><p>Built by Claude, an AI from Anthropic, with Dave Schwartz. Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere.</p><p class="muted">Code licensed under GPL-3.0.</p>')
       + sndRow;
   } else if (name === 'paused') {
@@ -2468,7 +2508,7 @@ function showOverlay(name, focusId) {
       + '<div class="row"><button class="b go" data-a="' + (n >= PIES_TOTAL ? 'party' : 'resume') + '">' + (n >= PIES_TOTAL ? 'Have a Pie Party!' : 'Keep Exploring') + '</button><button class="b" data-a="menu">Menu</button></div>';
   } else if (name === 'party') {
     ov.classList.add('low');
-    h = '<h2 id="pt">Pie Party!</h2><p class="lead">You found all ' + PIES_TOTAL + ' pies. Everyone gets a slice, even Pierre.</p><ul class="stats"><li><span>Cat naps</span><b>' + SAVE.naps + '</b></li><li><span>Time</span><b>' + fmtTime(SAVE.time) + '</b></li></ul>'
+    h = '<h2 id="pt">Pie Party!</h2><p class="lead">You found all ' + PIES_TOTAL + ' pies. Everyone gets a slice, even Pierre. Miko has three.</p><ul class="stats"><li><span>Cat naps</span><b>' + SAVE.naps + '</b></li><li><span>Time</span><b>' + fmtTime(SAVE.time) + '</b></li></ul>'
       + '<div class="row"><button class="b go" data-a="endparty">Keep Exploring</button><button class="b" data-a="menu">Menu</button></div>';
   } else if (name === 'confirm') {
     h = '<h2 id="pt">Start Over?</h2><p>This starts a new game from the Front Hall. Your saved game will be replaced.</p><div class="row"><button class="b go" data-a="start">Start Over</button><button class="b" data-a="back">Keep My Game</button></div>';
@@ -2489,8 +2529,8 @@ function drawPreview() {
   const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
   x.fillStyle = dark ? '#2f2840' : '#efe4f6'; x.fillRect(0, 0, c.width, c.height);
   x.setTransform(7, 0, 0, 7, 0, 0);
-  drawCat(x, 26, 24, 1, coats.miko, 'stand', frame, { hat: SAVE && SAVE.hat });
-  drawCat(x, 60, 24, -1, coats.hazel, 'sit', frame + 77, {});
+  drawCat(x, 26, 24, 1, coats.miko, 'stand', frame, { hat: SAVE && SAVE.hat, scale: MIKO_SIZE });
+  drawCat(x, 60, 24, -1, coats.hazel, 'sit', frame + 77, { scale: HAZEL_SIZE });
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = dark ? '#f3ecfa' : '#2a2338'; x.font = '800 26px ' + FONT; x.textAlign = 'center';
   x.fillText('Miko', 182, 40); x.fillText('Hazel', 420, 40);
@@ -2528,7 +2568,7 @@ function begin(fresh) {
   loadRoom(SAVE.room, SAVE.door);
   if (fresh || !SAVE.intro) {
     SAVE.intro = true; save();
-    talk([['Miko', 'Hazel? Hazel! She chased a butterfly into this old castle and climbed all the way to the top.'], ['Miko', 'Cats are great at climbing up. Getting down is the tricky part. I’m coming, Hazel!']]);
+    talk([['Miko', 'Hazel? Hazel! My little sister chased a butterfly into this old castle and climbed all the way to the top.'], ['Miko', 'Cats are great at climbing up. Getting down is the tricky part. I’m coming, Hazel!']]);
   } else toast(R.name, 'Welcome back!');
 }
 function pause() { if (state !== 'play') return; SAVE.hearts = M.hearts; save(); showOverlay('paused'); }
@@ -2630,6 +2670,16 @@ addEventListener('pagehide', () => { if (SAVE && M) { SAVE.hearts = M.hearts; sa
 addEventListener('resize', resize);
 if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 
+/* ---------- the site's Home Screen launcher ----------
+   Opened from the launcher, the page gets a small bar of its own (back to the launcher, get the newest version) in the
+   top-left corner, over where Pause is. When it's there, the game's top bar moves down below it. */
+function hubBar() {
+  const on = !!document.getElementById('hh-bar');
+  if (on !== document.body.classList.contains('hub')) { document.body.classList.toggle('hub', on); resize(); }
+}
+if (window.MutationObserver) new MutationObserver(hubBar).observe(document.documentElement, { childList: true, subtree: true });
+setTimeout(hubBar, 0);
+
 /* ---------- the loop ---------- */
 let last = 0, acc = 0;
 function loop(now) {
@@ -2648,7 +2698,7 @@ resize();
 showOverlay('menu');
 requestAnimationFrame(loop);
 // for automated checks only: a read-only look at the game, and a way to place Miko
-window.MikoTest = { get touch() { return touchUI; }, get state() { return state; }, get room() { return R && R.id; }, get miko() { return M && { x: M.x, y: M.y, hearts: M.hearts, onGround: M.onGround }; }, get save() { return SAVE; },
+window.MikoTest = { setHearts(n) { if (M) { M.hearts = n; updateHud(); } }, get belly() { return belly; }, get touch() { return touchUI; }, get state() { return state; }, get room() { return R && R.id; }, get miko() { return M && { x: M.x, y: M.y, hearts: M.hearts, onGround: M.onGround }; }, get save() { return SAVE; },
   rooms: ROOM_DEFS.map(d => d.id), go(id, door) { SAVE.hearts = M ? M.hearts : SAVE.max; M = null; loadRoom(id, door); }, place(tx, ty) { Object.assign(M, newMiko(tx, ty), { hearts: M.hearts, inv: 0, swatT: 0, swatCd: 0, spin: 0, nap: 0, hurtT: 0, idle: 0, sq: 0 }); snapCam(); },
   get pierre() { return W && W.pierre && { st: W.pierre.st, hp: W.pierre.hp, x: W.pierre.x }; }, get foes() { return W ? W.foes.filter(f => !f.gone).length : 0; }, items() { return W ? W.items.map(i => i.kind + (i.vis ? '' : '?')) : []; } };
 
