@@ -31,6 +31,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`iso-lab/`](https://david-i-schwartz.github.io/web-mobile-apps/iso-lab/): PIL, Pegboard Iso Lab
 - [`hex-cubes/`](https://david-i-schwartz.github.io/web-mobile-apps/hex-cubes/): HEX, Hex Bead Cubes
 - [`iso-designer/`](https://david-i-schwartz.github.io/web-mobile-apps/iso-designer/): ISO, Iso Bead Designer
+- [`fbf/`](https://david-i-schwartz.github.io/web-mobile-apps/fbf/): FBF, Fusebead Finder
 
 ### Music
 

@@ -1,0 +1,28 @@
+{
+  "name": "FBF: Fusebead Finder",
+  "short_name": "FBF",
+  "description": "Browse every 5 mm fuse bead colour at three stores, match a colour scheme to real beads, and build a shopping list with a link to each bag. It never places an order, and everything stays in this browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#C2255C",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
