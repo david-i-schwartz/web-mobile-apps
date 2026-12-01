@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2f6f3e">
 <title>Pablo vs. Oakley</title>
 <!--
-  Pablo vs. Oakley — v0.5, 2026-11-28
+  Pablo vs. Oakley — v0.5.1, 2026-12-01
   Game idea by Sam: Pablo, who is 14, runs a spike course with 3 lives, puts Oakley the dinosaur
   to sleep with sleepy darts, and rescues the man Oakley grabbed.
   One self-contained file: no outside code, fonts, pictures or sounds. All art is drawn
@@ -130,7 +130,7 @@ li{margin:0 0 7px}
 <script>
 (() => {
 'use strict';
-const VERSION = '0.5', DATE = '28 November 2026';
+const VERSION = '0.5.1', DATE = '1 December 2026';
 
 /* ---------- things that are easy to change ---------- */
 const CONFIG = {
@@ -252,11 +252,38 @@ const sfx = {
 };
 
 /* ---------- layout ---------- */
+/* The site's launcher (Dave's Interesting Stuff) adds Back and Refresh buttons at the top left (#hh-bar) when the game is opened
+   from it on a Home Screen. Keep Pause, the hearts bar and the menus clear of them: slide the bar over if there's room
+   (sideways phones, computers), otherwise drop it below them (upright phones). */
+function fitHub() {
+  const hb = document.getElementById('hh-bar'), hud = $('hud'), ov = $('overlay');
+  hud.style.paddingLeft = ''; hud.style.paddingTop = ''; ov.style.paddingTop = '';
+  let on = false;
+  if (hb && getComputedStyle(hb).display !== 'none') {
+    const r = hb.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      on = true;
+      const h = hud.getBoundingClientRect(), cs = getComputedStyle(hud);
+      const padL = parseFloat(cs.paddingLeft) || 0, padT = parseFloat(cs.paddingTop) || 0;
+      const need = r.right + 8 - h.left;                    // left padding that clears the buttons
+      const room = $('prog').getBoundingClientRect().width - (need - padL);
+      if (need > padL) {
+        if (room >= 120) hud.style.paddingLeft = need + 'px';
+        else hud.style.paddingTop = Math.max(padT, r.bottom + 6 - h.top) + 'px';
+      }
+      const os = getComputedStyle(ov), oL = parseFloat(os.paddingLeft) || 0, oR = parseFloat(os.paddingRight) || 0;
+      const pw = Math.min(460, window.innerWidth - oL - oR), pl = (window.innerWidth - pw) / 2;
+      if (pl < r.right + 4) ov.style.paddingTop = Math.max(parseFloat(os.paddingTop) || 0, r.bottom + 8) + 'px';
+    }
+  }
+  document.body.classList.toggle('hub', on);
+}
 let W = 0, H = 0, DPR = 1, S = 1, vw = VIEW_W, hudB = 60, groundY = 600, wide = false, safeB = 0, safeL = 0, touchUI = false;
 function layout() {
   DPR = Math.min(window.devicePixelRatio || 1, 2.5);
   W = window.innerWidth; H = window.innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  fitHub();
   hudB = $('hud').getBoundingClientRect().bottom || 60;
   wide = W > H && H < 520;
   const sf = getComputedStyle($('safe'));
@@ -1262,7 +1289,7 @@ function showPanel(name) {
       + det('make', 'Make Your Own Game', '<p>An AI helped build this game. You don’t need one to make your own. These tools are free to start with, and you build with blocks or simple pieces, with little or no code to type.</p><ul class="links">'
         + TOOLS.map(t => '<li><a href="' + t[1] + '" target="_blank" rel="noopener noreferrer"><b>' + t[0] + '</b>' + t[2] + '<small>Opens ' + t[1].replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + '</small></a></li>').join('')
         + '</ul><p class="muted">These links go to other websites, run by other people. Ask a grown-up before you open one.</p>')
-      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. Harder: 3 hearts instead of 4, fewer snacks and only in tricky spots, one heart each, and Gertrude tosses a snack only when you\u2019re down to your last heart. The man in the cage is Gertrude now. New: the sleepy spear, for up close (one poke counts as two darts). Fixed a background tree that flickered.</p><p>Version 0.4, 27 November 2026. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.</p><p>Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley\u2019s den the man tosses Pablo a snack when he\u2019s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there\u2019s more room between the spikes that were close together.</p><p>Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.</p><p>Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; ' + LIV + ' lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after ' + N + ' sleepy darts.</p>')
+      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. Opened from Dave\u2019s Interesting Stuff on your Home Screen, its Back and Refresh buttons sat on top of the Pause button. Now the hearts bar and the menus move out of their way.</p><p>Version 0.5, 28 November 2026. Harder: 3 hearts instead of 4, fewer snacks and only in tricky spots, one heart each, and Gertrude tosses a snack only when you\u2019re down to your last heart. The man in the cage is Gertrude now. New: the sleepy spear, for up close (one poke counts as two darts). Fixed a background tree that flickered.</p><p>Version 0.4, 27 November 2026. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.</p><p>Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley\u2019s den the man tosses Pablo a snack when he\u2019s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there\u2019s more room between the spikes that were close together.</p><p>Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.</p><p>Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; ' + LIV + ' lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after ' + N + ' sleepy darts.</p>')
       + det('credits', 'Credits', '<p>Game idea by Sam. Built by Claude, an AI from Anthropic, with Dave Schwartz.</p><p>Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing comes from another game or site. Nothing you do here is sent anywhere.</p><p class="muted">Code licensed under GPL-3.0.</p>')
       + '<div class="row" style="margin-top:12px"><button class="b" data-a="sound" aria-pressed="' + soundOn + '">' + soundLabel() + '</button></div>';
   } else if (name === 'win') {
@@ -1366,6 +1393,8 @@ window.addEventListener('keyup', e => {
 window.addEventListener('blur', () => { clearInput(); joyEnd(); for (const b of document.querySelectorAll('.tb')) b.classList.remove('on'); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('resize', layout);
+window.addEventListener('load', layout);
+try { new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n.id === 'hh-bar'))) layout(); }).observe(document.body, { childList: true }); } catch (e) {}
 window.addEventListener('orientationchange', () => setTimeout(layout, 250));
 // some phones only allow sound after a finished tap
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, () => { if (A.ctx && A.ctx.state === 'suspended') A.init(); }, { passive: true }));
