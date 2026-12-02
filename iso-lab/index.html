@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pegboard Iso Lab</title>
 <style>
@@ -34,13 +35,14 @@ body{
   margin:0; color:var(--ink); background-color:var(--bg);
   background-image:linear-gradient(var(--mat) 1px,transparent 1px),linear-gradient(90deg,var(--mat) 1px,transparent 1px);
   background-size:20px 20px;
-  font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:16px; line-height:1.45;
 }
 .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 48px}
-h1{font-family:"Silkscreen","Courier New",monospace;font-weight:400;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.05;margin:4px 0 6px;letter-spacing:.01em}
+h1{font-family:ui-monospace,"Courier New",monospace;font-weight:400;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.05;margin:4px 0 6px;letter-spacing:.01em}
 .sub{margin:0 0 16px;color:var(--muted);max-width:58ch}
 .layout{display:grid;gap:18px}
+.layout>*{min-width:0}
 @media (min-width:860px){
   .layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
   .boardcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
@@ -51,38 +53,50 @@ h1{font-family:"Silkscreen","Courier New",monospace;font-weight:400;font-size:cl
 #summary{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button{font:inherit;color:inherit}
-.btn{border:1px solid var(--line);background:var(--surface);padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--surface);padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;padding:10px 20px}
-.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,.editor .c:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#board:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:focus-visible,.chip:focus-visible,summary:focus-visible,.tabs button:focus-visible,.editor .c:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px 16px}
 .tabs{display:flex;gap:4px;padding:4px;background:var(--chip);border-radius:999px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1 0 auto;border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.tabs button{min-height:44px;flex:1 0 auto;border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);font-size:.9rem;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .row{margin:14px 0 0}
 .lab{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{border:1px solid var(--line);background:var(--chip);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:500;line-height:1.3}
+.chip{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--chip);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:500;line-height:1.3}
 .chip[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
 .chip.fam{display:inline-flex;align-items:center;gap:7px;padding-left:9px}
 .dots{display:inline-flex;padding-left:3px}
 .dots i{display:block;width:13px;height:13px;border-radius:50%;margin-left:-3px;box-shadow:0 0 0 1.5px var(--chip)}
 .chip[aria-pressed="true"] .dots i{box-shadow:0 0 0 1.5px var(--sel)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}
-.toggle{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;margin-left:8px;cursor:pointer}
+.toggle{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:.92rem;margin-left:8px;cursor:pointer}
 .toggle input{width:18px;height:18px;accent-color:var(--sel)}
-.editor{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
-.editor .c{aspect-ratio:1/1;border-radius:50%;border:0;background:var(--peg);padding:0;cursor:pointer;min-width:0}
+.editwrap{overflow-x:auto;max-width:100%;padding:2px}
+.editor{display:grid;gap:3px;touch-action:none;width:max-content;user-select:none;-webkit-user-select:none}
+.editor .c{width:44px;height:44px;border-radius:50%;border:0;background:var(--peg);padding:0;cursor:pointer;min-width:0}
+.editwrap.scrolls .editor,.editwrap.scrolls .editor .c{touch-action:pan-x pan-y}
 .editor .c.below{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
 .slider{display:grid;grid-template-columns:7.5em 1fr 2.2em;align-items:center;gap:10px;margin:6px 0}
 .slider span{font-size:.9rem}
 .slider output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-.slider input{width:100%;accent-color:var(--sel)}
+.slider input{width:100%;height:44px;accent-color:var(--sel)}
 .seedrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.seedrow input{width:7.5em;font:inherit;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.seedrow input{min-height:44px;width:7.5em;font:inherit;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
 .hint{font-size:.9rem;color:var(--muted);margin:14px 0 0}
 details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+.toggle input.num,.num{min-height:44px;height:auto;width:4.8em;font:inherit;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.info{margin-top:26px}
+.info details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
+.info summary h2{display:inline;font-size:1.05rem;margin:0}
+.info ul{margin:4px 0 14px;padding-left:20px}
+.info li{margin:6px 0;max-width:70ch}
+.info a{color:inherit}
+.save-msg{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--accent);background:var(--chip)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 details p{margin:8px 0;max-width:62ch}
 .counts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
 .counts li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -112,15 +126,17 @@ details p{margin:8px 0;max-width:62ch}
         <span id="readout">Tap a peg</span>
         <div class="seg" id="boardopts"></div>
       </div>
-      <canvas id="board" aria-label="Bead pattern preview"></canvas>
+      <canvas id="board" tabindex="0" role="application" aria-roledescription="pegboard" aria-label="Bead pattern. Arrow keys move between pegs; Enter or Space does what a tap does. Pattern as text lists every peg." aria-describedby="summary"></canvas>
       <p id="summary"></p>
+      <p id="saveMsg" class="save-msg" role="status" hidden>This browser isn’t keeping your work, so it will be gone when you close this page. To keep a pattern, use Snapshot or Pattern as text and save the file.</p>
+      <p id="say" class="sr" role="status" aria-live="polite"></p>
       <div class="actions">
         <button type="button" class="btn primary" id="tessBtn">Tessellate</button>
         <button type="button" class="btn" id="snapBtn">Snapshot</button>
         <button type="button" class="btn" id="textBtn">Pattern as text</button>
       </div>
-      <details id="boardpanel" style="margin-top:12px;border-top:0;padding-top:0"><summary id="boardsum">Board</summary><div id="sizeopts" style="margin-top:10px"></div></details>
-      <div id="out"></div>
+      <details id="boardpanel" data-ui="board" style="margin-top:12px;border-top:0;padding-top:0"><summary id="boardsum">Board</summary><div id="sizeopts" style="margin-top:10px"></div></details>
+      <div id="out" role="region" aria-label="Output" aria-live="polite"></div>
     </section>
     <section class="panel" aria-label="Controls">
       <div class="tabs" role="tablist" id="tabs">
@@ -135,6 +151,43 @@ details p{margin:8px 0;max-width:62ch}
       <div id="controls"></div>
     </section>
   </div>
+  <section class="info" aria-label="About Pegboard Iso Lab">
+    <details data-ui="related"><summary><h2>Related Apps</h2></summary>
+      <p class="hint" style="margin:6px 0 4px">These open on Dave’s Web &amp; Mobile Apps site, in a new tab.</p>
+      <ul>
+        <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/fig/" target="_blank" rel="noopener">Fusebead Image Generator (FIG)</a>: turns a picture into a fuse-bead pattern.</li>
+        <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/hex-cubes/" target="_blank" rel="noopener">Hex Bead Cubes</a>: tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.</li>
+        <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/iso-designer/" target="_blank" rel="noopener">Iso Bead Designer</a>: stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.</li>
+      </ul>
+    </details>
+    <details data-ui="learn"><summary><h2>Learn the Ideas</h2></summary>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Isometric_video_game_graphics" target="_blank" rel="noopener">Isometric graphics</a>: why the 2-across, 1-up line makes cubes look solid.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Painter%27s_algorithm" target="_blank" rel="noopener">Painter’s algorithm</a>: drawing far things first so near things cover them.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Penrose_triangle" target="_blank" rel="noopener">Penrose triangle</a>: the impossible triangle in Shapes.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Truchet_tiles" target="_blank" rel="noopener">Truchet tiles</a>: turned tiles that join into pipes and mazes.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Value_noise" target="_blank" rel="noopener">Value noise</a>: the smooth randomness behind Terrain.</li>
+        <li><a href="https://www.redblobgames.com/grids/hexagons/" target="_blank" rel="noopener">Hexagonal grids</a>: the axial (q, r) coordinates the hex boards use.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Op_art" target="_blank" rel="noopener">Op art</a>: stripes and shading that make flat patterns bulge.</li>
+      </ul>
+      <p class="hint" style="margin:0 0 14px">These links open in a new tab. The app itself never contacts those sites.</p>
+    </details>
+    <details data-ui="about"><summary><h2>About This Version</h2></summary>
+      <ul>
+        <li><b>1.0.1 (28 Nov 2026)</b>: the Related Apps links work wherever the page is opened (a saved file, Drive or the site), and open in a new tab. In 1.0 they only worked on the site.</li>
+        <li><b>1.0 (28 Nov 2026)</b>, its first number. Every button, tab, peg and switch is at least 44 px for fingers, and the page fits a 380 px phone. The shape editors scroll sideways when they don’t fit. The board works from the keyboard: arrow keys move between pegs, and Enter or Space taps. Changes are read out to screen readers. If this browser can’t keep your work, the page says so. Work is now kept under keys that start with pil:, and what earlier copies saved moves across by itself. Snapshot and Pattern as text can save a file. A note says when a shape runs off the edge of the board. Imported categories can’t reach other sites. Folds are remembered. New: Related Apps, Learn the Ideas, Credits and this list. These came from house rules and the first independent review.</li>
+        <li><b>Before 1.0 (Oct–Nov 2026)</b>: Shapes, Tessellate, Terrain, Truchet, Fields, Lab and Beads; square and hex pegboards in any size; on Web &amp; Mobile Apps since 14 Nov 2026.</li>
+      </ul>
+    </details>
+    <details data-ui="credits"><summary><h2>Credits</h2></summary>
+      <ul>
+        <li>Made by Dave Schwartz with Claude (Anthropic): Dave’s ideas and direction, Claude’s code.</li>
+        <li>First independent review by ChatGPT (OpenAI), as part of Dave’s AI Refinement Loop.</li>
+        <li>Bead colour names follow Perler’s line where they match; the swatches are approximate.</li>
+        <li>No outside code, fonts or pictures. Everything is drawn by the page.</li>
+      </ul>
+    </details>
+  </section>
 </main>
 <script>
 "use strict";
@@ -211,24 +264,80 @@ function defaults(){
   return {
     size:29,view:"single",tab:"shapes",mode:"shapes",active:0,tapMode:"move",
     slots:[
-      {kind:"vox",vox:vp("cube"),preset:"cube",scale:4,layer:0,bmp:bitmapFrom(CUTS.bat),cpreset:"bat",depth:2,dir:1,family:"blue",pos:[.5,.5],enabled:true,touched:true},
-      {kind:"cut",vox:vp("stairs"),preset:"stairs",scale:3,layer:0,bmp:bitmapFrom(CUTS.bat),cpreset:"bat",depth:2,dir:1,family:"purple",pos:[.62,.78],enabled:false,touched:false}
+      {kind:"vox",vox:vp("cube"),preset:"cube",scale:4,rot:0,layer:0,bmp:bitmapFrom(CUTS.bat),cpreset:"bat",depth:2,dir:1,family:"blue",pos:[.5,.5],enabled:true,touched:true},
+      {kind:"cut",vox:vp("stairs"),preset:"stairs",scale:3,rot:0,layer:0,bmp:bitmapFrom(CUTS.bat),cpreset:"bat",depth:2,dir:1,family:"purple",pos:[.62,.78],enabled:false,touched:false}
     ],
-    tile:{pattern:"A",spacing:"iso",h:8,v:6,shift:4,ox:0,oy:0,colour:"grey",spread:"diag",moods:MOODS.Halloween.slice(),moodName:"Halloween",seed:1,bg:null},
-    terrain:{seed:4127,scale:2,height:6,rough:1,water:2,colour:"land",bg:null},
+    tile:{pattern:"A",spacing:"iso",h:8,v:6,shift:4,ox:0,oy:0,colour:"grey",spread:"diag",moods:MOODS.Halloween.slice(),moodName:"Halloween",seed:1,bg:null,hoa:0,hob:0},
+    terrain:{seed:4127,scale:2,height:6,rough:1,water:2,colour:"land",bg:null,rot:0},
     truchet:{seed:2026,style:"arcs",tile:8,width:1,colour:"one",family:"teal",bg:"dgrey",shadow:true,flips:{}},
     fields:{effect:"pyramid",metric:"square",layout:"lattice",cell:10,ring:1,colour:"rainbow",family:"blue",by:"ring",flip:false,grout:true,bg:"black",seed:77,layers:5,rough:1},
     lab:{active:"opart-bulge",params:{},colour:"grey",family:"greyL",bg:null},
     board:{lattice:"square",outline:"square",n:29,w:29,h:58,d:29,side:16,hw:24,hh:20,hd:29}
   };
 }
-const KEY="pegiso.v1";
+/* Storage (house rule 4). Keys start with pil:, the app's short name. Before 1.0 they were pegiso.v1 and pegiso.plugins;
+   they move across once, an old key goes only after its copy is written, and a newer pil: copy wins.
+   If the browser won't keep anything, the page says so (#saveMsg) and the app carries on in memory. */
+const KEY="pil:state",PKEY="pil:plugins",UKEY="pil:ui";
+let storeOK=true;
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){storeOK=false;return null;}}
+function lsSet(k,v){let ok=true;try{localStorage.setItem(k,v);}catch(e){ok=false;}storeOK=ok;showSaveMsg();return ok;}
+function showSaveMsg(){const m=document.getElementById("saveMsg");if(m)m.hidden=storeOK;}
+try{for(const [o,n] of [["pegiso.v1",KEY],["pegiso.plugins",PKEY]]){const v=localStorage.getItem(o);if(v!=null){if(localStorage.getItem(n)==null)localStorage.setItem(n,v);localStorage.removeItem(o);}}}catch(e){}
+try{localStorage.getItem(KEY);}catch(e){storeOK=false;}
+/* Saved work is checked before use: anything of the wrong type, a choice not on its list, or a number out of range
+   falls back to the default, so damaged or old storage can't break the page (house rule 8). */
+function mergeDef(d,v){
+  if(d===null)return(v===null||["string","number","boolean"].includes(typeof v))?v:null;
+  if(Array.isArray(d))return Array.isArray(v)?v:JSON.parse(JSON.stringify(d));
+  if(typeof d==="object"){
+    if(!v||typeof v!=="object"||Array.isArray(v))return JSON.parse(JSON.stringify(d));
+    if(!Object.keys(d).length)return v;
+    const o={};for(const k in d)o[k]=mergeDef(d[k],v[k]);return o;
+  }
+  return typeof v===typeof d&&(typeof v!=="number"||Number.isFinite(v))?v:d;
+}
+function tidyState(raw){
+  const d=defaults(),s=mergeDef(d,raw);
+  const pick=(o,k,list,def)=>{if(!list.includes(o[k]))o[k]=def;};
+  const num=(o,k,lo,hi,def)=>{o[k]=Number.isFinite(o[k])?Math.max(lo,Math.min(hi,Math.round(o[k]))):def;};
+  const famOK=f=>Object.prototype.hasOwnProperty.call(FAM,f),bgOK=b=>b===null||Object.prototype.hasOwnProperty.call(BEADS,b);
+  pick(s,"view",["single","tiled"],"single");pick(s,"tab",["shapes","tess","terrain","truchet","fields","lab","beads"],"shapes");
+  pick(s,"mode",["shapes","terrain","truchet","fields","lab"],"shapes");pick(s,"tapMode",["move","inspect"],"move");pick(s,"active",[0,1],0);
+  if(!Array.isArray(raw&&raw.slots))s.slots=d.slots;
+  s.slots=[0,1].map(i=>{const sl=mergeDef(d.slots[i],s.slots[i]),ds=d.slots[i];
+    pick(sl,"kind",["vox","cut"],ds.kind);num(sl,"scale",2,5,ds.scale);num(sl,"layer",0,5,0);num(sl,"depth",1,4,2);pick(sl,"dir",[1,-1],1);num(sl,"rot",0,3,0);
+    sl.vox=[...new Set(sl.vox.filter(k=>typeof k==="string"&&/^[0-5],[0-5],[0-5]$/.test(k)))];
+    sl.bmp=Array.from({length:CH},(_,y)=>Array.from({length:CW},(_,x)=>Array.isArray(sl.bmp[y])&&sl.bmp[y][x]?1:0));
+    if(!famOK(sl.family))sl.family=ds.family;
+    sl.pos=Array.isArray(sl.pos)&&sl.pos.length===2&&sl.pos.every(Number.isFinite)?sl.pos.map(v=>Math.max(0,Math.min(1,v))):ds.pos.slice();
+    return sl;});
+  const t=s.tile;pick(t,"pattern",["A","checker","rows"],"A");pick(t,"spacing",["iso","grid","custom"],"iso");num(t,"h",1,40,8);num(t,"v",1,40,6);num(t,"shift",0,40,4);
+  num(t,"ox",-999,999,0);num(t,"oy",-999,999,0);num(t,"hoa",-999,999,0);num(t,"hob",-999,999,0);
+  pick(t,"colour",["shape","grey","rainbow","mood"],"grey");pick(t,"spread",["same","rows","cols","diag","checker","random"],"diag");num(t,"seed",0,999999,1);
+  t.moods=t.moods.filter(famOK);if(!bgOK(t.bg))t.bg=null;
+  const T=s.terrain;num(T,"seed",0,999999,4127);num(T,"scale",1,3,2);num(T,"height",2,10,6);num(T,"rough",0,2,1);num(T,"water",0,4,2);num(T,"rot",0,3,0);
+  pick(T,"colour",["land","grey","rainbow","mood"],"land");if(!bgOK(T.bg))T.bg=null;
+  const R=s.truchet;num(R,"seed",0,999999,2026);pick(R,"style",["arcs","ridges","folds"],"arcs");num(R,"tile",4,8,8);num(R,"width",0,2,1);
+  pick(R,"colour",["one","grey","rainbow","mood"],"one");if(!famOK(R.family))R.family="teal";if(!bgOK(R.bg))R.bg="dgrey";
+  const fl={};for(const k in R.flips)if(Number.isInteger(R.flips[k]))fl[k]=R.flips[k]&3;R.flips=fl;
+  const F=s.fields;pick(F,"effect",["pyramid","bevel","rings","ombre","atmos"],"pyramid");pick(F,"metric",["square","diamond","round","hex"],"square");
+  pick(F,"layout",["single","lattice"],"lattice");num(F,"cell",4,29,10);num(F,"ring",1,3,1);pick(F,"colour",["one","grey","rainbow","mood"],"rainbow");
+  if(!famOK(F.family))F.family="blue";pick(F,"by",["ring","cell","random"],"ring");if(!bgOK(F.bg))F.bg="black";num(F,"seed",0,999999,77);num(F,"layers",2,7,5);num(F,"rough",0,2,1);
+  const L=s.lab;if(typeof L.active!=="string")L.active="opart-bulge";pick(L,"colour",["one","grey","rainbow","mood"],"grey");if(!famOK(L.family))L.family="greyL";if(!bgOK(L.bg))L.bg=null;
+  const P={};for(const id in L.params){const o=L.params[id];if(o&&typeof o==="object"&&!Array.isArray(o)){P[id]={};for(const k in o)if(["string","number","boolean"].includes(typeof o[k]))P[id][k]=o[k];}}L.params=P;
+  const B=s.board;pick(B,"lattice",["square","hex"],"square");
+  pick(B,"outline",B.lattice==="hex"?["hex","rect","circle"]:["square","rect","circle"],B.lattice==="hex"?"hex":"square");
+  if(!(raw&&raw.board)&&Number.isFinite(raw&&raw.size))B.n=raw.size;
+  num(B,"n",8,150,29);num(B,"w",4,150,29);num(B,"h",4,150,58);num(B,"d",5,150,29);num(B,"side",2,60,16);num(B,"hw",4,150,24);num(B,"hh",4,150,20);num(B,"hd",5,150,29);
+  return s;
+}
 let state=defaults();
-try{
-  const raw=localStorage.getItem(KEY);
-  if(raw){const s=JSON.parse(raw);if(s&&Array.isArray(s.slots)&&s.slots.length===2&&s.tile){const d=defaults();state=Object.assign(d,s,{tile:Object.assign(d.tile,s.tile),terrain:Object.assign(d.terrain,s.terrain||{}),truchet:Object.assign(d.truchet,s.truchet||{}),fields:Object.assign(d.fields,s.fields||{}),lab:Object.assign(d.lab,s.lab||{}),board:Object.assign(d.board,{n:s.size||29},s.board||{})});}}
-}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+{const raw=lsGet(KEY);if(raw){try{state=tidyState(JSON.parse(raw));}catch(e){state=defaults();}}}
+function save(){lsSet(KEY,JSON.stringify(state));}
+let UI={};try{const u=JSON.parse(lsGet(UKEY)||"{}");if(u&&typeof u==="object")for(const k in u)UI[k]=u[k]===true;}catch(e){}
+function applyFolds(root){root.querySelectorAll("details[data-ui]").forEach(d=>{const k=d.dataset.ui;if(k in UI)d.open=UI[k];});}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.ui){UI[d.dataset.ui]=d.open;lsSet(UKEY,JSON.stringify(UI));}},true);
 
 /* ---------- geometry ---------- */
 function normalize(cells){
@@ -557,14 +666,14 @@ function hexCutSprite(bmp,depth,dir){
   for(const [a,b] of pts)cells.set(a+","+b,0);
   return hexNorm(cells);
 }
-function hexStamp(H,g,sp,A,Bt,f){const da=A-sp.ka,db=Bt-sp.kb;for(const [a,b,v] of sp.cells){const i=H.idx.get((a+da)+","+(b+db));if(i!==undefined)g[i]=typeof v==="number"?FAM[f].b[v]:v;}}
+function hexStamp(H,g,sp,A,Bt,f,single){const da=A-sp.ka,db=Bt-sp.kb;for(const [a,b,v] of sp.cells){const i=H.idx.get((a+da)+","+(b+db));if(i===undefined&&single)CLIPPED=true;if(i!==undefined)g[i]=typeof v==="number"?FAM[f].b[v]:v;}}
 function hexShapes(H){
   const g=new Array(H.pegs.length).fill(state.tile.bg||null);
   const sp=state.slots.map(sl=>sl.kind==="vox"?hexVoxSprite(sl.vox,sl.scale,sl.rot):hexCutSprite(sl.bmp,sl.depth,sl.dir));
   applySpacing(sp);
   if(state.view==="single"){
     const items=[0,1].filter(i=>state.slots[i].enabled).map(i=>{const p=state.slots[i].pos;return{i,t:nearestPeg(H,H.minx+p[0]*(H.maxx-H.minx),H.miny+p[1]*(H.maxy-H.miny))};}).sort((x,y)=>x.t.y-y.t.y);
-    items.forEach(o=>hexStamp(H,g,sp[o.i],o.t.a,o.t.b,state.slots[o.i].family));
+    items.forEach(o=>hexStamp(H,g,sp[o.i],o.t.a,o.t.b,state.slots[o.i].family,true));
   }else{
     const t=state.tile,Hs=Math.max(1,t.h),V=Math.max(1,t.v),ub=usesB(),c=H.center,A0=c.a+(t.hoa||0),r0=rowk(c)+(t.hob||0);
     const mW=Math.max(sp[0].w,ub?sp[1].w:0),mH=Math.max(sp[0].h,ub?sp[1].h:0);
@@ -654,7 +763,9 @@ function composeHex(){
   if(state.mode==="lab")return labGrid(null,H);
   return hexShapes(H);
 }
+let CLIPPED=false;
 function compose(){
+  CLIPPED=false;
   if(isHex())return composeHex();
   const g=composeSquare(),m=sqMask();
   if(m)for(let i=0;i<g.length;i++)if(!m[i])g[i]=null;
@@ -668,11 +779,12 @@ function composeSquare(){
   if(state.mode==="truchet")return truchetGrid(N);
   const g=new Array(N*N).fill(state.tile.bg||null);
   const sp=sprites();applySpacing(sp);
-  const stamp=(s,x0,y0,f)=>{const b=FAM[f].b;for(const [dx,dy,r] of s.cells){const x=x0+dx,y=y0+dy;if(x>=0&&y>=0&&x<N&&y<N)g[y*N+x]=b[r];}};
+  const m=sqMask();
+  const stamp=(s,x0,y0,f,single)=>{const b=FAM[f].b;for(const [dx,dy,r] of s.cells){const x=x0+dx,y=y0+dy;if(x>=0&&y>=0&&x<N&&y<N){g[y*N+x]=b[r];if(single&&m&&!m[y*N+x])CLIPPED=true;}else if(single)CLIPPED=true;}};
   if(state.view==="single"){
     const items=[0,1].filter(i=>state.slots[i].enabled).map(i=>{const s=sp[i],p=state.slots[i].pos;return{i,s,x:Math.round(p[0]*N-s.w/2),y:Math.round(p[1]*N-s.h/2)};});
     items.sort((a,b)=>(a.y+a.s.h)-(b.y+b.s.h));
-    items.forEach(o=>stamp(o.s,o.x,o.y,state.slots[o.i].family));
+    items.forEach(o=>stamp(o.s,o.x,o.y,state.slots[o.i].family,true));
   }else{
     const t=state.tile,H=Math.max(1,t.h),V=Math.max(1,t.v),ub=usesB();
     const ox=((t.ox%H)+H)%H,oy=((t.oy%(2*V))+2*V)%(2*V);
@@ -751,7 +863,7 @@ function countBeads(g){const m={};g.forEach(b=>{if(b)m[b]=(m[b]||0)+1;});return 
 function updateBeads(){
   const c=countBeads(lastGrid),total=c.reduce((s,x)=>s+x[1],0);
   const lbl=boardLabel();
-  $("#summary").textContent=total?total+" beads in "+c.length+" colour"+(c.length===1?"":"s")+" on "+lbl+".":"The board is empty.";
+  $("#summary").textContent=(total?total+" beads in "+c.length+" colour"+(c.length===1?"":"s")+" on "+lbl+".":"The board is empty.")+(CLIPPED&&state.mode==="shapes"&&state.view==="single"?" Part of a shape runs off the edge of the board and is cut off there; tap the board to move it.":"");
   const list=$("#counts");
   if(list)list.innerHTML=c.map(([b,n])=>`<li><span class="sw" style="background:${BEADS[b][1]}"></span><span>${BEADS[b][0]}</span><b>${n}</b></li>`).join("")||"<li><span></span><span>No beads yet.</span><b></b></li>";
 }
@@ -763,8 +875,9 @@ function pegAt(e){
 }
 cv.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const p=pegAt(e);if(p&&hover&&JSON.stringify(p)===JSON.stringify(hover))return;hover=p;schedule();});
 cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hover=null;schedule();}});
-cv.addEventListener("pointerup",e=>{
-  const p=pegAt(e);if(!p)return;hover=p;
+cv.addEventListener("pointerup",e=>{const p=pegAt(e);if(p)tapAt(p);});
+function tapAt(p){
+  hover=p;
   if(state.tapMode==="move"){
     if(p.hex!==undefined){hexTap(p.hex);save();schedule();return;}
     const N=state.size;
@@ -778,7 +891,28 @@ cv.addEventListener("pointerup",e=>{
     save();
   }
   schedule();
+}
+function say(t){const el=$("#say");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=t;},30);}
+function startPeg(){
+  if(isHex()){const c=hexBoard().center;return{hex:c.i};}
+  const N=state.size,m=sqMask(),c=Math.floor(N/2);if(!m||m[c*N+c])return[c,c];
+  for(let i=0;i<N*N;i++)if(m[i])return[i%N,Math.floor(i/N)];return[0,0];
+}
+function stepPeg(p,dx,dy){
+  if(isHex()){const H=hexBoard(),q=H.pegs[p.hex];let best=null,bd=Infinity;
+    const tx=q.x+dx*SQ3,ty=q.y+dy*(dx?0.5:1);
+    for(const r of H.pegs){if(r.i===q.i)continue;const ox=r.x-q.x,oy=r.y-q.y;if(dx&&Math.sign(ox)!==dx)continue;if(dy&&Math.sign(oy)!==dy)continue;
+      const d=(r.x-tx)**2+(r.y-ty)**2;if(d<bd){bd=d;best=r;}}
+    return best&&bd<1.5?{hex:best.i}:p;}
+  const N=state.size,m=sqMask();let [x,y]=p;
+  for(;;){x+=dx;y+=dy;if(x<0||y<0||x>=N||y>=N)return p;if(!m||m[y*N+x])return[x,y];}
+}
+cv.addEventListener("keydown",e=>{
+  const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(dirs[e.key]){e.preventDefault();hover=hover?stepPeg(hover,...dirs[e.key]):startPeg();draw();say($("#readout").textContent);return;}
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();const p=hover||startPeg();tapAt(p);draw();say($("#readout").textContent+". "+$("#summary").textContent);}
 });
+cv.addEventListener("blur",()=>{if(hover){hover=null;schedule();}});
 
 /* ---------- controls ---------- */
 const cur=()=>state.slots[state.active];
@@ -805,7 +939,7 @@ function boardLabel(){
   return N===29?"one 29×29 board":N%29===0?(N/29)+"×"+(N/29)+" boards ("+N+"×"+N+" pegs)":"a "+N+"×"+N+" board";
 }
 function pegCount(){if(isHex())return hexBoard().pegs.length;const m=sqMask();return m?m.reduce((t,v)=>t+v,0):state.size*state.size;}
-function numIn(act,label,v,min,max){return `<label class="toggle" style="margin:0 12px 6px 0">${label} <input type="number" inputmode="numeric" min="${min}" max="${max}" data-act="${act}" value="${v}" aria-label="${label}" style="width:4.8em;height:auto;font:inherit;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></label>`;}
+function numIn(act,label,v,min,max){return `<label class="toggle" style="margin:0 12px 6px 0">${label} <input class="num" type="number" inputmode="numeric" min="${min}" max="${max}" data-act="${act}" value="${v}" aria-label="${label}"></label>`;}
 function boardControls(){
   const B=state.board,hex=B.lattice==="hex",N=state.size,std=[29,58,87];
   let h=`<div class="seg">${chip("blat","square","Square pegs",!hex)}${chip("blat","hex","Hex pegs",hex)}</div>`;
@@ -835,15 +969,15 @@ function shapesHTML(){
     h+=`<div class="row"><span class="lab">Block size in pegs</span><div class="seg">${[2,3,4,5].map(n=>chip("scale",n,String(n),sl.scale===n)).join("")}</div></div>`;
     h+=`<div class="row"><span class="lab">Turn the shape to see its other sides</span><div class="seg">${[0,1,2,3].map(r=>chip("rot",r,(r*90)+"°",(sl.rot||0)===r)).join("")}</div></div>`;
     h+=`<div class="row"><span class="lab">Layer, bottom to top (a dot means it has blocks)</span><div class="seg">${[0,1,2,3,4,5].map(z=>chip("layer",z,(z+1)+(layerHas(sl,z)?" •":""),sl.layer===z)).join("")}</div></div>`;
-    h+=`<div class="row"><span class="lab">Tap or drag to add blocks on layer ${sl.layer+1}. Rings show blocks on the layer below. Here x runs right and y runs down; on the board, x heads down-right and y heads down-left.</span><div class="editor" id="editor" style="grid-template-columns:repeat(${VS},1fr);max-width:250px"></div><div class="seg" style="margin-top:10px">${action("clearLayer","Clear layer")}${action("clearAll","Clear all")}</div></div>`;
+    h+=`<div class="row"><span class="lab">Tap or drag to add blocks on layer ${sl.layer+1}. Rings show blocks on the layer below. Here x runs right and y runs down; on the board, x heads down-right and y heads down-left.</span><div class="editwrap"><div class="editor" id="editor" role="group" aria-label="Layer ${sl.layer+1} blocks" style="grid-template-columns:repeat(${VS},44px)"></div></div><div class="seg" style="margin-top:10px">${action("clearLayer","Clear layer")}${action("clearAll","Clear all")}</div></div>`;
   }else{
     h+=`<div class="row"><span class="lab">Start from</span><div class="seg">${CUTP.map(([k,l])=>chip("cpreset",k,l,sl.cpreset===k)).join("")}</div></div>`;
     h+=`<div class="row"><span class="lab">Depth in pegs</span><div class="seg">${[1,2,3,4].map(n=>chip("depth",n,String(n),sl.depth===n)).join("")}</div></div>`;
     h+=`<div class="row"><span class="lab">Extrude toward</span><div class="seg">${chip("dir",1,"Down-right",sl.dir===1)}${chip("dir",-1,"Down-left",sl.dir===-1)}</div></div>`;
-    h+=`<div class="row"><span class="lab">Tap or drag to draw the face. Holes let the side show through.</span><div class="editor" id="editor" style="grid-template-columns:repeat(${CW},1fr);max-width:440px"></div><div class="seg" style="margin-top:10px">${action("clearAll","Clear")}</div></div>`;
+    h+=`<div class="row"><span class="lab">Tap or drag to draw the face. Holes let the side show through. On a narrow screen, slide the grid sideways to see the rest; taps still draw.</span><div class="editwrap"><div class="editor" id="editor" role="group" aria-label="Cutout face" style="grid-template-columns:repeat(${CW},44px)"></div></div><div class="seg" style="margin-top:10px">${action("clearAll","Clear")}</div></div>`;
   }
   h+=`<div class="row"><span class="lab">Colour (top, left, right)</span><div class="seg">${Object.keys(FAM).map(f=>famChip("family",f,sl.family===f)).join("")}</div></div>`;
-  h+=`<details><summary>How the 3D mapping works</summary>
+  h+=`<details data-ui="help-shapes"><summary>How the 3D Mapping Works</summary>
   <p>Peg (0, 0) is the top-left, and y counts downward, the same as pixels on a screen.</p>
   <p>A block at (x, y, z) lands at column s × (x − y) and row s × (x + y) ÷ 2 − s × z, where s is the block size. That ÷ 2 is what makes the 2-across, 1-up isometric edges.</p>
   <p>Blocks are drawn in order of x + y + z, so nearer blocks cover farther ones. That ordering is the whole hidden-layer trick, and it’s why the arch and frame read as solid objects with gaps.</p>
@@ -868,7 +1002,7 @@ function tessHTML(){
   }
   h+=`<div class="row"><span class="lab">Background beads</span><div class="seg">${chip("bg","none","None",!t.bg)}${BGS.map(b=>`<button type="button" class="chip fam" data-act="bg" data-val="${b}" aria-pressed="${t.bg===b}"><span class="sw" style="background:${BEADS[b][1]}"></span>${BEADS[b][0]}</button>`).join("")}</div></div>`;
   if(t.pattern!=="A"&&!bOn)h+=`<p class="hint">Shape B is hidden. Turn it on in Shapes to use it here.</p>`;
-  h+=`<p class="hint">${state.view==="single"?"Press Tessellate under the board to repeat your shapes.":"Tap the board to slide the whole pattern."} Iso pack nests cubes into the tumbling-blocks layout.</p>`;
+  h+=`<p class="hint">${state.view==="single"?"Press Tessellate under the board to repeat your shapes.":"Tap the board to slide the whole pattern."} Iso pack nests cubes into the tumbling-blocks layout. Shapes are cut off where they meet the edge of the board.</p>`;
   return h;
 }
 function seedRow(act,val,which){
@@ -935,7 +1069,7 @@ function fieldsHTML(){
   }
   h+=colourRows("f",F.colour,F.family);
   h+=bgRow("fbg",F.bg);
-  h+=`<details><summary>How fields work</summary>
+  h+=`<details data-ui="help-fields"><summary>How Fields Work</summary>
   <p>Each peg measures its distance to the nearest centre. Square rings use the larger of the x and y gaps, diamonds add the two gaps, and round rings use a straight line. Dividing that distance by the ring width gives the ring number.</p>
   <p>Pyramids light whichever face points toward the top-left; flipping swaps light and dark, and your eye reads the same rings as a hole. Bevels only light the outer band, so cells look like raised tiles.</p>
   <p>In a diamond lattice every second centre is shifted half a cell, so the nearest-centre regions become diamonds. Atmosphere stacks noisy ridgelines back to front, paler in the distance.</p></details>`;
@@ -957,8 +1091,8 @@ function labHTML(){
     h+=bgRow("lbg",S.bg);
     if(!BUILTIN.has(def.id))h+=`<div class="row">${action("lremove","Remove this category")}</div>`;
   }
-  h+=`<details class="labbox" ${state.labOpen?"open":""}><summary>Import a category</summary>
-  <p>A category is a small piece of JavaScript that calls PegLab.register. Paste one below or load a .js file, then press Install. It stays installed in this browser. Only install code you trust.</p>
+  h+=`<details class="labbox" data-ui="import"><summary>Import a Category</summary>
+  <p>A category is a small piece of JavaScript that calls PegLab.register. Paste one below or load a .js file, then press Install. It stays installed in this browser. A category runs as code inside this page: the page stops it from reaching other sites, but it can read what this app keeps in this browser. Only install code you trust.</p>
   <textarea id="labSrc" spellcheck="false" aria-label="Category code" placeholder="PegLab.register({ ... })"></textarea>
   <div class="actions"><button type="button" class="btn primary" data-act="linstall">Install</button><label class="btn" style="display:inline-flex;align-items:center">Load file<input type="file" accept=".js,.txt,text/javascript,text/plain" data-act="lfile" hidden></label><button type="button" class="btn" data-act="ltemplate">Show template</button></div>
   <p class="msg" id="labMsg"></p></details>`;
@@ -969,11 +1103,22 @@ function beadsHTML(){
   <p class="note">Colour names follow Perler’s line where they match; the swatches are approximate. Counts cover the whole board, background included.</p>`;
 }
 function renderTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===state.tab?"true":"false"));}
+function focusKey(a){
+  if(!a||!a.closest||!a.closest("#controls,#sizeopts,#boardopts,#tabs"))return null;
+  if(a.dataset.tab)return `[data-tab="${a.dataset.tab}"]`;
+  if(!a.dataset.act)return null;
+  let k=`[data-act="${a.dataset.act}"]`;
+  if(a.dataset.val!==undefined)k+=`[data-val="${CSS.escape(a.dataset.val)}"]`;
+  if(a.dataset.key!==undefined)k+=`[data-key="${CSS.escape(a.dataset.key)}"]`;
+  return k;
+}
 function renderPanel(){
+  const fk=focusKey(document.activeElement);
   renderTabs();boardOpts();
   const c=$("#controls");
   c.innerHTML=({shapes:shapesHTML,tess:tessHTML,terrain:terrainHTML,truchet:truchetHTML,fields:fieldsHTML,lab:labHTML,beads:beadsHTML}[state.tab]||shapesHTML)();
-  fillEditor();
+  fillEditor();applyFolds(c);applyFolds($("#boardpanel").parentElement);
+  if(fk){const el=document.querySelector(fk);if(el&&el!==document.activeElement)el.focus({preventScroll:true});}
 }
 function fillEditor(){
   const ed=$("#editor");if(!ed)return;
@@ -986,6 +1131,7 @@ function fillEditor(){
     h+=`<button type="button" class="c${below?" below":""}" data-x="${x}" data-y="${y}" aria-label="x ${x}, y ${y}${isOn?", filled":""}" aria-pressed="${isOn}"${isOn?` style="background:${on}"`:""}></button>`;
   }
   ed.innerHTML=h;
+  const w=ed.parentElement;if(w&&w.classList.contains("editwrap"))w.classList.toggle("scrolls",ed.scrollWidth>w.clientWidth+1);
 }
 function setCell(x,y,val){
   const sl=cur();
@@ -1075,6 +1221,7 @@ function handle(act,val){
     default:return;
   }
   const y=window.scrollY;renderPanel();window.scrollTo(0,y);draw();save();
+  say($("#summary").textContent);
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");
@@ -1130,31 +1277,44 @@ $("#tessBtn").addEventListener("click",()=>{
 
 /* ---------- output ---------- */
 const out=$("#out");
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==="function")dl=await window.claude.use("downloads");}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent="Saved "+name+".";return true;}
+    catch(e){msg.textContent=e&&e.code==="declined"?"Save cancelled.":"Saving isn’t available here. Open the page in your browser instead.";return false;}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);msg.textContent="Downloaded "+name+".";return true;
+}
+function fileStem(){const B=state.board;return "pil-"+state.mode+"-"+(B.lattice==="hex"?"hex":"square")+"-"+new Date().toISOString().slice(0,10);}
 $("#snapBtn").addEventListener("click",()=>{
   const N=state.size,W=isHex()?1100:Math.min(1600,N*26),c=document.createElement("canvas");c.width=W;c.height=W;
   if(isHex())paintHex(c.getContext("2d"),W,lastGrid,null);else paint(c.getContext("2d"),W,lastGrid,N,null,sqMask());
-  out.innerHTML=`<p class="cap">Press and hold (or right-click) the image to save it.</p><img alt="Snapshot of the bead pattern" src="${c.toDataURL("image/png")}"><div class="actions"><button type="button" class="btn" id="closeOut">Close</button></div>`;
-  $("#closeOut").onclick=()=>{out.innerHTML="";};
+  out.innerHTML=`<p class="cap" id="snapCap">Snapshot of the board. Save it as a picture file, or press and hold the image.</p><img alt="Snapshot of the bead pattern" src="${c.toDataURL("image/png")}"><div class="actions"><button type="button" class="btn" id="saveOut">Save picture</button><button type="button" class="btn" id="closeOut">Close</button></div>`;
+  $("#closeOut").onclick=()=>{out.innerHTML="";$("#snapBtn").focus();};
+  $("#saveOut").onclick=()=>c.toBlob(b=>{if(b)saveFile(fileStem()+".png",b,$("#snapCap"));},"image/png");
 });
 function patternText(){
   const N=state.size,g=lastGrid,counts=countBeads(g),letters="ABCDEFGHJKLMNPQRSTUVWXYZabdefghjkmnpqrstuvwxyz",map={};
   counts.forEach(([b],i)=>{map[b]=letters[i]||"?";});
   if(isHex()){
     const H=hexBoard(),rows=new Map();H.pegs.forEach(q=>{const k=Math.round(q.y*2);if(!rows.has(k))rows.set(k,new Map());rows.get(k).set(q.a,q);});
-    let t="Pegboard Iso Lab, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
+    let t="Pegboard Iso Lab 1.0.1, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
     [...rows.keys()].sort((x,y)=>x-y).forEach(k=>{const by=rows.get(k);let line="";for(let a=H.mina;a<=H.maxa;a++){const q=by.get(a);line+=q?(g[q.i]?map[g[q.i]]:"."):" ";}t+=line.replace(/\s+$/,"")+"\n";});
     return t+"\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   }
-  let s="Pegboard Iso Lab, "+N+"×"+N+". Row 0 is the top; a dot is an empty peg.\n\n";
+  let s="Pegboard Iso Lab 1.0.1, "+boardLabel()+". Row 0 is the top; a dot is an empty peg"+(N>29&&N%29===0?"; every 29 rows and columns is a new 29 × 29 board":"")+".\n\n";
   for(let y=0;y<N;y++){s+=String(y).padStart(2," ")+"  "+g.slice(y*N,y*N+N).map(b=>b?map[b]:".").join(" ")+"\n";}
   s+="\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   return s;
 }
 $("#textBtn").addEventListener("click",()=>{
   const txt=patternText();
-  out.innerHTML=`<p class="cap" id="copyCap">Pattern as text, one letter per peg.</p><textarea readonly aria-label="Pattern as text"></textarea><div class="actions"><button type="button" class="btn" id="copyOut">Copy</button><button type="button" class="btn" id="closeOut">Close</button></div>`;
+  out.innerHTML=`<p class="cap" id="copyCap">Pattern as text, one letter per peg.</p><textarea readonly aria-label="Pattern as text"></textarea><div class="actions"><button type="button" class="btn" id="copyOut">Copy</button><button type="button" class="btn" id="saveTxt">Save text file</button><button type="button" class="btn" id="closeOut">Close</button></div>`;
   const ta=out.querySelector("textarea");ta.value=txt;
-  $("#closeOut").onclick=()=>{out.innerHTML="";};
+  $("#closeOut").onclick=()=>{out.innerHTML="";$("#textBtn").focus();};
+  $("#saveTxt").onclick=()=>saveFile(fileStem()+".txt",new Blob([txt],{type:"text/plain"}),$("#copyCap"));
   $("#copyOut").onclick=()=>{
     const done=()=>{$("#copyCap").textContent="Copied.";};
     const fallback=()=>{ta.focus();ta.select();try{document.execCommand("copy");done();}catch(e){$("#copyCap").textContent="Select the text and copy it.";}};
@@ -1162,9 +1322,8 @@ $("#textBtn").addEventListener("click",()=>{
   };
 });
 
-const PKEY="pegiso.plugins";
-function savedPlugins(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")||{};}catch(e){return{};}}
-function removeSaved(id){try{const m=savedPlugins();delete m[id];localStorage.setItem(PKEY,JSON.stringify(m));}catch(e){}}
+function savedPlugins(){try{const m=JSON.parse(lsGet(PKEY)||"{}");return m&&typeof m==="object"&&!Array.isArray(m)?m:{};}catch(e){return{};}}
+function removeSaved(id){const m=savedPlugins();delete m[id];lsSet(PKEY,JSON.stringify(m));}
 function inject(src){
   lastRegistered=null;let err=null;
   const onErr=ev=>{err=ev.message||"The code has an error.";ev.preventDefault&&ev.preventDefault();};
@@ -1179,8 +1338,8 @@ function installFrom(src){
   const r=inject(src);
   if(!r.id){msg(r.err?"Not installed: "+r.err:"Not installed: the code didn’t call PegLab.register. If it did, this page may be blocking imported code; add the category in Code instead.");return;}
   if(BUILTIN.has(r.id)){msg("Not installed: "+r.id+" is a built-in category. Give yours a different id.");return;}
-  try{const m=savedPlugins();m[r.id]=src;localStorage.setItem(PKEY,JSON.stringify(m));}catch(e){}
-  state.lab.active=r.id;state.labOpen=false;save();renderPanel();draw();
+  {const m=savedPlugins();m[r.id]=src;lsSet(PKEY,JSON.stringify(m));}
+  state.lab.active=r.id;UI.import=false;lsSet(UKEY,JSON.stringify(UI));save();renderPanel();draw();say("Installed "+PLUGINS[r.id].name+".");
   msg("Installed "+PLUGINS[r.id].name+".");
 }
 // Built-in example, written with the same API an imported category uses
@@ -1218,6 +1377,7 @@ window.addEventListener("resize",schedule);
 try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);}catch(e){}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
 syncSize();
+applyFolds(document);showSaveMsg();
 renderPanel();draw();
 </script>
 <script id="hh-helper">/* Home Screen helper from HTML App Generator 1.7 */
