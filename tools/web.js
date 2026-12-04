@@ -160,7 +160,7 @@ function device(app,apps){
       <div class="row"><select id="disStart"><option value="">No, show the list of apps</option>${opts}</select></div>
       <p class="msg sub" id="disStartMsg" role="status"></p>
       <h3>Back Up My Saves</h3>
-      <p class="sub">Puts every app’s saved games and settings on this device into one file. Restore it in ${esc(app.short)} on the Home Screen, or on another phone, to carry on there. Torah Tutor lessons aren’t included: keep their lesson files.</p>
+      <p class="sub">Puts every app’s saved ${apps.some(a=>/^torah/.test(a.folder))?'games and settings':'work and settings'} on this device into one file. Restore it in ${esc(app.short)} on the Home Screen, or on another phone, to carry on there. ${apps.some(a=>/^torah/.test(a.folder))?'Torah Tutor lessons aren’t included: keep their lesson files.':''}</p>
       <div class="row"><button type="button" class="btn primary" id="disBackup">Back Up My Saves</button></div>
       <p class="msg sub" id="disBackupMsg" role="status"></p>
       <h3>Restore</h3>
@@ -239,12 +239,28 @@ function siteManifest(site){
     icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'apple-touch-icon.png',sizes:'180x180',type:'image/png'}]};
 }
 /* the Show Me How page, at install/: it links DIS's manifest and icon so that adding it adds DIS */
+/* 1.9.1: a site's launcher is named by its "app" entry (DIS on Web & Mobile Apps). Its keys start with its short name in lower case,
+   so two launchers on one web address (both sites are on david-i-schwartz.github.io) keep their settings apart. */
+function hubKey(app){return String(app.short||'dis').toLowerCase().replace(/[^a-z0-9]/g,'')||'dis'}
+function launcherJs(app){
+  const p=hubKey(app),s=String(app.short);
+  return LAUNCHER_JS.replace(/'dis:/g,"'"+p+':').replace(/'dis-saves-'/g,"'"+p+"-saves-'").replace(/\bDIS\b/g,s.replace(/[\\']/g,''));
+}
 function installPage(html,site){
   const app=site.app,mark='SITE HEAD:';
   if(!html.includes(mark))throw new Error('html/install.html has lost its SITE HEAD comment');
   const head=`\n<link rel="manifest" href="../manifest.webmanifest">\n<meta name="apple-mobile-web-app-title" content="${esc(app.short)}">\n<meta name="mobile-web-app-capable" content="yes">\n<link rel="icon" href="../icon-192.png" sizes="192x192">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">`;
   const end=html.indexOf('-->',html.indexOf(mark))+3;
-  return(html.slice(0,end)+head+html.slice(end)).replace("var SITE={home:'../',backup:false};","var SITE={home:'../',backup:true};");
+  let out=(html.slice(0,end)+head+html.slice(end)).replace("var SITE={home:'../',backup:false};","var SITE={home:'../',backup:true};");
+  /* the page is written for DIS; another launcher gets its own name, blurb and key */
+  if(app.short!=='DIS'){
+    const short=esc(app.short),name=esc(app.name),js=v=>String(v).replace(/[\\<>]/g,'').replace(/'/g,"\\'");
+    out=out.replace("var KEY='dis:help'","var KEY='"+hubKey(app)+":help'")
+      .replace('every app and game behind one icon',esc(app.blurb||'every tool behind one icon'))
+      .replace(/txt\(([^']*)'Dave’s Interesting Stuff'/g,(m,a)=>'txt('+a+"'"+js(app.name)+"'").replace(/'DIS'/g,"'"+js(app.short)+"'")
+      .replace(/Dave’s Interesting Stuff/g,name).replace(/\bDIS\b/g,short);
+  }
+  return out;
 }
 
 /* ---------- the front page that lists the apps ---------- */
@@ -384,7 +400,7 @@ ${app?device(app,apps):''}
 </main>
 <p class="foot">${esc(site.foot||'')}</p>
 <script>
-(function(){${app?LAUNCHER_JS:''}
+(function(){${app?launcherJs(app):''}
   /* open the steps for this device, and open Instructions when a link goes to it */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
@@ -401,7 +417,7 @@ ${app?device(app,apps):''}
 }
 
 const SITE_ICONS=[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}];
-const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,infoOf,inkFor,HOME_JS_NAME};
+const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,infoOf,inkFor,HOME_JS_NAME};
 root.AppWeb=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

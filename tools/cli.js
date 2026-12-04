@@ -37,7 +37,7 @@ function site(cfg,dir,out){
     if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules'].includes(f))fail(`"${f}" can't be a folder name: use lowercase letters, digits and hyphens, and not src, tools or tests.`);
     if(apps.some(x=>x.folder===f))fail(`Two apps want the folder "${f}". Give one a different "folder" in site.json.`);
     if(!r0.error&&url){const s={...r0.spec,homeUrl:url};html=G.generate(s,files,r0.regions).html}
-    const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',how:'../install/',flag:'dis:in'}:null;
+    const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
     const r=writeWeb(html,path.join(out,f),{...a,url,hub});apps.push({...r.info,folder:f,section:a.section});
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
