@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C2410C">
-<meta name="generator" content="HTML App Generator 1.7">
+<meta name="generator" content="HTML App Generator 1.10">
 <title>JAM: Jam Cutter</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C2410C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EJAM%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -13,8 +13,8 @@
  "code": "JAM",
  "name": "Jam Cutter",
  "tagline": "Finds where the band is playing in a practice recording, cuts each take into MP3s, and lets you name, keep or toss them. Everything stays on this device.",
- "version": "1.3",
- "date": "28 Nov 2026",
+ "version": "1.4",
+ "date": "4 Dec 2026",
  "unit": {
   "one": "cell",
   "many": "cells"
@@ -214,6 +214,7 @@
   }
  ],
  "changes": [
+  "1.4: on HTML App Generator 1.10 (core 1.7). Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section. Opened from DIS on a Home Screen, ‹ DIS starts the header and Get the Newest Version is in This Version, instead of buttons floating over the corner.",
   "1.3: on HTML App Generator 1.7 (core 1.5). The iPhone and iPad steps under On Your Phone follow where Safari now keeps Share, and a Get the Newest Version button fetches the latest copy. On iPhone and iPad the card offers DIS, and JAM opened from DIS has a ‹ DIS button at the top left.",
   "1.2: sections fold up. Tap a heading to open or close its section, and JAM remembers how you left each one; Review opens by itself when a cut is ready. The ? buttons and small buttons are 44 px targets in the shared core now.",
   "Opens Recorder’s zip (the recording and its transcript together) as well as the .m4a, and reads a download’s name (Nov_20_at_7-15_PM) as the recording’s date.",
@@ -233,12 +234,12 @@
  "key": "jam:",
  "oldKeys": [],
  "ext": ".jam.json",
- "core": "1.5",
- "generator": "1.7"
+ "core": "1.7",
+ "generator": "1.10"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator 1.7 (core 1.5). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by HTML App Generator 1.10 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of HTML App Generator apps. It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -259,6 +260,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
 header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
 .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -334,6 +336,8 @@ details summary{cursor:pointer;font-size:19px;font-weight:750}
 details.mini{margin-top:12px}
 details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
 details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
 textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
 #imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
 button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
@@ -474,6 +478,7 @@ details>summary{min-height:44px;box-sizing:border-box;padding-top:8px;padding-bo
 <body>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so JAM can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/jam/">https://david-i-schwartz.github.io/web-mobile-apps/jam/</a></p></div>
 <header>
+  <div class="hub-top" data-hub="back-icon"></div>
   <h1 id="appTitle">JAM: Jam Cutter</h1>
   <p id="appTag">Finds where the band is playing in a practice recording, cuts each take into MP3s, and lets you name, keep or toss them. Everything stays on this device.</p>
 </header>
@@ -596,28 +601,32 @@ details>summary{min-height:44px;box-sizing:border-box;padding-top:8px;padding-bo
       <div class="checks"><label><input type="checkbox" data-k="jam.moveDone"> After cutting, move the recording to Inbox / Done</label></div>
       <div class="btns"><button type="button" class="btn sm" id="resetAdv">Back to the defaults</button></div>
     </details>
-<!-- ==== APP PANELS END ==== -->    <details class="group" id="learn" data-ui="learnSec">
-      <summary><h2>Learn the Ideas</h2></summary>
-      <ul class="sub" id="learnList"></ul>
-    </details>
-    <details class="group" id="homeBox" data-ui="homeSec">
-      <summary><h2>On Your Phone</h2></summary>
-      <div class="sub" id="homeHow"></div>
-    </details>
-    <details class="group" id="aboutBox" data-ui="aboutSec">
-      <summary><h2>About This Version <span class="sub" id="aboutWhen"></span></h2></summary>
-      <ul class="sub" id="aboutList"></ul>
-    </details>
-    <details class="group" id="creditBox" data-ui="creditSec">
-      <summary><h2>Credits</h2></summary>
-      <ul class="sub" id="creditList"></ul>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
     </details>
   </div>
 </main>
-<p class="foot">JAM 1.3, made with HTML App Generator 1.7. One file, no server: everything stays in this browser.</p>
+<p class="foot">JAM 1.4, made with HTML App Generator 1.10. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* JAM: Jam Cutter 1.3. Made with HTML App Generator 1.7 (core 1.5).
+/* JAM: Jam Cutter 1.4. Made with HTML App Generator 1.10 (core 1.7).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -779,17 +788,24 @@ function start(){
   for(const f of HOOK.start)f();
   if(APP.onStart)APP.onStart();
   rebuild();
-  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version});
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
 }
 
 /* ---------- home screen: helps people put the app on a phone's Home Screen ----------
    Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
    Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
    On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
-   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version}).
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
    A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
    iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
-   button that fetches the newest version (a Home Screen app has no address bar to reload from). */
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
 function homeHint(cfg){
   const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
   const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -870,9 +886,14 @@ function homeHint(cfg){
 #hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
 #hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
 #hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
 #hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
 #hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
-@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
     d.head.appendChild(st)}
   const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
   let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
@@ -900,14 +921,36 @@ function homeHint(cfg){
   }
   if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
   /* opened from inside the launcher: a way back, and a way to fetch the newest version */
-  if(inHub&&!d.getElementById('hh-bar')){
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
     const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
     bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
-    bar.querySelector('button').addEventListener('click',()=>fresh(null));d.body.appendChild(bar);
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
     /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
     const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
     room();setTimeout(room,600);
   }
+  fillHub(d);
   let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
   if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
     setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}

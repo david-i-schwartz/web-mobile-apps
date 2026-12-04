@@ -150,13 +150,14 @@ function groupApps(sections,apps){
    Added to the Home Screen once, it opens every app inside it. Everything here stays on the device: settings are kept
    under dis: keys, and a saves file is made and read in the browser. */
 function device(app,apps){
+  const play=apps.some(a=>[].concat(a.section||[]).some(x=>/game/i.test(String(x))));   /* a site with games talks about playing */
   const opts=apps.map(a=>`<option value="${esc(a.folder)}">${esc(a.code)}: ${esc(a.name)}</option>`).join('');
   return`  <section class="dis" aria-label="On this device">
     <details class="group" id="dis-device" data-ui="device">
       <summary><h2>Your Saves and Settings</h2></summary>
-      <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you play.</p>
+      <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you ${play?'play':'use them'}.</p>
       <h3><label for="disStart">Start Straight In</label></h3>
-      <p class="sub">Open one app as soon as ${esc(app.short)} starts from the Home Screen, for example on a child’s phone. Its ‹ ${esc(app.short)} button, at the top left, still brings you here.</p>
+      <p class="sub">Open one app as soon as ${esc(app.short)} starts from the Home Screen${play?', for example on a child’s phone':''}. Its ‹ ${esc(app.short)} button still brings you here.</p>
       <div class="row"><select id="disStart"><option value="">No, show the list of apps</option>${opts}</select></div>
       <p class="msg sub" id="disStartMsg" role="status"></p>
       <h3>Back Up My Saves</h3>

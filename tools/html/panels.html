@@ -32,21 +32,25 @@
       </details>
     </details>
 <!--part:saveWarn-->    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
-<!--part:info-->    <details class="group" id="learn" data-ui="learnSec">
-      <summary><h2>Learn the Ideas</h2></summary>
-      <ul class="sub" id="learnList"></ul>
-    </details>
-    <details class="group" id="homeBox" data-ui="homeSec">
-      <summary><h2>On Your Phone</h2></summary>
-      <div class="sub" id="homeHow"></div>
-    </details>
-    <details class="group" id="aboutBox" data-ui="aboutSec">
-      <summary><h2>About This Version <span class="sub" id="aboutWhen"></span></h2></summary>
-      <ul class="sub" id="aboutList"></ul>
-    </details>
-    <details class="group" id="creditBox" data-ui="creditSec">
-      <summary><h2>Credits</h2></summary>
-      <ul class="sub" id="creditList"></ul>
+<!--part:info-->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
     </details>
 <!--part:starterPanel-->    <details class="group" id="mainGroup" data-ui="mainSec" open>
       <summary><h2>{{name}}</h2></summary>

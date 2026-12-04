@@ -1,7 +1,8 @@
 """Phone and tablet checks: python3 tests/phones.py SITE_FOLDER
 Serves a built site (node cli.js site ...) over http and opens it as an iPhone, an iPad, iPhone Chrome, an app's built-in
 browser on iPhone and Android, Android Chrome (with and without an install prompt), a computer, an app already on the
-Home Screen, a file, a page inside another page, and a phone's file preview (no scripts). Chromium stands in for each:
+Home Screen, a file, a page inside another page, and a phone's file preview (no scripts). It also checks that every link on the front page (and install/) to this site
+goes to a page that exists. Chromium stands in for each:
 it checks the app's logic and wording, not Safari itself, so a real iPhone and iPad check is still needed."""
 import http.server, json, os, re, socketserver, sys, threading, functools, zipfile, io
 from playwright.sync_api import sync_playwright
@@ -16,6 +17,43 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=SITE)); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f'http://127.0.0.1:{port}/'
+
+# ---- every link on the front page to this site goes to a page that exists (added in kit 1.10) ----
+import html.parser, posixpath, urllib.parse
+def site_links(page):
+    """href and src values in a built page, with the ids it has (for links to a place on the same page)"""
+    class P(html.parser.HTMLParser):
+        def __init__(s): super().__init__(); s.refs = []; s.ids = set()
+        def handle_starttag(s, tag, attrs):
+            a = dict(attrs)
+            if a.get('id'): s.ids.add(a['id'])
+            if tag == 'a' and a.get('name'): s.ids.add(a['name'])
+            for k in ('href', 'src'):
+                if a.get(k) is not None and tag in ('a', 'link', 'img', 'script', 'iframe', 'source', 'area'): s.refs.append((tag, a[k]))
+    p = P(); p.feed(open(os.path.join(SITE, page), encoding='utf-8').read()); return p.refs, p.ids
+def check_front_links(page):
+    try: base = json.load(open(os.path.join(SITE, 'site.json'), encoding='utf-8')).get('base', '')
+    except Exception: base = ''
+    refs, ids = site_links(page); here = posixpath.dirname(page); bad = []; n = 0
+    for tag, ref in refs:
+        ref = ref.strip()
+        if not ref or ref.startswith(('mailto:', 'tel:', 'javascript:', 'data:', 'blob:')): continue
+        if base and ref.startswith(base): ref = '/' + ref[len(base):]
+        u = urllib.parse.urlsplit(ref)
+        if u.scheme or u.netloc: continue                     # another site
+        n += 1
+        if not u.path:                                         # #place on this page
+            if u.fragment and u.fragment not in ids: bad.append(ref)
+            continue
+        path = u.path.lstrip('/') if u.path.startswith('/') else posixpath.normpath(posixpath.join(here, u.path))
+        if path.startswith('..'): bad.append(ref); continue
+        full = os.path.join(SITE, path)
+        if u.path.endswith('/') or os.path.isdir(full): full = os.path.join(full, 'index.html')
+        if not os.path.isfile(full): bad.append(ref)
+    check(not bad, f'{page}: all {n} links to this site go to pages that exist' + (': missing ' + ', '.join(bad[:8]) if bad else ''))
+print('== links on the front page')
+for page in ('index.html', 'install/index.html'):
+    if os.path.isfile(os.path.join(SITE, page)): check_front_links(page)
 CFG = os.path.join(SITE, 'site.json')
 FOLDERS = [a.get('folder') or a.get('code', '').lower() for a in json.load(open(CFG))['apps']] if os.path.exists(CFG) else ['fig', 'big', 'tig', 'generator']
 OTHERS = [f for f in FOLDERS if f != 'tig' and 'id="hh-helper"' in open(os.path.join(SITE, f, 'index.html'), encoding='utf-8').read()]
@@ -149,20 +187,33 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(OUT, 'phone-iphone-inapp-tig.png')); ctx.close()
         print(f'== opened from inside the installed {S}')
         flag = "Object.defineProperty(navigator,'standalone',{get:()=>true});sessionStorage.setItem('dis:in','1');"
-        for f in ['tig', 'fig', 'miko']:
+        # kit 1.10 (core 1.7): an app the generator made has the DIS slot: ‹ DIS starts its header, ↻ is in This Version, nothing floats
+        ctx, pg, errs = open_as(br, 'iphone', 'tig/', init=flag)
+        back = pg.locator('header [data-hub="back-icon"] a')
+        check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == '../' and card(pg).count() == 0,
+              f'tig: ‹ {S} starts the header, no floating bar, no card')
+        bb = back.bounding_box(); h1 = pg.locator('header h1').bounding_box()
+        check(bb['height'] >= 43.5 and bb['width'] >= 43.5 and bb['y'] + bb['height'] <= h1['y'] + 1, f'tig: ‹ {S} is at least 44 px and sits above the title')
+        pg.keyboard.press('Tab'); check(pg.evaluate("document.activeElement && document.activeElement.closest('[data-hub]') !== null"), f'tig: ‹ {S} comes first in tab order')
+        pg.screenshot(path=os.path.join(OUT, 'phone-in-dis-tig.png'))
+        pg.evaluate("for (const id of ['aboutAll','aboutBox']) document.getElementById(id).open = true")
+        fr = pg.locator('#aboutBox [data-hub="fresh"] button')
+        check(fr.is_visible() and 'Get the Newest Version' in fr.inner_text(), 'tig: Get the Newest Version is in This Version')
+        fr.click(); pg.wait_for_timeout(900)
+        check(pg.locator('#hh-toast').count() == 1 and f'TIG is up to date: version {TIGV}.' in pg.locator('#hh-toast').inner_text(), f'↻ reloads, then says TIG is up to date: version {TIGV}')
+        check(not errs, 'tig: no console errors: ' + '; '.join(errs[:3])); ctx.close()
+        # apps the generator didn't make keep the floating bar until they move onto the core
+        for f in ['fig', 'miko']:
             ctx, pg, errs = open_as(br, 'iphone', f + '/', init=flag)
             bar = pg.locator('#hh-bar'); back = bar.locator('a')
             check(bar.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == '../' and card(pg).count() == 0, f'{f}: ‹ {S} at the top left, no card')
             r = [b.bounding_box() for b in bar.locator('a, button').all()]; check(all(b['height'] >= 43.5 and b['width'] >= 43.5 for b in r), f'{f}: ‹ {S} and ↻ are at least 44 px')
-            if f == 'tig':
-                pg.screenshot(path=os.path.join(OUT, 'phone-in-dis-tig.png'))
-                bar.locator('button').click(); pg.wait_for_timeout(900)
-                check(pg.locator('#hh-toast').count() == 1 and f'TIG is up to date: version {TIGV}.' in pg.locator('#hh-toast').inner_text(), f'↻ reloads, then says TIG is up to date: version {TIGV}')
             if f == 'miko':
                 back.click(); pg.wait_for_timeout(500); check(pg.url == BASE, f'‹ {S} goes back to the list')
             check(not errs, f'{f}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init="Object.defineProperty(navigator,'standalone',{get:()=>true});")
-        check(pg.locator('#hh-bar').count() == 0, f'installed on its own (not from {S}): no ‹ {S} button, since it would leave the app'); ctx.close()
+        check(pg.locator('#hh-bar').count() == 0 and pg.locator('[data-hub] a').count() == 0 and pg.locator('[data-hub="back-icon"]').is_hidden(),
+              f'installed on its own (not from {S}): no ‹ {S} button anywhere, since it would leave the app'); ctx.close()
 
     print('== Android Chrome')
     ctx, pg, errs = open_as(br, 'android', 'tig/')

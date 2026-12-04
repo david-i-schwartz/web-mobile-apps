@@ -74,7 +74,9 @@ const GAME={
   how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
   menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
   sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
-  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
   action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
   canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
   swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
@@ -259,15 +261,18 @@ function allSections(){
     +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
       +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
     +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
-  s.push({id:'phone',title:'On Your Phone',html:'<div data-home></div>'});
-  s.push({id:'about',title:'About This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')});
-  s.push({id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
-    +'<p class="muted">Made with HTML App Generator '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with HTML App Generator '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
   return s;
 }
-const det=s=>'<details data-k="'+s.id+'"'+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+body(s.html)+'</div></details>';
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
 function menuHtml(){
-  return'<h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
     +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
     +body(GAME.menuNotes)+allSections().map(det).join('')
     +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
@@ -279,8 +284,9 @@ function showPanel(name){
   $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
   if(!on){pn.innerHTML='';placeStick();try{cv.focus({preventScroll:true})}catch(e){}return}
   const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
-    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div>':name==='leave'?leaveHtml():GAME.panel?GAME.panel(name)||'':'';
-  pn.innerHTML=h;pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
   const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
   const first=pn.querySelector('.go');if(first){try{first.focus({preventScroll:true})}catch(e){}}
 }
@@ -356,8 +362,8 @@ window.__gamecore=CORE;   /* for tests: the same object, from outside the page's
 
 function boot(){
   const saved=store.json('fold',{});
-  for(const s of allSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
-  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
   layout();
   if(GAME.onStart)GAME.onStart();
   showPanel('menu');

@@ -83,6 +83,13 @@ touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);
 .panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
 .panel details[open]>summary::after{content:"\2212"}
 .panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
 .panel ul{margin:0 0 12px;padding-left:22px}
 .panel li{margin:0 0 7px}
 .links{list-style:none;padding:0;margin:0 0 12px}

@@ -32,6 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
 header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
 .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -107,6 +108,8 @@ details summary{cursor:pointer;font-size:19px;font-weight:750}
 details.mini{margin-top:12px}
 details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
 details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
 textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
 #imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
 button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
@@ -429,7 +432,7 @@ header,.foot{max-width:760px}
       <summary><h2>Your Saves and Settings</h2></summary>
       <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you play.</p>
       <h3><label for="disStart">Start Straight In</label></h3>
-      <p class="sub">Open one app as soon as DIS starts from the Home Screen, for example on a child’s phone. Its ‹ DIS button, at the top left, still brings you here.</p>
+      <p class="sub">Open one app as soon as DIS starts from the Home Screen, for example on a child’s phone. Its ‹ DIS button still brings you here.</p>
       <div class="row"><select id="disStart"><option value="">No, show the list of apps</option><option value="fig">FIG: Fusebead Image Generator</option><option value="big">BIG: Brick Image Generator</option><option value="tig">TIG: Tile Image Generator</option><option value="generator">GEN: HTML App Generator</option><option value="iso-lab">PIL: Pegboard Iso Lab</option><option value="milspeak">MIL: The Civilian&#39;s Guide to Milspeak</option><option value="smils">SMILS: SMILS — Searchable Military Speak</option><option value="torah-tutor">TORAH: Torah Tutor</option><option value="torah-teacher">TTEACH: Torah Tutor Teacher</option><option value="seventh">SEV: Seventh</option><option value="one-way">ONE: One Way</option><option value="hex-cubes">HEX: Hex Bead Cubes</option><option value="iso-designer">ISO: Iso Bead Designer</option><option value="year-planner">YRP: RIT Department Year Planner</option><option value="ipar">IPAR: Image, Preserve, Analyze, Report</option><option value="site-shortcuts">SITE: Site Shortcuts</option><option value="jam">JAM: Jam Cutter</option><option value="shopping-list">SHOP: Shopping List</option><option value="turkey">TURKEY: Turkey Gets Away</option><option value="miko">MIKO: Miko Finds Hazel</option><option value="pablo">PABLO: Pablo vs. Oakley</option><option value="fbf">FBF: Fusebead Finder</option></select></div>
       <p class="msg sub" id="disStartMsg" role="status"></p>
       <h3>Back Up My Saves</h3>

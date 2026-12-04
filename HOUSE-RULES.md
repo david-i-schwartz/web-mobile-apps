@@ -14,9 +14,9 @@ Rules 1 to 18 are written for single-file HTML apps. A product of another kind f
 6. **Phone first.** It works at 380 px wide and nothing needs hover. Every control's tap area (the part that responds to a tap) is at least 44 × 44 px; it can be bigger than what's drawn, so a small-looking ? is fine. No exceptions for crowded screens: if things don't fit at 44, change the design (fewer at once, tap to open bigger controls, scrolling) rather than shrink them. A screen that fails today gets a dated deadline in the checker's settings, at most 90 days out. Light and dark mode both work.
 7. **Plain words and access for everyone.** Short, plain interface text. Every control has a label, changes are announced to screen readers, focus is visible, and the keyboard works on the grid.
 8. **Old work keeps opening.** Project files and saved settings from earlier versions still open. New fields get defaults, and everything read from a file or from storage is checked and tidied first.
-9. **Every version says what changed.** Raise the version, set the date, and add a line to About This Version. Add credits and Learn the Ideas links for new ideas.
+9. **Every version says what changed.** Raise the version, set the date, and add a line to This Version, under About. Add credits and Learn the Ideas links for new ideas.
 
-10. **One way of laying out the page.** Section headings are in Title Case ("Save and Open", "Learn the Ideas"). Every section with a heading folds up; reference sections start closed. Tapping a heading opens or closes its section, the app remembers how each one was left, and Learn the Ideas, On Your Phone, About This Version and Credits start closed. The help by the grid is one tip in labelled parts (placing cells, Sizing, then Views when the app has views), and a ? beside the zoom buttons opens the same tip, centred on them. A section's ? help starts by saying what the section is or does, in plain words. A view that needs a setting (BIG's Heights needs Relief) says so where it shows and offers to turn it on. Getting a picture in works the same everywhere: one Choose image button at a time (on the grid until there is a picture, then Choose another image in the panel), a paste box beside it because some viewers block file pickers, and picture messages shown under the button. Compare, under the grid, slides the picture over the result.
+10. **One way of laying out the page.** Section headings are in Title Case ("Save and Open", "Learn the Ideas"). Every section with a heading folds up; reference sections start closed. Tapping a heading opens or closes its section, and the app remembers how each one was left. Learn the Ideas, On Your Phone, This Version and Credits sit inside one section called About, at the end, which starts closed; inside it they fold up too, with smaller headings that are still 44 px to tap, and start closed. The help by the grid is one tip in labelled parts (placing cells, Sizing, then Views when the app has views), and a ? beside the zoom buttons opens the same tip, centred on them. A section's ? help starts by saying what the section is or does, in plain words. A view that needs a setting (BIG's Heights needs Relief) says so where it shows and offers to turn it on. Getting a picture in works the same everywhere: one Choose image button at a time (on the grid until there is a picture, then Choose another image in the panel), a paste box beside it because some viewers block file pickers, and picture messages shown under the button. Compare, under the grid, slides the picture over the result. Opened from the launcher, ‹ DIS sits at the start of the app's header and Get the Newest Version sits in This Version, so nothing floats over the page. Without the launcher, nothing changes.
 
 ## Apps made with HTML App Generator
 
@@ -63,19 +63,21 @@ For games made with HTML App Generator's game core: Pablo vs. Oakley, Turkey Get
 
 ### Changes to rules 1 to 18
 
-- **Rule 10.** Title Case headings and folding sections apply. How to Play starts open; the game's own sections, On Your Phone, About This Version and Credits start closed, and the game remembers how each was left. The grid, Choose image and Compare parts are for picture apps and don't apply.
+- **Rule 10.** Title Case headings and folding sections apply. How to Play starts open; the game's own sections and About (On Your Phone, This Version and Credits) start closed, and the game remembers how each was left. The grid, Choose image and Compare parts are for picture apps and don't apply.
 - **Rule 13.** Testing a game is playing it. The checks that name pictures, project files and lists don't apply; G8 takes their place.
 
 ### Added Rules
 
-- **G1. The same screens in every game.** A menu with the title, the story and a Play button, then sections that fold up. Pause has Keep Playing, Sound and Menu. The Sound choice is remembered.
+- **G1. The same screens in every game.** A menu with the title, the story and a Play button, then sections that fold up, ending with About. Pause has Keep Playing, Sound and Menu. The Sound choice is remembered.
 - **G2. Controls in the same places.** On a touch screen: a thumbstick pinned in the bottom-left corner and up to three round buttons on the right, the first one big, in the corner. A game that doesn't need the thumbstick leaves it out. On a computer the keys do the same, and P or Escape pauses.
 - **G3. Thumbs never cover the play.** On an upright phone or a tablet the controls sit on a strip under the play area, and the game keeps what the player needs to see out of it. On a phone held sideways they may float over the bottom corners. Nothing important sits under the top bar, the notch or the home bar.
-- **G4. Room for the launcher.** When the launcher's ‹ DIS and ↻ buttons are showing, the game keeps its top bar and menus clear of them. Without the launcher, nothing changes.
+- **G4. The launcher's buttons live in the game's own screens.** Opened from the launcher, ‹ DIS and ↻ sit in the top row of the menu, and Back to DIS and Get the Newest Version sit on the pause screen, the game's end screens and Turn Your Phone. Nothing of the launcher's shows while playing. Without the launcher, nothing changes.
 - **G5. Leaving asks first.** Back and Refresh from the launcher, in the middle of a run or while paused, pause the game and ask before the run ends, with Keep Playing as the big, safe choice. On the menu, where nothing is lost, they act at once.
 - **G6. One-way games say which way to turn.** A game that plays only upright or only sideways tells the player which way to hold the phone and pauses until it is held that way. Never on a computer.
 - **G7. Switching away pauses.** When the tab or app is hidden the game pauses. When the window loses focus, anything held (a key, the thumbstick, a button) is let go.
 - **G8. A bot or a reach check plays it through.** Before a release, a test plays the game from its start to its end, or shows that every part of it can be reached.
+
+Until a hand-built app moves onto the core, it keeps the floating ‹ DIS and ↻ bar and keeps its own top bar and menus clear of it.
 
 ## Adding a kind of product
 
