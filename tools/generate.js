@@ -5,7 +5,7 @@
    brief(spec) -> text                                     the build brief to hand to Claude or another AI with the app */
 (function(root){
 'use strict';
-const GEN_VERSION='1.7',CORE_VERSION='1.5';
+const GEN_VERSION='1.9',CORE_VERSION='1.6',GAME_CORE_VERSION='0.3';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music) */
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
@@ -122,6 +122,7 @@ const STARTER_CODE=code=>`
 
 /* ---------- the app ---------- */
 function generate(specIn,files,regions){
+  if(specIn&&specIn.kind==='game')return generateGame(specIn,files,regions);
   const {spec,notes}=tidySpec(specIn),F=spec.features,R=regions||{};
   const need=n=>{if(typeof files[n]!=='string')throw new Error('The generator is missing its file '+n+'.');return files[n]};
   const flags={...F,boards:spec.boards.length>0,manyBoards:spec.boards.length>1};
@@ -204,6 +205,180 @@ start();
   return{html,spec,notes};
 }
 
+/* ---------- games: a spec with "kind": "game" gets the game core (core/game.js, core/game.css) instead of the picture core ----------
+   Game core 0.2 (kit 1.8): upright and sideways layouts, room for the DIS launcher's buttons, Turn Your Phone, and a question
+   before DIS's Back or Refresh would end a run.
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share. The same four APP regions are kept on upgrade:
+   APP CSS (styles), APP STAGE (the game's own parts in the top bar), APP PANELS (its own elements over the game) and APP CODE. */
+const CSSV=/^(#[0-9a-f]{3,8}|rgba?\(\s*[\d.]+%?\s*,\s*[\d.]+%?\s*,\s*[\d.]+%?\s*(,\s*[\d.]+\s*)?\))$/i;
+const cssv=(v,d)=>{const t=typeof v==='string'?v.trim():'';return CSSV.test(t)?t:d};
+const LOOK_KEYS=['bg','panel','ink','muted','accent','btn','btnInk','line','pad','padInk','padLine'];
+const LOOK_DEF=a=>({
+  light:{bg:'#87B8E0',panel:'#FFFFFF',ink:'#1D2430',muted:'#5B6470',accent:a,btn:'#1D2430',btnInk:'#FFFFFF',line:'rgba(29,36,48,.2)',pad:'rgba(255,255,255,.93)',padInk:'#1D2430',padLine:'rgba(29,36,48,.45)'},
+  dark:{bg:'#0B1635',panel:'#1D2229',ink:'#E8EBEF',muted:'#B4BCC6',accent:lighten(a,0.35),btn:'#E8EBEF',btnInk:'#1D2229',line:'rgba(232,235,239,.24)',pad:'rgba(29,34,41,.93)',padInk:'#E8EBEF',padLine:'rgba(232,235,239,.45)'}});
+function tidyGameSpec(s){
+  if(!s||typeof s!=='object')s={};
+  const notes=[],o={kind:'game'};
+  o.code=(typeof s.code==='string'?s.code.toUpperCase().replace(/[^A-Z0-9]/g,''):'').slice(0,6);
+  if(o.code.length<2){if(s.code)notes.push('The short name needs 2 to 6 letters or digits, so GAME is used.');o.code='GAME'}
+  o.name=str(s.name,60,'Game');
+  o.tagline=str(s.tagline,240,'A short game that runs in a browser.');
+  o.version=typeof s.version==='string'&&/^\d{1,3}(\.\d{1,3}){0,2}$/.test(s.version.trim())?s.version.trim():'0.1';
+  o.date=str(s.date,30,today());
+  o.accent=isHex(s.accent)?s.accent.trim().toUpperCase():'#2F6F3E';
+  o.story=str(s.story,400,'');
+  o.canvasLabel=str(s.canvasLabel,200,o.name);
+  o.playLabel=str(s.playLabel,20,'Play');
+  /* game core 0.2: which way it plays, and the room under the play area for thumbs in each layout */
+  o.orientation=['both','upright','sideways'].includes(s.orientation)?s.orientation:'both';
+  const LY=s.layout&&typeof s.layout==='object'?s.layout:{},px=(v,d)=>Number.isFinite(+v)&&+v>=0&&+v<=400?Math.round(+v):d;
+  o.layout={deck:px(LY.deck,150),float:px(LY.float,30),keys:px(LY.keys,36)};
+  const L=s.look&&typeof s.look==='object'?s.look:{},D=LOOK_DEF(o.accent);
+  o.look={};for(const m of['light','dark']){const src=L[m]&&typeof L[m]==='object'?L[m]:{};o.look[m]={};for(const k of LOOK_KEYS)o.look[m][k]=cssv(src[k],D[m][k])}
+  const C=s.controls&&typeof s.controls==='object'?s.controls:{},ids=new Set();
+  o.controls={stick:C.stick!==false,buttons:[],pad:null,swipe:null,start:'stick'};
+  for(const b of Array.isArray(C.buttons)?C.buttons.slice(0,3):[]){
+    if(!b||typeof b!=='object')continue;const id=String(b.id||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);
+    if(!id||id==='P'||ids.has(id)){notes.push('A button needs its own one-letter id (not P, which is Pause), so one was left out.');continue}ids.add(id);
+    o.controls.buttons.push({id,label:str(b.label,10,id),bg:cssv(b.bg,'rgba(255,255,255,.85)'),ink:cssv(b.ink,'#1D2430')});
+  }
+  /* game core 0.3: a bar of buttons (rows of cells, each {id, label, w, bg, ink, aria}) beside the thumbstick, swipes on the game, and a Music button */
+  const PD=C.pad&&typeof C.pad==='object'&&Array.isArray(C.pad.rows)?C.pad.rows:null;
+  if(PD){const pids=new Set(),rows=[];let n=0;
+    for(const row of PD.slice(0,3)){if(!Array.isArray(row))continue;const cells=[];
+      for(const c of row.slice(0,4)){if(!c||typeof c!=='object'||n>=8)continue;
+        const id=String(c.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+        if(!id||id==='P'||pids.has(id)){notes.push('A pad button needs its own id of up to six letters or digits (not P, which is Pause), so one was left out.');continue}
+        pids.add(id);n++;
+        cells.push({id,label:str(c.label,10,id),w:Math.min(4,Math.max(1,Math.round(+c.w)||1)),bg:c.bg?cssv(c.bg,''):'',ink:c.ink?cssv(c.ink,''):'',aria:str(c.aria,60,'')})}
+      if(cells.length)rows.push(cells)}
+    if(rows.length)o.controls.pad={rows}}
+  if(C.swipe){const W0=C.swipe&&typeof C.swipe==='object'?C.swipe:{},nm=(v,lo,hi,d)=>Number.isFinite(+v)&&+v>=lo&&+v<=hi?Math.round(+v):d;
+    o.controls.swipe={min:nm(W0.min,10,80,22),tap:nm(W0.tap,100,800,350)}}
+  /* the choice a player starts with when the game has both; with only a bar of buttons, that is the bar */
+  o.controls.start=o.controls.pad?(!o.controls.stick&&!o.controls.buttons.length?'pad':C.start==='stick'?'stick':'pad'):'stick';
+  o.music=s.music===true;
+  const P=s.hud&&typeof s.hud==='object'&&s.hud.progress&&typeof s.hud.progress==='object'?s.hud.progress:null;
+  o.hud={progress:P?{label:str(P.label,40,''),aria:str(P.aria,80,'Progress')}:null};
+  o.make=null;const M=s.make&&typeof s.make==='object'?s.make:null;
+  if(M){const tools=(Array.isArray(M.tools)?M.tools:[]).filter(t=>t&&typeof t.url==='string'&&/^https:\/\/[^\s"<>]+$/i.test(t.url.trim())).slice(0,12)
+      .map(t=>({name:str(t.name,40,t.url.trim()),url:t.url.trim(),text:str(t.text,200,'')}));
+    if(tools.length)o.make={intro:str(M.intro,300,''),tools,note:str(M.note,200,'')}}
+  o.changes=(Array.isArray(s.changes)?s.changes:[]).map(c=>str(c,800)).filter(Boolean).slice(0,40);
+  if(!o.changes.length)o.changes=['Version '+o.version+', '+o.date+'. The first version, made with HTML App Generator '+GEN_VERSION+'.'];
+  o.credits=(Array.isArray(s.credits)?s.credits:[]).map(c=>str(c,400)).filter(Boolean).slice(0,20);
+  o.license=str(s.license,40,'GPL-3.0');
+  o.homeUrl=typeof s.homeUrl==='string'&&/^https:\/\/[^\s"<>]+$/i.test(s.homeUrl.trim())?s.homeUrl.trim():'';
+  if(s.homeUrl&&!o.homeUrl)notes.push('The web address must start with https://, so it is left out.');
+  o.oldCodes=[...new Set((Array.isArray(s.oldCodes)?s.oldCodes:[]).map(c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)).filter(c=>c.length>=2&&c!==o.code))].slice(0,8);
+  o.key=o.code.toLowerCase()+':';o.oldKeys=o.oldCodes.map(c=>c.toLowerCase()+':');
+  o.core=GAME_CORE_VERSION;o.generator=GEN_VERSION;
+  return{spec:o,notes};
+}
+const GAME_STARTER=code=>`
+/* ${code}'s own code. Everything between the APP CODE markers is kept when the generator upgrades the core.
+   Set the GAME hooks (listed at the top of the game core): start, update, draw, inPlay, and any of layout, key, button,
+   stick, how, menuNotes, sections, panel, onPause, onResume, toMenu, clearInput.
+   Helpers: $, esc, clamp, rnd, hash, say, store (keys start with KEY), A.tone, A.noise, setProg, showPanel, stickRun,
+   and W, H, DPR, hudB, safeT, safeB, safeL, safeR, touchUI, dark, reduce. */
+const g=cv.getContext('2d');
+let state='menu',x=0;
+GAME.start=()=>{state='play';x=0;showPanel(null);say('Go!')};
+GAME.inPlay=()=>state==='play';
+GAME.toMenu=()=>{state='menu'};
+GAME.update=dt=>{if(state==='play')x=(x+120*dt)%Math.max(1,W)};
+GAME.draw=()=>{g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=dark?'#0b1635':'#87b8e0';g.fillRect(0,0,W,H);
+  g.fillStyle='#fde047';g.fillRect(x,H/2-20,40,40)};
+GAME.how=()=>'<p>Your game’s instructions go here.</p>';
+`;
+function generateGame(specIn,files,regions){
+  const {spec,notes}=tidyGameSpec(specIn),R=regions||{};
+  const need=n=>{if(typeof files[n]!=='string')throw new Error('The generator is missing its file '+n+'.');return files[n]};
+  const region=(k,text)=>{const[a,b]=MARK[k];let t=typeof text==='string'?text:'';
+    t=k==='code'?t.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--'):k==='css'?t.replace(/<\/style/gi,'<\\/style'):t;
+    return a+(t.startsWith('\n')?'':'\n')+t+(t.endsWith('\n')?'':'\n')+b};
+  const hasRegions=R&&typeof R.code==='string';
+  const vars=m=>LOOK_KEYS.map(k=>'--'+k+':'+spec.look[m][k]).join(';');
+  const theme=`:root{${vars('light')}}\n@media (prefers-color-scheme:dark){:root{${vars('dark')}}}`;
+  const B=spec.controls.buttons;
+  const btnCss=B.map(b=>`#b${b.id}{background:${b.bg};color:${b.ink}}`).join('\n')
+    +(spec.controls.pad?'\n'+spec.controls.pad.rows.flat().map(c=>(c.bg||c.ink)?`#p${c.id}{${c.bg?'background:'+c.bg+';':''}${c.ink?'color:'+c.ink:''}}`:'').filter(Boolean).join('\n'):'');
+  const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${spec.accent}"/><text x="32" y="${spec.code.length>3?39:42}" font-family="system-ui,sans-serif" font-size="${spec.code.length>3?18:24}" font-weight="800" text-anchor="middle" fill="${inkFor(spec.accent)}">${esc(spec.code.slice(0,4))}</text></svg>`;
+  const json=JSON.stringify(spec,null,1).replace(/</g,'\\u003c');
+  const P=spec.hud.progress;
+  const prog=P?`  <div id="prog">
+    <p id="progLbl">${esc(P.label)}</p>
+    <div id="bar" role="progressbar" aria-label="${esc(P.aria)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  </div>`:'  <div class="grow"></div>';
+  /* buttons are written right to left in the spec: the first is the big one in the corner. On the page they go in reverse,
+     so the tab order and the reading order run left to right. */
+  const btns=B.map((b,i)=>`  <button id="b${b.id}" class="tb tb${i+1}" type="button" tabindex="-1" data-b="${b.id}"><span>${esc(b.label)}</span></button>`).reverse().join('\n');
+  const html=`<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="${spec.accent}">
+<meta name="generator" content="HTML App Generator ${GEN_VERSION}">
+<title>${esc(spec.name)}</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
+<script type="application/json" id="app-spec">
+${json}
+</script>
+<style>
+/* ==== CORE CSS: made by HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). Upgrade it with the generator rather than editing it here. ==== */
+${need('core/game.css').trim()}
+/* ---- ${spec.code}'s colours and buttons (from the spec) ---- */
+${theme}
+${btnCss}
+${region('css',hasRegions?R.css:'')}
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so ${esc(spec.name)} can’t run here.</b></p><p>${spec.homeUrl?`To play it, open this link in Safari or Chrome: <a href="${esc(spec.homeUrl)}">${esc(spec.homeUrl)}</a>`:'To play it, open this file in a web browser on a computer, such as Chrome, Edge, Safari or Firefox.'}</p></div>
+<canvas id="c" role="img" aria-label="${esc(spec.canvasLabel)}"></canvas>
+
+<div id="hud" class="hide">
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+${prog}
+  ${region('stage',hasRegions?R.stage:'')}
+</div>
+
+<div id="touch" class="hide${B.length>2?' n3':''}" aria-hidden="true">
+${spec.controls.stick?'  <div id="joyZone" class="idle"><div id="joyBase" class="joy"></div><div id="joyKnob" class="joy"></div></div>\n':''}${btns}
+</div>
+${spec.controls.pad?`<div id="pad" class="hide" role="group" aria-label="Game buttons">
+${spec.controls.pad.rows.map(r=>'  <div class="prow">'+r.map(c=>`<button id="p${c.id}" class="pb" type="button" data-p="${c.id}"${c.aria?` aria-label="${esc(c.aria)}"`:''}${c.w>1?` style="flex-grow:${c.w}"`:''}><span>${esc(c.label)}</span></button>`).join('')+'</div>').join('\n')}
+</div>
+`:''}<div id="safe"></div>
+${spec.orientation==='both'?'':`<div id="turn" hidden role="alert"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="${spec.orientation==='upright'?20:8}" y="${spec.orientation==='upright'?8:20}" width="${spec.orientation==='upright'?24:48}" height="${spec.orientation==='upright'?48:24}" rx="5" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>Turn your phone ${spec.orientation==='upright'?'upright':'sideways'} to play.</p></div>`}
+${region('panels',hasRegions?R.panels:'')}
+<div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<script>
+/* ${spec.code}: ${spec.name} ${spec.version}. Made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+${need('core/home.js').trim()}
+
+${need('core/game.js').trim()}
+
+${region('code',hasRegions?R.code:GAME_STARTER(spec.code))}
+
+boot();
+})();
+</script>
+</body>
+</html>
+`;
+  return{html,spec,notes};
+}
+
 /* ---------- reading an app back, to upgrade it ---------- */
 function between(html,[a,b]){const i=html.indexOf(a);if(i<0)return null;const j=html.indexOf(b,i+a.length);if(j<0)return null;
   let t=html.slice(i+a.length,j);if(t.startsWith('\n'))t=t.slice(1);if(t.endsWith('\n'))t=t.slice(0,-1);return t}
@@ -232,6 +407,7 @@ const RULES=spec=>[
 
 /* ---------- the build brief: what to tell an AI (Claude, ChatGPT, Gemini, Qwen or any other) when it adds the app's own features ---------- */
 function brief(specIn){
+  if(specIn&&specIn.kind==='game')return briefGame(specIn);
   const {spec}=tidySpec(specIn),F=spec.features,on=FEATURES.filter(f=>F[f]);
   return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML app made with HTML App Generator ${GEN_VERSION} (core ${CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a sister app of FIG (Fusebead Image Generator) and BIG (Brick Image Generator) and shares their core.
 
@@ -253,6 +429,7 @@ Before handing the file back, test it on a phone-sized and a desktop-sized windo
 
 /* ---------- the test brief: for an independent reviewer, ideally a different AI from the one that built the app ---------- */
 function testBrief(specIn){
+  if(specIn&&specIn.kind==='game')return testBriefGame(specIn);
   const {spec}=tidySpec(specIn),F=spec.features,u=spec.unit;
   const checks=['Opens with no errors in the console, on a phone-sized (390 px) and a desktop-sized window, in light and dark mode.',
     'Makes no network requests and loads nothing from outside: search the file for fetch, XMLHttpRequest, WebSocket, <script src, <link href, @import and url(http. Only the Learn the Ideas links may point to the web.',
@@ -302,8 +479,92 @@ const text={
     write:a=>a.flatMap(t=>t.links.map(l=>[t.topic,l.title,l.url].concat(l.source?[l.source]:[]).join(' | '))).join('\n')},
   list:{read:t=>lines(t),write:a=>a.join('\n')}};
 
-const api={GEN_VERSION,CORE_VERSION,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
-  coreFiles:['core/base.js','core/home.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html']};
+/* ---------- games: the two briefs, written for the game core (same idea as the picture apps' briefs) ---------- */
+const GAME_RULES=spec=>[
+  'One file, no server, no network calls, no outside code, fonts or pictures. It must run by itself in any modern browser, with no AI or account needed.',
+  'Don’t use other apps’ code, assets or colour lists unless they are explicitly offered free, and credit them.',
+  `Everything stays in the browser. Use store.get and store.set with keys starting with KEY ("${spec.key}"). Storage is best effort: say so on the menu when the browser isn’t keeping scores (store.ok is false).`,
+  'Phone first: works at 380 px wide, touch targets at least 44 px, nothing that needs hover. Light and dark mode both work (the spec’s look.light and look.dark).',
+  'Plain words in the interface. Every control has a label. Changes are announced with say(). Computers play with the keyboard.',
+  'Old saves keep working: saved keys and their formats don’t change, new fields get defaults, and everything read from storage is checked and tidied first.',
+  'Each version updates the app-spec block: version, date, a line in "changes", and any credits.',
+  'Phones and tablets open the game from its web address (the spec’s homeUrl), not from a file. The core keeps the Home Screen helper and the preview note working.',
+  'Test before publishing: phone and desktop sizes, upright and sideways, light and dark mode, no console errors, and a bot or reach check that plays the game through. An independent review by a different AI is welcome.'];
+const ORIENT_WORDS={both:'plays upright and sideways',upright:'plays upright only',sideways:'plays sideways only'};
+
+const PADWORDS=spec=>{
+  const P=spec.controls.pad,S=spec.controls.swipe;let t='';
+  if(P)t+=`A bar of buttons along the bottom of the screen (${P.rows.map(r=>r.map(c=>c.label+' (id '+c.id+', element p'+c.id+')').join(', ')).join('; then ')}): GAME.button(id, down) is told when one is held or let go, the same as the round buttons. `;
+  if(S)t+=`Swipes on the game itself (a drag of ${S.min} px or more; a quick touch that doesn't move is a tap within ${S.tap} ms): GAME.swipe(dir) gets 'left', 'right', 'up', 'down' or 'tap'. `;
+  return t};
+function briefGame(specIn){
+  const {spec}=tidyGameSpec(specIn),B=spec.controls.buttons;
+  return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a game, so it uses the game core, not the picture apps' core.
+
+What I want next:
+[Describe the feature or change here.]
+
+How the file is laid out:
+- The game spec (name, version, story, colours, controls, orientation, changes, credits) is the JSON block with id "app-spec" at the top. The core reads it at start-up.
+- The core parts (the page, saving, sound, the thumbstick and round buttons, Pause, the menu, the frame loop, and home.js, the Home Screen helper) are shared by every game the generator makes. Don't edit them in this file. If a core change is needed, write it up separately so it can go into the generator for all the games.
+- The game's own work goes only between the markers: APP CSS (styles), APP STAGE (the game's own parts in the top bar, after Pause and the progress bar), APP PANELS (the game's own elements over the game) and APP CODE (script). The generator keeps these when it upgrades the core.
+- The game sets the GAME hooks in APP CODE: start, update(dt), draw, inPlay at least; and layout(view), key, button, stick, how, menuNotes, sections, panel, action, canLeave, swipe, moreButtons, onMusic, onPause, onResume, toMenu, clearInput, onStart. They are listed, with what each is for, at the top of the game core and in the comment at the top of APP CODE.
+- The screen: the core measures it and gives GAME.layout(view) the play area left for the game: view = {x, y, w, h, mode, upright, hub}. Draw and place things inside it. mode is "deck" (touch screen held upright: the thumbstick and buttons sit on a strip of ${spec.layout.deck} px under the play area, so nothing covers the game), "float" (a phone held sideways: the controls float over the bottom corners and the play area runs to ${spec.layout.float} px from the bottom) ${spec.controls.pad?'"pad" (the touch screen shows the bar of buttons instead: the play area ends where the bar starts), ':''}or "keys" (no touch screen: no controls, ${spec.layout.keys} px at the bottom). The top of the play area is always under the top bar. view.hub is true when the DIS launcher's ‹ DIS and ↻ buttons are showing: the core already keeps the top bar and the menus clear of them.
+- Controls: ${spec.controls.stick?'a thumbstick pinned bottom left (GAME.stick(stick) gives stick.x and stick.y from -1 to 1; stickRun(x) turns that into a running speed)':'no thumbstick'}${B.length?'; round buttons on the right, '+B.map(b=>b.label+' (id '+b.id+', element b'+b.id+')').join(', ')+', the first being the big one in the corner. GAME.button(id, down) tells the game when one is held or let go':'; no round buttons'}. ${PADWORDS(spec)}Keys: P and Escape are taken for Pause; GAME.key(key, down, event) gets the rest while the game is being played and returns true if it used the key. setBtn(id, label, {fill, wait, hot}) changes a button's words and look while playing (a countdown, a button that is not ready, one that pulses), on the round button and the bar button with that id.
+- Pause, the menu and the leave question belong to the core. The menu has the title, the story, Play, then folding sections (How to Play from GAME.how, the game's own GAME.sections, On Your Phone, About This Version, Credits); GAME.menuNotes puts a best score under Play. Pause has Keep Playing, Sound and Menu${spec.music?', and a Music button beside Sound (GAME.onMusic(on) is told; musicOn says where it stands; the choice is saved)':''}${spec.controls.pad&&(spec.controls.stick||B.length)?', and a Controls button that switches between the thumbstick and the bar of buttons (saved; the game starts with '+(spec.controls.start==='pad'?'the bar':'the thumbstick')+')':''}. GAME.moreButtons(where) adds buttons of the game's own beside Sound on the menu ("menu") and the pause screen ("paused"); they use data-a and are handled in GAME.action. A game's own screens (a win, out of lives) come from GAME.panel(name) and showPanel(name); their buttons use data-a, handled in GAME.action(name, button). When the game is opened from DIS, its ‹ DIS and ↻ buttons ask first if leaving would end a run ("This run will end.", with Keep Playing as the big safe button); GAME.canLeave() says when it's safe to go.
+- This game ${ORIENT_WORDS[spec.orientation]}.${spec.orientation==='both'?'':' Held the other way on a phone, the core shows Turn Your Phone, pauses, and waits.'}
+- Saving: store.get, store.set, store.json and store.del. Every key starts with KEY ("${spec.key}"). Sound is made in code with A.tone and A.noise, and nothing is loaded.
+- For tests: window.__gamecore (pause, resume, showPanel, view, stick, setTouch and more) and __gamecore.manual = true, which stops the clock so a test can step update(dt) itself.
+- Helpers: $, esc, clamp, rnd, hash, say (screen readers), setProg (the progress bar), showPanel, stickRun, and W, H, DPR, cv, hudB, safeT, safeB, safeL, safeR, touchUI, dark, reduce.
+- Every section with a heading in the menu folds up (house rule 10). The core remembers how each was left. A section of the game's own goes in GAME.sections as {id, title, html, open}, with a plain word id.
+
+House rules (the same ones the picture apps follow, as they apply to a game):
+${GAME_RULES(spec).map(r=>'- '+r).join('\n')}
+
+Before handing the file back, test it on a phone-sized and a desktop-sized window, upright and sideways, with no errors in the console, and say what you tested.`;
+}
+
+function testBriefGame(specIn){
+  const {spec}=tidyGameSpec(specIn),B=spec.controls.buttons,one=spec.orientation!=='both';
+  const checks=['Opens with no errors in the console, on a phone-sized window held upright (390 × 844) and sideways (844 × 390) and on a desktop-sized one (1280 × 900), in light and dark mode.',
+    'Makes no network requests and loads nothing from outside: search the file for fetch, XMLHttpRequest, WebSocket, <script src, <link href, @import and url(http. Only links the game shows as links (such as Make Your Own Game) may point to the web.',
+    'Every control has a label or aria-label; messages that change are announced (say); focus outlines show; touch targets are at least 44 px; the whole game can be played from the keyboard on a computer.',
+    `The core parts match game core ${GAME_CORE_VERSION}: the game's own work should only be in the APP CSS, APP STAGE, APP PANELS and APP CODE sections. Flag any edit to the core.`,
+    'Text from storage or the spec is escaped before it goes into the page (esc).',
+    `Layout: on a phone held upright the controls sit on a strip under the play area and cover none of it; sideways they float over the bottom corners; on a computer no controls show until the screen is touched. The game draws and places things inside the play area it is given (GAME.layout), at every size, with nothing hidden by the top bar, the notch or the home bar.`,
+    `Controls: ${spec.controls.stick?'the thumbstick is pinned bottom left and moves the player; ':''}${B.length?'each round button ('+B.map(b=>b.label).join(', ')+') works held and let go, and '+(B.length===3?'all three fit on the strip without covering each other; ':''):''}the keys do the same on a computer. Nothing stays stuck when a finger slides off, the window loses focus or the game pauses.`,
+    'Pause: the Pause button, P and Escape all pause; the pause screen has Keep Playing, Sound'+(spec.music?', Music':'')+(spec.controls.pad&&(spec.controls.stick||B.length)?', Controls':'')+' and Menu; Keep Playing carries on where it was; Menu goes to the menu. Switching to another tab or app pauses.',
+    'Menu: the title, the story, Play, then folding sections. How to Play starts open and the rest start closed; tapping a heading folds it and a reload keeps how each was left. Sound on and off is remembered.',
+    'Leaving: with the game opened from the DIS launcher on a Home Screen, its ‹ DIS and ↻ buttons do not cover Pause or the top bar, upright or sideways. In the middle of a run, or paused, each asks first ("This run will end.") with a big Keep Playing and the other choice on its own row below; Keep Playing goes back to the game (or the pause screen). On the menu both act at once.'];
+  if(spec.controls.pad)checks.push(`The bar of buttons (${spec.controls.pad.rows.map(r=>r.map(c=>c.label).join(', ')).join('; ')}): on a touch screen it sits along the bottom and the game is played above it, covering none of it; each button is at least 44 px each way, none overlap, and each works held and let go; losing focus (switching apps) lets a held button go.${spec.controls.stick||B.length?' The Controls button on the menu and pause screen switches between the bar and the thumbstick, and the choice is still there after a reload.':''}`);
+  if(spec.controls.swipe)checks.push('Swipes: dragging on the game left, right, up and down, and a quick tap, each do what the How to Play section says; a small wobble does nothing; swiping while paused or on a menu does nothing.');
+  if(spec.music)checks.push('Music: the Music button sits beside Sound on the menu and the pause screen, switches the music on and off at once, and is still how it was left after a reload. Turning Sound off does not leave the music playing.');
+  if(one)checks.push(`Orientation: this game ${ORIENT_WORDS[spec.orientation]}. Held the other way on a phone it shows "Turn your phone ${spec.orientation==='upright'?'upright':'sideways'} to play.", pauses, and waits with Keep Playing when turned back. Never on a computer.`);
+  checks.push('Saves: scores and settings are still there after a reload, saved under keys that start with "'+spec.key+'"; with storage blocked (a private window) the game says it isn’t keeping scores.');
+  checks.push('Play the game from the start to the end, or run its bot, and say how far you got.');
+  checks.push(`On a phone, from the web address${spec.homeUrl?' ('+spec.homeUrl+')':''}: a card shows the taps that put the game on the Home Screen, "Not now" hides it, and On Your Phone keeps the steps and a Get the Newest Version button. With scripts turned off (as in a phone’s file preview), only a note with the web address shows.`);
+  return`Please test ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game (attached), made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
+Another AI may have built or changed it. You are the independent tester: check it against the rules and the checklist below rather than trusting it, and don't change the file. Report what you find.
+
+If you can run code or a browser, open the file and try it. If you can't, read the code, and mark the checks you could only judge by reading.
+
+About the game: it ${ORIENT_WORDS[spec.orientation]}; controls: ${spec.controls.stick?'a thumbstick':'no thumbstick'}${B.length?', '+B.length+' round button'+(B.length>1?'s':'')+' ('+B.map(b=>b.label).join(', ')+')':', no round buttons'}${spec.controls.pad?', a bar of buttons ('+spec.controls.pad.rows.map(r=>r.map(c=>c.label).join(', ')).join('; ')+')':''}${spec.controls.swipe?', swipes':''}${spec.music?', a Music button':''}${spec.hud.progress?'; it has a progress bar ('+spec.hud.progress.label+')':''}.
+
+House rules it must follow:
+${GAME_RULES(spec).map(r=>'- '+r).join('\n')}
+
+Checks:
+${checks.map((c,i)=>(i+1)+'. '+c).join('\n')}
+
+Report in this form:
+1. Verdict: ready to publish, or fix first.
+2. A table with one row per check: number, pass / fail / couldn't test, and a short note.
+3. Problems, most serious first: what goes wrong, how to make it happen, where in the file (the section and a short quote of the code), and a suggested fix.
+Be specific and brief. Don't list things that work unless the table needs them.`;
+}
+
+const api={GEN_VERSION,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
+  coreFiles:['core/base.js','core/home.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html','core/game.js','core/game.css']};
 root.AppGen=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

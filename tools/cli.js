@@ -18,7 +18,7 @@ const read=f=>fs.readFileSync(f,'utf8');
 const specFrom=f=>f.endsWith('.html')?(()=>{const r=G.readApp(read(f));if(r.error)fail(r.error);return r.spec})():JSON.parse(read(f));
 function fail(m){console.error(m);process.exit(1)}
 function write(out,r){fs.writeFileSync(out,r.html);for(const n of r.notes)console.error('Note: '+n);
-  console.log(`Made ${out}: ${r.spec.code}: ${r.spec.name} ${r.spec.version} (core ${G.CORE_VERSION}), ${(r.html.length/1024).toFixed(0)} KB.`)}
+  console.log(`Made ${out}: ${r.spec.code}: ${r.spec.name} ${r.spec.version} (${r.spec.kind==="game"?"game core":"core"} ${r.spec.core}), ${(r.html.length/1024).toFixed(0)} KB.`)}
 function flags(args){const o={};for(let i=0;i<args.length;i+=2){const k=(args[i]||'').replace(/^--/,'');if(k)o[k]=args[i+1]}return o}
 /* one app's web folder on disk; icons are drawn as PNG */
 function writeWeb(html,out,given){

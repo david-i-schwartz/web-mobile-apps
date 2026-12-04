@@ -1,0 +1,106 @@
+/* ---------- game core 0.3: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;font:17px/1.45 var(--font);color:var(--ink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
+.hide{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
+padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+.ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
+#progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
+#touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+body.touch #touch:not(.hide){display:block}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
+.joy{position:absolute;border-radius:50%;pointer-events:none}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+#joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
+#joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
+#joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joyZone.idle .joy{opacity:.6}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
+.tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{opacity:.6;filter:saturate(.5)}
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* the panel for the menu, pause and the game's own screens */
+#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
+#overlay[hidden]{display:none}
+#overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
+.panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
+.b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
+.links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
+.links li{margin:0 0 8px}
+.links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
+.links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F6E6A">
-<meta name="generator" content="HTML App Generator 1.7">
+<meta name="generator" content="HTML App Generator 1.9">
 <title>SITE: Site Shortcuts</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F6E6A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESITE%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -141,12 +141,12 @@
  "key": "site:",
  "oldKeys": [],
  "ext": ".site.json",
- "core": "1.5",
- "generator": "1.7"
+ "core": "1.6",
+ "generator": "1.9"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator 1.7 (core 1.5). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by HTML App Generator 1.9 (core 1.6). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of HTML App Generator apps. It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -405,10 +405,10 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
     </details>
   </div>
 </main>
-<p class="foot">SITE 1.2, made with HTML App Generator 1.7. One file, no server: everything stays in this browser.</p>
+<p class="foot">SITE 1.2, made with HTML App Generator 1.9. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SITE: Site Shortcuts 1.2. Made with HTML App Generator 1.7 (core 1.5).
+/* SITE: Site Shortcuts 1.2. Made with HTML App Generator 1.9 (core 1.6).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -577,7 +577,7 @@ function start(){
    Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
    Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
    On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
-   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version}).
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
    A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
    iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
    button that fetches the newest version (a Home Screen app has no address bar to reload from). */
@@ -694,7 +694,11 @@ function homeHint(cfg){
   if(inHub&&!d.getElementById('hh-bar')){
     const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
     bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
-    bar.querySelector('button').addEventListener('click',()=>fresh(null));d.body.appendChild(bar);
+    /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+       asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+    const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+    bar.querySelector('a').addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+    bar.querySelector('button').addEventListener('click',()=>{if(ask('fresh',()=>fresh(null)))fresh(null)});d.body.appendChild(bar);
     /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
     const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
     room();setTimeout(room,600);
