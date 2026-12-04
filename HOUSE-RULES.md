@@ -1,6 +1,6 @@
 # House rules
 
-These are the rules for FIG, BIG, every app made with HTML App Generator, and CIG. Any AI assistant (Claude, ChatGPT, Gemini, Qwen or another) and any person working on these products should follow them. Nothing here depends on one AI.
+These are the rules for FIG, BIG, every app and game made with HTML App Generator, and CIG. Any AI assistant (Claude, ChatGPT, Gemini, Qwen or another) and any person working on these products should follow them. Nothing here depends on one AI.
 
 Rules 1 to 18 are written for single-file HTML apps. A product of another kind follows them too, except where its own section at the end of this file changes one. Each repository's `AGENTS.md` says which section applies to it. This file is the same in every repository that carries it and in RIT Drive `Claude Apps`: change it in one place, then copy it to the others.
 
@@ -56,6 +56,26 @@ For CIG, the Critical Infrastructure Game (inspired by Jack Voltaic), and any la
 - **N8. Real places stay local.** Public packs use made-up places. A pack built from real map data stays on the device that built it unless its owner chooses to share it. It may pass through a room its owner opens, but it never goes on the site or in the repository.
 - **N9. Study data needs approval first.** Play logs stay on the device and are exported by hand. Nothing is collected through the relay. A study uses the game only under an approved IRB protocol.
 - **N10. Test rooms the way they'll be used.** Before a release: bots playing many games, then real phones on campus Wi-Fi and on a phone hotspot, with one player dropping out and rejoining, and once with the relay switched off.
+
+## Games
+
+For games made with HTML App Generator's game core: Pablo vs. Oakley, Turkey Gets Away, Miko Finds Hazel and the games after them. A game that people play together on different devices also follows Networked games. Rules 1 to 18 apply, with these changes and additions.
+
+### Changes to rules 1 to 18
+
+- **Rule 10.** Title Case headings and folding sections apply. How to Play starts open; the game's own sections, On Your Phone, About This Version and Credits start closed, and the game remembers how each was left. The grid, Choose image and Compare parts are for picture apps and don't apply.
+- **Rule 13.** Testing a game is playing it. The checks that name pictures, project files and lists don't apply; G8 takes their place.
+
+### Added Rules
+
+- **G1. The same screens in every game.** A menu with the title, the story and a Play button, then sections that fold up. Pause has Keep Playing, Sound and Menu. The Sound choice is remembered.
+- **G2. Controls in the same places.** On a touch screen: a thumbstick pinned in the bottom-left corner and up to three round buttons on the right, the first one big, in the corner. A game that doesn't need the thumbstick leaves it out. On a computer the keys do the same, and P or Escape pauses.
+- **G3. Thumbs never cover the play.** On an upright phone or a tablet the controls sit on a strip under the play area, and the game keeps what the player needs to see out of it. On a phone held sideways they may float over the bottom corners. Nothing important sits under the top bar, the notch or the home bar.
+- **G4. Room for the launcher.** When the launcher's ‹ DIS and ↻ buttons are showing, the game keeps its top bar and menus clear of them. Without the launcher, nothing changes.
+- **G5. Leaving asks first.** Back and Refresh from the launcher, in the middle of a run or while paused, pause the game and ask before the run ends, with Keep Playing as the big, safe choice. On the menu, where nothing is lost, they act at once.
+- **G6. One-way games say which way to turn.** A game that plays only upright or only sideways tells the player which way to hold the phone and pauses until it is held that way. Never on a computer.
+- **G7. Switching away pauses.** When the tab or app is hidden the game pauses. When the window loses focus, anything held (a key, the thumbstick, a button) is let go.
+- **G8. A bot or a reach check plays it through.** Before a release, a test plays the game from its start to its end, or shows that every part of it can be reached.
 
 ## Adding a kind of product
 
