@@ -251,6 +251,37 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
 .laysel span{font-size:13px;color:var(--muted)}
 .laysel[aria-pressed="true"]{background:var(--chip);color:var(--ink);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 #layBar{margin:8px 0 0;grid-template-columns:auto minmax(0,1fr)}
+/* ---- 1.8 fold-up sections (house rule 10): tap a heading to fold or open its section; FIG remembers each one ---- */
+details.fold>summary{display:list-item;min-height:44px;padding:10px 0;line-height:24px;cursor:pointer}
+details.fold>summary::marker{color:var(--muted)}
+details.fold>summary::-webkit-details-marker{color:var(--muted)}
+details.fold>summary>h2,details.fold>summary>h3{display:inline;margin:0;line-height:inherit}
+details.group.fold>summary{margin:-10px 0}
+details.group.fold[open]>summary{margin-bottom:2px}
+details.step{margin-top:4px}
+details.step>summary{font-size:16px}
+details.step[open]{margin-bottom:6px}
+#basicBox>details.mini{margin-top:4px}
+/* ---- 1.8: 44 px to tap. A ? keeps its small circle; the clear border around it is the part you can tap. ---- */
+.q{width:44px;height:44px;margin:-10px -10px -10px -4px;border:10px solid transparent;background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line)}
+.q[aria-expanded="true"]{border-color:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+.q::after{content:none}
+.q:focus-visible{outline-offset:-8px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+.ebar .q{margin-right:0}   /* so the edit bar's ? never reaches past the bar on a narrow phone */
+label.btn{display:inline-flex;align-items:center;justify-content:center}
+.pick input[type=file]{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}   /* the hidden file box covers the whole button, border too */
+.swb{width:44px;height:44px;margin:-5px;border:5px solid transparent;background-clip:padding-box!important;box-shadow:inset 0 0 0 2px var(--edge)}
+.swb::after{content:none}
+.swb[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--panel)}
+input[type=range]{min-height:44px}
+input.snap{height:44px}
+input[type=color]{width:44px;height:44px}
+.prow{grid-template-columns:44px 44px minmax(0,1fr)}
+.pon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}   /* the tick box for each palette colour, in a 44 px label */
+.tick{top:11px}
+.checks label{min-height:44px}
+.btn.sm{min-height:44px}
 #printOut{display:none}
 @media print{
   body.printing{background:#FFF!important;margin:0;padding:0}
@@ -408,9 +439,10 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
   </section>
 
   <section class="controls">
-    <div class="group" id="editGroup" hidden>
-      <h2>Edit <span id="edSum"></span></h2>
-      <h3>Paint Colour</h3>
+    <details class="group fold" id="editGroup" data-ui="edit" hidden>
+      <summary><h2>Edit <span id="edSum"></span></h2></summary>
+      <details class="mini fold step" data-ui="paint">
+      <summary><h3>Paint Colour</h3></summary>
       <p class="sub" id="swCount"></p>
       <input type="text" id="swFind" placeholder="Find a colour by name or code" aria-label="Find a colour by name or code" hidden>
       <div class="sws" id="allSw" role="group" aria-label="All paint colours"></div>
@@ -419,7 +451,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <label><input type="checkbox" id="keepEd"> Keep my edits when the pattern is re-made</label>
       </div>
       <p class="sub" id="keepMsg"></p>
-      <h3>Symmetry <button type="button" class="q" aria-expanded="false" aria-controls="t-sym" aria-label="Help: symmetry">?</button></h3>
+      </details>
+      <details class="mini fold step" data-ui="sym">
+      <summary><h3>Symmetry <button type="button" class="q" aria-expanded="false" aria-controls="t-sym" aria-label="Help: symmetry">?</button></h3></summary>
       <div class="sub tip" id="t-sym" hidden>
         <ul>
           <li>With symmetry on, every bead you paint, erase, draw, stamp or shade is repeated around the middle of the board.</li>
@@ -442,7 +476,8 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <label><input type="checkbox" id="blankCk"> Empty board: don’t convert the picture</label>
       </div>
       <p class="sub" id="blankMsg"></p>
-      <details class="mini" id="layerBox">
+      </details>
+      <details class="mini fold" id="layerBox" data-ui="layer">
         <summary>Layers <span id="laySum"></span></summary>
         <p class="sub">Stack patterns on one board, such as a background and a character, and edit, hide or show each one on its own. <button type="button" class="q" aria-expanded="false" aria-controls="t-layer" aria-label="Help: layers">?</button></p>
         <div class="sub tip" id="t-layer" hidden>
@@ -469,7 +504,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <div class="frow"><input type="text" id="layNm" maxlength="40" placeholder="New name for this layer" aria-label="New name for the layer you are editing"><button type="button" class="btn" id="layRen">Rename</button></div>
         <p class="sub" id="layMsg" aria-live="polite"></p>
       </details>
-      <details class="mini" id="swapBox">
+      <details class="mini fold" id="swapBox" data-ui="swap">
         <summary>Swap or Drop a Colour <span id="swapSum"></span></summary>
         <p class="sub">Changes one bead colour everywhere. <button type="button" class="q" aria-expanded="false" aria-controls="t-swap" aria-label="Help: swap or drop a colour">?</button></p>
         <div class="sub tip" id="t-swap" hidden>
@@ -485,7 +520,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <p class="sub" id="swMsg" aria-live="polite"></p>
         <ul class="sub" id="ruleList"></ul>
       </details>
-      <details class="mini" id="slideBox">
+      <details class="mini fold" id="slideBox" data-ui="slide">
         <summary>Slide and Resize <span id="slideSum"></span></summary>
         <p class="sub">Moves the whole pattern, or changes the board under it. <button type="button" class="q" aria-expanded="false" aria-controls="t-slide" aria-label="Help: slide and resize">?</button></p>
         <div class="sub tip" id="t-slide" hidden>
@@ -507,7 +542,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <p class="sub gap">Board size</p>
         <div id="rzRows"></div>
       </details>
-      <details class="mini" id="stampBox">
+      <details class="mini fold" id="stampBox" data-ui="stamp">
         <summary>Stamps and Text <span id="stampSum"></span></summary>
         <p class="sub">A stamp is a group of beads you can place again and again. <button type="button" class="q" aria-expanded="false" aria-controls="t-stamp" aria-label="Help: stamps and text">?</button></p>
         <div class="sub tip" id="t-stamp" hidden>
@@ -540,9 +575,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <p class="sub" id="stampMsg" aria-live="polite"></p>
       </details>
       <div class="btns"><button type="button" class="btn" id="edClear">Clear all edits</button></div>
-    </div>
-    <div class="group">
-      <h2>Pattern <button type="button" class="q" aria-expanded="false" aria-controls="t-pat" aria-label="Help: boards and patterns">?</button></h2>
+    </details>
+    <details class="group fold" data-ui="pattern">
+      <summary><h2>Pattern <button type="button" class="q" aria-expanded="false" aria-controls="t-pat" aria-label="Help: boards and patterns">?</button></h2></summary>
       <div class="sub tip" id="t-pat" hidden>
         <p>A pattern is one bead colour, or no bead, for every peg on a board. The board sets how the pegs are laid out and how each peg is named.</p>
         <ul>
@@ -569,7 +604,8 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <div class="pasteBox" id="pastePic" contenteditable="true" role="textbox" aria-label="Paste a new picture here" inputmode="none" spellcheck="false" data-ph="Or paste a new picture here: copy one, then tap this box and choose Paste (or press Ctrl+V / ⌘V)."></div></div>
         <p id="imgMsg" aria-live="polite"></p>
         <div id="imgSteps">
-        <h3>1. Crop <button type="button" class="q" aria-expanded="false" aria-controls="t-crop" aria-label="Help: crop">?</button></h3>
+        <details class="mini fold step" data-ui="crop">
+        <summary><h3>1. Crop <button type="button" class="q" aria-expanded="false" aria-controls="t-crop" aria-label="Help: crop">?</button></h3></summary>
         <div class="sub tip" id="t-crop" hidden>
           <ul>
             <li>Drag a corner to resize the box, or drag inside it to move it.</li>
@@ -579,8 +615,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         </div>
         <div id="cropWrap"><canvas id="cropCv" role="img" aria-label="Crop area. Drag the corners to resize and the middle to move."></canvas></div>
         <div class="btns"><button type="button" class="btn" id="autoTrim">Auto-trim edges</button><button type="button" class="btn" id="cropReset">Reset crop</button><span id="cropMsg" class="sub" aria-live="polite"></span></div>
-
-        <h3>2. Size <button type="button" class="q" id="sizeQ" aria-expanded="false" aria-controls="t-size" aria-label="Help: size and boards">?</button></h3>
+        </details>
+        <details class="mini fold step" data-ui="size">
+        <summary><h3>2. Size <button type="button" class="q" id="sizeQ" aria-expanded="false" aria-controls="t-size" aria-label="Help: size and boards">?</button></h3></summary>
         <div id="sqSize">
         <div class="sub tip" id="t-size" hidden>
           <ul>
@@ -638,8 +675,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <div class="row" id="lscaleRow"><label for="lscale">Image size</label><input type="range" id="lscale" min="30" max="100" step="1"><output id="lscaleOut"></output></div>
           <p class="sub" id="latInfo"></p>
         </div>
-
-        <h3>3. Background <button type="button" class="q" aria-expanded="false" aria-controls="t-bg" aria-label="Help: background">?</button></h3>
+        </details>
+        <details class="mini fold step" data-ui="bg">
+        <summary><h3>3. Background <button type="button" class="q" aria-expanded="false" aria-controls="t-bg" aria-label="Help: background">?</button></h3></summary>
         <div class="sub tip" id="t-bg" hidden>
           <ul>
             <li><b>Leave background empty</b> empties the colour touching the picture’s edges and anything connected to it. Enclosed areas of that colour, like white lettering, stay.</li>
@@ -656,8 +694,8 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <div class="row" id="bgRow"><label for="bgTol">Tolerance</label><input type="range" id="bgTol" min="5" max="120" step="1"><output id="bgTolOut"></output></div>
         <div class="btns" id="bgPickRow"><button type="button" class="btn" id="bgPick" aria-pressed="false">Pick background colour</button><span class="dot" id="bgDot" hidden></span><button type="button" class="btn" id="bgAuto" hidden>Use edge colour</button></div>
         <p class="sub" id="bgMsg" aria-live="polite"></p>
-
-        <details class="mini" id="adjBox">
+        </details>
+        <details class="mini fold" id="adjBox" data-ui="adj">
           <summary>4. Adjust Picture <span id="adjSum"></span></summary>
           <p class="sub">Shifts the picture’s colours before beads are matched. <button type="button" class="q" aria-expanded="false" aria-controls="t-adj" aria-label="Help: adjust picture">?</button></p>
           <div class="sub tip" id="t-adj" hidden>
@@ -679,7 +717,8 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <div class="btns"><button type="button" class="btn" id="adjReset">Reset adjustments</button></div>
         </details>
 
-        <h3>5. Colours <button type="button" class="q" aria-expanded="false" aria-controls="t-col" aria-label="Help: colours">?</button></h3>
+        <details class="mini fold step" data-ui="colours">
+        <summary><h3>5. Colours <button type="button" class="q" aria-expanded="false" aria-controls="t-col" aria-label="Help: colours">?</button></h3></summary>
         <div class="sub tip" id="t-col" hidden>
           <h4>How Each Bead Samples the Picture</h4>
           <ul>
@@ -748,10 +787,15 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <div class="checks"><label><input type="checkbox" id="invSpecial"> Include translucent, glow and mixes</label></div>
         </div>
         <div id="basicBox">
+          <details class="mini fold" data-ui="palList">
+          <summary>Palette Colours <span id="palSum"></span></summary>
           <div id="pal"></div>
           <div class="btns"><button type="button" class="btn" id="palAdd">Add colour</button><button type="button" class="btn" id="palReset">Reset palette</button></div>
+          </details>
         </div>
-        <h3>6. Dithering and Matching <button type="button" class="q" aria-expanded="false" aria-controls="t-dith" aria-label="Help: dithering and matching">?</button></h3>
+        </details>
+        <details class="mini fold step" data-ui="dith">
+        <summary><h3>6. Dithering and Matching <button type="button" class="q" aria-expanded="false" aria-controls="t-dith" aria-label="Help: dithering and matching">?</button></h3></summary>
         <div class="sub tip" id="t-dith" hidden>
           <h4>Dithering</h4>
           <ul>
@@ -800,7 +844,8 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         </div>
         <div class="row"><label for="rare">Merge rare</label><input type="range" id="rare" min="0" max="50" step="1"><output id="rareOut"></output></div>
         <p class="sub" id="rareInfo"></p>
-        <details class="mini" id="cleanBox">
+        </details>
+        <details class="mini fold" id="cleanBox" data-ui="clean">
           <summary>7. Clean Up <span id="cleanSum"></span></summary>
           <p class="sub">Tidies the pattern after matching. <button type="button" class="q" aria-expanded="false" aria-controls="t-clean" aria-label="Help: clean up">?</button></p>
           <div class="sub tip" id="t-clean" hidden>
@@ -826,7 +871,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           </div>
           <p class="sub" id="cleanInfo" aria-live="polite"></p>
         </details>
-        <details class="mini" id="orderBox" hidden>
+        <details class="mini fold" id="orderBox" data-ui="shop" hidden>
           <summary>Shopping List <span id="orderSum"></span></summary>
           <div class="seg" role="group" aria-label="Shopping list layout">
             <button type="button" data-k="pr.shop" data-v="list">All colours</button>
@@ -838,10 +883,10 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         </div>
       </div>
       <div class="btns"><button type="button" class="btn" id="resetSettings">Reset pattern settings</button></div>
-    </div>
+    </details>
 
-    <div class="group">
-      <h2>Progress <button type="button" class="q" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button></h2>
+    <details class="group fold" data-ui="progress">
+      <summary><h2>Progress <button type="button" class="q" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button></h2></summary>
       <div class="sub tip" id="t-prog" hidden>
         <ul>
           <li>Tap a colour to show only that colour. Tap it again to show everything.</li>
@@ -853,7 +898,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         </div>
       <div class="bar"><span id="barFill"></span></div>
       <p id="pct"></p>
-      <details class="mini" id="legendBox">
+      <details class="mini fold" id="legendBox" data-ui="legend">
         <summary>Colours <span id="legendSum"></span></summary>
         <div id="legend"></div>
       </details>
@@ -866,11 +911,10 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <label><input type="checkbox" id="labels"> Show chunk labels</label>
       </div>
       <div class="btns"><button type="button" class="btn" id="resetProg">Reset progress</button></div>
-    </div>
+    </details>
 
-    <div class="group">
-      <details id="printBox">
-        <summary>Print and Build</summary>
+    <details class="group fold" id="printBox" data-ui="print">
+        <summary><h2>Print and Build</h2></summary>
         <p class="sub">Pages to build from: one for each board, at true size if you like, with a mark on every bead. <button type="button" class="q" aria-expanded="false" aria-controls="t-print" aria-label="Help: print and build">?</button></p>
         <div class="sub tip" id="t-print" hidden>
           <h4>Pages</h4>
@@ -938,12 +982,10 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <button type="button" data-k="pr.count" data-v="chunk">Per chunk</button>
         </div>
         <div id="cntList"></div>
-      </details>
-    </div>
+    </details>
 
-    <div class="group">
-      <details id="projBox">
-        <summary>Save and Open</summary>
+    <details class="group fold" id="projBox" data-ui="proj">
+        <summary><h2>Save and Open</h2></summary>
         <h3>Pattern Name</h3>
         <input type="text" id="libName" maxlength="60" placeholder="Name this pattern" aria-label="Pattern name">
         <h3>Project File <button type="button" class="q" aria-expanded="false" aria-controls="t-proj" aria-label="Help: project files and the library">?</button></h3>
@@ -962,11 +1004,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <div class="btns"><button type="button" class="btn" id="libSave">Save to library</button></div>
         <p class="sub" id="libMsg" aria-live="polite"></p>
         <div id="libList"></div>
-      </details>
-    </div>
-    <div class="group">
-      <details id="expDetails">
-        <summary>Export</summary>
+    </details>
+    <details class="group fold" id="expDetails" data-ui="export">
+        <summary><h2>Export</h2></summary>
         <div class="btns">
           <select id="expKind" aria-label="What to export">
             <option value="beads">Bead list (CSV)</option>
@@ -989,10 +1029,9 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
         <h3>Lists</h3>
         <textarea id="expText" readonly aria-label="Export text"></textarea>
         <div class="btns"><button type="button" class="btn" id="copy">Copy</button><span id="copyMsg" aria-live="polite"></span></div>
-      </details>
-    </div>
+    </details>
     <div class="group">
-      <details class="mini" id="learn">
+      <details class="mini fold" id="learn" data-ui="learn">
         <summary>Learn the Ideas</summary>
         <p class="sub">FIG runs on a few classic ideas from computer graphics. These free tutorials explain each one. They open in a new tab; FIG itself still loads nothing from other sites.</p>
         <ul class="sub">
@@ -1004,17 +1043,19 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <li><b>Symmetry and tiling</b>: <a href="https://en.wikipedia.org/wiki/Dihedral_group" target="_blank" rel="noopener noreferrer">Dihedral group</a> and <a href="https://en.wikipedia.org/wiki/Tessellation" target="_blank" rel="noopener noreferrer">Tessellation</a> (Wikipedia), behind Symmetry and Tiled view.</li>
           <li><b>Scale and mirror images</b>: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length" target="_blank" rel="noopener noreferrer">CSS length units</a> (MDN), on how a page sets true sizes in millimetres and inches, and <a href="https://en.wikipedia.org/wiki/Reflection_(mathematics)" target="_blank" rel="noopener noreferrer">Reflection (mathematics)</a> (Wikipedia), behind the mirrored chart.</li>
           <li><b>Layers and stacking order</b>: <a href="https://en.wikipedia.org/wiki/Layers_(digital_image_editing)" target="_blank" rel="noopener noreferrer">Layers (digital image editing)</a> and the <a href="https://en.wikipedia.org/wiki/Painter%27s_algorithm" target="_blank" rel="noopener noreferrer">painter’s algorithm</a> (Wikipedia), behind Layers: on each peg you see the top bead.</li>
+          <li><b>Showing a little at a time</b>: <a href="https://en.wikipedia.org/wiki/Progressive_disclosure" target="_blank" rel="noopener noreferrer">Progressive disclosure</a> (Wikipedia) and <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details" target="_blank" rel="noopener noreferrer">The details element</a> (MDN), behind the sections that fold up.</li>
         </ul>
       </details>
-      <details class="mini" id="about">
-        <summary>About This Version <span>1.7 · 24 Nov 2026</span></summary>
+      <details class="mini fold" id="about" data-ui="about">
+        <summary>About This Version <span>1.8 · 3 Dec 2026</span></summary>
         <ul class="sub">
-          <li>1.7, pattern layers: the part of the 1.5 plan that was left out. Nothing changes on the board until you add a layer, and every pattern is the same as in 1.6.</li>
-          <li>Layers, in the Edit panel: up to nine patterns stacked on one board, such as a background and a character. Where a layer has a bead, it covers the layers under it.</li>
-          <li>Each layer is edited, hidden or shown on its own, and can be renamed, moved up or down, duplicated, merged down or deleted. Every tool, Slide and Swap work on the layer you are editing, shown beside Layer above the board.</li>
-          <li>Hidden layers are left out of the counts, the shopping list, printing and export. Inspect says which layer a bead is on.</li>
-          <li>Layers are kept in this browser, in project files and in the library, and Undo covers every layer change. FIG 1.4 to 1.6 open a file with layers, with the shown layers joined into one.</li>
-          <li>A new picture replaces Layer 1 and keeps the other layers.</li>
+          <li>1.8, sections that fold up. Tap a section’s heading to fold it away, and tap it again to open it. FIG remembers how you left each one.</li>
+          <li>Each step in Edit and Pattern folds too, so you can fold away the steps you’ve finished and keep Progress close to the board while you build.</li>
+          <li>The palette list in 5. Colours and the Shopping List start folded, with a count in their headings. Learn the Ideas, About This Version and Credits start folded too.</li>
+          <li>A ? in a heading opens its help without folding the section, and opens the section if it’s folded.</li>
+          <li>Every ? button, Choose image button and tick box is now at least 44 pixels across, so it’s easier to tap.</li>
+          <li>Nothing else changes. Every pattern is the same as in 1.7, and the sections you had opened or closed stay that way.</li>
+          <li>1.7 (24 Nov 2026), pattern layers: up to nine patterns stacked on one board, each one edited, hidden or shown on its own, kept in project files and the library.</li>
           <li>1.6 (24 Nov 2026), print and build: a page for each board with its colour key, exact-size printing with a check bar, a letter or symbol on every bead, row and column guides, a mirrored chart, the finished size, counts per board and per chunk, and the shopping list by shop.</li>
           <li>1.5 (17 Nov 2026), editing power tools for designing from scratch: an empty board to Trace your picture on, Symmetry, Line, Box and Ring, Select with copy, move and erase, stamps you can turn, flip and save, text, a cube stamp for hex and iso boards, Lighter and Darker, and a tiled view.</li>
           <li>1.4.2, picture input like BIG: paste boxes under the board’s Choose image button and in the Pattern panel (for viewers that block file pickers), messages under the button, and one picture button at a time.</li>
@@ -1028,7 +1069,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <li>The day before: 1.2.1 rewrote the help and added tutorial links, and 1.2 added Clean up, Adjust picture, dominant and median sampling, Atkinson dithering, Oklab matching, the background pick and Compare.</li>
         </ul>
       </details>
-      <details class="mini" id="credits">
+      <details class="mini fold" id="credits" data-ui="credits">
         <summary>Credits</summary>
         <ul class="sub">
           <li>FIG’s code is written for FIG. No code, pictures, fonts or colour lists are taken from other apps.</li>
@@ -1036,6 +1077,7 @@ input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:
           <li>The editing tools, the project file format and the pattern library (1.4) are FIG’s own. Nothing was borrowed for them.</li>
           <li>The 1.5 tools are FIG’s own code too. Line and Ring on square boards follow two published methods, Bresenham’s line algorithm and the midpoint circle algorithm. Lines on hex and iso boards step evenly between the two pegs and round to the nearest peg, as Amit Patel describes at Red Blob Games. Text uses this device’s own lettering; no font is included.</li>
           <li>The 1.6 print pages, guides and bead symbols are FIG’s own code as well. The 24 symbols are drawn here, no font or icon set is included, and printing uses the browser’s own Print and Save as PDF, with no PDF library.</li>
+          <li>The 1.8 fold-up sections use the browser’s own details element, with no code from elsewhere.</li>
           <li>The 1.7 layers are FIG’s own code too. They stack the way layers do in most image editors: on each peg the top shown layer with a bead wins, the painter’s algorithm at its simplest.</li>
           <li>Feature ideas came from looking at other bead, pixel-art and voxel tools. The FIG feature roadmap names each one.</li>
           <li>Help links point to other people’s tutorials. Nothing from them is copied here.</li>
@@ -1091,7 +1133,10 @@ const PAL=[
   ['Green','#2C9A48'],['Light blue','#4AA6E0'],['Dark blue','#25409A'],['Purple','#6E43A3'],
   ['Pink','#EE86B4'],['Brown','#6E4428'],['Tan','#D6B38A'],['Peach','#F1C9A5']
 ].map(([name,hex])=>({name,hex,on:true}));
-const DEF={source:'image',tap:'inspect',fade:true,labels:false,iso:null,ui:{order:true,legend:true,adj:false,clean:false,swap:false,slide:false,proj:true,stamp:false,print:false,layer:false},
+const DEF={source:'image',tap:'inspect',fade:true,labels:false,iso:null,ui:{order:true,legend:true,adj:false,clean:false,swap:false,slide:false,proj:true,stamp:false,print:false,layer:false,
+    edit:true,paint:true,sym:true,pattern:true,crop:true,size:true,bg:true,colours:true,palList:false,dith:true,shop:false,progress:true,
+    export:false,learn:false,about:false,credits:false},   /* 1.8: every fold-up section (details[data-ui]) has its open-or-closed state here.
+    order is no longer used: the Shopping List is now shop, which starts folded, because it can be long. */
   keepEdits:true,ed:{tool:'paint',step:'1',lock:false,paint:null,sym:'off',solid:false,layer:0},   /* 1.7: ed.layer is the layer being edited, 0 for Layer 1 */
   guides:false,marks:false,   /* added in 1.6: the guides and bead marks over the board, and the print and build choices below */
   pr:{paper:'letter',scale:'fit',mark:'letters',bw:false,mirror:false,guides:true,cover:false,count:'board',shop:'list',
@@ -1760,7 +1805,7 @@ function mergeOnto(top,dst){
 /* ---------- end of the 1.7 helpers ---------- */
 
 /* the edits themselves: one set per board type, kept in this browser, plus the undo history for this visit */
-const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.7',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
+const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.8',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
 const freshEdits=()=>({square:newEdits(),hexb:newEdits(),iso:newEdits()}),freshHist=()=>({square:{undo:[],redo:[]},hexb:{undo:[],redo:[]},iso:{undo:[],redo:[]}});
 let ED=freshEdits(),HIST=freshHist(),E=ED.square,conv=null,savedClean=false;
 /* 1.5: the first tap of a two-tap tool, the selection, the current stamp, the saved stamps, and whether the tiled view needs redrawing */
@@ -2598,12 +2643,13 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
   if(b.dataset.k==='tap'||b.dataset.k.startsWith('ed.'))sync();else if(b.dataset.k.startsWith('pr.')){sync();printChanged()}else rebuild();   /* the tap mode and the edit tool only change what a tap does */
 }));
 function cropForMode(){if(!srcImg)return;if(isFill()){if(st.source==='image')toFill();else lockCrop()}else st.img.crop=clone(st.img.free)}
-function palUI(){
-  $('pal').innerHTML=st.img.palette.map((p,i)=>`<div class="prow"><input type="checkbox" data-pi="${i}" data-f="on" ${p.on?'checked':''} aria-label="Use ${esc(p.name)}"><input type="color" data-pi="${i}" data-f="hex" value="${esc(p.hex)}" aria-label="${esc(p.name)} colour"><input type="text" data-pi="${i}" data-f="name" value="${esc(p.name)}" aria-label="Colour name"></div>`).join('');
+function palSum(){const P=st.img.palette;txt('palSum','('+P.filter(p=>p.on).length+' of '+P.length+' used)')}   /* 1.8 */
+function palUI(){palSum();
+  $('pal').innerHTML=st.img.palette.map((p,i)=>`<div class="prow"><label class="pon"><input type="checkbox" data-pi="${i}" data-f="on" ${p.on?'checked':''} aria-label="Use ${esc(p.name)}"></label><input type="color" data-pi="${i}" data-f="hex" value="${esc(p.hex)}" aria-label="${esc(p.name)} colour"><input type="text" data-pi="${i}" data-f="name" value="${esc(p.name)}" aria-label="Colour name"></div>`).join('');
 }
 $('pal').addEventListener('change',e=>{const t=e.target,i=t.dataset.pi;if(i==null)return;const p=st.img.palette[+i];
   if(t.dataset.f==='on')p.on=t.checked;else if(t.dataset.f==='hex')p.hex=t.value;else p.name=t.value.trim()||p.name;
-  saveSettings();rebuild()});
+  palSum();saveSettings();rebuild()});
 $('palAdd').addEventListener('click',()=>{st.img.palette.push({name:'Colour '+(st.img.palette.length+1),hex:'#888888',on:true});palUI();saveSettings();rebuild()});
 $('palReset').addEventListener('click',()=>{st.img.palette=clone(PAL);palUI();saveSettings();rebuild()});
 [['hside','side'],['icols','cols'],['irows','rows']].forEach(([id,k])=>slider(id,String,v=>{st.lat[k]=v;if(isFill())lockCrop();rebuild()}));
@@ -2626,8 +2672,12 @@ $('iw').addEventListener('input',e=>{const v=clamp(snapW(+e.target.value),+e.tar
 $('snapW').addEventListener('change',e=>{st.img.snap=e.target.checked;saveSettings()});
 $('iw').addEventListener('change',e=>{setWidth(+e.target.value);rebuild()});
 slider('downR',String,v=>{st.img.rows=v;lockCrop();rebuild()});
+/* 1.8: open every fold-up section around el, so something the app shows or scrolls to inside a folded section can be seen */
+function reveal(el){for(let d=el&&el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true}
 document.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;const t=$(b.getAttribute('aria-controls'));if(!t)return;
-  const open=t.hidden;document.querySelectorAll('.q[aria-controls="'+b.getAttribute('aria-controls')+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)));t.hidden=!open});
+  if(b.closest('summary'))e.preventDefault();   /* 1.8: a ? in a heading opens its help without folding the section */
+  const open=t.hidden||!!t.closest('details:not([open])');   /* in a folded section, a ? always opens the section and its help */
+  document.querySelectorAll('.q[aria-controls="'+b.getAttribute('aria-controls')+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)));t.hidden=!open;if(open)reveal(t)});
 $('resetSettings').addEventListener('click',()=>{
   st.img=clone(DEF.img);st.lat=clone(DEF.lat);
   palUI();saveSettings();rebuild();
@@ -2804,7 +2854,7 @@ function bgSync(){
   $('bgAuto').hidden=!col;
   txt('bgMsg',picking?'Now tap the background in the crop picture above.':col&&on?'Emptying the colour you picked, starting where you tapped. If a rim of it stays, raise the tolerance.':col?'Tick Leave background empty to use the colour you picked.':'');
 }
-$('bgPick').addEventListener('click',()=>{picking=!picking;bgSync();if(picking)$('cropWrap').scrollIntoView({block:'center',behavior:'smooth'})});
+$('bgPick').addEventListener('click',()=>{picking=!picking;bgSync();if(picking){reveal($('cropWrap'));$('cropWrap').scrollIntoView({block:'center',behavior:'smooth'})}});   /* 1.8: opens 1. Crop if it is folded */
 $('bgAuto').addEventListener('click',()=>{st.img.bgCol=null;st.img.bgPt=null;picking=false;rebuild()});
 /* the colour under a tap on the crop picture: the average of the solid pixels in a 3 x 3 patch, as #RRGGBB, or null if see-through */
 function colourAt(px,py){
@@ -4140,8 +4190,10 @@ function printExport(kind,q){
 }
 
 /* ---------- start ---------- */
-[['orderBox','order'],['legendBox','legend'],['adjBox','adj'],['cleanBox','clean'],['swapBox','swap'],['slideBox','slide'],['projBox','proj'],['stampBox','stamp'],['printBox','print'],['layerBox','layer']].forEach(([id,k])=>{const d=$(id);d.open=st.ui[k]!==false;
-  d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+/* 1.8: every fold-up section is a <details data-ui="name">. It opens as it was left (st.ui[name]), and the app remembers each one.
+   The crop picture is measured when it is drawn, so it is drawn again when a section around it opens. */
+document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=st.ui[k]!==false;
+  d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}if(d.open&&d.contains($('cropWrap')))drawCrop()})});
 palUI();
 const storedImg=store.get('fl:img');
 if(typeof storedImg==='string'&&storedImg.startsWith('data:image/png;base64,'))loadImage(storedImg,false);
