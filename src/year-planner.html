@@ -11,6 +11,10 @@ details.fold>summary:focus-visible{outline:3px solid currentColor;outline-offset
 
 details.fold{margin-top:22px}
 details.fold>summary>h2{margin:0}
+details.fold.mini{margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+details.fold.mini>summary>h3{font-size:16px;margin:0}
+details.fold.mini ul{margin:6px 0 10px;padding-left:20px}
+details.fold.mini a{color:var(--accent)}
 details.fold[open]>summary{margin-bottom:4px}
 </style></head><body>
 <title>RIT Department Year Planner</title>
@@ -88,9 +92,28 @@ nav.refnav a{color:var(--accent)}
  </div>
 </div>
 <main id="main"></main>
-<details class="fold" id="aboutBox" data-ui="about"><summary><h2>About This Version</h2></summary>
+<details class="fold" id="aboutAll" data-ui="aboutAll"><summary><h2>About</h2></summary>
+<details class="fold mini" data-ui="learn"><summary><h3>Learn the Ideas</h3></summary>
+<ul>
+<li><a href="https://www.rit.edu/calendar/1819.html" target="_blank" rel="noopener">RIT's 2026-2027 academic calendar</a>: the official term dates the Official chips come from.</li>
+<li><a href="https://www.rit.edu/provost/sites/rit.edu.provost/files/docs/Office%20of%20the%20Provost%20calendar%202026-27.pdf" target="_blank" rel="noopener">The Office of the Provost's 2026-27 calendar</a>: who starts each university process, and by when.</li>
+<li><a href="https://en.wikipedia.org/wiki/Responsibility_assignment_matrix" target="_blank" rel="noopener">Responsibility assignment matrix</a>: why tasks are written for roles, not people, so the plan survives when people change jobs.</li>
+</ul>
+</details>
+<details class="fold mini" data-ui="phone"><summary><h3>On Your Phone</h3></summary>
+<p>Open <b>david-i-schwartz.github.io/web-mobile-apps/year-planner/</b> in Safari on an iPhone or iPad, or in Chrome on Android. iPhone and iPad: tap Share, then Add to Home Screen. Android: tap Install, or the ⋮ menu and Add to Home screen. Ticked tasks are kept in that browser only, so the Home Screen app on an iPhone keeps its own ticks, separate from Safari.</p>
+</details>
+<details class="fold mini" id="aboutBox" data-ui="about"><summary><h3>This Version</h3></summary>
+<p>1.2 (5 Dec 2026): Learn the Ideas, On Your Phone, This Version (once called About This Version) and Credits sit together in one About section at the bottom, each folding up and starting closed.</p>
 <p>1.1 (24 Nov 2026): buttons, lists, the search box and each task’s tick box are at least 44 px for fingers, and a screen reader names the task each tick box is for. The page says it’s in English. Ticked tasks are now saved under a key that starts with yrp:, and what 1.0 saved carries over.</p>
 <p>1.0 (24 Nov 2026): the first numbered version. Every month, role and reference section folds up: tap its heading to open or close it, and the planner remembers how you left each one.</p>
+</details>
+<details class="fold mini" data-ui="credits"><summary><h3>Credits</h3></summary>
+<ul>
+<li>Dates: RIT's published academic calendars (Official), last year's IGM planning tabs (Observed), and estimates to confirm with the Registrar, the Provost or the college (Verify).</li>
+<li>Designed by Dave Schwartz and made with Claude (Anthropic). Nothing is loaded from anywhere else; ticked tasks stay in this browser.</li>
+</ul>
+</details>
 </details>
 </div>
 <script>

@@ -85,6 +85,10 @@ details{text-align:left;margin:14px auto 4px;max-width:46ch;font-size:14px;line-
 details summary{cursor:pointer;color:var(--accent);font-weight:600;text-align:center;list-style-position:inside;padding:12px 0}
 details ul{padding-left:18px;margin:10px 0 0}
 details li{margin:6px 0}
+details a{color:var(--accent)}
+details.mini{margin:4px 0 0;max-width:none;border-top:1px solid var(--line)}
+details.mini summary{text-align:left;font-size:14px;padding:12px 0;min-height:44px;box-sizing:border-box}
+details.mini p{margin:8px 0;max-width:none}
 .art{width:170px;height:auto;display:block;margin:0 auto 4px}
 .art .flame{opacity:0;transition:opacity .9s}
 .art.lit .flame{opacity:1;animation:flick 1.6s ease-in-out infinite}
@@ -135,7 +139,7 @@ details li{margin:6px 0}
         <button class="btn" id="startBtn">Begin the week</button>
         <button class="btn ghost" id="restartBtn" hidden>Start over at week 1</button>
       </div>
-      <details>
+      <details data-ui="how">
         <summary>How the Mechanic Teaches</summary>
         <ul>
           <li>Every seventh platform is a resting stone. Landing on it slows the world for a breath, but the sun keeps moving. Rest costs time.</li>
@@ -145,13 +149,38 @@ details li{margin:6px 0}
           <li>Shabbat ends at three stars, not when you are finished.</li>
         </ul>
       </details>
-      <details>
-        <summary>About This Version</summary>
-        <ul>
-          <li>1.0 (24 Nov 2026): the first numbered version. Buttons, the Pause button and these fold-outs are at least 44 px tall, so they are easy to tap on a phone. Your week and sound setting are now saved under keys that start with sev:, and the week you had reached carries over. Headings are in Title Case.</li>
-        </ul>
+      <details class="about" data-ui="aboutAll">
+        <summary>About</summary>
+        <details class="mini" data-ui="learn">
+          <summary>Learn the Ideas</summary>
+          <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Manna" target="_blank" rel="noopener">Manna</a>: the food that fell each morning in Exodus 16, and melted when the sun grew hot.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Omer_(unit)" target="_blank" rel="noopener">Omer</a>: the measure each person gathered, enough for one day.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Shabbat" target="_blank" rel="noopener">Shabbat</a>: the seventh day of rest.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Havdalah" target="_blank" rel="noopener">Havdalah</a>: how Shabbat ends, once three stars can be seen.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Procedural_rhetoric" target="_blank" rel="noopener">Procedural rhetoric</a>: how a game can make its point through its rules, as the resting stones do.</li>
+          </ul>
+        </details>
+        <details class="mini" data-ui="phone">
+          <summary>On Your Phone</summary>
+          <p>Open <b>david-i-schwartz.github.io/web-mobile-apps/seventh/</b> in Safari on an iPhone or iPad, or in Chrome on Android. iPhone and iPad: tap Share, then Add to Home Screen. Android: tap Install, or the ⋮ menu and Add to Home screen. Turn the phone sideways for the widest view.</p>
+        </details>
+        <details class="mini" data-ui="version">
+          <summary>This Version</summary>
+          <ul>
+            <li>1.1 (5 Dec 2026): Learn the Ideas, On Your Phone, This Version (once called About This Version) and Credits sit together in one About section, and the game remembers which sections you left open.</li>
+            <li>1.0 (24 Nov 2026): the first numbered version. Buttons, the Pause button and these fold-outs are at least 44 px tall, so they are easy to tap on a phone. Your week and sound setting are now saved under keys that start with sev:, and the week you had reached carries over. Headings are in Title Case.</li>
+          </ul>
+        </details>
+        <details class="mini" data-ui="credits">
+          <summary>Credits</summary>
+          <ul>
+            <li>Scripture: JPS 1917 translation (public domain).</li>
+            <li>Designed by Dave Schwartz. Made with Claude (Anthropic). Everything is drawn in the browser; nothing is loaded from anywhere else.</li>
+          </ul>
+        </details>
       </details>
-      <p class="fine">Prototype. Scripture: JPS 1917 translation (public domain).<span id="creditLine"></span></p>
+      <p class="fine">Prototype.<span id="creditLine"></span></p>
     </div>
   </div>
 
@@ -991,6 +1020,10 @@ toTitle();
 requestAnimationFrame(frame);
 window.__seventh = { G, player, keys, get L() { return L; }, startDay, startShabbat, openHavdalah };
 })();
+/* House rule 10: every fold-out remembers how it was left, under sev:ui */
+(()=>{const K='sev:ui';let ui={};try{const v=JSON.parse(localStorage.getItem(K));if(v&&typeof v==='object'&&!Array.isArray(v))ui=v}catch(e){}
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;if(typeof ui[k]==='boolean')d.open=ui[k];
+    d.addEventListener('toggle',()=>{ui[k]=d.open;try{localStorage.setItem(K,JSON.stringify(ui))}catch(e){}})});})();
 </script>
 <script id="hh-helper">/* Home Screen helper from HTML App Generator 1.10 */
 (function(){
