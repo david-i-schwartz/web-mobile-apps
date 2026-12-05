@@ -13,8 +13,8 @@
  "code": "SHOP",
  "name": "Shopping List",
  "tagline": "A quick shopping list for one phone: add things fast, check them off in the store, and add the usual things back with one tap. Your list stays on this device.",
- "version": "1.4",
- "date": "4 Dec 2026",
+ "version": "1.5",
+ "date": "5 Dec 2026",
  "unit": {
   "one": "item",
   "many": "items"
@@ -174,6 +174,7 @@
   }
  ],
  "changes": [
+  "1.5: change an item without taking it off and adding it again. Tap ✎ beside it to fix its words or set how many you need with + and −, then Save. More than one shows as ×2, ×3 and so on, in the cart too. Buy Again counts the new words instead of the old ones, so a typo you fix drops out of it. Undo",
   "1.4: on HTML App Generator 1.10 (core 1.7). Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section. Opened from DIS on a Home Screen, ‹ DIS starts the header and Get the Newest Version is in This Version, instead of buttons floating over the corner.",
   "1.3: on HTML App Generator 1.7 (core 1.5). The iPhone and iPad steps under On Your Phone follow where Safari now keeps Share, and a Get the Newest Version button fetches the latest copy. On iPhone and iPad the card offers DIS, and SHOP opened from DIS has a ‹ DIS button at the top left.",
   "1.2: sections fold up. Tap My List, Buy Again or Options to open or close it, and SHOP remembers how you left each one. Adding from Buy Again opens My List so you see the item land.",
@@ -413,6 +414,21 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
 .cart .item .t{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
 .x{flex:none;width:52px;min-height:58px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:10px}
 .x:active{background:var(--chip)}
+/* 1.5: how many, and changing an item */
+.qn{flex:none;font-weight:800;color:var(--accent);font-size:17px;white-space:nowrap}
+.cart .qn{color:var(--muted)}
+.edb{flex:none;width:52px;min-height:58px;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
+.edb:active{background:var(--chip)}
+.items li.editing{display:block;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.ed{display:grid;gap:10px;padding:10px 6px 12px}
+.ed input[type=text]{font-size:18px;min-height:52px;padding:8px 14px;border-radius:12px;width:100%;box-sizing:border-box}
+.edrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.qb{width:46px;height:52px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:26px;line-height:1;cursor:pointer;border-radius:12px}
+.qb:disabled{color:var(--muted);opacity:.45;cursor:default}
+.qty output{min-width:2.4em;text-align:center;font-size:19px;font-weight:800}
+.edbtns{display:flex;gap:8px;margin-left:auto}
+.edrow .btn{min-height:52px;font-size:17px;padding:0 12px}
 #emptyMsg{padding:18px 4px 10px;font-size:16px}
 #cartHead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
 #cartHead .sub{font-weight:400}
@@ -447,6 +463,7 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
           <li>Got a paper list? Point <b>Google Lens</b> at it, tap <b>Text</b>, then <b>Select all</b> and <b>Copy</b>, and paste in the box. Each line becomes an item; bullets, boxes and numbers are left off.</li>
           <li>As you type, things you’ve added before show up under the box. Tap one to add it.</li>
           <li>Tap an item to check it off. It moves to <b>In the Cart</b>. Tap it again to put it back.</li>
+          <li>Tap <b>✎</b> beside an item to change its words or how many you need: fix the words, tap <b>+</b> or <b>−</b>, then <b>Save</b>. More than one shows as <b>×2</b>, <b>×3</b> and so on.</li>
           <li><b>×</b> takes an item off the list. <b>Undo</b> takes back the last change.</li>
         </ul>
       </div>
@@ -506,10 +523,10 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
     </details>
   </div>
 </main>
-<p class="foot">SHOP 1.4, made with HTML App Generator 1.10. One file, no server: everything stays in this browser.</p>
+<p class="foot">SHOP 1.5, made with HTML App Generator 1.10. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SHOP: Shopping List 1.4. Made with HTML App Generator 1.10 (core 1.7).
+/* SHOP: Shopping List 1.5. Made with HTML App Generator 1.10 (core 1.7).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -846,9 +863,10 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
 /* ==== APP CODE START ==== */
 /* SHOP's own code: the list, Buy Again, Undo and the screen-on option.
    Everything is kept in this browser under shop:list (and the core's shop:settings). Nothing is sent anywhere.
-   Stored as {v:1, items:[{id, t, done, at, doneAt}], hist:[{t, n, last}]}: t is the text, n how many times it was added. */
+   Stored as {v:1, items:[{id, t, q, done, at, doneAt}], hist:[{t, n, last}]}: t is the text, q how many (1.5; 1 when missing),
+   n how many times it was added. */
 addSettings({shop:{awake:false}});
-const DKEY=KEY+'list',MAX_ITEMS=500,MAX_HIST=300,TEXT_MAX=80,AGAIN_SHOW=30,UNDO_MAX=30;
+const QMAX=99,DKEY=KEY+'list',MAX_ITEMS=500,MAX_HIST=300,TEXT_MAX=80,AGAIN_SHOW=30,UNDO_MAX=30;
 const clean=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,TEXT_MAX).trim();
 const norm=s=>clean(s).toLocaleLowerCase();
 const when=v=>{const n=Math.round(Number(v));return Number.isFinite(n)&&n>0&&n<8.64e15?n:0};
@@ -867,7 +885,8 @@ function tidyData(o){
     const t=clean(it.t),k=norm(t);if(!t||seen.has(k))continue;seen.add(k);
     let id=typeof it.id==='string'&&/^[a-z0-9]{1,16}$/.test(it.id)?it.id:newId();while(ids.has(id))id=newId();ids.add(id);
     const done=it.done===true;
-    out.items.push({id,t,done,at:when(it.at),doneAt:done?when(it.doneAt):0});
+    const q=Math.round(Number(it.q));
+    out.items.push({id,t,q:Number.isFinite(q)?clamp(q,1,QMAX):1,done,at:when(it.at),doneAt:done?when(it.doneAt):0});
   }
   for(const e of Array.isArray(o.hist)?o.hist.slice(0,MAX_HIST*2):[]){
     if(!e||typeof e!=='object')continue;
@@ -901,7 +920,7 @@ function act(fn){
 }
 function status(msg){txt('listMsg',msg);say(msg)}
 function undo(){
-  const u=undoStack.pop();if(!u)return;
+  const u=undoStack.pop();if(!u)return;editing=null;
   try{D=tidyData(JSON.parse(u.data))}catch(e){return}
   save();render();status('Undone: '+u.msg.charAt(0).toLowerCase()+u.msg.slice(1));
   if(!undoStack.length)$('addIn').focus({preventScroll:true});
@@ -918,7 +937,7 @@ function addText(raw){
       if(it&&!it.done){if(!already.includes(it))already.push(it);continue}
       if(it){it.done=false;it.doneAt=0;it.at=Date.now();bump(t);back.push(it);continue}
       if(D.items.length>=MAX_ITEMS){full++;continue}
-      const n={id:newId(),t,done:false,at:Date.now(),doneAt:0};D.items.push(n);bump(t);added.push(n);
+      const n={id:newId(),t,q:1,done:false,at:Date.now(),doneAt:0};D.items.push(n);bump(t);added.push(n);
     }
     const bits=[],one=added.length+back.length+already.length===1;
     if(added.length)bits.push(one||added.length===1?'Added '+added.map(i=>i.t).join(', ')+'.':'Added '+plural(added.length,'item')+'.');
@@ -935,10 +954,39 @@ function toggle(id,done){
     return{changed:true,msg:done?'Checked off '+it.t+'.':'Put '+it.t+' back on the list.'}});
 }
 function removeItem(id){
+  if(editing&&editing.id===id)editing=null;
   act(()=>{const it=byId(id);if(!it)return null;
     D.items=D.items.filter(i=>i!==it);if(!it.done)unbump(it.t);
     return{changed:true,msg:'Took '+it.t+' off the list.'}});
 }
+/* 1.5: change an item's words or how many. New words count in Buy Again instead of the old ones, so a fixed typo drops out. */
+let editing=null;   /* {id, t, q}: the item being changed and what's typed so far */
+function openEdit(id){const it=byId(id);if(!it||it.done)return;editing={id,t:it.t,q:it.q};render();
+  const inp=$('e-'+id);if(inp){inp.focus({preventScroll:true});inp.select();inp.closest('li').scrollIntoView({block:'nearest'})}}
+function closeEdit(){if(!editing)return;const id=editing.id;editing=null;render();const b=document.querySelector('[data-ed="'+id+'"]');if(b)b.focus({preventScroll:true})}
+function saveEdit(){
+  if(!editing)return;const E=editing;
+  const t=clean(E.t),q=clamp(Math.round(E.q)||1,1,QMAX);
+  if(!/[\p{L}\p{N}]/u.test(t)){status('Type what the item is, or tap Cancel.');return}
+  const it=byId(E.id);if(!it){editing=null;render();return}
+  const other=byText(t);
+  if(other&&other!==it){status(cap(other.t)+' is already '+(other.done?'in the cart':'on the list')+'. Change the words, or tap Cancel.');return}
+  const old=it.t,words=t!==old,more=q!==it.q;
+  editing=null;
+  if(!words&&!more){render();status('No change to '+old+'.');focusItem(it.id);return}
+  act(()=>{
+    if(words){
+      if(norm(t)===norm(old)){const e=D.hist.get(norm(old));if(e)e.t=t}
+      else{unbump(old);bump(t)}
+      it.t=t;
+    }
+    it.q=q;
+    const many=q>1?q+' of them':'just one';
+    return{changed:true,msg:words&&more?'Changed '+old+' to '+t+', '+many+'.':words?'Changed '+old+' to '+t+'.':cap(t)+': '+many+'.',flash:it.id};
+  });
+  focusItem(it.id);
+}
+const focusItem=id=>{const c=$('c-'+id);if(c)c.focus({preventScroll:true})};
 function clearChecked(){
   act(()=>{const n=D.items.filter(i=>i.done).length;if(!n)return null;
     D.items=D.items.filter(i=>!i.done);
@@ -950,15 +998,23 @@ function histRemove(k){
 }
 
 /* ---------- drawing ---------- */
-let editing=false,showAll=false;
-const row=i=>`<li data-id="${i.id}"><label class="item" for="c-${i.id}"><input type="checkbox" id="c-${i.id}"${i.done?' checked':''}><span class="t">${esc(i.t)}</span></label>`+
+let removing=false,showAll=false;
+const qn=i=>i.q>1?`<span class="qn"><span aria-hidden="true">×</span>${i.q}<span class="sr"> of them</span></span>`:'';
+const row=i=>editing&&editing.id===i.id&&!i.done?editRow(i):`<li data-id="${i.id}"><label class="item" for="c-${i.id}"><input type="checkbox" id="c-${i.id}"${i.done?' checked':''}><span class="t">${esc(i.t)}</span>${qn(i)}</label>`+
+  (i.done?'':`<button type="button" class="edb" data-ed="${i.id}" aria-label="Change ${esc(i.t)}">✎</button>`)+
   `<button type="button" class="x" data-x="${i.id}" aria-label="Take ${esc(i.t)} off the list">×</button></li>`;
+const editRow=i=>{const E=editing;return`<li data-id="${i.id}" class="editing"><form class="ed" data-form="${i.id}" autocomplete="off">`+
+  `<label class="sr" for="e-${i.id}">Change ${esc(i.t)}</label><input type="text" id="e-${i.id}" value="${esc(E.t)}" maxlength="300" enterkeyhint="done" autocapitalize="sentences" spellcheck="true">`+
+  `<div class="edrow"><div class="qty" role="group" aria-label="How many"><button type="button" class="qb" data-q="-1" aria-label="One fewer"${E.q<=1?' disabled':''}>−</button>`+
+  `<output id="eq-${i.id}" aria-live="polite" aria-label="How many">${E.q}</output>`+
+  `<button type="button" class="qb" data-q="1" aria-label="One more"${E.q>=QMAX?' disabled':''}>+</button></div>`+
+  `<span class="edbtns"><button type="submit" class="btn primary">Save</button><button type="button" class="btn" data-cancel>Cancel</button></span></div></form></li>`};
 /* Buy Again leaves out anything on the list or in the cart: it comes back once the cart is cleared */
 const onList=()=>new Set(D.items.map(i=>norm(i.t)));
 const againList=()=>{const on=onList();return[...D.hist.entries()].filter(([k])=>!on.has(k)).sort((a,b)=>b[1].n-a[1].n||b[1].last-a[1].last)};
 const chip=(k,e,rm)=>`<button type="button" class="chip${rm?' rm':''}" data-h="${esc(k)}" aria-label="${rm?'Remove '+esc(e.t)+' from Buy Again':'Add '+esc(e.t)}"><span class="pl" aria-hidden="true">${rm?'×':'+'}</span><span class="ct">${esc(e.t)}</span></button>`;
 function render(){
-  const a=document.activeElement,focusId=a&&a.id&&/^c-/.test(a.id)?a.id:null;
+  const a=document.activeElement,focusId=a&&a.id&&/^[ce]-/.test(a.id)?a.id:null;
   const get=D.items.filter(i=>!i.done).sort((x,y)=>y.at-x.at),cart=D.items.filter(i=>i.done).sort((x,y)=>y.doneAt-x.doneAt);
   $('toGet').innerHTML=get.map(row).join('');
   $('inCart').innerHTML=cart.map(row).join('');
@@ -971,14 +1027,14 @@ function render(){
   if(focusId&&$(focusId))$(focusId).focus({preventScroll:true});
 }
 function renderAgain(){
-  const L=againList();if(!L.length)editing=false;
+  const L=againList();if(!L.length)removing=false;
   const show=showAll?L:L.slice(0,AGAIN_SHOW);
-  $('again').innerHTML=show.map(([k,e])=>chip(k,e,editing)).join('');
+  $('again').innerHTML=show.map(([k,e])=>chip(k,e,removing)).join('');
   const em=$('againEmpty');em.hidden=L.length>0;
   em.textContent=D.hist.size?'Everything in Buy Again is on the list or in the cart.':'Everything you add shows up here afterwards, so next time it’s one tap.';
   $('againBtns').hidden=!L.length;
   const more=$('againMore');more.hidden=L.length<=AGAIN_SHOW;txt('againMore',showAll?'Show fewer':'Show all ('+L.length.toLocaleString()+')');more.setAttribute('aria-expanded',String(showAll));
-  const ed=$('againEdit');ed.setAttribute('aria-pressed',String(editing));txt('againEdit',editing?'Done removing':'Remove from Buy Again');
+  const ed=$('againEdit');ed.setAttribute('aria-pressed',String(removing));txt('againEdit',removing?'Done removing':'Remove from Buy Again');
 }
 /* suggestions under the box: Buy Again items that match what's being typed (after the last comma) */
 function renderSugg(){
@@ -1010,9 +1066,19 @@ function pasteList(text){
 addIn.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(!manyLines(t))return;e.preventDefault();pasteList(t)});
 /* some keyboards (Gboard's Scan text, for one) type the text in rather than pasting it */
 addIn.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||!e.cancelable||!manyLines(e.data))return;e.preventDefault();pasteList(e.data)});
+$('toGet').addEventListener('submit',e=>{if(!e.target.closest('[data-form]'))return;e.preventDefault();saveEdit()});
+$('toGet').addEventListener('input',e=>{if(editing&&e.target.id==='e-'+editing.id)editing.t=e.target.value});
+$('toGet').addEventListener('keydown',e=>{if(e.key==='Escape'&&editing&&e.target.closest('.ed')){e.preventDefault();closeEdit()}});
 for(const id of['toGet','inCart']){
   $(id).addEventListener('change',e=>{const c=e.target;if(c&&c.type==='checkbox'&&/^c-/.test(c.id))toggle(c.id.slice(2),c.checked)});
-  $(id).addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;
+  $(id).addEventListener('click',e=>{
+    const ed=e.target.closest('[data-ed]');if(ed){openEdit(ed.dataset.ed);return}
+    const qb=e.target.closest('[data-q]');if(qb&&editing){editing.q=clamp(editing.q+Number(qb.dataset.q),1,QMAX);
+      const f=qb.closest('form'),o=f&&f.querySelector('output');if(o)o.textContent=editing.q;
+      f.querySelector('[data-q="-1"]').disabled=editing.q<=1;f.querySelector('[data-q="1"]').disabled=editing.q>=QMAX;
+      say(editing.q===1?'Just one.':editing.q+' of them.');if(qb.disabled)(f.querySelector('.qb:not(:disabled)')||f.querySelector('input')).focus();return}
+    if(e.target.closest('[data-cancel]')){closeEdit();return}
+    const b=e.target.closest('[data-x]');if(!b)return;
     const li=b.closest('li'),next=li&&(li.nextElementSibling||li.previousElementSibling),nid=next&&next.dataset.id;
     removeItem(b.dataset.x);
     const f=nid&&$('c-'+nid);(f||addIn).focus({preventScroll:true});
@@ -1029,11 +1095,11 @@ sg.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;c
 });
 $('again').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.h,h=D.hist.get(k);if(!h)return;
   const chips=[...$('again').querySelectorAll('.chip')],idx=chips.indexOf(b);
-  if(editing)histRemove(k);else addText(h.t);
+  if(removing)histRemove(k);else addText(h.t);
   const now=[...$('again').querySelectorAll('.chip')],f=now[idx]||now[idx-1]||$('againEdit');
   if(f&&!f.closest('[hidden]'))f.focus({preventScroll:true});
 });
-$('againEdit').addEventListener('click',()=>{editing=!editing;renderAgain();say(editing?'Tap an item to remove it from Buy Again.':'Done removing.')});
+$('againEdit').addEventListener('click',()=>{removing=!removing;renderAgain();say(removing?'Tap an item to remove it from Buy Again.':'Done removing.')});
 $('againMore').addEventListener('click',()=>{showAll=!showAll;renderAgain()});
 /* the add bar gets a shadow once it's stuck to the top of the screen */
 const sentinel=document.createElement('div');sentinel.setAttribute('aria-hidden','true');$('addWrap').before(sentinel);
@@ -1054,7 +1120,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* another window (Chrome and the Home Screen app share the list on Android) changed the list: show the new one */
 addEventListener('storage',e=>{if(e.key!==DKEY)return;let o=null;try{o=JSON.parse(e.newValue)}catch(x){}
-  D=tidyData(o);undoStack.length=0;render();status('The list was changed in another window.')});
+  D=tidyData(o);undoStack.length=0;editing=null;render();status('The list was changed in another window.')});
 
 /* ask the browser to keep the list even when the phone is short of space (Home Screen app only; Chrome decides without asking) */
 function keepStorage(){
