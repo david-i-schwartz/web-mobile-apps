@@ -235,6 +235,15 @@ details.fold>summary:focus-visible{outline:3px solid currentColor;outline-offset
 .voiceUses{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px}
 .card label.vuse{display:inline-flex;align-items:center;gap:2px;margin:0;font-size:.85rem;color:var(--ink2)}
 details>*{box-sizing:border-box}
+/* house rule 10 (2.2 / 1.2): opened from the DIS launcher, ‹ DIS sits above the title, and nothing floats over the page */
+.hubTop{display:flex;align-items:center;padding:6px 12px 0}.hubTop[hidden]{display:none!important}
+.teacher .hubTop{max-width:820px;margin:0 auto;box-sizing:border-box;padding:8px 12px 0}
+.hubHold{display:none}.help p.hubFresh{margin:8px 0 0}.help p.hubFresh[hidden]{display:none!important}.help .hubFresh .btn{margin:0;width:100%}
+/* the About section: smaller headings inside it, each still 44 px to tap */
+details.fold>summary>h4{flex:1;min-width:0;margin:0;font-size:.95rem;font-weight:600}
+details.fold details.fold{margin:0 0 0 4px;border-top:1px solid var(--line)}
+details.fold details.fold>summary{min-height:44px}
+details.fold details.fold[open]>summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -295,7 +304,8 @@ details>*{box-sizing:border-box}
   <div id="sheetBody" class="sheetBody"></div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="teacher" class="teacher" hidden><div class="tWrap" id="tWrap"></div></div>
+<div id="teacher" class="teacher" hidden><div class="hubTop" id="hubTopTeacher" data-hub="back-icon" hidden></div><div class="tWrap" id="tWrap"></div></div>
+<div class="hubHold" aria-hidden="true"><p class="hubFresh" data-hub="fresh" data-hub-class="btn" hidden></p></div>
 <audio id="aud" preload="auto" playsinline></audio>
 <script id="lessonData" type="application/json">{"v": 1, "title": "Torah Tutor Teacher", "note": "", "lessons": []}</script>
 <script>
@@ -308,13 +318,18 @@ details>*{box-sizing:border-box}
 
 const ROLE = 'teacher';   // 'student': Torah Tutor (practice) / 'teacher': Torah Tutor Teacher (makes lessons). Set when the two files are built.
 const APP = ROLE === 'teacher'
-  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.1', date: '2026-11-26', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
-  : { code: 'TORAH', name: 'Torah Tutor', version: '2.1', date: '2026-11-26', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/' };
+  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.2', date: '2026-12-05', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
+  : { code: 'TORAH', name: 'Torah Tutor', version: '2.2', date: '2026-12-05', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/' };
 const KP = APP.code.toLowerCase() + ':';   // this app's storage prefix (house rule 4)
+// The site's launcher (DIS) fills the elements marked data-hub when the app is opened from it. Get the Newest Version waits in a hidden holder
+// until the help sheet is drawn, then moves into This Version (the helper fills slots once, when the page starts).
+const HUB_FRESH = document.querySelector('[data-hub="fresh"]');
 const CHANGES = ROLE === 'teacher' ? [
+  ['1.2', '2026-12-05', 'Opened from the DIS launcher, ‹ DIS now sits above the title instead of covering it, and Get the Newest Version is under This Version. In How This Works, Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, closed to start. Nothing else changed.'],
   ['1.1', '2026-11-26', 'Voices: in step 7, add a short clip of family or friends, from a recording or a video. The clips go with every lesson you send, and Torah Tutor plays them when he finishes, at his turn, and from the secret menu. They travel only in your lesson files, never on the website.'],
   ['1.0', '2026-11-25', 'First version, made from Torah Tutor 1.4’s Teacher setup. Lessons are saved on this device as you work. A finished lesson goes to the student as one small lesson file (Send, Save, or Put it in Torah Tutor on this device), and he adds it with 📚 Lessons in Torah Tutor 2.0. Opens lesson files and the student files that Torah Tutor 1.2 to 1.4 saved.']
 ] : [
+  ['2.2', '2026-12-05', 'Opened from the DIS launcher, ‹ DIS now sits above the title instead of covering it, so tapping the title five times for the secret menu works there, and Get the Newest Version is under This Version. In How This Works, Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, closed to start. Nothing else changed.'],
   ['2.1', '2026-11-26', 'Family voices: a lesson file can bring short clips of family or friends. One plays when you finish and when it\u2019s your turn, and they\u2019re in the secret menu. Turn them off or remove them under \ud83d\udcda.'],
   ['2.0', '2026-11-25', 'Practice only. Lessons now come from the new Torah Tutor Teacher: tap 📚, then Choose a lesson file (or paste its Dropbox link). Lessons you add stay on this device, and Remove takes one off. Sending a fixed lesson again replaces the old one. Teacher setup moved to Torah Tutor Teacher.'],
   ['1.4', '2026-11-25', 'Teacher setup can get a recording from a Dropbox link: paste the link and tap Get it from Dropbox. Several links (one per verse) are joined in the order you paste them. If Dropbox won\u2019t hand a file over, the app shows how to download it and pick it instead.'],
@@ -981,14 +996,24 @@ function sheetHelp() {
     h.append(teach);
   }
   const about = el('div');
-  about.innerHTML = `<details class="fold" data-ui="phone"><summary><h3>On a Phone or Tablet</h3></summary>
+  about.innerHTML = `<details class="fold" data-ui="aboutall"><summary><h3>About</h3></summary>
+<details class="fold" data-ui="learn"><summary><h4>Learn the Ideas</h4></summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Cantillation" target="_blank" rel="noopener">Cantillation</a>: what trope is and how the marks work.</li>
+<li><a href="https://help.dropbox.com/share/create-and-view-links" target="_blank" rel="noopener">Sharing a Dropbox link</a>: how to get the link to paste here.</li>
+<li><a href="https://en.wikipedia.org/wiki/Chaining" target="_blank" rel="noopener">Backward chaining</a>: why learning the end first works (Build from the end).</li>
+<li><a href="https://en.wikipedia.org/wiki/Call_and_response_(music)" target="_blank" rel="noopener">Call and response</a>: hear it, then sing it back (My turn).</li>
+</ul>
+</details>
+<details class="fold" data-ui="phone"><summary><h4>On Your Phone</h4></summary>
 <p>Open <a href="${APP.homeUrl}" target="_blank" rel="noopener">${APP.homeUrl}</a> in Safari (iPhone, iPad) or Chrome (Android, Chromebook). To put it on the Home Screen: tap Share, then Add to Home Screen.</p>
 </details>
-<details class="fold" data-ui="about"><summary><h3>About This Version</h3></summary>
+<details class="fold" data-ui="version"><summary><h4>This Version</h4></summary>
 <p class="ver">${APP.name} ${APP.version}, ${APP.date}</p>
 <dl>${CHANGES.map(c => `<dt>${c[0]} (${c[1]})</dt><dd>${c[2]}</dd>`).join('')}</dl>
+<div id="hubFreshAt"></div>
 </details>
-<details class="fold" data-ui="credits"><summary><h3>Credits</h3></summary>
+<details class="fold" data-ui="credits"><summary><h4>Credits</h4></summary>
 <ul>
 ${ROLE === 'teacher' ? '' : '<li>Hebrew text of Leviticus 16:1\u20133 with vowels and trope marks: the Westminster Leningrad Codex, public domain, from <a href="https://tanach.us" target="_blank" rel="noopener">tanach.us</a>.</li>'}
 <li>Dropbox links: ${APP.name} asks Dropbox\u2019s file server (dl.dropboxusercontent.com) for a file only when you tap Get it from Dropbox, and sends nothing. Dropbox is a trademark of Dropbox, Inc.; this app isn\u2019t connected with it.</li>
@@ -999,15 +1024,10 @@ ${ROLE === 'teacher' ? '' : '<li>Hebrew text of Leviticus 16:1\u20133 with vowel
 <li>Code: GPL-3.0, part of <a href="https://david-i-schwartz.github.io/web-mobile-apps/" target="_blank" rel="noopener">Web &amp; Mobile Apps</a>.</li>
 </ul>
 </details>
-<details class="fold" data-ui="learn"><summary><h3>Learn the Ideas</h3></summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Cantillation" target="_blank" rel="noopener">Cantillation</a>: what trope is and how the marks work.</li>
-<li><a href="https://help.dropbox.com/share/create-and-view-links" target="_blank" rel="noopener">Sharing a Dropbox link</a>: how to get the link to paste here.</li>
-<li><a href="https://en.wikipedia.org/wiki/Chaining" target="_blank" rel="noopener">Backward chaining</a>: why learning the end first works (Build from the end).</li>
-<li><a href="https://en.wikipedia.org/wiki/Call_and_response_(music)" target="_blank" rel="noopener">Call and response</a>: hear it, then sing it back (My turn).</li>
-</ul>
 </details>`;
   h.append(about);
+  const freshAt = about.querySelector('#hubFreshAt');
+  if (freshAt && HUB_FRESH) freshAt.append(HUB_FRESH);   // ↻ Get the Newest Version, only when opened from the launcher
   sheetBody.append(h);
 }
 function sheetWord(i) {
