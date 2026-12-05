@@ -42,6 +42,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
 - [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
+- [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
 
 ### Administration
 
