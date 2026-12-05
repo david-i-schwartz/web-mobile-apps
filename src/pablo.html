@@ -1,25 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#2f6f3e">
+<meta name="theme-color" content="#3F8A33">
+<meta name="generator" content="HTML App Generator 1.10">
 <title>Pablo vs. Oakley</title>
-<!--
-  Pablo vs. Oakley — v0.5.1, 2026-12-01
-  Game idea by Sam: Pablo, who is 14, runs a spike course with 3 lives, puts Oakley the dinosaur
-  to sleep with sleepy darts, and rescues the man Oakley grabbed.
-  One self-contained file: no outside code, fonts, pictures or sounds. All art is drawn
-  and all sound is made in the browser. Built by Claude with Dave Schwartz. GPL-3.0.
--->
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233F8A33%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%230A1608%22%3EPABL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "kind": "game",
+ "code": "PABLO",
+ "name": "Pablo vs. Oakley",
+ "tagline": "Run Pablo through a spike course, put Oakley the dinosaur to sleep with sleepy darts, and free the man he grabbed.",
+ "version": "0.6",
+ "date": "4 December 2026",
+ "accent": "#3F8A33",
+ "story": "Oakley the dinosaur grabbed Gertrude, a 48-year-old man in a wheelchair, and he wants to eat him! Help Pablo get through the spike course, put Oakley to sleep with sleepy darts and the sleepy spear, and get Gertrude out.",
+ "canvasLabel": "Pablo's spike course, with Oakley the dinosaur's den at the end.",
+ "playLabel": "Play",
+ "orientation": "both",
+ "layout": {
+  "deck": 150,
+  "float": 30,
+  "keys": 36
+ },
+ "look": {
+  "light": {
+   "bg": "#7cc4f5",
+   "panel": "#fffaf0",
+   "ink": "#1f2a1c",
+   "muted": "#5b6656",
+   "accent": "#c2410c",
+   "btn": "#1f2a1c",
+   "btnInk": "#fffaf0",
+   "line": "rgba(31,42,28,.22)",
+   "pad": "rgba(255,250,240,.93)",
+   "padInk": "#1f2a1c",
+   "padLine": "rgba(31,42,28,.45)"
+  },
+  "dark": {
+   "bg": "#0b1635",
+   "panel": "#1c211b",
+   "ink": "#eef3e8",
+   "muted": "#b9c4b2",
+   "accent": "#fdba74",
+   "btn": "#eef3e8",
+   "btnInk": "#1c211b",
+   "line": "rgba(238,243,232,.24)",
+   "pad": "rgba(30,36,29,.93)",
+   "padInk": "#eef3e8",
+   "padLine": "rgba(238,243,232,.45)"
+  }
+ },
+ "controls": {
+  "stick": true,
+  "buttons": [
+   {
+    "id": "J",
+    "label": "JUMP",
+    "bg": "rgba(251,191,36,.92)",
+    "ink": "#2b1d12"
+   },
+   {
+    "id": "D",
+    "label": "SHOOT",
+    "bg": "rgba(167,139,250,.92)",
+    "ink": "#1e1240"
+   },
+   {
+    "id": "S",
+    "label": "SPEAR",
+    "bg": "rgba(134,239,172,.92)",
+    "ink": "#14532d"
+   }
+  ],
+  "pad": null,
+  "swipe": null,
+  "start": "stick"
+ },
+ "music": false,
+ "hud": {
+  "progress": {
+   "label": "Spike Course",
+   "aria": "How far along the course"
+  }
+ },
+ "make": {
+  "intro": "An AI helped build this game. You don’t need one to make your own. These tools are free to start with, and you build with blocks or simple pieces, with little or no code to type.",
+  "tools": [
+   {
+    "name": "Scratch",
+    "url": "https://scratch.mit.edu/",
+    "text": "Snap blocks together to make games and stories. Made for ages 8 to 16. Best on a computer or tablet."
+   },
+   {
+    "name": "OctoStudio",
+    "url": "https://octostudio.org/",
+    "text": "Make games right on a phone or tablet, with your own photos and sounds. A free app from the people who made Scratch."
+   },
+   {
+    "name": "ScratchJr",
+    "url": "https://www.scratchjr.org/",
+    "text": "For younger kids, ages 5 to 7. A free app for tablets."
+   },
+   {
+    "name": "Sprite Lab",
+    "url": "https://code.org/spritelab",
+    "text": "Blocks for simple games with characters, from Code.org. For ages 5 to 12."
+   },
+   {
+    "name": "MakeCode Arcade",
+    "url": "https://arcade.makecode.com/",
+    "text": "Build old-style arcade games with blocks. Best on a computer."
+   },
+   {
+    "name": "Bitsy",
+    "url": "https://bitsy.org/",
+    "text": "A little tool for little worlds, where you walk around and talk to things."
+   },
+   {
+    "name": "Twine",
+    "url": "https://twinery.org/",
+    "text": "Write a story where the reader chooses what happens next."
+   },
+   {
+    "name": "GDevelop",
+    "url": "https://gdevelop.io/",
+    "text": "A bigger game maker that needs no code. For older kids and grown-ups."
+   }
+  ],
+  "note": "These links go to other websites, run by other people. Ask a grown-up before you open one."
+ },
+ "changes": [
+  "Version 0.6, 4 December 2026. Pablo now runs on the game engine that the family games share. The thumbstick stays put in the bottom-left corner, like Miko’s: put your thumb on it and slide. On an upright phone the thumbstick and buttons sit on a strip under the course, so your thumbs never cover it. Opened from Dave’s Interesting Stuff on your Home Screen, its Back and Refresh buttons are on the menu and the pause screen instead of over the game, and they ask first if they would end your run. The menu has an About section with On Your Phone, This Version and Credits.",
+  "Version 0.5.1, 1 December 2026. Opened from Dave’s Interesting Stuff on your Home Screen, its Back and Refresh buttons sat on top of the Pause button. Now the hearts bar and the menus move out of their way.",
+  "Version 0.5, 28 November 2026. Harder: 3 hearts instead of 4, fewer snacks and only in tricky spots, one heart each, and Gertrude tosses a snack only when you’re down to your last heart. The man in the cage is Gertrude now. New: the sleepy spear, for up close (one poke counts as two darts). Fixed a background tree that flickered.",
+  "Version 0.4, 27 November 2026. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.",
+  "Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley’s den the man tosses Pablo a snack when he’s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there’s more room between the spikes that were close together.",
+  "Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.",
+  "Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; 3 lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after 10 sleepy darts."
+ ],
+ "credits": [
+  "Game idea by Sam. Built by Claude, an AI from Anthropic, with Dave Schwartz.",
+  "Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing comes from another game or site. Nothing you do here is sent anywhere."
+ ],
+ "license": "GPL-3.0",
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/pablo/",
+ "oldCodes": [],
+ "key": "pablo:",
+ "oldKeys": [],
+ "core": "0.4",
+ "generator": "1.10"
+}
+</script>
 <style>
+/* ==== CORE CSS: made by HTML App Generator 1.10 (game core 0.4). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.3: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
---panel:#fffaf0;--ink:#1f2a1c;--muted:#5b6656;--accent:#c2410c;--btn:#1f2a1c;--btnInk:#fffaf0;--line:rgba(31,42,28,.22);
---pad:rgba(255,250,240,.93);--padInk:#1f2a1c;--padLine:rgba(31,42,28,.45);--bg:#7cc4f5;
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root{--panel:#1c211b;--ink:#eef3e8;--muted:#b9c4b2;--accent:#fdba74;--btn:#eef3e8;--btnInk:#1c211b;--line:rgba(238,243,232,.24);
---pad:rgba(30,36,29,.93);--padInk:#eef3e8;--padLine:rgba(238,243,232,.45);--bg:#0b1635}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{position:fixed;inset:0;font:17px/1.45 var(--font);color:var(--ink)}
@@ -30,101 +171,709 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hide{visibility:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
 #hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
 padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
 .ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
-#prog{flex:1;min-width:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
 #progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
 #fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
-#bar.sleepy #fill{background:linear-gradient(90deg,#c4b5fd,#7c3aed)}
-#hearts{flex:none;display:flex;gap:3px;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.32)}
-#hearts svg{display:block}
-#hearts .off{opacity:.28}
-#hearts .lives{display:flex;align-items:center;gap:1px;margin-left:3px;padding-left:5px;border-left:1px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:15px;line-height:1}
 
-/* touch controls: a thumbstick that appears where the thumb lands, and round buttons */
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
 #touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
 body.touch #touch:not(.hide){display:block}
-#joyZone{position:absolute;left:0;bottom:0;width:55%;height:62%;pointer-events:auto;touch-action:none}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
 .joy{position:absolute;border-radius:50%;pointer-events:none}
-#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6)}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 #joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
 #joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
 #joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
 #joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #joyZone.idle .joy{opacity:.6}
-.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#bJ{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px;background:rgba(251,191,36,.92);color:#2b1d12;border:3px solid rgba(255,255,255,.8)}
-#bS{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;background:rgba(134,239,172,.92);color:#14532d;border:3px solid rgba(255,255,255,.7);font-size:15px}
-#bD{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;background:rgba(167,139,250,.92);color:#1e1240;border:3px solid rgba(255,255,255,.7);font-size:15px}
-.tb.on{transform:scale(.92);filter:brightness(1.15)}
-#bD.hot{animation:hot .5s ease-in-out infinite alternate}
-@keyframes hot{to{transform:scale(1.07);border-color:#fde047}}
-.ib svg{display:block;pointer-events:none}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
 .tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{opacity:.6;filter:saturate(.5)}
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-@media (orientation:landscape) and (max-height:520px){#hud{max-width:620px}}
 
+/* the panel for the menu, pause and the game's own screens */
 #overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
 padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
 #overlay[hidden]{display:none}
 #overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
 .panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
 touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
-h1,h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
-h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
-h2{font-size:clamp(26px,8vw,34px)}
-p{margin:0 0 12px}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
 .lead{font-size:18px}
 .muted{color:var(--muted);font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
 .b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
 .b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
-details{border-top:1px solid var(--line)}
-summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
-details[open]>summary::after{content:"\2212"}
-details>div{padding:0 0 6px}
-ul{margin:0 0 12px;padding-left:22px}
-li{margin:0 0 7px}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
 .links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
 .links li{margin:0 0 8px}
 .links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
 .links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
 .links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+/* ---- PABLO's colours and buttons (from the spec) ---- */
+:root{--bg:#7cc4f5;--panel:#fffaf0;--ink:#1f2a1c;--muted:#5b6656;--accent:#c2410c;--btn:#1f2a1c;--btnInk:#fffaf0;--line:rgba(31,42,28,.22);--pad:rgba(255,250,240,.93);--padInk:#1f2a1c;--padLine:rgba(31,42,28,.45)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1635;--panel:#1c211b;--ink:#eef3e8;--muted:#b9c4b2;--accent:#fdba74;--btn:#eef3e8;--btnInk:#1c211b;--line:rgba(238,243,232,.24);--pad:rgba(30,36,29,.93);--padInk:#eef3e8;--padLine:rgba(238,243,232,.45)}}
+#bJ{background:rgba(251,191,36,.92);color:#2b1d12}
+#bD{background:rgba(167,139,250,.92);color:#1e1240}
+#bS{background:rgba(134,239,172,.92);color:#14532d}
+/* ==== APP CSS START ==== */
+/* Pablo's own parts: the hearts in the top bar, the meter when it's Oakley's, and SHOOT when Oakley can be hit */
+#bar.sleepy #fill{background:linear-gradient(90deg,#c4b5fd,#7c3aed)}
+#hearts{flex:none;display:flex;gap:3px;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.32)}
+#hearts svg{display:block}
+#hearts .off{opacity:.28}
+#hearts .lives{display:flex;align-items:center;gap:1px;margin-left:3px;padding-left:5px;border-left:1px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:15px;line-height:1}
+#bD,#bS{border-color:rgba(255,255,255,.7)}
+#bD.hot{animation:hot .5s ease-in-out infinite alternate}
+@keyframes hot{to{transform:scale(1.07);border-color:#fde047}}
+@media (orientation:landscape) and (max-height:520px){#hud{max-width:620px}}
 @media (prefers-reduced-motion:reduce){#bD.hot{animation:none;border-color:#fde047}}
+/* ==== APP CSS END ==== */
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="Pablo's spike course, with Oakley the dinosaur's den at the end."></canvas>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Pablo vs. Oakley can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/pablo/">https://david-i-schwartz.github.io/web-mobile-apps/pablo/</a></p></div>
+<canvas id="c" role="img" aria-label="Pablo&#39;s spike course, with Oakley the dinosaur&#39;s den at the end."></canvas>
 
 <div id="hud" class="hide">
-  <button class="ib" id="bP" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
   <div id="prog">
     <p id="progLbl">Spike Course</p>
     <div id="bar" role="progressbar" aria-label="How far along the course" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
   </div>
-  <div id="hearts" role="img" aria-label="Hearts: 3 of 3. Lives: 3."></div>
+  <!-- ==== APP STAGE START ==== -->
+<div id="hearts" role="img" aria-label="Hearts: 3 of 3. Lives: 3."></div>
+<!-- ==== APP STAGE END ==== -->
 </div>
 
-<div id="touch" class="hide" aria-hidden="true">
+<div id="touch" class="hide n3" aria-hidden="true">
   <div id="joyZone" class="idle"><div id="joyBase" class="joy"></div><div id="joyKnob" class="joy"></div></div>
-  <button id="bD" class="tb" type="button" tabindex="-1"><span>SHOOT</span></button>
-  <button id="bJ" class="tb" type="button" tabindex="-1"><span>JUMP</span></button>
-  <button id="bS" class="tb" type="button" tabindex="-1"><span>SPEAR</span></button>
+  <button id="bS" class="tb tb3" type="button" tabindex="-1" data-b="S"><span>SPEAR</span></button>
+  <button id="bD" class="tb tb2" type="button" tabindex="-1" data-b="D"><span>SHOOT</span></button>
+  <button id="bJ" class="tb tb1" type="button" tabindex="-1" data-b="J"><span>JUMP</span></button>
 </div>
 <div id="safe"></div>
 
+<!-- ==== APP PANELS START ==== -->
+
+<!-- ==== APP PANELS END ==== -->
 <div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
-
 <script>
-(() => {
+/* PABLO: Pablo vs. Oakley 0.6. Made with HTML App Generator 1.10 (game core 0.4).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
 'use strict';
-const VERSION = '0.5.1', DATE = '1 December 2026';
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ---------- game: the shell every game shares (game core 0.3) ----------
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
+   thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
+   layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
+   that plays one way only, and a question before Back or Refresh would end a run.
+   0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
+   switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
+   pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
+   change it in the kit, so every game gets the change. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
+
+/* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,DATE=SPEC.date,KEY=SPEC.key;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+let dark=mqDark.matches;
+if(mqDark.addEventListener)mqDark.addEventListener('change',e=>{dark=e.matches});
+const cv=$('c'),padEl=$('pad');
+
+/* ---------- saving: best effort; every key starts with the game's short name (house rule 4) ---------- */
+const store={ok:true,
+  get(k){try{return localStorage.getItem(KEY+k)}catch(e){this.ok=false;return null}},
+  set(k,v){try{localStorage.setItem(KEY+k,String(v))}catch(e){this.ok=false}},
+  del(k){try{localStorage.removeItem(KEY+k)}catch(e){}},
+  json(k,def){try{const v=JSON.parse(this.get(k)||'null');return v==null?def:v}catch(e){return def}}};
+/* a game that was renamed moves what this browser saved under its old names (SPEC.oldKeys) */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+store.set('v',VERSION);
+let soundOn=store.get('sound')!=='0';
+let musicOn=!!SPEC.music&&store.get('music')!=='0';   /* the Music button is there only when the spec says music: true */
+/* touch controls: the thumbstick with round buttons, or a bar of buttons (controls.pad). A game with both lets the player switch, and the choice is saved. */
+const PAD=SPEC.controls.pad,SWIPE=SPEC.controls.swipe,both=!!(PAD&&(SPEC.controls.stick||SPEC.controls.buttons.length));
+let ctl=PAD?(both&&['pad','stick'].includes(store.get('ctl'))?store.get('ctl'):SPEC.controls.start):'stick';
+const ctlLabel=()=>'Controls: '+(ctl==='stick'?'Thumb Stick':'Buttons');
+
+/* ---------- sound: everything is made here, nothing is loaded. A.tone and A.noise are quiet until a tap starts them. ---------- */
+const A={ctx:null,master:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.ctx.destination)}
+    if(this.ctx.state==='suspended')this.ctx.resume()}catch(e){this.ctx=null}},
+  /* a note sliding from f0 to f1 Hz */
+  tone(f0,f1,dur,type,vol,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+      gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(vol||0.3,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+dur+0.04)}catch(e){}},
+  /* a burst of hiss through a low-pass filter at freq Hz */
+  noise(dur,vol,freq,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();
+      s.buffer=buf;f.type='lowpass';f.frequency.value=freq||1000;gn.gain.value=vol||0.3;s.connect(f);f.connect(gn);gn.connect(this.master);s.start(t)}catch(e){}}};
+
+/* ---------- the hooks: the game's own code sets these ---------- */
+const GAME={
+  start:null,       /* () => begin a game (Play, Play Again, Start Over); call showPanel(null) when play begins */
+  update:null,      /* (dt) => one step of the game, dt in seconds (at most 0.05); not called while paused */
+  draw:null,        /* () => draw a frame on cv */
+  layout:null,      /* (view) => after the screen changes size; view is the play area left for the game (see below) */
+  inPlay:()=>false, /* () => true while the game is being played, so Pause and the game's keys work */
+  onPause:null,onResume:null,   /* () => as play stops and starts again */
+  toMenu:null,      /* () => tidy up before the menu shows */
+  key:null,         /* (key, down, event) => true if the game used the key; P and Escape are taken for Pause */
+  button:null,      /* (id, down) => a round touch button was pressed (down true) or let go */
+  stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
+  clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
+  how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
+  sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
+  action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
+  canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
+  swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
+  moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
+  onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
+  onStart:null      /* () => once, just before the menu first shows */
+};
+
+/* ---------- the screen: two layouts, and the parts of it kept clear ----------
+   view is the play area left for the game once the top bar, the thumbs, the notch, the home bar and the DIS corner are kept clear:
+   view.x, view.y, view.w, view.h (CSS pixels); view.mode: 'keys' (no touch controls), 'deck' (touch controls on a deck below
+   the play area: upright phones and tablets), 'float' (touch controls in the bottom corners over it: sideways phones) or
+   'pad' (a bar of buttons along the bottom, from controls.pad: the play area ends where the bar starts);
+   view.upright (taller than wide) and view.hub (the DIS bar is showing). SPEC.layout says how much room each mode leaves
+   under the play area for thumbs: {deck, float, keys}. */
+const LAY=SPEC.layout,ORIENT=SPEC.orientation;
+const view={x:0,y:0,w:0,h:0,mode:'keys',upright:true,hub:false};
+let W=0,H=0,DPR=1,hudB=60,safeT=0,safeB=0,safeL=0,safeR=0,touchUI=false;
+/* The site's launcher (DIS) adds Back and Refresh buttons at the top left (#hh-bar) when a game is opened from it on a Home Screen.
+   Keep the top bar and the menus clear of them: slide the top bar over if there's room (sideways phones, computers),
+   otherwise drop it below them (upright phones). Taken from Pablo vs. Oakley 0.5.1. */
+function clearCorner(){
+  const hb=document.getElementById('hh-bar'),hud=$('hud'),ov=$('overlay'),turn=$('turn');
+  hud.style.paddingLeft=hud.style.paddingTop='';ov.style.paddingTop='';if(turn)turn.style.paddingTop='';
+  let on=false;
+  if(hb&&getComputedStyle(hb).display!=='none'){
+    const r=hb.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+      on=true;
+      const h=hud.getBoundingClientRect(),cs=getComputedStyle(hud),padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+      const need=r.right+8-h.left,grow=hud.querySelector('#prog,.grow');   /* the left padding that clears the buttons */
+      const room=(grow?grow.getBoundingClientRect().width:0)-(need-padL);
+      if(need>padL){if(room>=120)hud.style.paddingLeft=need+'px';else hud.style.paddingTop=Math.max(padT,r.bottom+6-h.top)+'px'}
+      const os=getComputedStyle(ov),oL=parseFloat(os.paddingLeft)||0,oR=parseFloat(os.paddingRight)||0;
+      const pw=Math.min(460,W-oL-oR),pl=(W-pw)/2;
+      if(pl<r.right+4)ov.style.paddingTop=Math.max(parseFloat(os.paddingTop)||0,r.bottom+8)+'px';
+      if(turn)turn.style.paddingTop=(r.bottom+16)+'px';
+    }
+  }
+  document.body.classList.toggle('hub',on);
+  return on;
+}
+function layout(){
+  DPR=Math.min(window.devicePixelRatio||1,2.5);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const sf=getComputedStyle($('safe'));   /* measured, because env() alone can't be read from script */
+  safeT=parseFloat(sf.paddingTop)||0;safeB=parseFloat(sf.paddingBottom)||0;safeL=parseFloat(sf.paddingLeft)||0;safeR=parseFloat(sf.paddingRight)||0;
+  document.body.dataset.ctl=ctl;          /* body[data-ctl=pad] or body[data-ctl=stick]: set first, so the bar of buttons can be measured */
+  view.hub=clearCorner();
+  hudB=$('hud').getBoundingClientRect().bottom||60;
+  view.upright=H>=W;
+  view.mode=!touchUI?'keys':ctl==='pad'?'pad':W>H&&H<520?'float':'deck';
+  /* where the play area ends: above the bar of buttons (measured) in pad mode, otherwise a set room under it */
+  const padTop=view.mode==='pad'&&padEl?padEl.getBoundingClientRect().top:0;
+  const endY=view.mode==='pad'?(padTop||H-LAY.deck):H-LAY[view.mode]-safeB;
+  view.x=safeL;view.w=Math.max(0,W-safeL-safeR);view.y=hudB;view.h=Math.max(0,endY-hudB);
+  document.body.dataset.mode=view.mode;   /* so a game's CSS can follow it: body[data-mode=float] */
+  placeStick();
+  checkTurn();
+  if(GAME.layout)GAME.layout(view);
+}
+/* a game that plays one way only shows Turn Your Phone the other way on a phone (Safari can't lock the screen), and pauses */
+let turned=false;
+function checkTurn(){
+  const t=$('turn');if(!t)return;
+  const wrong=touchUI&&(ORIENT==='upright'?W>H&&H<520:ORIENT==='sideways'?H>W&&W<520:false);
+  if(wrong===turned)return;
+  turned=wrong;t.hidden=!wrong;
+  if(wrong){pause();say(t.textContent.trim())}
+}
+/* touch controls show on touch screens, and on any screen once it's touched; computers use the keys */
+function setTouch(){if(touchUI)return;touchUI=true;document.body.classList.add('touch');layout()}
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){touchUI=true;document.body.classList.add('touch')}
+addEventListener('touchstart',()=>{setTouch();A.init()},{passive:true});
+
+/* ---------- the thumbstick: pinned in the bottom-left corner (as in Miko Finds Hazel 0.3.2) ----------
+   Only touches inside its zone count, measured from the stick's middle, so a touch right of it moves right at once. */
+const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};
+const stickZone=$('joyZone'),stickBase=$('joyBase'),stickKnob=$('joyKnob'),STICK_R=54;
+function stickHome(){const h=stickZone.getBoundingClientRect().height||230+safeB;return{x:92+safeL,y:Math.max(70,h-92-safeB)}}   /* the zone's height, even while it's hidden */
+function placeStick(){if(!stickZone||stick.id!==null)return;const h=stickHome();
+  stickBase.style.left=stickKnob.style.left=h.x+'px';stickBase.style.top=stickKnob.style.top=h.y+'px'}
+function stickMove(e){
+  if(e.pointerId!==stick.id)return;
+  const r=stickZone.getBoundingClientRect();let dx=e.clientX-r.left-stick.ox,dy=e.clientY-r.top-stick.oy;const d=Math.hypot(dx,dy);
+  if(d>STICK_R){dx*=STICK_R/d;dy*=STICK_R/d}
+  stickKnob.style.left=(stick.ox+dx)+'px';stickKnob.style.top=(stick.oy+dy)+'px';
+  let jx=dx/STICK_R,jy=dy/STICK_R;if(Math.hypot(jx,jy)<0.18)jx=jy=0;
+  stick.x=jx;stick.y=jy;if(GAME.stick)GAME.stick(stick);
+}
+function stickEnd(){if(!stickZone)return;stick.id=null;stick.x=stick.y=0;stick.on=false;stickZone.classList.add('idle');placeStick();if(GAME.stick)GAME.stick(stick)}
+if(stickZone){
+  stickZone.addEventListener('pointerdown',e=>{
+    e.preventDefault();setTouch();A.init();if(stick.id!==null)return;
+    const h=stickHome();stick.id=e.pointerId;stick.ox=h.x;stick.oy=h.y;stick.on=true;stickZone.classList.remove('idle');
+    try{stickZone.setPointerCapture(e.pointerId)}catch(_){}
+    stickMove(e)});
+  stickZone.addEventListener('pointermove',stickMove);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stickZone.addEventListener(t,e=>{if(e.pointerId===stick.id)stickEnd()}));
+}
+/* running speed from the stick: nothing near the middle, then faster the farther out, full speed three-quarters of the way */
+const stickRun=x=>{const m=Math.abs(x);return m<0.18?0:Math.sign(x)*Math.min(1,(m-0.18)/0.57)};
+
+/* ---------- round touch buttons (from the spec), held down with a finger ---------- */
+document.querySelectorAll('#touch .tb').forEach(el=>{
+  const id=el.dataset.b;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(GAME.button)GAME.button(id,true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');
+    if(GAME.button)GAME.button(id,false)}));
+});
+$('touch').addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the bar of buttons (controls.pad): the same GAME.button(id, down) as the round buttons; the ids are the spec's ---------- */
+document.querySelectorAll('#pad .pb').forEach(el=>{
+  const id=el.dataset.p;let lastDown=-1e9;
+  const press=()=>{el.classList.add('down');if(GAME.button)GAME.button(id,true)};
+  const lift=()=>{if(!el.classList.contains('down'))return;el.classList.remove('down');if(GAME.button)GAME.button(id,false)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();lastDown=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,lift));
+  el.addEventListener('click',()=>{if(performance.now()-lastDown>700){press();lift()}});   /* a keyboard or a switch: Enter or Space is a click with no touch before it */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+/* change a button's words or look while playing, on the round button and the pad button with that id:
+   setBtn('E','Lay Egg'); setBtn('E','3',{fill:0.4,wait:true}); fill 0 to 1 shows a bar filling the button (null takes it away); wait and hot are looks (hot pulses). */
+function setBtn(id,label,o){
+  for(const el of [$('b'+id),$('p'+id)]){
+    if(!el)continue;
+    if(typeof label==='string'){const sp=el.querySelector('span');if(sp&&sp.textContent!==label)sp.textContent=label}
+    if(o){
+      if('fill' in o){if(o.fill==null||o.fill===false)el.classList.remove('filling');else{el.classList.add('filling');el.style.setProperty('--p',String(clamp(+o.fill||0,0,1)))}}
+      if('wait' in o)el.classList.toggle('wait',!!o.wait);
+      if('hot' in o)el.classList.toggle('hot',!!o.hot);
+    }
+  }
+}
+/* switching between the thumbstick and the bar of buttons (only when the game has both) */
+function setControls(c){if(!both||c===ctl||!['pad','stick'].includes(c))return;ctl=c;store.set('ctl',c);letGo();layout()}
+
+/* ---------- swipes (controls.swipe): left, right, up, down or tap, on the game itself, while it's being played ---------- */
+if(SWIPE){
+  let sw=null;
+  cv.addEventListener('pointerdown',e=>{if(!paused&&!panelName&&GAME.inPlay())sw={x:e.clientX,y:e.clientY,done:false,t:performance.now()}});
+  cv.addEventListener('pointermove',e=>{
+    if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(Math.abs(dx)<SWIPE.min&&Math.abs(dy)<SWIPE.min)return;
+    sw.done=true;if(GAME.swipe)GAME.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'))});
+  cv.addEventListener('pointerup',()=>{if(sw&&!sw.done&&performance.now()-sw.t<SWIPE.tap&&GAME.swipe)GAME.swipe('tap');sw=null});
+  cv.addEventListener('pointercancel',()=>{sw=null});
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+function clearInput(){stick.x=stick.y=0;if(GAME.clearInput)GAME.clearInput()}
+function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
+  document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
+
+/* ---------- words for screen readers, and the progress bar in the top bar ---------- */
+function say(m){const l=$('live');l.textContent='';l.textContent=m}
+let lastProg=-1;
+function setProg(p,force){const f=$('fill');if(!f)return;const v=Math.round(clamp(p,0,1)*100);if(v===lastProg&&!force)return;
+  lastProg=v;f.style.width=v+'%';$('bar').setAttribute('aria-valuenow',v)}
+
+/* ---------- menus and screens ----------
+   One panel over the game. The menu has the title, the story, Play, then sections that fold up and are remembered
+   (house rule 10): How to Play open, the rest closed to start. Pause has Keep Playing, Sound and Menu. */
+let panelName='menu',paused=false,manual=false;
+let leaveGo=null,leaveKind='',leaveBack=null;
+const fold={};
+const homeBox=$('homeHow');
+const soundLabel=()=>'Sound: '+(soundOn?'On':'Off');
+const soundBtn=()=>'<button class="b" data-a="sound" aria-pressed="'+soundOn+'">'+soundLabel()+'</button>';
+const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
+/* beside Sound: Music (if the spec says music), the Controls switch (if the game has a thumbstick and a bar of buttons), then the game's own extras */
+const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
+  +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
+const body=x=>typeof x==='function'?x():(x||'');
+function allSections(){
+  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'}];
+  for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
+  const M=SPEC.make;
+  if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
+    +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
+      +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
+    +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with HTML App Generator '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+  return s;
+}
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
+function menuHtml(){
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+    +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
+    +body(GAME.menuNotes)+allSections().map(det).join('')
+    +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
+}
+function showPanel(name){
+  panelName=name;
+  const ov=$('overlay'),pn=$('panel'),on=!!name;
+  ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
+  if(!on){pn.innerHTML='';placeStick();try{cv.focus({preventScroll:true})}catch(e){}return}
+  const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+  const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
+  const first=pn.querySelector('.go');if(first){try{first.focus({preventScroll:true})}catch(e){}}
+}
+function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
+/* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
+const hubShort=()=>{const h=window.HOME_HUB;return h&&h.short?String(h.short):'the launcher'};
+function leaveGuard(kind,go){
+  const busy=GAME.canLeave?!GAME.canLeave():paused||GAME.inPlay();
+  if(!busy)return true;
+  leaveBack=panelName;pause();
+  leaveGo=go;leaveKind=kind;showPanel('leave');say(kind==='back'?'Go back? This run will end.':'Get the newest version? This run will end.');
+  return false;
+}
+function leaveHtml(){
+  const back=leaveKind==='back';
+  return'<h2 id="pt">'+(back?'Go Back to '+esc(hubShort())+'?':'Get the Newest Version?')+'</h2><p>This run will end.</p>'
+    +'<div class="row"><button class="b go" data-a="stay">Keep Playing</button></div><div class="row"><button class="b" data-a="leave">'+(back?'Go Back':'Get It')+'</button></div>';
+}
+function stay(){leaveGo=null;if(leaveBack===null)resume();else showPanel(leaveBack)}
+function resume(){if(!paused)return;paused=false;A.init();if(GAME.onResume)GAME.onResume();showPanel(null);last=0}
+function toMenu(){paused=false;clearInput();if(GAME.toMenu)GAME.toMenu();showPanel('menu')}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){A.init();if(GAME.start)GAME.start()}
+  else if(a==='resume')resume();
+  else if(a==='menu')toMenu();
+  else if(a==='stay')stay();
+  else if(a==='leave'){const go=leaveGo;leaveGo=null;if(go)go()}
+  else if(a==='sound'){soundOn=!soundOn;store.set('sound',soundOn?'1':'0');b.textContent=soundLabel();b.setAttribute('aria-pressed',soundOn);
+    if(soundOn){A.init();A.tone(880,880,0.12,'sine',0.16)}}
+  else if(a==='music'){musicOn=!musicOn;store.set('music',musicOn?'1':'0');b.textContent=musicLabel();b.setAttribute('aria-pressed',musicOn);if(GAME.onMusic)GAME.onMusic(musicOn)}
+  else if(a==='ctl'){setControls(ctl==='stick'?'pad':'stick');b.textContent=ctlLabel();say(ctlLabel()+'.')}
+  else if(GAME.action)GAME.action(a,b);
+});
+$('panel').addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;
+  if(k&&k in fold){fold[k]=e.target.open;store.set('fold',JSON.stringify(fold))}},true);
+$('bP').addEventListener('click',pause);
+
+/* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button,summary,a');
+  if(onBtn&&(k===' '||k==='Enter'))return;
+  const pk=k==='p'||k==='P'||k==='Escape';
+  if(paused){if(pk){resume();e.preventDefault()}return}
+  if(!GAME.inPlay())return;
+  if(pk){pause();e.preventDefault();return}
+  if(GAME.key&&GAME.key(k,true,e)){e.preventDefault();A.init()}
+});
+addEventListener('keyup',e=>{if(GAME.key)GAME.key(e.key,false,e)});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('resize',layout);
+addEventListener('load',layout);
+/* the DIS bar can arrive or leave after the page is drawn */
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==='hh-bar')))layout()}).observe(document.body,{childList:true})}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+/* some phones only allow sound after a finished tap */
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
+
+/* ---------- the frame loop ---------- */
+let last=0;
+function frame(ts){
+  const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual&&!paused&&GAME.update)GAME.update(dt);
+  if(GAME.draw)GAME.draw();
+  requestAnimationFrame(frame);
+}
+/* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
+const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
+  get ctl(){return ctl},get musicOn(){return musicOn},
+  pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
+window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
+
+function boot(){
+  const saved=store.json('fold',{});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
+  layout();
+  if(GAME.onStart)GAME.onStart();
+  showPanel('menu');
+  requestAnimationFrame(frame);
+}
+
+/* ==== APP CODE START ==== */
+/* Pablo vs. Oakley's own code, on the shared game core (game core 0.2). Game idea by Sam: Pablo, who is 14, runs a spike
+   course with 3 lives, puts Oakley the dinosaur to sleep with sleepy darts and the sleepy spear, and rescues Gertrude.
+   Every picture is drawn here and every sound is made in the browser. The core (above) does the page, saving, sound,
+   the thumbstick and buttons, keys, pause, the menus, the two layouts, room for the DIS buttons and the frame loop;
+   this part fills in its GAME hooks (at the end). Built from Pablo 0.5.1. */
 
 /* ---------- things that are easy to change ---------- */
 const CONFIG = {
@@ -164,62 +913,13 @@ const LV = {
 };
 const CPS = [START_X].concat(LV.flags);
 
-const $ = id => document.getElementById(id);
-const cv = $('c'), g = cv.getContext('2d');
+const g = cv.getContext('2d');
 const FONT = 'ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const rnd = (a, b) => a + Math.random() * (b - a);
-const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mqDark = matchMedia('(prefers-color-scheme: dark)');
-let dark = mqDark.matches;
-if (mqDark.addEventListener) mqDark.addEventListener('change', e => { dark = e.matches; });
 
-/* ---------- storage (best effort; every key starts with "pablo:") ---------- */
-const store = {
-  ok: true,
-  get(k) { try { return localStorage.getItem('pablo:' + k); } catch (e) { this.ok = false; return null; } },
-  set(k, v) { try { localStorage.setItem('pablo:' + k, String(v)); } catch (e) { this.ok = false; } }
-};
-store.set('v', VERSION);
+/* ---------- saved: the fastest rescue (the core keeps the sound setting and the open menu sections) ---------- */
 let best = parseFloat(store.get('best')); if (!(best > 5 && best < 36000)) best = 0;   // fastest rescue, in seconds
-let soundOn = store.get('sound') !== '0';
-let fold = { how: true, facts: false, make: false, about: false, credits: false };
-try { const f = JSON.parse(store.get('fold') || '{}'); for (const k in fold) if (typeof f[k] === 'boolean') fold[k] = f[k]; } catch (e) {}
 
-/* ---------- sound: everything is made here, nothing is loaded ---------- */
-const A = {
-  ctx: null, master: null,
-  init() {
-    try {
-      if (!this.ctx) {
-        const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-        this.ctx = new C(); this.master = this.ctx.createGain(); this.master.gain.value = 0.55; this.master.connect(this.ctx.destination);
-      }
-      if (this.ctx.state === 'suspended') this.ctx.resume();
-    } catch (e) { this.ctx = null; }
-  },
-  tone(f0, f1, dur, type, vol, delay) {
-    if (!soundOn || !this.ctx) return;
-    try {
-      const c = this.ctx, t = c.currentTime + (delay || 0), o = c.createOscillator(), gn = c.createGain();
-      o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t);
-      if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
-      gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol || 0.3, t + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(gn); gn.connect(this.master); o.start(t); o.stop(t + dur + 0.04);
-    } catch (e) {}
-  },
-  noise(dur, vol, freq, delay) {
-    if (!soundOn || !this.ctx) return;
-    try {
-      const c = this.ctx, t = c.currentTime + (delay || 0), n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-      const s = c.createBufferSource(), f = c.createBiquadFilter(), gn = c.createGain();
-      s.buffer = buf; f.type = 'lowpass'; f.frequency.value = freq || 1000; gn.gain.value = vol || 0.3;
-      s.connect(f); f.connect(gn); gn.connect(this.master); s.start(t);
-    } catch (e) {}
-  }
-};
+/* ---------- sound effects, made with the core's A.tone and A.noise ---------- */
 const sfx = {
   jump() { A.tone(320, 700, 0.15, 'square', 0.1); },
   land() { A.noise(0.05, 0.1, 500); },
@@ -245,50 +945,14 @@ const sfx = {
   help() { A.tone(700, 900, 0.12, 'sine', 0.07); A.tone(900, 700, 0.14, 'sine', 0.07, 0.13); }
 };
 
-/* ---------- layout ---------- */
-/* The site's launcher (Dave's Interesting Stuff) adds Back and Refresh buttons at the top left (#hh-bar) when the game is opened
-   from it on a Home Screen. Keep Pause, the hearts bar and the menus clear of them: slide the bar over if there's room
-   (sideways phones, computers), otherwise drop it below them (upright phones). */
-function fitHub() {
-  const hb = document.getElementById('hh-bar'), hud = $('hud'), ov = $('overlay');
-  hud.style.paddingLeft = ''; hud.style.paddingTop = ''; ov.style.paddingTop = '';
-  let on = false;
-  if (hb && getComputedStyle(hb).display !== 'none') {
-    const r = hb.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      on = true;
-      const h = hud.getBoundingClientRect(), cs = getComputedStyle(hud);
-      const padL = parseFloat(cs.paddingLeft) || 0, padT = parseFloat(cs.paddingTop) || 0;
-      const need = r.right + 8 - h.left;                    // left padding that clears the buttons
-      const room = $('prog').getBoundingClientRect().width - (need - padL);
-      if (need > padL) {
-        if (room >= 120) hud.style.paddingLeft = need + 'px';
-        else hud.style.paddingTop = Math.max(padT, r.bottom + 6 - h.top) + 'px';
-      }
-      const os = getComputedStyle(ov), oL = parseFloat(os.paddingLeft) || 0, oR = parseFloat(os.paddingRight) || 0;
-      const pw = Math.min(460, window.innerWidth - oL - oR), pl = (window.innerWidth - pw) / 2;
-      if (pl < r.right + 4) ov.style.paddingTop = Math.max(parseFloat(os.paddingTop) || 0, r.bottom + 8) + 'px';
-    }
-  }
-  document.body.classList.toggle('hub', on);
-}
-let W = 0, H = 0, DPR = 1, S = 1, vw = VIEW_W, hudB = 60, groundY = 600, wide = false, safeB = 0, safeL = 0, touchUI = false;
-function layout() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
-  W = window.innerWidth; H = window.innerHeight;
-  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  fitHub();
-  hudB = $('hud').getBoundingClientRect().bottom || 60;
+/* ---------- layout: the core works out the play area (view) for upright, sideways and keyboard play; the ground is its bottom ---------- */
+let S = 1, vw = VIEW_W, groundY = 600, wide = false;
+GAME.layout = v => {
   wide = W > H && H < 520;
-  const sf = getComputedStyle($('safe'));
-  safeB = parseFloat(sf.paddingBottom) || 0; safeL = parseFloat(sf.paddingLeft) || 0;
-  if (!touchUI) groundY = H - 36 - safeB;          // keyboard: no buttons on screen
-  else if (wide) groundY = H - 30 - safeB;         // sideways: the controls sit in the corners, over the ground
-  else groundY = H - 150 - safeB;                  // upright: thumbs rest on the ground below Pablo
-  placeJoyIdle();
+  groundY = v.y + v.h;            // keyboard: near the bottom; upright: thumbs on the deck below; sideways: controls over the ground
   fitZoom();
   if (G && G.state !== 'menu') G.cam = camGoal();
-}
+};
 let zoomW = VIEW_W;
 function fitZoom() { S = clamp(Math.min(W / zoomW, (groundY - hudB) / VIEW_H), 0.55, 2.2); vw = W / S; }
 function zoomGoal() { return G && G.state !== 'menu' && (G.arena || P.x > ARENA_L - 260) ? DEN_VIEW : VIEW_W; }
@@ -1202,7 +1866,7 @@ function draw() {
   if (G.state === 'run' && !G.arena && G.cp === 0 && G.time < 7) {        // a reminder of the controls at the start
     g.globalAlpha = Math.min(1, (7 - G.time) / 1.5);
     if (touchUI) {
-      if (joy.id === null) { const r = joyBase.getBoundingClientRect(); txt('Slide to run', r.left + r.width / 2, r.top + 18, 15, '#fff', OUT); }
+      if (!stick.on) { const r = stickBase.getBoundingClientRect(); txt('Slide to run', r.left + r.width / 2, r.top + 18, 15, '#fff', OUT); }
     } else txt('\u2190 \u2192 run    Space: jump    X: shoot    C: spear', W / 2, hudB + 34, 17, '#fff', OUT);
     g.globalAlpha = 1;
   }
@@ -1213,13 +1877,8 @@ function draw() {
   }
 }
 
-/* ---------- screen parts outside the game ---------- */
-let lastProg = -1;
-function setProg(p, force) {
-  const v = Math.round(clamp(p, 0, 1) * 100);
-  if (v === lastProg && !force) return;
-  lastProg = v; $('fill').style.width = v + '%'; $('bar').setAttribute('aria-valuenow', v);
-}
+
+/* ---------- the top bar: what the progress bar is measuring, and the hearts ---------- */
 function setLabel() {
   const l = $('progLbl'), b = $('bar');
   let s = 'Spike Course', a = 'How far along the course', sleepy = false;
@@ -1239,182 +1898,80 @@ function updHearts() {
   s += '<span class="lives">' + HEAD + '\u00d7' + Math.max(0, G.lives) + '</span>';
   h.innerHTML = s; h.setAttribute('aria-label', 'Hearts: ' + Math.max(0, G.health) + ' of ' + n + '. Lives: ' + Math.max(0, G.lives) + '.');
 }
-function say(m) { const l = $('live'); l.textContent = ''; l.textContent = m; }
-// Free tools for making a game without an AI. Links only: nothing is loaded from them. Checked 27 Nov 2026.
-const TOOLS = [
-  ['Scratch', 'https://scratch.mit.edu/', 'Snap blocks together to make games and stories. Made for ages 8 to 16. Best on a computer or tablet.'],
-  ['OctoStudio', 'https://octostudio.org/', 'Make games right on a phone or tablet, with your own photos and sounds. A free app from the people who made Scratch.'],
-  ['ScratchJr', 'https://www.scratchjr.org/', 'For younger kids, ages 5 to 7. A free app for tablets.'],
-  ['Sprite Lab', 'https://code.org/spritelab', 'Blocks for simple games with characters, from Code.org. For ages 5 to 12.'],
-  ['MakeCode Arcade', 'https://arcade.makecode.com/', 'Build old-style arcade games with blocks. Best on a computer.'],
-  ['Bitsy', 'https://bitsy.org/', 'A little tool for little worlds, where you walk around and talk to things.'],
-  ['Twine', 'https://twinery.org/', 'Write a story where the reader chooses what happens next.'],
-  ['GDevelop', 'https://gdevelop.io/', 'A bigger game maker that needs no code. For older kids and grown-ups.']
-];
 const fmt = t => { const s = Math.round(t); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-let panelName = 'menu';
-const soundLabel = () => 'Sound: ' + (soundOn ? 'On' : 'Off');
-function showPanel(name) {
-  panelName = name;
-  const ov = $('overlay'), pn = $('panel'), on = !!name;
-  ov.hidden = !on; ov.classList.toggle('top', on && name !== 'menu');
-  $('hud').classList.toggle('hide', on); $('touch').classList.toggle('hide', on);
-  if (!on) { pn.innerHTML = ''; try { cv.focus({ preventScroll: true }); } catch (e) {} return; }
-  const det = (id, title, body) => '<details data-k="' + id + '"' + (fold[id] ? ' open' : '') + '><summary>' + title + '</summary><div>' + body + '</div></details>';
+/* ---------- the menu, How to Play and the end screens ---------- */
+GAME.how = () => {
   const N = CONFIG.SLEEPY_DARTS, LIV = CONFIG.LIVES;
-  let h = '';
-  if (name === 'menu') {
-    h = '<h1 id="pt">Pablo vs. Oakley</h1><p class="lead">Oakley the dinosaur grabbed Gertrude, a 48-year-old man in a wheelchair, and he wants to eat him! Help Pablo get through the spike course, put Oakley to sleep with sleepy darts and the sleepy spear, and get Gertrude out.</p>'
-      + '<div class="row"><button class="b go" data-a="play">Play</button></div>'
-      + (best > 0 ? '<p class="muted">Fastest rescue so far: ' + fmt(best) + '.</p>' : '')
-      + (store.ok ? '' : '<p class="muted">This browser isn’t saving your fastest time, so it starts over each time.</p>')
-      + det('how', 'How to Play', '<ul><li><b>Run:</b> put your thumb on the lower left of the screen and slide it left or right. The farther you slide, the faster Pablo runs.</li><li><b>Jump:</b> hop over spikes, pits and bouncing spike balls. Wait for the pop-up spikes to go down.</li>'
-        + '<li><b>Hearts:</b> a spike takes ' + CONFIG.SPIKE_HURT + ' heart, a spike pit takes ' + CONFIG.PIT_HURT + ' and Oakley takes ' + CONFIG.OAKLEY_HURT + '. Each fruit or veggie gives one back, but they\u2019re in tricky spots. Down to your last heart in Oakley\u2019s den? Gertrude tosses you a snack.</li>'
-        + '<li><b>' + LIV + ' lives:</b> when your hearts run out you lose a life and start again at the last flag, with full hearts. Lose all ' + LIV + ' lives and Pablo goes back to the very beginning.</li>'
-        + '<li><b>Spear:</b> a sleepy spear for up close. One poke counts as ' + CONFIG.SPEAR_COUNTS + ' darts, but you have to get near Oakley. Keyboard: C.</li>'
-        + '<li><b>Shoot:</b> fires a sleepy dart. Hit Oakley ' + N + ' times and he falls asleep. Hold the button to keep shooting. Darts bounce off him while he roars or charges. Every ' + CONFIG.SHAKE_EVERY + ' darts or so he gets mad, roars, and comes after you.</li>'
-        + '<li><b>Don’t get chomped!</b> When a red <b>!</b> shows and Oakley opens his mouth, back away. When he crouches down, he’s about to charge, so jump over him. You can bounce off his back.</li>'
-        + '<li>When he’s asleep, grab the key from his collar and open the cage to let Gertrude out.</li></ul>'
-        + '<p>With a keyboard: arrow keys or A and D to run, Space, W or Up to jump, X or F for a sleepy dart, P to pause.</p><p class="muted">No sound on a phone? Turn off its silent switch.</p>')
-      + det('facts', 'Dinosaur Facts', '<ul><li>Oakley is made up. Real dinosaurs like <i>T. rex</i> died out about 66 million years ago, long before there were people, so no dinosaur ever chased anyone.</li>'
-        + '<li><i>T. rex</i> had tiny arms for its size: about as long as a grown-up’s arm, on an animal about as long as a school bus.</li>'
-        + '<li>Wildlife vets really do use sleepy darts. They let a vet help a big animal, like a sick rhino, without anyone getting hurt.</li></ul>')
-      + det('make', 'Make Your Own Game', '<p>An AI helped build this game. You don’t need one to make your own. These tools are free to start with, and you build with blocks or simple pieces, with little or no code to type.</p><ul class="links">'
-        + TOOLS.map(t => '<li><a href="' + t[1] + '" target="_blank" rel="noopener noreferrer"><b>' + t[0] + '</b>' + t[2] + '<small>Opens ' + t[1].replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + '</small></a></li>').join('')
-        + '</ul><p class="muted">These links go to other websites, run by other people. Ask a grown-up before you open one.</p>')
-      + det('about', 'About This Version', '<p>Version ' + VERSION + ', ' + DATE + '. Opened from Dave\u2019s Interesting Stuff on your Home Screen, its Back and Refresh buttons sat on top of the Pause button. Now the hearts bar and the menus move out of their way.</p><p>Version 0.5, 28 November 2026. Harder: 3 hearts instead of 4, fewer snacks and only in tricky spots, one heart each, and Gertrude tosses a snack only when you\u2019re down to your last heart. The man in the cage is Gertrude now. New: the sleepy spear, for up close (one poke counts as two darts). Fixed a background tree that flickered.</p><p>Version 0.4, 27 November 2026. New: Make Your Own Game, with links to free tools for making games with blocks and little or no code.</p><p>Version 0.3, 27 November 2026. Hearts: Pablo can take a few hits now. Spikes take a heart, and pits and Oakley take two. Fruit and veggies along the way give them back, and in Oakley\u2019s den the man tosses Pablo a snack when he\u2019s low. You lose a life only when your hearts run out. The thumbstick stays at the bottom and only moves side to side, DART is now SHOOT, and there\u2019s more room between the spikes that were close together.</p><p>Version 0.2, 27 November 2026. New touch controls: put your thumb anywhere on the lower left and slide it to run (the farther you slide, the faster), with big round Jump and Dart buttons on the right. On a computer, the keys do it all.</p><p>Version 0.1, 26 November 2026. The first version: a spike course with pits, bouncing spike balls, pop-up spikes and floating logs; ' + LIV + ' lives and three flags; and Oakley, who chomps, charges, bonks into walls and falls asleep after ' + N + ' sleepy darts.</p>')
-      + det('credits', 'Credits', '<p>Game idea by Sam. Built by Claude, an AI from Anthropic, with Dave Schwartz.</p><p>Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing comes from another game or site. Nothing you do here is sent anywhere.</p><p class="muted">Code licensed under GPL-3.0.</p>')
-      + '<div class="row" style="margin-top:12px"><button class="b" data-a="sound" aria-pressed="' + soundOn + '">' + soundLabel() + '</button></div>';
-  } else if (name === 'win') {
-    h = '<h2 id="pt">You Saved Gertrude!</h2><p class="lead">Oakley is taking a nice long nap. He’ll wake up in a better mood.</p>'
-      + '<p>Time: <b>' + fmt(G.time) + '</b>. Lives left: <b>' + G.lives + '</b>. Snacks eaten: <b>' + G.snacks + '</b>.' + (G.newBest ? ' That’s your fastest rescue yet!' : ' Fastest so far: ' + fmt(best) + '.') + '</p>'
-      + '<div class="row"><button class="b go" data-a="play">Play Again</button><button class="b" data-a="menu">Menu</button></div>';
-  } else if (name === 'over') {
-    h = '<h2 id="pt">Out of Lives!</h2><p class="lead">Pablo goes back to the very beginning. You can do it!</p>'
-      + '<div class="row"><button class="b go" data-a="play">Start Over</button><button class="b" data-a="menu">Menu</button></div>';
-  } else if (name === 'paused') {
-    h = '<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
-      + '<div class="row"><button class="b" data-a="sound" aria-pressed="' + soundOn + '">' + soundLabel() + '</button><button class="b" data-a="menu">Menu</button></div>';
-  }
-  pn.innerHTML = h; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-labelledby', 'pt'); pn.scrollTop = 0;
-  const first = pn.querySelector('.go'); if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
-}
-function toMenu() {
+  return '<ul><li><b>Run:</b> put your thumb on the stick in the bottom-left corner and slide it left or right. The farther you slide, the faster Pablo runs.</li><li><b>Jump:</b> hop over spikes, pits and bouncing spike balls. Wait for the pop-up spikes to go down.</li>'
+    + '<li><b>Hearts:</b> a spike takes ' + CONFIG.SPIKE_HURT + ' heart, a spike pit takes ' + CONFIG.PIT_HURT + ' and Oakley takes ' + CONFIG.OAKLEY_HURT + '. Each fruit or veggie gives one back, but they’re in tricky spots. Down to your last heart in Oakley’s den? Gertrude tosses you a snack.</li>'
+    + '<li><b>' + LIV + ' lives:</b> when your hearts run out you lose a life and start again at the last flag, with full hearts. Lose all ' + LIV + ' lives and Pablo goes back to the very beginning.</li>'
+    + '<li><b>Spear:</b> a sleepy spear for up close. One poke counts as ' + CONFIG.SPEAR_COUNTS + ' darts, but you have to get near Oakley.</li>'
+    + '<li><b>Shoot:</b> fires a sleepy dart. Hit Oakley ' + N + ' times and he falls asleep. Hold the button to keep shooting. Darts bounce off him while he roars or charges. Every ' + CONFIG.SHAKE_EVERY + ' darts or so he gets mad, roars, and comes after you.</li>'
+    + '<li><b>Don’t get chomped!</b> When a red <b>!</b> shows and Oakley opens his mouth, back away. When he crouches down, he’s about to charge, so jump over him. You can bounce off his back.</li>'
+    + '<li>When he’s asleep, grab the key from his collar and open the cage to let Gertrude out.</li></ul>'
+    + '<p>With a keyboard: arrow keys or A and D to run, Space, W or Up to jump, X or F for a sleepy dart, C or V for the spear, P to pause.</p>';
+};
+GAME.menuNotes = () => (best > 0 ? '<p class="muted">Fastest rescue so far: ' + fmt(best) + '.</p>' : '')
+  + (store.ok ? '' : '<p class="muted">This browser isn’t saving your fastest time, so it starts over each time.</p>');
+GAME.sections = [{ id: 'facts', title: 'Dinosaur Facts', html: '<ul><li>Oakley is made up. Real dinosaurs like <i>T. rex</i> died out about 66 million years ago, long before there were people, so no dinosaur ever chased anyone.</li>'
+  + '<li><i>T. rex</i> had tiny arms for its size: about as long as a grown-up’s arm, on an animal about as long as a school bus.</li>'
+  + '<li>Wildlife vets really do use sleepy darts. They let a vet help a big animal, like a sick rhino, without anyone getting hurt.</li></ul>' }];
+GAME.panel = name => {
+  if (name === 'win') return '<h2 id="pt">You Saved Gertrude!</h2><p class="lead">Oakley is taking a nice long nap. He’ll wake up in a better mood.</p>'
+    + '<p>Time: <b>' + fmt(G.time) + '</b>. Lives left: <b>' + G.lives + '</b>. Snacks eaten: <b>' + G.snacks + '</b>.' + (G.newBest ? ' That’s your fastest rescue yet!' : ' Fastest so far: ' + fmt(best) + '.') + '</p>'
+    + '<div class="row"><button class="b go" data-a="play">Play Again</button><button class="b" data-a="menu">Menu</button></div>';
+  if (name === 'over') return '<h2 id="pt">Out of Lives!</h2><p class="lead">Pablo goes back to the very beginning. You can do it!</p>'
+    + '<div class="row"><button class="b go" data-a="play">Start Over</button><button class="b" data-a="menu">Menu</button></div>';
+  return '';
+};
+GAME.toMenu = () => {
   G.state = 'menu'; P = newPablo(START_X); OAK = newOak(); G.arena = false; G.gateT = 0; G.key = 'collar'; G.doorT = 0; G.manX = CAGE_L + 38; G.darts = []; G.manSay = null; G.cp = 0;
-  clearInput(); zoomW = VIEW_W; fitZoom(); setProg(0, true); showPanel('menu');
-}
-$('panel').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const a = b.dataset.a;
-  if (a === 'play') start();
-  else if (a === 'resume') resume();
-  else if (a === 'menu') toMenu();
-  else if (a === 'sound') { soundOn = !soundOn; store.set('sound', soundOn ? '1' : '0'); b.textContent = soundLabel(); b.setAttribute('aria-pressed', soundOn); if (soundOn) { A.init(); sfx.go(); } }
-});
-$('panel').addEventListener('toggle', e => {
-  const k = e.target && e.target.dataset && e.target.dataset.k;
-  if (k && k in fold) { fold[k] = e.target.open; store.set('fold', JSON.stringify(fold)); }
-}, true);
+  zoomW = VIEW_W; fitZoom(); setProg(0, true);
+};
 
+/* ---------- playing: pause, and the controls (the thumbstick, JUMP, SHOOT and SPEAR, the keys) ---------- */
 let pausedFrom = 'run';
-function pause() { if (G.state !== 'run' && G.state !== 'hurt') return; pausedFrom = G.state; G.state = 'paused'; clearInput(); showPanel('paused'); say('Paused.'); }
-function resume() { if (G.state !== 'paused') return; A.init(); G.state = pausedFrom; showPanel(null); last = 0; }
+GAME.inPlay = () => G.state === 'run' || G.state === 'hurt';
+GAME.onPause = () => { pausedFrom = G.state; G.state = 'paused'; };
+GAME.onResume = () => { G.state = pausedFrom; };
+GAME.clearInput = () => { keys.l = keys.r = keys.d = false; keys.x = 0; };
+GAME.stick = s => { keys.x = stickRun(s.x); };
+GAME.button = (id, down) => {
+  if (id === 'J') { if (down && G.state === 'run') G.jumpQ = true; }
+  else if (id === 'D') { if (down) { keys.d = true; fire(); } else keys.d = false; }
+  else if (id === 'S') { if (down) jab(); }
+};
+GAME.key = (k, down, e) => {
+  const left = k === 'ArrowLeft' || k === 'a' || k === 'A', right = k === 'ArrowRight' || k === 'd' || k === 'D', shoot = k === 'x' || k === 'X' || k === 'f' || k === 'F';
+  if (!down) { if (left) keys.l = false; else if (right) keys.r = false; else if (shoot) keys.d = false; return false; }
+  if (left) keys.l = true;
+  else if (right) keys.r = true;
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ' || k === 'z' || k === 'Z') { if (!e.repeat && G.state === 'run') G.jumpQ = true; }
+  else if (shoot) { keys.d = true; if (!e.repeat) fire(); }
+  else if (k === 'c' || k === 'C' || k === 'v' || k === 'V') { if (!e.repeat) jab(); }
+  else return false;
+  return true;
+};
+GAME.start = start;
+GAME.update = update;
+GAME.draw = draw;
+GAME.onStart = () => updHearts();
 
-/* ---------- controls ---------- */
-// Touch: put a thumb down anywhere on the lower left and slide it
-// left or right to run (the farther, the faster); round Jump and Dart buttons sit on the right.
-// Computers use the keyboard, and the touch controls appear the first time the screen is touched.
-function setTouch() { if (touchUI) return; touchUI = true; document.body.classList.add('touch'); layout(); }
-function clearInput() { keys.l = keys.r = keys.d = false; keys.x = 0; }
-const joyZone = $('joyZone'), joyBase = $('joyBase'), joyKnob = $('joyKnob'), joy = { id: null, ox: 0, oy: 0 }, JOY_R = 54;
-function placeJoyIdle() {
-  if (joy.id !== null) return;
-  const x = 86 + safeL, y = joyIdleY();      // the zone is the lower 62% of the screen (see #joyZone); it may be hidden now
-  joyBase.style.left = joyKnob.style.left = x + 'px'; joyBase.style.top = joyKnob.style.top = y + 'px';
-}
-function joyIdleY() { return Math.max(70, H * 0.62 - 84 - safeB); }
-function joyEnd() { joy.id = null; keys.x = 0; joyZone.classList.add('idle'); placeJoyIdle(); }
-joyZone.addEventListener('pointerdown', e => {
-  if (joy.id !== null) return;
-  e.preventDefault(); setTouch(); A.init();
-  joy.id = e.pointerId; const r = joyZone.getBoundingClientRect(); joy.ox = clamp(e.clientX - r.left, 66, Math.max(66, r.width - 66)); joy.oy = joyIdleY();   // same height every time; only left and right move
-  joyBase.style.left = joyKnob.style.left = joy.ox + 'px'; joyBase.style.top = joyKnob.style.top = joy.oy + 'px';
-  joyZone.classList.remove('idle'); try { joyZone.setPointerCapture(e.pointerId); } catch (er) {}
-});
-joyZone.addEventListener('pointermove', e => {
-  if (e.pointerId !== joy.id) return;
-  const r = joyZone.getBoundingClientRect(), dx = clamp(e.clientX - r.left - joy.ox, -JOY_R, JOY_R);
-  joyKnob.style.left = (joy.ox + dx) + 'px';
-  const j = dx / JOY_R, m = Math.abs(j);
-  keys.x = m < 0.18 ? 0 : Math.sign(j) * Math.min(1, (m - 0.18) / 0.57);   // full speed three-quarters of the way out
-});
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => joyZone.addEventListener(t, e => { if (e.pointerId === joy.id) joyEnd(); }));
-function holdBtn(el, on, off) {
-  el.addEventListener('pointerdown', e => { e.preventDefault(); setTouch(); A.init(); el.classList.add('on'); try { el.setPointerCapture(e.pointerId); } catch (er) {} on(); });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, () => { el.classList.remove('on'); off(); }));
-}
-holdBtn($('bJ'), () => { if (G.state === 'run') G.jumpQ = true; }, () => {});
-holdBtn($('bD'), () => { keys.d = true; fire(); }, () => { keys.d = false; });
-holdBtn($('bS'), () => jab(), () => {});
-$('touch').addEventListener('contextmenu', e => e.preventDefault());
-if (window.matchMedia && matchMedia('(pointer: coarse)').matches) { touchUI = true; document.body.classList.add('touch'); }
-window.addEventListener('touchstart', () => { setTouch(); A.init(); }, { passive: true });
-$('bP').addEventListener('click', pause);
-cv.addEventListener('contextmenu', e => e.preventDefault());
-
-window.addEventListener('keydown', e => {
-  const k = e.key, onBtn = e.target && e.target.closest && e.target.closest('button,summary,a');
-  if (onBtn && (k === ' ' || k === 'Enter')) return;
-  if (G.state === 'run' || G.state === 'hurt') {
-    let used = true;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.l = true;
-    else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = true;
-    else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ' || k === 'z' || k === 'Z') { if (!e.repeat && G.state === 'run') G.jumpQ = true; }
-    else if (k === 'x' || k === 'X' || k === 'f' || k === 'F') { keys.d = true; if (!e.repeat) fire(); }
-    else if (k === 'c' || k === 'C' || k === 'v' || k === 'V') { if (!e.repeat) jab(); }
-    else if (k === 'p' || k === 'P' || k === 'Escape') pause();
-    else used = false;
-    if (used) { e.preventDefault(); A.init(); }
-  } else if (G.state === 'paused' && (k === 'p' || k === 'P' || k === 'Escape')) { resume(); e.preventDefault(); }
-});
-window.addEventListener('keyup', e => {
-  const k = e.key;
-  if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.l = false;
-  else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.r = false;
-  else if (k === 'x' || k === 'X' || k === 'f' || k === 'F') keys.d = false;
-});
-window.addEventListener('blur', () => { clearInput(); joyEnd(); for (const b of document.querySelectorAll('.tb')) b.classList.remove('on'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-window.addEventListener('resize', layout);
-window.addEventListener('load', layout);
-try { new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n.id === 'hh-bar'))) layout(); }).observe(document.body, { childList: true }); } catch (e) {}
-window.addEventListener('orientationchange', () => setTimeout(layout, 250));
-// some phones only allow sound after a finished tap
-['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, () => { if (A.ctx && A.ctx.state === 'suspended') A.init(); }, { passive: true }));
-
-/* ---------- go ---------- */
-let last = 0;
-function frame(ts) {
-  const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
-  if (!G.manual && G.state !== 'paused') update(dt);
-  draw();
-  requestAnimationFrame(frame);
-}
-layout(); updHearts();
-showPanel('menu');
-requestAnimationFrame(frame);
 // for tests
 window.__pablo = {
   get G() { return G; }, get P() { return P; }, get OAK() { return OAK; }, LV, CONFIG, movePablo, hazardAt, moverAt, ballY, popK, newPablo,
   K: { RUN, JUMPV, GRAV, ARENA_L, ARENA_R, CAGE_L, OAK_MIN, OAK_MAX },
   keys, start, fire, jab, oakBoxes,
-  manual(on) { G.manual = !!on; },
+  manual(on) { CORE.manual = !!on; },
   tick(dt, n) { for (let i = 0; i < (n || 1); i++) update(dt); },
   jump() { G.jumpQ = true; },
   ground() { return groundY; },
   warp(x, cp, y) { P.x = x; P.y = y || 0; P.vx = 0; P.vy = 0; P.onG = !y; if (cp != null) G.cp = cp; zoomW = zoomGoal(); fitZoom(); G.cam = camGoal(); }
 };
+/* ==== APP CODE END ==== */
+
+boot();
 })();
 </script>
 </body>
