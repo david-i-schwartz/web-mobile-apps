@@ -91,6 +91,37 @@ function infoOf(html,given){
   return{generated:false,code:g.code||(m?m[1]:'APP'),name:g.name||(m?m[2].trim():t.trim()||'App'),tagline:g.tagline||tag,accent:(g.accent||ac).toUpperCase(),url:g.url||''};
 }
 
+/* ---------- Share target (1.10.1) ----------
+   An app's entry in site.json can have "shareTarget": {"files": ["audio/*", ".m4a", ...]}: MIME types or extensions. On Android an
+   installed app then shows up in other apps' Share sheet for those kinds of file. The manifest gets share_target (a POST to
+   ./share-target, multipart, the field "files"). sw.js keeps what arrives in the cache "<code>:shared" (one Response per file, with
+   X-Name and X-Shared-At headers; a shared file's own modified time is not sent by Android, so the app uses X-Shared-At) and answers with a 303 to the app's start page and ?shared=1. The app takes the files
+   from that cache when it opens and deletes the cache. The name doesn't start with "<code>-", so the offline helper's clean-up leaves
+   it alone. Chrome on Android and ChromeOS, installed apps only; not iPhone or iPad. Nothing is sent anywhere. */
+const SHARE_OK=/^(\.[a-z0-9]{1,8}|[a-z0-9][a-z0-9.+-]*\/(\*|[a-z0-9][a-z0-9.+-]*))$/i;
+function shareOf(given,code){
+  const s=given&&given.shareTarget;if(!s)return null;
+  const list=Array.isArray(s)?s:Array.isArray(s.files)?s.files:[];
+  const accept=[...new Set(list.map(String).filter(x=>SHARE_OK.test(x)))];
+  return accept.length?{accept,cache:String(code).toLowerCase()+':shared'}:null;
+}
+function shareSw(share){
+  return `/* Share target: files sent to this app from another app's Share sheet arrive as a POST to ./share-target. Keep them in the cache ${share.cache}, then open the app, which takes them and deletes the cache. */
+const SHARED='${share.cache}';
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='POST'||new URL(e.request.url).pathname!==new URL('share-target',self.registration.scope).pathname)return;
+  e.respondWith((async()=>{
+    try{
+      const fd=await e.request.formData(),list=fd.getAll('files').filter(f=>f&&typeof f==='object'&&typeof f.name==='string'),at=String(Date.now());
+      await caches.delete(SHARED);const c=await caches.open(SHARED);let n=0;
+      for(const f of list)await c.put('shared/'+(n++),new Response(f,{headers:{'Content-Type':f.type||'application/octet-stream','X-Name':encodeURIComponent(f.name),'X-Shared-At':at}}));
+    }catch(err){}
+    return Response.redirect(self.registration.scope+'?shared=1',303);
+  })());
+});
+`;
+}
+
 /* ---------- one app's web folder ---------- */
 const HOME_JS_NAME='core/home.js';
 function webFolder(html,given,files){
@@ -117,6 +148,8 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
   const manifest={name:`${info.code}: ${info.name}`,short_name:info.code,description:info.tagline||undefined,start_url:'./',scope:'./',display:'standalone',
     background_color:'#F3F5F8',theme_color:info.accent,icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'},
     {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  const share=shareOf(given,info.code);
+  if(share)manifest.share_target={action:'./share-target',method:'POST',enctype:'multipart/form-data',params:{files:[{name:'files',accept:share.accept}]}};
   const cache=info.code.toLowerCase()+'-'+hash(page);
   const swText=`/* ${info.code}'s offline helper: keeps a copy so the Home Screen app opens without a connection, and fetches new versions when online. */
 const CACHE='${cache}',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
@@ -128,7 +161,7 @@ self.addEventListener('fetch',e=>{
     .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
 });
 `;
-  return{info,ink,files:{'index.html':page,'manifest.webmanifest':JSON.stringify(manifest,null,2),'sw.js':swText},
+  return{info,ink,files:{'index.html':page,'manifest.webmanifest':JSON.stringify(manifest,null,2),'sw.js':share?swText+shareSw(share):swText},
     icons:[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}]};
 }
 

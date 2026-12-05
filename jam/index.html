@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C2410C">
-<meta name="generator" content="HTML App Generator 1.10">
+<meta name="generator" content="HTML App Generator 1.10.1">
 <title>JAM: Jam Cutter</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C2410C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EJAM%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -13,8 +13,8 @@
  "code": "JAM",
  "name": "Jam Cutter",
  "tagline": "Finds where the band is playing in a practice recording, cuts each take into MP3s, and lets you name, keep or toss them. Everything stays on this device.",
- "version": "1.4",
- "date": "4 Dec 2026",
+ "version": "1.5",
+ "date": "5 Dec 2026",
  "unit": {
   "one": "cell",
   "many": "cells"
@@ -211,9 +211,30 @@
      "source": "MDN"
     }
    ]
+  },
+  {
+   "topic": "Receiving a shared recording",
+   "links": [
+    {
+     "title": "share_target (web app manifest)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/share_target",
+     "source": "MDN"
+    },
+    {
+     "title": "Share data between apps",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Share_data_between_apps",
+     "source": "MDN"
+    },
+    {
+     "title": "Cache",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Cache",
+     "source": "MDN"
+    }
+   ]
   }
  ],
  "changes": [
+  "1.5: on HTML App Generator 1.10.1 (core 1.7). On an Android phone, send a recording to JAM from Google Recorder: tap Share, File, Audio, then JAM. JAM opens and starts cutting it. JAM has to be on the Home Screen to be in the Share list; if it isn’t there, remove its icon and add it again.",
   "1.4: on HTML App Generator 1.10 (core 1.7). Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section. Opened from DIS on a Home Screen, ‹ DIS starts the header and Get the Newest Version is in This Version, instead of buttons floating over the corner.",
   "1.3: on HTML App Generator 1.7 (core 1.5). The iPhone and iPad steps under On Your Phone follow where Safari now keeps Share, and a Get the Newest Version button fetches the latest copy. On iPhone and iPad the card offers DIS, and JAM opened from DIS has a ‹ DIS button at the top left.",
   "1.2: sections fold up. Tap a heading to open or close its section, and JAM remembers how you left each one; Review opens by itself when a cut is ready. The ? buttons and small buttons are 44 px targets in the shared core now.",
@@ -235,11 +256,11 @@
  "oldKeys": [],
  "ext": ".jam.json",
  "core": "1.7",
- "generator": "1.10"
+ "generator": "1.10.1"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator 1.10 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by HTML App Generator 1.10.1 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of HTML App Generator apps. It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -499,7 +520,8 @@ details>summary{min-height:44px;box-sizing:border-box;padding-top:8px;padding-bo
         <p>JAM listens to a practice recording, finds where the band is playing (not talking or tuning), and cuts each take into its own MP3. Long takes are also cut into parts where the sound changes, such as a new riff or a break.</p>
         <h4>Getting the Recording Here</h4>
         <ul><li><b>On a computer:</b> at recorder.google.com, open the recording and choose <b>Download</b>. Tick <b>Audio file (.m4a)</b>. Tick <b>Text file (.txt)</b> too if you want the transcript: Recorder then gives you a zip, and JAM opens that as well.</li>
-          <li><b>On a phone:</b> in Google Recorder, tap <b>Share</b> and save the recording to Drive.</li>
+          <li><b>On a phone:</b> in Google Recorder, tap <b>Share</b> and save the recording to Drive, then choose it here.</li>
+          <li><b>On an Android phone, straight from Recorder:</b> add JAM to your Home Screen, then in Recorder open the recording and tap <b>Share</b>, <b>File</b>, <b>Audio</b>, and choose <b>JAM</b>. JAM opens and starts cutting it. Don’t use Share, Link: that sends a Google sign-in link, not the recording. If JAM isn’t in the list, remove its Home Screen icon and add it again.</li>
           <li>Tip: in Chrome’s download settings, turn on <i>Ask where to save each file</i> and save straight into your Inbox folder.</li></ul>
         <h4>Two Ways to Work</h4>
         <ul><li><b>Folders</b> (a computer with Chrome or Edge): JAM finds new recordings in an Inbox folder, cuts them, and saves the cuts in a Jams folder, one folder per recording.
@@ -629,10 +651,10 @@ details>summary{min-height:44px;box-sizing:border-box;padding-top:8px;padding-bo
     </details>
   </div>
 </main>
-<p class="foot">JAM 1.4, made with HTML App Generator 1.10. One file, no server: everything stays in this browser.</p>
+<p class="foot">JAM 1.5, made with HTML App Generator 1.10.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* JAM: Jam Cutter 1.4. Made with HTML App Generator 1.10 (core 1.7).
+/* JAM: Jam Cutter 1.5. Made with HTML App Generator 1.10.1 (core 1.7).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1977,6 +1999,30 @@ async function cutOne(files){
   finally{setBusy(false)}
 }
 
+/* ---------- a recording shared to JAM (Android's Share sheet, for example Recorder's Share, File, Audio) ---------- */
+/* JAM's offline helper (sw.js) keeps shared files in the cache jam:shared and opens JAM with ?shared=1 (kit 1.10.1, "shareTarget" in site.json).
+   Take them from there, clear the cache, and cut the recording. Android doesn't send a file's own date, so the name and the time of sharing stand in for it. */
+async function takeShared(){
+  let files=[];
+  try{
+    if(!('caches' in window)||!(await caches.has('jam:shared')))return;
+    const c=await caches.open('jam:shared'),now=Date.now();
+    for(const k of await c.keys()){
+      const r=await c.match(k);if(!r)continue;
+      const at=+r.headers.get('X-Shared-At')||0;
+      if(!at||now-at>30*60*1000)continue;   /* left over from long ago: ignore it */
+      let name='shared';try{name=decodeURIComponent(r.headers.get('X-Name')||'')||name}catch(e){}
+      files.push(new File([await r.arrayBuffer()],name,{type:r.headers.get('Content-Type')||'',lastModified:at}));
+    }
+  }catch(e){files=[]}
+  try{await caches.delete('jam:shared')}catch(e){}
+  try{const u=new URL(location.href);if(u.searchParams.has('shared')){u.searchParams.delete('shared');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
+  if(!files.length)return;
+  const box=$('cutBox');if(box)box.open=true;
+  const msg='Got '+(files.length===1?files[0].name:files.length+' files')+' from Share. Cutting it now.';txt('cutMsg',msg);say(msg);
+  await cutOne(files);
+}
+
 /* ---------- review ---------- */
 let R=null,cur=0,urls=[];
 const draftKey=()=>KEY+'review:'+(R.mode==='folder'?R.folder:'memory:'+R.source+'|'+R.size);
@@ -2230,9 +2276,10 @@ APP.onStart=()=>{
   }else{
     $('oneHead').hidden=true;
     txt('modeNote',typeof window.showDirectoryPicker==='function'&&framed?'Folder mode needs JAM opened in its own tab. Here, choose one recording at a time.':
-      'The one-click folder mode works on a computer in Chrome or Edge. Here, choose one recording at a time (the .m4a, or Recorder’s zip), then share the cuts to Drive or save a zip.');
+      'The one-click folder mode works on a computer in Chrome or Edge. Here, choose one recording at a time (the .m4a, or Recorder’s zip), then share the cuts to Drive or save a zip.'+(/Android/i.test(navigator.userAgent)?' You can also send a recording to JAM from Google Recorder: tap Share, File, Audio, then JAM. JAM has to be on your Home Screen to be in that list.':''));
   }
   if(typeof AudioDecoder==='undefined')txt('cutMsg','This browser reads the whole recording into memory, so very long practices may not fit. Chrome or Edge handles them best.');
+  setTimeout(()=>{takeShared().catch(()=>{})},0);
 };
 /* ==== APP CODE END ==== */
 

@@ -181,7 +181,8 @@
     {
       "file": "src/jam.html",
       "folder": "jam",
-      "section": "Music"
+      "section": "Music",
+      "shareTarget": {"files": ["audio/*", ".m4a", "application/zip", "text/plain"]}
     },
     {
       "file": "src/shopping-list.html",
