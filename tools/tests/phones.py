@@ -202,13 +202,20 @@ with sync_playwright() as p:
         fr.click(); pg.wait_for_timeout(900)
         check(pg.locator('#hh-toast').count() == 1 and f'TIG is up to date: version {TIGV}.' in pg.locator('#hh-toast').inner_text(), f'↻ reloads, then says TIG is up to date: version {TIGV}')
         check(not errs, 'tig: no console errors: ' + '; '.join(errs[:3])); ctx.close()
+        # a game on the game core (Miko 0.6): ‹ {S} and ↻ in the menu's top row, Back to {S} on the pause screen, nothing floating
+        ctx, pg, errs = open_as(br, 'iphone', 'miko/', init=flag)
+        icons = pg.locator('#panel [data-hub="icons"] a')
+        check(pg.locator('#hh-bar').count() == 0 and icons.count() >= 1 and icons.first.inner_text() == '‹ ' + S and card(pg).count() == 0,
+              f'miko: ‹ {S} in the menu, no floating bar, no card')
+        ib = icons.first.bounding_box(); check(ib['height'] >= 43.5 and ib['width'] >= 43.5, f'miko: ‹ {S} is at least 44 px')
+        check(not errs, 'miko: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         # apps the generator didn't make keep the floating bar until they move onto the core
-        for f in ['fig', 'miko']:
+        for f in ['fig', 'seventh']:
             ctx, pg, errs = open_as(br, 'iphone', f + '/', init=flag)
             bar = pg.locator('#hh-bar'); back = bar.locator('a')
             check(bar.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == '../' and card(pg).count() == 0, f'{f}: ‹ {S} at the top left, no card')
             r = [b.bounding_box() for b in bar.locator('a, button').all()]; check(all(b['height'] >= 43.5 and b['width'] >= 43.5 for b in r), f'{f}: ‹ {S} and ↻ are at least 44 px')
-            if f == 'miko':
+            if f == 'seventh':
                 back.click(); pg.wait_for_timeout(500); check(pg.url == BASE, f'‹ {S} goes back to the list')
             check(not errs, f'{f}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init="Object.defineProperty(navigator,'standalone',{get:()=>true});")
