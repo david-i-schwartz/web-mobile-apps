@@ -111,6 +111,13 @@ details p{margin:8px 0;max-width:62ch}
 .labbox textarea{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 .msg{font-size:.9rem;margin:8px 0 0}
 .note{font-size:.88rem;color:var(--muted);margin-top:12px}
+.match{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:2px}
+.match li{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.match b{font-variant-numeric:tabular-nums;font-weight:600}
+.match .to{grid-column:2 / 4;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.match .to .sw{margin-right:4px}
+.sheetopts{display:flex;flex-wrap:wrap;gap:0 8px}
+.sheetopts .toggle{margin-left:0}
 </style>
 </head>
 <body>
@@ -155,6 +162,7 @@ details p{margin:8px 0;max-width:62ch}
         <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/fig/" target="_blank" rel="noopener">Fusebead Image Generator (FIG)</a>: turns a picture into a fuse-bead pattern.</li>
         <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/hex-cubes/" target="_blank" rel="noopener">Hex Bead Cubes</a>: tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.</li>
         <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/iso-designer/" target="_blank" rel="noopener">Iso Bead Designer</a>: stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.</li>
+        <li><a href="https://david-i-schwartz.github.io/web-mobile-apps/fbf/" target="_blank" rel="noopener">Fusebead Finder (FBF)</a>: every 5 mm bead colour from three stores, with a shopping list and a bead spreadsheet.</li>
       </ul>
     </details>
     <details data-ui="aboutall"><summary><h2>About</h2></summary>
@@ -167,6 +175,8 @@ details p{margin:8px 0;max-width:62ch}
         <li><a href="https://en.wikipedia.org/wiki/Value_noise" target="_blank" rel="noopener">Value noise</a>: the smooth randomness behind Terrain.</li>
         <li><a href="https://www.redblobgames.com/grids/hexagons/" target="_blank" rel="noopener">Hexagonal grids</a>: the axial (q, r) coordinates the hex boards use.</li>
         <li><a href="https://en.wikipedia.org/wiki/Op_art" target="_blank" rel="noopener">Op art</a>: stripes and shading that make flat patterns bulge.</li>
+        <li><a href="https://en.wikipedia.org/wiki/CIELAB_color_space" target="_blank" rel="noopener">CIELAB colour space</a>: a map of colour where distance is close to how different two colours look.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Color_difference" target="_blank" rel="noopener">Colour difference (CIEDE2000)</a>: the formula that picks the closest bead.</li>
       </ul>
       <p class="hint" style="margin:0 0 14px">These links open in a new tab. The app itself never contacts those sites.</p>
       </details>
@@ -178,6 +188,7 @@ details p{margin:8px 0;max-width:62ch}
       </details>
       <details data-ui="about"><summary><h3>This Version</h3></summary>
       <ul>
+        <li><b>1.1 (5 Dec 2026)</b>: Match to My Beads, in Beads. Import the same kind of bead colour sheet FIG reads (an .xlsx or .csv with a Hex column and a Colour or Name column; Brand, Item or Code, and Owned are used if there). Each colour in the pattern gets the closest real bead on your sheet, with how close it is. By default each colour keeps its own bead, so a shape’s light, middle and dark faces stay different. The Order List shows how many bags to buy after the ones you own, and Save Order List writes it as a .csv file. Pattern as text lists the matches too. The sheet stays in this browser. Related Apps adds Fusebead Finder. In Lab, Load file is a button you can reach from the keyboard. The patterns themselves are unchanged.</li>
         <li><b>1.0.2 (5 Dec 2026)</b>: Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, which starts closed, and each part folds up too. New: On Your Phone, with the Home Screen steps for iPhone, iPad and Android.</li>
         <li><b>1.0.1 (28 Nov 2026)</b>: the Related Apps links work wherever the page is opened (a saved file, Drive or the site), and open in a new tab. In 1.0 they only worked on the site.</li>
         <li><b>1.0 (28 Nov 2026)</b>, its first number. Every button, tab, peg and switch is at least 44 px for fingers, and the page fits a 380 px phone. The shape editors scroll sideways when they don’t fit. The board works from the keyboard: arrow keys move between pegs, and Enter or Space taps. Changes are read out to screen readers. If this browser can’t keep your work, the page says so. Work is now kept under keys that start with pil:, and what earlier copies saved moves across by itself. Snapshot and Pattern as text can save a file. A note says when a shape runs off the edge of the board. Imported categories can’t reach other sites. Folds are remembered. New: Related Apps, Learn the Ideas, Credits and this list. These came from house rules and the first independent review.</li>
@@ -189,6 +200,7 @@ details p{margin:8px 0;max-width:62ch}
         <li>Made by Dave Schwartz with Claude (Anthropic): Dave’s ideas and direction, Claude’s code.</li>
         <li>First independent review by ChatGPT (OpenAI), as part of Dave’s AI Refinement Loop.</li>
         <li>Bead colour names follow Perler’s line where they match; the swatches are approximate.</li>
+        <li>Reading the bead sheet and picking the closest bead follow Dave’s FIG. The colour difference is CIEDE2000, from Sharma, Wu and Dalal (2005). Your sheet’s beads are yours; none are built in.</li>
         <li>No outside code, fonts or pictures. Everything is drawn by the page.</li>
       </ul>
       </details>
@@ -278,16 +290,18 @@ function defaults(){
     truchet:{seed:2026,style:"arcs",tile:8,width:1,colour:"one",family:"teal",bg:"dgrey",shadow:true,flips:{}},
     fields:{effect:"pyramid",metric:"square",layout:"lattice",cell:10,ring:1,colour:"rainbow",family:"blue",by:"ring",flip:false,grout:true,bg:"black",seed:77,layers:5,rough:1},
     lab:{active:"opart-bulge",params:{},colour:"grey",family:"greyL",bg:null},
-    board:{lattice:"square",outline:"square",n:29,w:29,h:58,d:29,side:16,hw:24,hh:20,hd:29}
+    board:{lattice:"square",outline:"square",n:29,w:29,h:58,d:29,side:16,hw:24,hh:20,hd:29},
+    match:{keep:true,own:false,special:false,off:[]}
   };
 }
 /* Storage (house rule 4). Keys start with pil:, the app's short name. Before 1.0 they were pegiso.v1 and pegiso.plugins;
    they move across once, an old key goes only after its copy is written, and a newer pil: copy wins.
    If the browser won't keep anything, the page says so (#saveMsg) and the app carries on in memory. */
-const KEY="pil:state",PKEY="pil:plugins",UKEY="pil:ui";
+const KEY="pil:state",PKEY="pil:plugins",UKEY="pil:ui",SKEY="pil:sheet";
 let storeOK=true;
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){storeOK=false;return null;}}
 function lsSet(k,v){let ok=true;try{localStorage.setItem(k,v);}catch(e){ok=false;}storeOK=ok;showSaveMsg();return ok;}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 function showSaveMsg(){const m=document.getElementById("saveMsg");if(m)m.hidden=storeOK;}
 try{for(const [o,n] of [["pegiso.v1",KEY],["pegiso.plugins",PKEY]]){const v=localStorage.getItem(o);if(v!=null){if(localStorage.getItem(n)==null)localStorage.setItem(n,v);localStorage.removeItem(o);}}}catch(e){}
 try{localStorage.getItem(KEY);}catch(e){storeOK=false;}
@@ -336,6 +350,7 @@ function tidyState(raw){
   pick(B,"outline",B.lattice==="hex"?["hex","rect","circle"]:["square","rect","circle"],B.lattice==="hex"?"hex":"square");
   if(!(raw&&raw.board)&&Number.isFinite(raw&&raw.size))B.n=raw.size;
   num(B,"n",8,150,29);num(B,"w",4,150,29);num(B,"h",4,150,58);num(B,"d",5,150,29);num(B,"side",2,60,16);num(B,"hw",4,150,24);num(B,"hh",4,150,20);num(B,"hd",5,150,29);
+  const M=s.match;M.off=(Array.isArray(M.off)?M.off:[]).filter(x=>typeof x==="string"&&x).slice(0,200).map(x=>x.slice(0,60));
   return s;
 }
 let state=defaults();
@@ -872,7 +887,276 @@ function updateBeads(){
   $("#summary").textContent=(total?total+" beads in "+c.length+" colour"+(c.length===1?"":"s")+" on "+lbl+".":"The board is empty.")+(CLIPPED&&state.mode==="shapes"&&state.view==="single"?" Part of a shape runs off the edge of the board and is cut off there; tap the board to move it.":"");
   const list=$("#counts");
   if(list)list.innerHTML=c.map(([b,n])=>`<li><span class="sw" style="background:${BEADS[b][1]}"></span><span>${BEADS[b][0]}</span><b>${n}</b></li>`).join("")||"<li><span></span><span>No beads yet.</span><b></b></li>";
+  renderMatch();
 }
+/* ---------- bead sheet and best-guess matching (1.1) ----------
+   The same kind of sheet FIG reads: a Hex column and a Colour or Name column, plus Brand, Item or Code, and Owned if you have them.
+   Everything is read here in the page with the browser's own tools; nothing is sent anywhere. The sheet stays in this browser (pil:sheet).
+   Each colour in the pattern gets the nearest bead on the sheet, measured with CIEDE2000 on CIELAB (Sharma, Wu and Dalal 2005). */
+const SH_ROWS=5000,SH_NAME=120,SH_BRAND=60,SH_CODE=40,SH_SHEETS=40,SH_SHEETROWS=6000,SH_COLS=100,SH_BYTES=20e6,SH_XML=15e6,BAG=1000;
+const HEX6=/^#[0-9a-fA-F]{6}$/;
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function toLab(r,g,b){
+  const f=c=>{c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);};
+  const R=f(r),G=f(g),B=f(b),h=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116;
+  const X=h((R*0.4124+G*0.3576+B*0.1805)/0.95047),Y=h(R*0.2126+G*0.7152+B*0.0722),Z=h((R*0.0193+G*0.1192+B*0.9505)/1.08883);
+  return[116*Y-16,500*(X-Y),200*(Y-Z)];
+}
+function de2000(L1,a1,b1,L2,a2,b2){
+  const D=Math.PI/180,P7=6103515625,C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cb=(C1+C2)/2,Cb7=Cb**7;
+  const G=0.5*(1-Math.sqrt(Cb7/(Cb7+P7))),a1p=(1+G)*a1,a2p=(1+G)*a2,C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2);
+  const hue=(b,a)=>{if(a===0&&b===0)return 0;const t=Math.atan2(b,a)/D;return t<0?t+360:t;};
+  const h1=hue(b1,a1p),h2=hue(b2,a2p),zero=C1p*C2p===0;
+  let dh=0;if(!zero){dh=h2-h1;if(dh>180)dh-=360;else if(dh<-180)dh+=360;}
+  const dL=L2-L1,dC=C2p-C1p,dH=2*Math.sqrt(C1p*C2p)*Math.sin(dh*D/2),Lb=(L1+L2)/2,Cbp=(C1p+C2p)/2;
+  let hb=h1+h2;if(!zero)hb=Math.abs(h1-h2)>180?(hb<360?hb+360:hb-360)/2:hb/2;
+  const T=1-0.17*Math.cos((hb-30)*D)+0.24*Math.cos(2*hb*D)+0.32*Math.cos((3*hb+6)*D)-0.20*Math.cos((4*hb-63)*D);
+  const dT=30*Math.exp(-(((hb-275)/25)**2)),Cbp7=Cbp**7,RC=2*Math.sqrt(Cbp7/(Cbp7+P7));
+  const SL=1+0.015*(Lb-50)**2/Math.sqrt(20+(Lb-50)**2),SC=1+0.045*Cbp,SH=1+0.015*Cbp*T,RT=-Math.sin(2*dT*D)*RC;
+  return Math.sqrt((dL/SL)**2+(dC/SC)**2+(dH/SH)**2+RT*(dC/SC)*(dH/SH));
+}
+/* The sheet kept in storage is checked every time the page opens: only well-formed rows are used, and a colour must be # plus six hex digits. */
+function cleanSheet(v){
+  if(!v||typeof v!=="object"||!Array.isArray(v.rows))return null;
+  const rows=[];
+  for(const r of v.rows){
+    if(rows.length>=SH_ROWS)break;
+    if(!r||typeof r!=="object"||typeof r.name!=="string"||!r.name)continue;
+    const hex=typeof r.hex==="string"&&HEX6.test(r.hex)?r.hex.toUpperCase():null;
+    rows.push({brand:(typeof r.brand==="string"&&r.brand?r.brand:"Sheet").slice(0,SH_BRAND),name:r.name.slice(0,SH_NAME),hex,
+      code:typeof r.code==="string"?r.code.slice(0,SH_CODE):"",bags:Number.isFinite(r.bags)&&r.bags>0&&r.bags<1e6?r.bags:0,special:!hex||!!r.special});
+  }
+  if(!rows.length)return null;
+  const brands=[...new Set(rows.map(r=>r.brand))];
+  return{file:(typeof v.file==="string"&&v.file?v.file:"bead sheet").slice(0,SH_NAME),rows,brands,multi:brands.length>1};
+}
+let SHEET=null;try{SHEET=cleanSheet(JSON.parse(lsGet(SKEY)||"null"));}catch(e){SHEET=null;}
+let sheetNote="";
+let POOL=null;const CAND=new Map();
+function resetMatch(){POOL=null;CAND.clear();}
+/* the beads the match may use, after the choices on the panel */
+function pool(){
+  if(POOL)return POOL;
+  if(!SHEET)return(POOL=[]);
+  const M=state.match,off=new Set(M.off);
+  return(POOL=SHEET.rows.filter(r=>r.hex&&!off.has(r.brand)&&(M.special||!r.special)&&(!M.own||r.bags>0))
+    .map(r=>{const c=hexRgb(r.hex);return Object.assign({lab:toLab(c[0],c[1],c[2])},r);}));
+}
+const QUAL=[[2,"Same shade"],[5,"Very close"],[10,"Close"],[20,"Near"],[1e9,"Not close"]];
+const qual=d=>QUAL.find(q=>d<q[0])[1];
+const beadName=p=>(SHEET&&SHEET.multi?p.brand+" ":"")+p.name+(p.code?" ("+p.code+")":"");
+/* A best guess for every colour in the pattern. With "keep each colour on its own bead" on, the closest pairs are settled first and
+   a bead is used once, so a shape's light, middle and dark faces stay three different beads. */
+function matchPlan(c){
+  const P=pool();
+  if(!P.length||!c.length)return{n:P.length,rows:[],orders:[]};
+  const K=Math.min(P.length,c.length+1);
+  const cand=c.map(([b])=>{
+    let l=CAND.get(b);
+    if(!l){
+      const q=hexRgb(BEADS[b][1]),L=toLab(q[0],q[1],q[2]),d=[];
+      for(let i=0;i<P.length;i++){const p=P[i].lab;d.push([de2000(L[0],L[1],L[2],p[0],p[1],p[2]),i]);}
+      d.sort((x,y)=>x[0]-y[0]);l=d.slice(0,Math.min(P.length,40));CAND.set(b,l);
+    }
+    return l.slice(0,K);
+  });
+  const pick=new Array(c.length).fill(null),used=new Set();
+  if(state.match.keep){
+    const open=new Set(c.map((_,i)=>i));
+    while(open.size){
+      let bi=-1,bj=-1,bd=Infinity;
+      for(const i of open){const list=cand[i];let j=0;while(j<list.length&&used.has(list[j][1]))j++;if(j<list.length&&list[j][0]<bd){bd=list[j][0];bi=i;bj=j;}}
+      if(bi<0)break;
+      pick[bi]=cand[bi][bj];used.add(cand[bi][bj][1]);open.delete(bi);
+    }
+  }
+  c.forEach((_,i)=>{if(!pick[i])pick[i]=cand[i][0];});
+  const rows=c.map(([b,n],i)=>({key:b,n,d:pick[i][0],j:pick[i][1],bead:P[pick[i][1]],q:qual(pick[i][0])}));
+  const by=new Map();
+  rows.forEach(r=>{let o=by.get(r.j);if(!o){o={bead:r.bead,n:0,from:[]};by.set(r.j,o);}o.n+=r.n;o.from.push(BEADS[r.key][0]);});
+  const orders=[...by.values()].map(o=>{const need=Math.max(1,Math.ceil(o.n/BAG)),own=o.bead.bags||0;return Object.assign(o,{need,own,buy:Math.max(0,Math.ceil(need-own))});});
+  return{n:P.length,rows,orders};
+}
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+function renderMatch(){
+  const box=$("#matchOut");if(!box)return;
+  if(!SHEET){box.innerHTML="";return;}
+  const c=countBeads(lastGrid);
+  if(!c.length){box.innerHTML=`<p class="msg">The board is empty, so there is nothing to match.</p>`;return;}
+  const plan=matchPlan(c);
+  if(!plan.n){box.innerHTML=`<p class="msg">No bead on your sheet passes the choices above, so there is nothing to match. Loosen a choice, or import a sheet with a Hex column.</p>`;return;}
+  const same=plan.rows.length-new Set(plan.rows.map(r=>r.j)).size,buy=plan.orders.reduce((s,o)=>s+o.buy,0);
+  let h=`<ul class="match" aria-label="Best-guess bead for each colour in the pattern">`+plan.rows.map(r=>
+    `<li><span class="sw" style="background:${BEADS[r.key][1]}"></span><span>${BEADS[r.key][0]}</span><b>${r.n}</b><span class="to">Best bead: <span class="sw" style="background:${r.bead.hex}"></span>${escH(beadName(r.bead))}, ${r.q.toLowerCase()}</span></li>`).join("")+`</ul>`;
+  if(same)h+=`<p class="note">Some pattern colours share a bead, so those shades will look alike. ${state.match.keep?"Your sheet has no more beads to tell them apart.":"Turn on Keep Each Colour On Its Own Bead to tell them apart."}</p>`;
+  h+=`<h3 style="font-size:1rem;margin:16px 0 0">Order List</h3><ul class="match" aria-label="Beads to order">`+plan.orders.map(o=>
+    `<li><span class="sw" style="background:${o.bead.hex}"></span><span>${escH(beadName(o.bead))}<br><small>${plural(o.n,"bead")}, ${plural(o.need,"bag")} of ${BAG.toLocaleString("en-US")}${o.own?"; you own "+o.own:""}</small></span><b>${o.buy?"Buy "+o.buy:"Have it"}</b></li>`).join("")+`</ul>`;
+  h+=`<p class="note">${buy?"Buy "+plural(buy,"bag")+" in all.":"Your sheet says you own enough of every bead."} A bag holds ${BAG.toLocaleString("en-US")} beads; bags owned come from your sheet’s Owned column. Counts cover the whole board, background included.</p>`;
+  box.innerHTML=h;
+}
+function matchText(){
+  if(!SHEET)return"";
+  const c=countBeads(lastGrid),plan=matchPlan(c);
+  if(!plan.rows.length)return"";
+  const letters=LETTERS;
+  let s="\n\nBest-guess beads from "+SHEET.file+" (the closest bead on your sheet for each colour):\n";
+  s+=plan.rows.map((r,i)=>(letters[i]||"?")+" = "+BEADS[r.key][0]+" -> "+beadName(r.bead)+", "+r.q.toLowerCase()+" ("+r.n+")").join("\n");
+  s+="\n\nOrder list ("+BAG+" beads a bag):\n"+plan.orders.map(o=>beadName(o.bead)+": "+plural(o.n,"bead")+", "+plural(o.need,"bag")+(o.own?", you own "+o.own:"")+" -> "+(o.buy?"buy "+o.buy:"have it")).join("\n");
+  return s;
+}
+const csvCell=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+function orderCsv(){
+  const plan=matchPlan(countBeads(lastGrid));
+  const rows=[["Bead","Brand","Code","Hex","Pattern colours it covers","Beads needed","Bags needed","Bags owned","Bags to buy"]];
+  plan.orders.forEach(o=>rows.push([o.bead.name,o.bead.brand,o.bead.code,o.bead.hex,o.from.join(" + "),o.n,o.need,o.own,o.buy]));
+  return rows.map(r=>r.map(csvCell).join(",")).join("\r\n")+"\r\n";
+}
+/* reading the sheet: an .xlsx file is a zip of XML parts, opened here with the browser's own tools; .csv is read as text */
+const SH_ERR={big:"That file is too large for a bead sheet.",old:"Old .xls files can’t be read here. Save the sheet as .xlsx or .csv and import that.",
+  nozip:"This browser can’t open .xlsx files. Save the sheet as .csv and import that.",zip:"That file could not be read as a spreadsheet.",xml:"That file could not be read as a spreadsheet."};
+async function inflate(u8){
+  if(typeof DecompressionStream!=="function")throw new Error("nozip");
+  const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});
+  const rd=ds.readable.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>SH_XML){rd.cancel().catch(()=>{});throw new Error("big");}parts.push(value);}
+  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}
+  return out;
+}
+async function unzip(buf,want){
+  const u8=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder(),out=new Map(),stop=Math.max(0,u8.length-65557);
+  let e=u8.length-22;while(e>=stop&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<stop)throw new Error("zip");
+  const count=Math.min(dv.getUint16(e+10,true),2000);let p=dv.getUint32(e+16,true);
+  for(let i=0;i<count;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)throw new Error("zip");
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!want(name))continue;
+    if(usize>SH_XML)throw new Error("big");
+    if(method!==0&&method!==8)throw new Error("zip");
+    const at=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u8.subarray(at,at+csize);
+    out.set(name,td.decode(method===8?await inflate(data):data));
+  }
+  return out;
+}
+function xmlDoc(x){
+  if(/<!DOCTYPE|<!ENTITY/i.test(x))throw new Error("xml");
+  const d=new DOMParser().parseFromString(x,"application/xml");
+  if(d.getElementsByTagName("parsererror").length)throw new Error("xml");
+  return d;
+}
+const tags=(el,n)=>el.getElementsByTagNameNS("*",n);
+const colNo=ref=>{let n=0;for(const ch of ref){const c=ch.charCodeAt(0);if(c<65||c>90)break;n=n*26+c-64;}return n-1;};
+async function readXlsx(buf){
+  const parts=await unzip(buf,n=>/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/.test(n));
+  const wb=parts.get("xl/workbook.xml"),rels=parts.get("xl/_rels/workbook.xml.rels");if(!wb||!rels)throw new Error("zip");
+  const target=new Map();for(const r of tags(xmlDoc(rels),"Relationship"))target.set(r.getAttribute("Id"),r.getAttribute("Target")||"");
+  const text=el=>{let x="";for(const y of tags(el,"t"))if(y.parentNode.localName!=="rPh")x+=y.textContent;return x;};
+  const shared=parts.has("xl/sharedStrings.xml")?[...tags(xmlDoc(parts.get("xl/sharedStrings.xml")),"si")].map(text):[];
+  const book=[];
+  for(const sh of tags(xmlDoc(wb),"sheet")){
+    if(book.length>=SH_SHEETS)break;
+    const rid=sh.getAttribute("r:id")||sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+    let path=target.get(rid)||"";path=path.startsWith("/")?path.slice(1):"xl/"+path;
+    const xml=parts.get(path);if(!xml)continue;
+    const cells=[];let r=-1,minR=1e9,maxR=-1,minC=1e9,maxC=-1;
+    for(const row of tags(xmlDoc(xml),"row")){
+      const rn=parseInt(row.getAttribute("r"),10);r=rn>0?rn-1:r+1;
+      if(r>=SH_SHEETROWS)break;
+      let c=-1;
+      for(const cl of tags(row,"c")){
+        const ref=cl.getAttribute("r");c=ref?colNo(ref):c+1;if(c<0||c>=SH_COLS)continue;
+        const ty=cl.getAttribute("t"),vEl=tags(cl,"v")[0],v=vEl?vEl.textContent:"";let val="";
+        if(ty==="s")val=shared[+v]??"";else if(ty==="inlineStr")val=text(cl);else if(ty==="str"||ty==="e"||ty==="d")val=v;
+        else if(ty==="b")val=v==="1";else if(v!==""){const num=Number(v);val=Number.isFinite(num)?num:v;}
+        if(val==="")continue;
+        cells.push([r,c,val]);minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c);
+      }
+    }
+    const rows=[];
+    if(maxR>=0){for(let i=minR;i<=maxR;i++)rows.push(new Array(maxC-minC+1).fill(""));for(const [rr,cc,val] of cells)rows[rr-minR][cc-minC]=val;}
+    book.push({name:sh.getAttribute("name")||"Sheet"+(book.length+1),rows});
+  }
+  return book;
+}
+function readCsv(buf){
+  let x;try{x=new TextDecoder("utf-8",{fatal:true}).decode(buf);}catch(e){x=new TextDecoder("windows-1252").decode(buf);}
+  if(x.charCodeAt(0)===0xFEFF)x=x.slice(1);
+  const first=x.slice(0,x.search(/\r|\n|$/)),count=ch=>first.split(ch).length-1,sep=[",",";","\t"].sort((a,b)=>count(b)-count(a))[0];
+  const rows=[];let row=[],cell="",inQ=false;
+  for(let i=0;i<x.length&&rows.length<SH_SHEETROWS;i++){const ch=x[i];
+    if(inQ){if(ch==='"'){if(x[i+1]==='"'){cell+='"';i++;}else inQ=false;}else cell+=ch;}
+    else if(ch==='"'&&cell==="")inQ=true;
+    else if(ch===sep){row.push(cell);cell="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&x[i+1]==="\n")i++;row.push(cell);cell="";rows.push(row);row=[];}
+    else cell+=ch;}
+  if((cell!==""||row.length)&&rows.length<SH_SHEETROWS){row.push(cell);rows.push(row);}
+  return[{name:"Sheet1",rows}];
+}
+async function readBook(buf){
+  const h=new Uint8Array(buf,0,Math.min(4,buf.byteLength));
+  if(h[0]===0x50&&h[1]===0x4B)return readXlsx(buf);
+  if(h[0]===0xD0&&h[1]===0xCF&&h[2]===0x11&&h[3]===0xE0)throw new Error("old");
+  return readCsv(buf);
+}
+/* find the colour table on each sheet: a header row with a Hex column and a Colour or Name column */
+function parseBook(book){
+  const rows=[],cell=(r,i)=>i>=0&&r[i]!=null?r[i]:"";
+  for(const {name:sn,rows:a} of book){
+    if(rows.length>=SH_ROWS)break;
+    let hr=-1;for(let i=0;i<Math.min(12,a.length);i++){if(a[i].some(c=>/^hex/i.test(String(c).trim()))){hr=i;break;}}
+    if(hr<0)continue;
+    const H=a[hr].map(c=>String(c).trim().toLowerCase()),find=re=>H.findIndex(h=>re.test(h));
+    const ci={hex:find(/^hex/),name:find(/^(colou?r|name|colou?r name)$/),fam:find(/famil/),code:find(/item|code|sku/),own:find(/owned|on hand|have|quantity|qty/),brand:find(/^brand$/)};
+    if(ci.name<0)ci.name=find(/colou?r|name/);
+    if(ci.name<0)continue;
+    for(let i=hr+1;i<a.length&&rows.length<SH_ROWS;i++){
+      const r=a[i],nm=String(cell(r,ci.name)).trim();if(!nm)continue;
+      const m=String(cell(r,ci.hex)).trim().match(/^#?([0-9a-f]{6})$/i),fam=String(cell(r,ci.fam)).trim(),brand=String(cell(r,ci.brand)).trim();
+      let bags=0;
+      if(ci.own>=0){const v=cell(r,ci.own);if(typeof v==="number")bags=v;else{const x=String(v).trim();bags=/^(y|yes|x|✓|✔|own|owned)$/i.test(x)?1:(parseFloat(x)||0);}}
+      rows.push({brand:brand||sn,name:nm,hex:m?"#"+m[1].toUpperCase():null,code:String(cell(r,ci.code)).trim(),bags:Math.max(0,bags),special:!m||/transluc|transpar|glow|mix|stripe/i.test(fam)});
+    }
+  }
+  return rows;
+}
+async function importSheet(f){
+  if(!f)return;
+  const fail=m=>{sheetNote=m;renderPanel();say(m);};
+  try{
+    if(f.size>SH_BYTES)throw new Error("big");
+    const rows=parseBook(await readBook(await f.arrayBuffer()));
+    const s=cleanSheet({file:f.name,rows});
+    if(!s||!s.rows.some(r=>r.hex)){fail("No colour table found. The sheet needs a Hex column and a Colour or Name column.");return;}
+    SHEET=s;state.match.off=[];resetMatch();
+    const ok=lsSet(SKEY,JSON.stringify({file:s.file,rows:s.rows}));
+    sheetNote="Imported "+s.file+": "+plural(s.rows.filter(r=>r.hex).length,"bead colour")+(ok?".":". This browser isn’t keeping the sheet, so import it again next time.");
+    save();renderPanel();say(sheetNote);
+  }catch(e){fail(SH_ERR[e&&e.message]||"That file could not be read as a spreadsheet.");}
+}
+function sheetHTML(){
+  const M=state.match;
+  let h=`<details class="labbox" data-ui="sheet" open><summary>Match to My Beads</summary>`;
+  if(!SHEET){
+    h+=`<p>Import your bead colour sheet (.xlsx or .csv) and every colour in the pattern gets the closest real bead on it, with an order list. The sheet needs a Hex column and a Colour or Name column. Brand, Item or Code, and Owned columns are used if it has them. It stays in this browser and is never sent anywhere.</p>`;
+  }else{
+    h+=`<p>Sheet: <b>${escH(SHEET.file)}</b>, ${plural(SHEET.rows.filter(r=>r.hex).length,"bead colour")}.</p>
+    <div class="sheetopts">
+      <label class="toggle"><input type="checkbox" data-act="mkeep" ${M.keep?"checked":""}> Keep each colour on its own bead</label>
+      <label class="toggle"><input type="checkbox" data-act="mown" ${M.own?"checked":""}> Only beads I own</label>
+      <label class="toggle"><input type="checkbox" data-act="mspecial" ${M.special?"checked":""}> Include translucent, glow and mixed beads</label>
+    </div>`;
+    if(SHEET.multi&&SHEET.brands.length<=40)h+=`<div class="sheetopts" role="group" aria-label="Brands to use">`+SHEET.brands.map((b,i)=>`<label class="toggle"><input type="checkbox" data-act="mbrand" data-i="${i}" ${M.off.includes(b)?"":"checked"}> ${escH(b)}</label>`).join("")+`</div>`;
+    h+=`<div id="matchOut"></div>`;
+  }
+  h+=`<div class="actions"><button type="button" class="btn${SHEET?"":" primary"}" data-act="sheetpick">${SHEET?"Choose a Different Sheet":"Choose Bead Sheet"}</button>`;
+  if(SHEET)h+=`<button type="button" class="btn" data-act="ordercsv">Save Order List</button><button type="button" class="btn" data-act="sheetclear">Remove Sheet</button>`;
+  h+=`<input type="file" id="sheetFile" hidden accept=".xlsx,.csv,.txt,text/csv" data-act="sheetfile"></div>
+  <p class="msg" id="sheetNote">${escH(sheetNote)}</p></details>`;
+  return h;
+}
+
 function pegAt(e){
   if(LAY.hex){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,q=nearestPeg(hexBoard(),(mx-LAY.ox)/LAY.c,(my-LAY.oy)/LAY.c);
     return q&&Math.hypot(LAY.ox+q.x*LAY.c-mx,LAY.oy+q.y*LAY.c-my)<=LAY.c*.6?{hex:q.i}:null;}
@@ -1100,13 +1384,14 @@ function labHTML(){
   h+=`<details class="labbox" data-ui="import"><summary>Import a Category</summary>
   <p>A category is a small piece of JavaScript that calls PegLab.register. Paste one below or load a .js file, then press Install. It stays installed in this browser. A category runs as code inside this page: the page stops it from reaching other sites, but it can read what this app keeps in this browser. Only install code you trust.</p>
   <textarea id="labSrc" spellcheck="false" aria-label="Category code" placeholder="PegLab.register({ ... })"></textarea>
-  <div class="actions"><button type="button" class="btn primary" data-act="linstall">Install</button><label class="btn" style="display:inline-flex;align-items:center">Load file<input type="file" accept=".js,.txt,text/javascript,text/plain" data-act="lfile" hidden></label><button type="button" class="btn" data-act="ltemplate">Show template</button></div>
+  <div class="actions"><button type="button" class="btn primary" data-act="linstall">Install</button><button type="button" class="btn" data-act="lpick">Load file</button><input type="file" id="labFile" hidden accept=".js,.txt,text/javascript,text/plain" data-act="lfile"><button type="button" class="btn" data-act="ltemplate">Show template</button></div>
   <p class="msg" id="labMsg"></p></details>`;
   return h;
 }
 function beadsHTML(){
   return `<ul class="counts" id="counts"></ul>
-  <p class="note">Colour names follow Perler’s line where they match; the swatches are approximate. Counts cover the whole board, background included.</p>`;
+  <p class="note">Colour names follow Perler’s line where they match; the swatches are approximate. Counts cover the whole board, background included.</p>
+  ${sheetHTML()}`;
 }
 function renderTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===state.tab?"true":"false"));}
 function focusKey(a){
@@ -1123,7 +1408,7 @@ function renderPanel(){
   renderTabs();boardOpts();
   const c=$("#controls");
   c.innerHTML=({shapes:shapesHTML,tess:tessHTML,terrain:terrainHTML,truchet:truchetHTML,fields:fieldsHTML,lab:labHTML,beads:beadsHTML}[state.tab]||shapesHTML)();
-  fillEditor();applyFolds(c);applyFolds($("#boardpanel").parentElement);
+  fillEditor();applyFolds(c);applyFolds($("#boardpanel").parentElement);renderMatch();
   if(fk){const el=document.querySelector(fk);if(el&&el!==document.activeElement)el.focus({preventScroll:true});}
 }
 function fillEditor(){
@@ -1235,6 +1520,10 @@ document.addEventListener("click",e=>{
   if(!b.closest("#controls")&&!b.closest("#boardopts")&&!b.closest("#sizeopts"))return;
   if(b.dataset.act==="linstall"){const t=$("#labSrc");installFrom(t?t.value:"");return;}
   if(b.dataset.act==="ltemplate"){const t=$("#labSrc");if(t){t.value=TEMPLATE;t.focus();}return;}
+  if(b.dataset.act==="lpick"){const f=$("#labFile");if(f)f.click();return;}
+  if(b.dataset.act==="sheetpick"){const f=$("#sheetFile");if(f)f.click();return;}
+  if(b.dataset.act==="sheetclear"){SHEET=null;resetMatch();lsDel(SKEY);sheetNote="Removed the bead sheet from this browser.";renderPanel();const pk=document.querySelector('[data-act="sheetpick"]');if(pk)pk.focus();say(sheetNote);return;}
+  if(b.dataset.act==="ordercsv"){const m=$("#sheetNote");if(!m)return;if(!matchPlan(countBeads(lastGrid)).orders.length){m.textContent="There is nothing to order yet.";say(m.textContent);return;}saveFile(fileStem()+"-order.csv",new Blob(["\ufeff"+orderCsv()],{type:"text/csv"}),m).then(()=>say(m.textContent));return;}
   handle(b.dataset.act,b.dataset.val);
 });
 controls.addEventListener("change",e=>{
@@ -1244,6 +1533,13 @@ controls.addEventListener("change",e=>{
   if(a==="fgrout"){state.fields.grout=e.target.checked;draw();save();}
   if(a==="fflip"){state.fields.flip=e.target.checked;draw();save();}
   if(a==="lpt"){const d=PLUGINS[state.lab.active];if(d){labParams(d)[e.target.dataset.key]=e.target.checked;draw();save();}}
+  if(a==="sheetfile"&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value="";importSheet(f);}
+  if(a==="mkeep"||a==="mown"||a==="mspecial"){
+    state.match[a==="mkeep"?"keep":a==="mown"?"own":"special"]=e.target.checked;resetMatch();save();renderMatch();say("Match updated.");
+  }
+  if(a==="mbrand"&&SHEET){
+    const b=SHEET.brands[+e.target.dataset.i];if(b!==undefined){const off=new Set(state.match.off);e.target.checked?off.delete(b):off.add(b);state.match.off=[...off];resetMatch();save();renderMatch();say("Match updated.");}
+  }
   if(a==="lfile"&&e.target.files&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{const t=$("#labSrc");if(t)t.value=String(fr.result);installFrom(String(fr.result));};fr.readAsText(e.target.files[0]);}
   if(a==="fieldsSeed"||a==="labSeed"){
     const n=Math.max(0,Math.min(999999,parseInt(e.target.value,10)||0));e.target.value=n;
@@ -1301,22 +1597,23 @@ $("#snapBtn").addEventListener("click",()=>{
   $("#closeOut").onclick=()=>{out.innerHTML="";$("#snapBtn").focus();};
   $("#saveOut").onclick=()=>c.toBlob(b=>{if(b)saveFile(fileStem()+".png",b,$("#snapCap"));},"image/png");
 });
+const LETTERS="ABCDEFGHJKLMNPQRSTUVWXYZabdefghjkmnpqrstuvwxyz";
 function patternText(){
-  const N=state.size,g=lastGrid,counts=countBeads(g),letters="ABCDEFGHJKLMNPQRSTUVWXYZabdefghjkmnpqrstuvwxyz",map={};
+  const N=state.size,g=lastGrid,counts=countBeads(g),letters=LETTERS,map={};
   counts.forEach(([b],i)=>{map[b]=letters[i]||"?";});
   if(isHex()){
     const H=hexBoard(),rows=new Map();H.pegs.forEach(q=>{const k=Math.round(q.y*2);if(!rows.has(k))rows.set(k,new Map());rows.get(k).set(q.a,q);});
-    let t="Pegboard Iso Lab 1.0.2, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
+    let t="Pegboard Iso Lab 1.1, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
     [...rows.keys()].sort((x,y)=>x-y).forEach(k=>{const by=rows.get(k);let line="";for(let a=H.mina;a<=H.maxa;a++){const q=by.get(a);line+=q?(g[q.i]?map[g[q.i]]:"."):" ";}t+=line.replace(/\s+$/,"")+"\n";});
     return t+"\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   }
-  let s="Pegboard Iso Lab 1.0.2, "+boardLabel()+". Row 0 is the top; a dot is an empty peg"+(N>29&&N%29===0?"; every 29 rows and columns is a new 29 × 29 board":"")+".\n\n";
+  let s="Pegboard Iso Lab 1.1, "+boardLabel()+". Row 0 is the top; a dot is an empty peg"+(N>29&&N%29===0?"; every 29 rows and columns is a new 29 × 29 board":"")+".\n\n";
   for(let y=0;y<N;y++){s+=String(y).padStart(2," ")+"  "+g.slice(y*N,y*N+N).map(b=>b?map[b]:".").join(" ")+"\n";}
   s+="\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   return s;
 }
 $("#textBtn").addEventListener("click",()=>{
-  const txt=patternText();
+  const txt=patternText()+matchText();
   out.innerHTML=`<p class="cap" id="copyCap">Pattern as text, one letter per peg.</p><textarea readonly aria-label="Pattern as text"></textarea><div class="actions"><button type="button" class="btn" id="copyOut">Copy</button><button type="button" class="btn" id="saveTxt">Save text file</button><button type="button" class="btn" id="closeOut">Close</button></div>`;
   const ta=out.querySelector("textarea");ta.value=txt;
   $("#closeOut").onclick=()=>{out.innerHTML="";$("#textBtn").focus();};
