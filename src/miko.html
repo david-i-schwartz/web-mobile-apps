@@ -15,7 +15,7 @@
  "code": "MIKO",
  "name": "Miko Finds Hazel",
  "tagline": "A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.",
- "version": "0.8",
+ "version": "0.9",
  "date": "6 December 2026",
  "accent": "#7A3FB0",
  "story": "Hazel, Miko’s little sister, climbed to the top of an old castle and can’t get down. Help big Miko find her!",
@@ -126,6 +126,7 @@
   "note": "These links go to other websites, run by other people. Prices and systems can change, so check each site."
  },
  "changes": [
+  "Version 0.9, 6 December 2026. Pepper and Baxter now look like themselves: Pepper is cream-white with tan ears, tan round her eyes and a red collar, and Baxter is black and white. Baxter’s crate is blue. And Pepper twirls around when she wants a cookie: after three games she twirls and begs, and when Miko gives her a cookie (stand next to her and tap Cookie) she crunches it, lies down and finds him some fish.",
   "Version 0.8, 6 December 2026. Two dogs. Pepper, a Havanese, lives in the Toy Room and wants to chase and play: when she drops into a play bow, she’s about to run at Miko. Jump over her, or swat her or bounce on her and she rolls over, happy; if she catches Miko she just licks him. After three games she’s tired out and finds Miko some fish. Baxter, a cavapoo, lives in a crate in the Library and waddles out slowly to eat Miko’s snacks (the Library has a second bowl now). A swat sends him back to his crate for a while. Nobody can hurt the dogs, and they never cost a heart. Also: leave Miko alone for 10 seconds and he turns to face you and says meow.",
   "Version 0.7, 6 December 2026. Pierre has a meter. While he fights, a bar under the top bar shows how many hits he has left (three to start) and what to do now: Dodge the pies, then Tired! Swat him! (the bar glows green), then Ouch! His cheeks also shrink a little with each hit. Screen readers hear how many hits are left.",
   "Version 0.6.1, 5 December 2026. Olive’s shop explains itself. Before, tapping something you couldn’t buy yet did nothing at all, so the shop seemed broken. Now anything Miko can’t have yet looks faded and says why under its name (“You need 2 more fish”), and tapping it explains, with where to find more fish. Buying something says so in the shop too. For older iPhones (iOS 14.4 and earlier), the layout is spelled out in a way they understand, so the menu, buttons and game should fill the screen there too.",
@@ -380,7 +381,7 @@ body,canvas,#touch,#overlay,#turn{top:0;right:0;bottom:0;left:0}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* MIKO: Miko Finds Hazel 0.8. Made with HTML App Generator 1.10.1 (game core 0.4).
+/* MIKO: Miko Finds Hazel 0.9. Made with HTML App Generator 1.10.1 (game core 0.4).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1632,7 +1633,7 @@ function tidySave(s) {
   o.visited = Array.isArray(s.visited) ? [...new Set(s.visited.filter(k => ROOMS_BY_ID[k]))] : ['hall'];
   if (!o.visited.includes(o.room)) o.visited.push(o.room);
   o.pierre = num(s.pierre, 0, 3, 0);
-  ['pierreDone', 'hazel', 'party', 'bell', 'nose', 'piemap', 'hat', 'intro', 'bonusPie', 'snackTip', 'metPepper', 'metBaxter'].forEach(k => { o[k] = bool(s[k]); });
+  ['pierreDone', 'hazel', 'party', 'bell', 'nose', 'piemap', 'hat', 'intro', 'bonusPie', 'snackTip', 'metPepper', 'metBaxter', 'cookieTip'].forEach(k => { o[k] = bool(s[k]); });
   o.naps = num(s.naps, 0, 99999, 0);
   o.time = (typeof s.time === 'number' && isFinite(s.time) && s.time >= 0) ? s.time : 0;
   o.catnip = num(s.catnip, 0, 2, 0);
@@ -1874,6 +1875,7 @@ const WORDS = {
   walk: ['Slide the stick in the bottom-left corner to walk', 'Walk with the arrow keys'],
   jump: ['Tap Jump', 'Press Space'],
   swat: ['Tap Swat', 'Press X'],
+  cookie: ['tap Cookie', 'press X'],
   door: ['Stand at the door and push up, or tap Go In', 'Stand at the door and press Up'],
   climb: ['Jump at a wall, keep pushing toward it, and keep tapping Jump', 'Jump at a wall, hold the arrow toward it, and keep pressing Space']
 };
@@ -2134,8 +2136,10 @@ const DOGS = {
   library: { kind: 'baxter', name: 'Baxter', tx: 15, ty: 23, bowl: 11 }   // his crate is at tx; a second snack bowl sits at bowl
 };
 const DOG_COAT = {
-  pepper: { fur: '#a3a3ad', dark: '#5f5f6b', light: '#f4f2ee', ol: '#3b3b45' },   // silver and white, a "salt and pepper" Havanese
-  baxter: { fur: '#d99a5b', dark: '#b06f35', light: '#f2cf9e', ol: '#6b3f17' }    // an apricot cavapoo
+  // 0.8.1: as the real dogs look. Pepper (from Dave's video): cream-white, tan ears and tan round her eyes, a red collar.
+  // Baxter (Dave): black and white, with a white blaze, muzzle, chest and paws.
+  pepper: { fur: '#f4efe6', dark: '#b58b66', light: '#ffffff', ol: '#8a7867', mask: '#c49c78', collar: '#c93a55' },
+  baxter: { fur: '#2d2b32', dark: '#1d1b21', light: '#f6f3ee', ol: '#0f0e12', blaze: true, rim: '#77727f' }
 };
 function makeDog(def) {
   const pep = def.kind === 'pepper';
@@ -2154,7 +2158,7 @@ function dogRange(d) {
 function stepDogs() {
   // landing on a dog from above bounces Miko like a cushion
   for (const d of W.dogs) {
-    if (d.st === 'tired' || d.st === 'crate' || d.st === 'happy' || M.nap || M.lock > 0) continue;   // not right after she bowls him over
+    if (d.st === 'tired' || d.st === 'crate' || d.st === 'happy' || d.st === 'twirl' || d.st === 'munch' || M.nap || M.lock > 0) continue;   // not right after she bowls him over
     if (M.vy > 0.4 && overlap(M, d) && (M.y + M.h) - d.y < 9) { M.vy = -6.2; M.onGround = false; M.canDouble = true; sfx.boing(); squishAt(M); swatDog(d, true); }
   }
   for (const d of W.dogs) { d.t++; if (d.cd > 0) d.cd--; if (d.kind === 'pepper') stepPepper(d); else stepBaxter(d); }
@@ -2180,7 +2184,13 @@ function stepPepper(d) {
     if (d.x <= L || d.x >= Rr || passed || d.t > 120) { d.x = clamp(d.x, L, Rr); d.st = 'wander'; d.t = 0; d.cd = 110; }
     else if (!M.nap && overlap(M, d)) pepperTackle(d);
   } else if (d.st === 'roll') {
-    if (d.t > 72) { if (d.plays >= 3) pepperTired(d); else { d.st = 'wander'; d.t = 0; d.cd = 150; d.dir = mx < cx ? 1 : -1; } }
+    if (d.t > 72) { if (d.plays >= 3) pepperWantsCookie(d); else { d.st = 'wander'; d.t = 0; d.cd = 150; d.dir = mx < cx ? 1 : -1; } }
+  } else if (d.st === 'twirl') {
+    if (d.t % 150 === 1) { sfx.yip(); if (d.t > 1) say('Pepper twirls around again. She wants a cookie!'); }
+  } else if (d.st === 'munch') {
+    if (d.toss) d.toss.t++;
+    if (d.t > 20 && d.t % 14 === 0 && d.t < 80) { A.noise(0.05, 1400, 0.1, 3); puff(cx + d.dir * 9, d.y + 6, 1); }
+    if (d.t > 95) { d.toss = null; pepperTired(d); }
   } else if (d.st === 'happy') {
     if (d.t > 64) { d.st = 'wander'; d.t = 0; d.cd = 140; }
   }
@@ -2191,6 +2201,19 @@ function pepperTackle(d) {
   floatText(M.x + 6, M.y - 6, 'Lick!', '#ffd1dc');
   d.st = 'happy'; d.t = 0;
   say('Pepper caught Miko and licked him. No hearts lost.');
+}
+// 0.8.1: Pepper twirls around when she wants a cookie (Dave). After three games she twirls and begs until Miko gives her one.
+function pepperWantsCookie(d) {
+  d.st = 'twirl'; d.t = 0;
+  floatText(d.x + d.w / 2, d.y - 8, 'Cookie?', '#ffe8a3');
+  if (!SAVE.cookieTip) { SAVE.cookieTip = true; toast('Pepper twirls: she wants a cookie!', words('Stand next to her and {cookie}.')); save(); }
+  say('Pepper twirls around. She wants a cookie! Stand next to her and ' + words('{cookie}') + '.');
+}
+function giveCookie(d) {
+  d.st = 'munch'; d.t = 0; d.dir = M.x + 6 < d.x + d.w / 2 ? -1 : 1;
+  d.toss = { x: M.x + 6 + M.face * 4, y: M.y + 2, t: 0 };
+  sfx.surprise(); floatText(d.x + d.w / 2, d.y - 8, 'Crunch!', '#ffe8a3');
+  say('Miko gives Pepper a cookie. She crunches it happily.');
 }
 function pepperTired(d) {
   d.st = 'tired'; d.t = 0;
@@ -2247,7 +2270,7 @@ function stepBaxter(d) {
 function swatDog(d, pounce) {
   const cx = d.x + d.w / 2;
   if (d.kind === 'pepper') {
-    if (d.st === 'roll' || d.st === 'tired') return;
+    if (d.st === 'roll' || d.st === 'tired' || d.st === 'twirl' || d.st === 'munch') return;
     d.plays++; d.st = 'roll'; d.t = 0; sfx.yip(); puff(cx, d.y + d.h, 6);
     floatText(cx, d.y - 4, d.plays >= 3 ? 'Yip! Good game!' : 'Yip! Again!', '#fff');
     say(d.plays >= 3 ? 'Pepper rolls over. What a good game.' : 'Pepper rolls over, happy. She wants to play again.');
@@ -2260,22 +2283,45 @@ function swatDog(d, pounce) {
 }
 
 /* drawing: both dogs face +x inside drawDog, and g is flipped for dir */
+function drawCookie(x, y, s) {
+  // a bone-shaped dog biscuit
+  g.save(); g.translate(x, y); g.scale(s, s); g.rotate(-0.3);
+  g.fillStyle = '#d9a35c'; g.strokeStyle = '#7a4a1c'; g.lineWidth = 0.6;
+  g.beginPath(); g.rect(-3, -1.1, 6, 2.2); g.arc(-3, -1.1, 1.3, 0, 6.3); g.arc(-3, 1.1, 1.3, 0, 6.3); g.arc(3, -1.1, 1.3, 0, 6.3); g.arc(3, 1.1, 1.3, 0, 6.3); g.fill();
+  g.beginPath(); g.moveTo(-3, -2.4); g.lineTo(3, -2.4); g.moveTo(-3, 2.4); g.lineTo(3, 2.4); g.stroke();
+  g.restore();
+}
+function drawDogExtras(d) {
+  // Pepper's cookie wish over her head, and a cookie flying to her
+  if (d.st === 'twirl') {
+    const bx = d.x + d.w / 2, by = d.y - 13 - Math.sin(d.t * 0.12) * 1.2;
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#4b3f57'; g.lineWidth = 0.6;
+    rr(g, bx - 7, by - 5.5, 14, 10, 4); g.fill(); g.stroke();
+    g.beginPath(); g.arc(bx - 2.5, by + 6.5, 1.2, 0, 6.3); g.fill(); g.stroke();
+    g.beginPath(); g.arc(bx - 4.2, by + 9, 0.7, 0, 6.3); g.fill(); g.stroke();
+    drawCookie(bx, by - 0.5, 1);
+  }
+  if (d.st === 'munch' && d.toss && d.toss.t <= 20) {
+    const k = d.toss.t / 20, hx = d.x + d.w / 2 + d.dir * 8, hy = d.y + 2;
+    drawCookie(d.toss.x + (hx - d.toss.x) * k, d.toss.y + (hy - d.toss.y) * k - Math.sin(k * Math.PI) * 14, 0.8);
+  }
+}
 function drawCrate(x, y, part) {
   // a wire dog crate with a cushion, its door open towards the room (the left)
   const w = 30, h = 20, l = x - w / 2;
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   if (part === 'back') {
     g.fillStyle = 'rgba(40,44,56,.18)'; rr(g, l, y - h, w, h, 2); g.fill();
-    g.fillStyle = '#6d8fc7'; g.beginPath(); g.ellipse(x + 1, y - 2.2, 11, 2.6, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#b9a27e'; g.beginPath(); g.ellipse(x + 1, y - 2.2, 11, 2.6, 0, 0, 6.3); g.fill();
     g.fillStyle = '#4c5260'; g.fillRect(l - 1, y - 1.6, w + 2, 1.6);
   } else {
-    g.strokeStyle = '#7d8492'; g.lineWidth = 0.9;
+    g.strokeStyle = '#4d82c4'; g.lineWidth = 0.9;
     rr(g, l, y - h, w, h, 2); g.stroke();
     for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(l + i * w / 8, y - h); g.lineTo(l + i * w / 8, y - 1.6); g.stroke(); }
     g.beginPath(); g.moveTo(l, y - h / 2); g.lineTo(l + w, y - h / 2); g.stroke();
     g.beginPath(); g.moveTo(x - 4, y - h); g.quadraticCurveTo(x, y - h - 4, x + 4, y - h); g.stroke();
     // the open door, swung out to the left
-    g.strokeStyle = '#8b92a0'; g.beginPath(); g.moveTo(l, y - 1.6); g.lineTo(l - 9, y - 3.5); g.lineTo(l - 9, y - h + 1.5); g.lineTo(l, y - h); g.stroke();
+    g.strokeStyle = '#5b8fcf'; g.beginPath(); g.moveTo(l, y - 1.6); g.lineTo(l - 9, y - 3.5); g.lineTo(l - 9, y - h + 1.5); g.lineTo(l, y - h); g.stroke();
     for (let i = 1; i < 3; i++) { g.beginPath(); g.moveTo(l - 3 * i, y - 1.6 - 0.6 * i); g.lineTo(l - 3 * i, y - h + 0.5 * i); g.stroke(); }
   }
   g.restore();
@@ -2289,8 +2335,10 @@ function drawDog(d) {
   const sp = st === 'dash' ? 0.55 : st === 'back' ? 0.4 : 0.25;
   const leg = moving ? Math.sin(t * sp) : 0;
   const wag = Math.sin(t * (st === 'bow' || st === 'happy' || st === 'dash' ? 0.9 : 0.3)) * (st === 'tired' || st === 'crate' ? 0.15 : 1);
-  const hop = st === 'happy' ? -Math.abs(Math.sin(t * 0.3)) * 3 : 0;
+  const spin = st === 'twirl' && (t % 150) < 80;   // twirling round and round: the cosine squeezes her as she turns
+  const hop = st === 'happy' ? -Math.abs(Math.sin(t * 0.3)) * 3 : spin ? -Math.abs(Math.sin(t * 0.21)) * 2 : 0;
   g.translate(0, hop);
+  if (spin) { const k = Math.cos(t * 0.42); g.scale(Math.sign(k || 1) * Math.max(0.22, Math.abs(k)), 1); }
   // a coat patch: silky waves for Pepper, curls for Baxter
   const coat = (cx, cy, rx, ry, col, rot) => {
     g.fillStyle = col; g.strokeStyle = c.ol; g.lineWidth = 0.55;
@@ -2303,28 +2351,39 @@ function drawDog(d) {
     }
     g.restore();
   };
-  const legs = (pts, len) => { g.strokeStyle = c.fur; g.lineWidth = 2.4; pts.forEach(([lx, ly, a]) => { g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + Math.sin(a) * len, ly + Math.cos(a) * len); g.stroke(); }); g.fillStyle = c.light; pts.forEach(([lx, ly, a]) => { g.beginPath(); g.arc(lx + Math.sin(a) * len, ly + Math.cos(a) * len, 1.1, 0, 6.3); g.fill(); }); };
+  const legs = (pts, len) => { g.strokeStyle = c.ol; g.lineWidth = 3.1; pts.forEach(([lx, ly, a]) => { g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + Math.sin(a) * len, ly + Math.cos(a) * len); g.stroke(); }); g.strokeStyle = c.fur; g.lineWidth = 2.1; pts.forEach(([lx, ly, a]) => { g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + Math.sin(a) * len, ly + Math.cos(a) * len); g.stroke(); }); g.fillStyle = c.light; pts.forEach(([lx, ly, a]) => { g.beginPath(); g.arc(lx + Math.sin(a) * len, ly + Math.cos(a) * len, 1.1, 0, 6.3); g.fill(); }); };
   const tail = (tx, ty, up) => {
     if (pep) { // a plume curled over the back
-      g.strokeStyle = c.fur; g.lineWidth = 3.2; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx - 4 + wag, ty - 7 - up, tx + 1 + wag * 1.5, ty - 9 - up); g.stroke();
-      g.strokeStyle = c.light; g.lineWidth = 1.2; g.beginPath(); g.moveTo(tx - 1, ty - 2); g.quadraticCurveTo(tx - 4 + wag, ty - 7 - up, tx + wag * 1.5, ty - 8.5 - up); g.stroke();
+      g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx - 4 + wag, ty - 7 - up, tx + 1 + wag * 1.5, ty - 9 - up);
+      g.strokeStyle = c.ol; g.lineWidth = 3.9; g.stroke(); g.strokeStyle = c.fur; g.lineWidth = 3; g.stroke();
+      coat(tx + 1.4 + wag * 1.5, ty - 9.4 - up, 2.1, 1.9, c.fur);   // the fluffy curl at the end
     } else { coat(tx - 1 + wag * 0.6, ty - 2.5 - up, 2.2, 2.2, c.fur); }
   };
   const head = (hx, hy, opts) => {
     opts = opts || {};
     coat(hx, hy, pep ? 4.3 : 4.6, pep ? 4 : 4.3, c.fur);
+    if (c.mask) { g.fillStyle = c.mask; g.beginPath(); g.ellipse(hx + 1.5, hy - 1, 2.1, 1.8, -0.2, 0, 6.3); g.fill(); }   // Pepper's tan round the eye
+    if (c.blaze) { g.fillStyle = c.light; g.beginPath(); g.moveTo(hx + 2.6, hy + 0.8); g.quadraticCurveTo(hx + 0.4, hy - 2.2, hx - 1, hy - 4); g.quadraticCurveTo(hx + 1.6, hy - 3.6, hx + 4, hy + 0.4); g.closePath(); g.fill(); }   // Baxter's white blaze
     g.fillStyle = c.light; g.beginPath(); g.ellipse(hx + 3.2, hy + 1.4, 2.8, 2.1, 0, 0, 6.3); g.fill();
+    if (pep) { g.strokeStyle = c.ol; g.lineWidth = 0.35; g.beginPath(); g.moveTo(hx + 2.6, hy + 3.2); g.lineTo(hx + 2.4, hy + 3.9); g.moveTo(hx + 3.5, hy + 3.4); g.lineTo(hx + 3.4, hy + 4.1); g.stroke(); }   // her little beard
     g.fillStyle = '#1d1926'; g.beginPath(); g.arc(hx + 5.6, hy + 0.7, 0.95, 0, 6.3); g.fill();
-    if (opts.sleep) { g.strokeStyle = '#1d1926'; g.lineWidth = 0.6; g.beginPath(); g.arc(hx + 1.6, hy - 0.9, 0.9, 0.2, Math.PI - 0.2); g.stroke(); }
-    else { g.fillStyle = '#1d1926'; g.beginPath(); g.arc(hx + 1.7, hy - 1, 0.85, 0, 6.3); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(hx + 1.95, hy - 1.3, 0.3, 0, 6.3); g.fill(); }
+    if (opts.sleep) { g.strokeStyle = c.rim || '#1d1926'; g.lineWidth = 0.6; g.beginPath(); g.arc(hx + 1.6, hy - 0.9, 0.9, 0.2, Math.PI - 0.2); g.stroke(); }
+    else {
+      if (c.rim) { g.fillStyle = c.rim; g.beginPath(); g.arc(hx + 1.7, hy - 1, 1.15, 0, 6.3); g.fill(); }   // so a dark eye shows on black fur
+      g.fillStyle = '#1d1926'; g.beginPath(); g.arc(hx + 1.7, hy - 1, 0.85, 0, 6.3); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(hx + 1.95, hy - 1.3, 0.3, 0, 6.3); g.fill();
+    }
     if (opts.tongue) { g.fillStyle = '#f07c95'; g.beginPath(); g.ellipse(hx + 4, hy + 3.4, 0.9, 1.4, 0.2, 0, 6.3); g.fill(); }
-    if (pep) { // a silky fringe over the eyes, and long drop ears
-      g.fillStyle = c.dark; g.beginPath(); g.ellipse(hx + 0.4, hy - 3, 3.4, 1.4, -0.2, 0, 6.3); g.fill();
+    if (pep) { // soft tan drop ears with pale tips
       g.save(); g.translate(hx - 1.8, hy - 1.4); g.rotate(0.15 + (opts.earBack ? 0.9 : 0) + Math.sin(t * 0.2) * 0.05);
-      g.fillStyle = c.dark; g.strokeStyle = c.ol; g.lineWidth = 0.5; g.beginPath(); g.ellipse(0, 3.2, 1.9, 3.8, 0, 0, 6.3); g.fill(); g.stroke(); g.restore();
+      g.fillStyle = c.dark; g.strokeStyle = c.ol; g.lineWidth = 0.5; g.beginPath(); g.ellipse(0, 3, 2, 3.6, 0, 0, 6.3); g.fill(); g.stroke();
+      g.fillStyle = c.mask; g.beginPath(); g.ellipse(0.2, 5.2, 1.4, 1.2, 0, 0, 6.3); g.fill(); g.restore();
     } else { // curly floppy ears
       g.save(); g.translate(hx - 2, hy - 0.4); g.rotate(opts.earBack ? 0.8 : 0.1);
       coat(0, 2.4, 2.3, 3.2, c.dark); g.restore();
+    }
+    if (c.collar) { // Pepper's red collar and tag
+      g.strokeStyle = c.collar; g.lineWidth = 1.4; g.beginPath(); g.arc(hx, hy, 4.2, 1.75, 2.75); g.stroke();
+      g.fillStyle = '#f2c230'; g.beginPath(); g.arc(hx + Math.cos(2) * 4.8, hy + Math.sin(2) * 4.8, 0.75, 0, 6.3); g.fill();
     }
   };
   if (st === 'bow') {
@@ -2333,7 +2392,8 @@ function drawDog(d) {
     legs([[-5, -7, 0.1], [-3, -7, -0.1]], 6.5);
     coat(-0.5, -6.5, 7.4, 4.2, c.fur, 0.38);
     g.fillStyle = c.light; g.beginPath(); g.ellipse(3.5, -3.6, 3.4, 2, 0.38, 0, 6.3); g.fill();
-    g.strokeStyle = c.fur; g.lineWidth = 2.4; g.beginPath(); g.moveTo(3.5, -2); g.lineTo(10, -1.1); g.moveTo(4.5, -1.6); g.lineTo(10.6, -0.9); g.stroke();
+    g.beginPath(); g.moveTo(3.5, -2); g.lineTo(10, -1.1); g.moveTo(4.5, -1.6); g.lineTo(10.6, -0.9);
+    g.strokeStyle = c.ol; g.lineWidth = 3.1; g.stroke(); g.strokeStyle = c.fur; g.lineWidth = 2.1; g.stroke();
     g.fillStyle = c.light; g.beginPath(); g.arc(10.4, -1, 1.2, 0, 6.3); g.arc(11, -0.8, 1.2, 0, 6.3); g.fill();
     head(7.5, -5.6, { tongue: true });
     // the signal: a bouncing "!" over her head
@@ -2357,20 +2417,15 @@ function drawDog(d) {
     if (st === 'tired' && d.t % 90 < 60) { g.scale(d.dir, 1); g.fillStyle = '#fff'; g.font = '800 5px ' + FONT; g.textAlign = 'center'; g.fillText('z', -2 * d.dir, -12 - (d.t % 90) * 0.08); }
   } else {
     // standing, walking, dashing, eating or bouncing for joy
-    const run = st === 'dash', eat = st === 'eat';
+    const run = st === 'dash', eat = st === 'eat' || (st === 'munch' && d.t > 20);
     const body = run ? 8.4 : 7;
     tail(-body + 0.5, -8.6, run ? -2 : 0);
     const sw = run ? 0.75 : 0.45;
     legs([[-4.6, -5, leg * sw], [-2.6, -5, -leg * sw], [3, -5, -leg * sw], [5, -5, leg * sw]], 4.8);
     coat(0, -7.6, body, 4.4, c.fur);
-    if (pep) { // the silky skirt hanging under her
-      g.strokeStyle = c.light; g.lineWidth = 0.7; g.beginPath();
-      for (let i = -6; i <= 6; i += 2) { g.moveTo(i, -5.2); g.lineTo(i + 0.4 + leg * 0.3, -3.6); }
-      g.stroke();
-    }
     g.fillStyle = c.light; g.beginPath(); g.ellipse(4.2, -6.6, 2.8, 2.6, 0, 0, 6.3); g.fill();
     if (eat) { const nod = Math.abs(Math.sin(t * 0.3)) * 1.2; head(8.5, -3.6 + nod, {}); }
-    else head(run ? 9.6 : 8.2, run ? -10.6 : -11.4, { tongue: run || st === 'happy', earBack: run });
+    else head(run ? 9.6 : 8.2, run ? -10.6 : st === 'twirl' && !spin ? -12.4 : -11.4, { tongue: run || st === 'happy' || st === 'twirl', earBack: run });
   }
   g.restore();
 }
@@ -2450,13 +2505,15 @@ function step() {
   const d = doorHere();
   const nearOwl = W.owl && Math.abs(M.x + 6 - W.owl.x) < 22 && M.onGround;
   const nearPierre = W.pierre && W.pierre.st === 'happy' && Math.abs(M.x + 6 - (W.pierre.x + 11)) < 22 && M.onGround;
-  const want = d ? 'door' : nearOwl ? 'shop' : nearPierre ? 'talk' : 'swat';
-  if (want !== ctxAction) { ctxAction = want; setBtn('A', { door: 'Go In', shop: 'Shop', talk: 'Talk', swat: 'Swat' }[want]); }
+  const cookieDog = W.dogs.find(g2 => g2.st === 'twirl' && Math.abs(M.x + 6 - (g2.x + g2.w / 2)) < 26 && Math.abs(M.y + M.h - (g2.y + g2.h)) < 10 && M.onGround);
+  const want = d ? 'door' : nearOwl ? 'shop' : nearPierre ? 'talk' : cookieDog ? 'cookie' : 'swat';
+  if (want !== ctxAction) { ctxAction = want; setBtn('A', { door: 'Go In', shop: 'Shop', talk: 'Talk', cookie: 'Cookie', swat: 'Swat' }[want]); }
   if (act || P.up > 0) {
     if (P.up > 0 && want === 'swat') { /* Up only opens doors */ }
     else if (want === 'door') useDoor(d);
     else if (want === 'shop') openShop();
     else if (want === 'talk') talkPierre();
+    else if (want === 'cookie') giveCookie(cookieDog);
     else if (M.swatCd === 0) { M.swatT = 15; M.swatCd = 17; sfx.swat(); }
   }
   P.up = 0;
@@ -2909,7 +2966,7 @@ function render() {
   if (W.owl) drawOwl(W.owl);
   if (W.pierre) drawPierre(W.pierre);
   if (R.hazel && !SAVE.hazel) drawCat(g, R.hazel.tx * TS + 8, (R.hazel.ty + 1) * TS, -1, coats.hazel, 'sit', frame, { hat: false, scale: HAZEL_SIZE });
-  W.dogs.forEach(d => drawDog(d));
+  W.dogs.forEach(d => { drawDog(d); drawDogExtras(d); });
   W.dogs.forEach(d => { if (d.kind === 'baxter') drawCrate(d.home, (d.ty + 1) * TS, 'front'); });
   W.foes.forEach(f => { if (!f.gone) drawFoe(f); });
   if (SAVE.hazel && trail.length && R.id !== 'bonus') { const h = trail[0]; drawCat(g, h.x + 6, h.y + 12, h.face, coats.hazel, h.pose, frame + 40, { scale: HAZEL_SIZE }); }
@@ -3670,7 +3727,7 @@ GAME.menuNotes = () => {
   return (has ? '<div class="row"><button class="b" id="newGame" data-a="new">New Game</button></div><p class="muted">Saved: ' + esc(ROOMS_BY_ID[SAVE.room].name) + ' · ' + pieCount() + ' of ' + PIES_TOTAL + ' pies' + (SAVE.hazel ? ' · Hazel is safe!' : '') + '. Your game saves by itself.</p>' : '<p class="muted">Your game saves by itself, so you can stop any time and keep going later.</p>')
     + (store.ok ? '' : '<p class="muted"><b>This browser isn’t keeping saved games</b> (private browsing can do this), so progress is lost when you close it.</p>');
 };
-GAME.how = () => '<ul><li><b>Walk:</b> on a phone or tablet, put your thumb on the stick in the bottom-left corner and slide it left or right. The further you slide, the faster Miko goes. Push up at a door to go in.</li><li><b>Jump</b> hops. Tap Jump again in the air for a cat twist that goes higher.</li><li><b>Climb walls:</b> jump at a wall, keep pushing toward it, and keep tapping Jump.</li><li><b>Swat</b> breaks cracked blocks. Keys, fish, pies and surprises hide inside. It also boops dust bunnies and ghosts. You can pounce on them from above, too.</li><li>A locked door needs that room’s key. Stand at a door and push up, or tap <b>Go In</b>.</li><li>Pies are bonus treats. There are ' + PIES_TOTAL + ' in the castle.</li><li>Miko eats a LOT. Each room has a snack bowl near the way in, and a snack fills a heart.</li><li><b>Dogs:</b> Pepper the Havanese wants to play. When she bows (her puppy stance), she’s about to run at Miko: jump over her, or swat her or bounce on her and she rolls over. If she catches Miko, she just licks him. Baxter the cavapoo waddles out of his crate to eat Miko’s snacks. Swat him and he goes back to his crate. Nobody can hurt the dogs, and they never cost a heart.</li><li>Bumps cost a heart. With no hearts left, Miko takes a cat nap at the last door and wakes up with full hearts. Nothing is lost, ever.</li></ul><p>With a keyboard: arrow keys or A and D to walk, Space or Z to jump, X to swat, Up to go in a door, P to pause, M for the map.</p>';
+GAME.how = () => '<ul><li><b>Walk:</b> on a phone or tablet, put your thumb on the stick in the bottom-left corner and slide it left or right. The further you slide, the faster Miko goes. Push up at a door to go in.</li><li><b>Jump</b> hops. Tap Jump again in the air for a cat twist that goes higher.</li><li><b>Climb walls:</b> jump at a wall, keep pushing toward it, and keep tapping Jump.</li><li><b>Swat</b> breaks cracked blocks. Keys, fish, pies and surprises hide inside. It also boops dust bunnies and ghosts. You can pounce on them from above, too.</li><li>A locked door needs that room’s key. Stand at a door and push up, or tap <b>Go In</b>.</li><li>Pies are bonus treats. There are ' + PIES_TOTAL + ' in the castle.</li><li>Miko eats a LOT. Each room has a snack bowl near the way in, and a snack fills a heart.</li><li><b>Dogs:</b> Pepper the Havanese wants to play. When she bows (her puppy stance), she’s about to run at Miko: jump over her, or swat her or bounce on her and she rolls over. If she catches Miko, she just licks him. After three games she twirls around: she wants a cookie, so stand next to her and tap Cookie (or press X). Baxter the cavapoo waddles out of his crate to eat Miko’s snacks. Swat him and he goes back to his crate. Nobody can hurt the dogs, and they never cost a heart.</li><li>Bumps cost a heart. With no hearts left, Miko takes a cat nap at the last door and wakes up with full hearts. Nothing is lost, ever.</li></ul><p>With a keyboard: arrow keys or A and D to walk, Space or Z to jump, X to swat, Up to go in a door, P to pause, M for the map.</p>';
 GAME.sections = [
   { id: 'coats', title: 'Cat Colours', html: () => coatPicker() },
   { id: 'facts', title: 'Cat Facts', html: '<ul><li>Cats can jump about five times their own height, and they twist in the air to land on their feet.</li><li>A cat’s claws hook into bark and wood, so climbing up is easy. Climbing down is harder, which is why cats get stuck up high, like Hazel.</li><li>Whiskers feel tiny changes in the air, which helps cats find their way in the dark.</li><li>Many cats leap away from a cucumber that appears behind them. Nobody is quite sure why.</li><li>Cats sleep 12 to 16 hours a day. Cat naps are serious business.</li></ul>' }
@@ -3800,7 +3857,7 @@ GAME.onStart = () => { resize(); };
 // for automated checks only: a read-only look at the game, and a way to place Miko
 window.MikoTest = { setHearts(n) { if (M) { M.hearts = n; updateHud(); } }, get belly() { return belly; }, get touch() { return touchUI; }, get state() { return state; }, get room() { return R && R.id; }, get miko() { return M && { x: M.x, y: M.y, hearts: M.hearts, onGround: M.onGround }; }, get save() { return SAVE; },
   rooms: ROOM_DEFS.map(d => d.id), go(id, door) { SAVE.hearts = M ? M.hearts : SAVE.max; M = null; loadRoom(id, door); }, place(tx, ty) { Object.assign(M, newMiko(tx, ty), { hearts: M.hearts, inv: 0, swatT: 0, swatCd: 0, spin: 0, nap: 0, hurtT: 0, idle: 0, sq: 0 }); snapCam(); },
-  get pierre() { return W && W.pierre && { st: W.pierre.st, hp: W.pierre.hp, x: W.pierre.x }; }, get boss() { const el = document.getElementById('boss'); return el && { shown: !el.hidden, full: el.querySelectorAll('.seg.full').length, word: document.getElementById('bossSt').textContent, label: el.getAttribute('aria-label'), tired: el.classList.contains('tired') }; }, get foes() { return W ? W.foes.filter(f => !f.gone).length : 0; }, get dogs() { return W ? W.dogs.map(d => ({ name: d.name, st: d.st, x: d.x, cx: d.x + d.w / 2, ty: d.ty, plays: d.plays })) : []; }, get snacks() { return W ? W.snacks.map(sn => ({ tx: sn.tx, full: sn.full })) : []; }, get pose() { return M && catPose(M); }, get meows() { return meowCount; }, idle(n) { if (M) M.idle = n; }, items() { return W ? W.items.map(i => i.kind + (i.vis ? '' : '?')) : []; } };
+  get pierre() { return W && W.pierre && { st: W.pierre.st, hp: W.pierre.hp, x: W.pierre.x }; }, get boss() { const el = document.getElementById('boss'); return el && { shown: !el.hidden, full: el.querySelectorAll('.seg.full').length, word: document.getElementById('bossSt').textContent, label: el.getAttribute('aria-label'), tired: el.classList.contains('tired') }; }, get foes() { return W ? W.foes.filter(f => !f.gone).length : 0; }, get dogs() { return W ? W.dogs.map(d => ({ name: d.name, st: d.st, x: d.x, cx: d.x + d.w / 2, ty: d.ty, plays: d.plays })) : []; }, get snacks() { return W ? W.snacks.map(sn => ({ tx: sn.tx, full: sn.full })) : []; }, get pose() { return M && catPose(M); }, get action() { return ctxAction; }, get meows() { return meowCount; }, idle(n) { if (M) M.idle = n; }, items() { return W ? W.items.map(i => i.kind + (i.vis ? '' : '?')) : []; } };
 })();
 /* ==== APP CODE END ==== */
 
