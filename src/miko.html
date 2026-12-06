@@ -15,8 +15,8 @@
  "code": "MIKO",
  "name": "Miko Finds Hazel",
  "tagline": "A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.",
- "version": "0.6.1",
- "date": "5 December 2026",
+ "version": "0.7",
+ "date": "6 December 2026",
  "accent": "#7A3FB0",
  "story": "Hazel, Miko’s little sister, climbed to the top of an old castle and can’t get down. Help big Miko find her!",
  "canvasLabel": "Miko the cat in a castle.",
@@ -126,6 +126,7 @@
   "note": "These links go to other websites, run by other people. Prices and systems can change, so check each site."
  },
  "changes": [
+  "Version 0.7, 6 December 2026. Pierre has a meter. While he fights, a bar under the top bar shows how many hits he has left (three to start) and what to do now: Dodge the pies, then Tired! Swat him! (the bar glows green), then Ouch! His cheeks also shrink a little with each hit. Screen readers hear how many hits are left.",
   "Version 0.6.1, 5 December 2026. Olive’s shop explains itself. Before, tapping something you couldn’t buy yet did nothing at all, so the shop seemed broken. Now anything Miko can’t have yet looks faded and says why under its name (“You need 2 more fish”), and tapping it explains, with where to find more fish. Buying something says so in the shop too. For older iPhones (iOS 14.4 and earlier), the layout is spelled out in a way they understand, so the menu, buttons and game should fill the screen there too.",
   "Version 0.6, 5 December 2026. Miko now runs on the game core the other games share, so the menu, the pause screen and About work the same way in all of them. Opened from DIS on a phone’s Home Screen, Back to DIS and Get the Newest Version sit on the menu, the pause screen and the end screens instead of over the top bar, and leaving in the middle of the game asks first. On Your Phone, This Version and Credits are inside About. The game itself, and your saved game, cat colours and settings, are the same.",
   "Version 0.5, 28 November 2026. Miko is now a big black and white cat, and Hazel is his little sister, with the same sort of colours but smaller (a new Black and White coat is in Cat Colours too). Miko eats a LOT: a snack bowl in each room fills a heart and rounds out his tummy, and he gets rumbly when he stands still. On the Home Screen launcher, the game’s top bar moves down so its buttons don’t cover Pause.",
@@ -322,6 +323,18 @@ h3{font-size:18px;margin:6px 0 8px;font-weight:900;line-height:1.08}
 #overlay.low{align-items:flex-end}
 /* Cat Colours' picture of the two cats sits in the panel (the core makes every canvas fill the screen behind the game) */
 #prev{position:static;inset:auto;touch-action:auto;display:block;width:100%;max-width:300px;height:96px;margin:4px auto 10px;border-radius:14px}
+/* 0.7: Pierre's meter, under the top bar while he fights */
+#boss{position:fixed;left:50%;top:calc(66px + var(--sat));z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:14px;background:rgba(29,25,38,.84);color:#fff;font-weight:900;font-size:15px;line-height:1.1;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#boss[hidden]{display:none}
+#boss .bbar{display:flex;gap:3px;padding:2px;border:2px solid #ffe8a3;border-radius:8px}
+#boss .seg{display:block;width:26px;height:12px;border-radius:4px;background:rgba(255,255,255,.16)}
+#boss .seg.full{background:linear-gradient(#ffd877,#e6a254)}
+#boss .bs{font-size:13px;font-weight:800;min-width:7.6em;color:#ffe8a3}
+#boss.tired{box-shadow:0 0 0 3px #7be08c,0 2px 8px rgba(0,0,0,.3)}
+#boss.tired .bs{color:#a6f2b1}
+#boss.hit .bbar{animation:bossShake .4s}
+@keyframes bossShake{0%,100%{transform:none}20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){#boss.hit .bbar{animation:none}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 /* 0.6.1: older iPhones (iOS 14.4 and earlier) ignore the core's inset:0, so the screen-filling parts collapse.
    Spell it out for them. A stopgap until the game core does this itself (Kit request in the Apps Registry). */
@@ -358,6 +371,7 @@ body,canvas,#touch,#overlay,#turn{top:0;right:0;bottom:0;left:0}
 <!-- ==== APP PANELS START ==== -->
 <div id="hint" hidden><p class="bub" id="hintTxt"></p></div>
 <div id="talk" hidden><div class="bub" role="dialog" aria-labelledby="talkWho" aria-describedby="talkTxt"><p id="talkWho"></p><p id="talkTxt"></p><button id="talkNext" type="button">Next</button></div></div>
+<div id="boss" hidden role="img" aria-label="Pierre"><span class="bn" aria-hidden="true">Pierre</span><span class="bbar" aria-hidden="true"><i class="seg"></i><i class="seg"></i><i class="seg"></i></span><span class="bs" id="bossSt" aria-hidden="true"></span></div>
 <div id="toast" aria-hidden="true"></div>
 <!-- ==== APP PANELS END ==== -->
 <div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
@@ -365,7 +379,7 @@ body,canvas,#touch,#overlay,#turn{top:0;right:0;bottom:0;left:0}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* MIKO: Miko Finds Hazel 0.6.1. Made with HTML App Generator 1.10.1 (game core 0.4).
+/* MIKO: Miko Finds Hazel 0.7. Made with HTML App Generator 1.10.1 (game core 0.4).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -2059,7 +2073,7 @@ function updatePierre() {
       W.shots.push({ x: sx, y: sy, vx: (tx - sx) / T, vy: (M.y + M.h - 4 - sy) / T - gp * T / 2, g: gp, life: 300, spin: 0 });
       sfx.throw(); p.throws++;
     }
-    if (p.t > 58) { p.t = 0; p.st = p.throws >= 3 ? 'tired' : 'walk'; if (p.st === 'tired') { p.throws = 0; if (!p.toldTired) { p.toldTired = true; toast('Pierre is out of breath!', 'Swat him, or pounce on him!'); } } }
+    if (p.t > 58) { p.t = 0; p.st = p.throws >= 3 ? 'tired' : 'walk'; if (p.st === 'tired') { p.throws = 0; say('Pierre is tired. Swat him now!'); if (!p.toldTired) { p.toldTired = true; toast('Pierre is out of breath!', 'Swat him, or pounce on him!'); } } }
   } else if (p.st === 'tired') {
     if (p.t > 230) { p.st = 'walk'; p.t = 0; }
   } else if (p.st === 'hit') {
@@ -2075,6 +2089,7 @@ function hitPierre() {
   p.hp--; SAVE.pierre = 3 - p.hp; p.st = 'hit'; p.t = 0; sfx.ow(); cam.shake = 7;
   sparkle(p.x + 11, p.y + 6, 12, '#fff3a0');
   floatText(p.x + 11, p.y - 6, p.hp > 0 ? 'Eep! My cheeks!' : 'Okay, okay!', '#ffe8a3');
+  say(p.hp > 0 ? 'Pierre has ' + p.hp + (p.hp === 1 ? ' hit' : ' hits') + ' left.' : 'Pierre gives up!');
   save();
 }
 function pierreBeaten() {
@@ -2092,9 +2107,36 @@ function pierreLoot(pop) {
   if (!SAVE.pies.includes('kitchen') && !W.items.some(i => i.pierre && i.kind === 'pie')) W.items.push({ id: 901, kind: 'pie', tx: tx + (tx > 12 ? -2 : 2), ty: R.h - 3, hidden: false, vis: true, pop: pop ? 1 : 0, bob: 1, pierre: true });
 }
 
+/* 0.7: Pierre's meter (Dave asked for a health meter on the boss). While Pierre fights, a bar under the top bar shows
+   how many hits he has left and what to do now, and it glows green while he's tired enough to swat.
+   His cheeks also shrink a little with each hit (drawPierre). */
+const BOSS_FIGHT = ['walk', 'wind', 'tired', 'hit'];
+let bossShown = '';
+function updateBoss() {
+  const el = $('boss'); if (!el) return;
+  const p = W && W.pierre;
+  const on = !!(p && SAVE && !SAVE.pierreDone && BOSS_FIGHT.includes(p.st) && (state === 'play' || state === 'talk'));
+  const hp = on ? Math.max(0, p.hp) : 0;
+  const word = !on ? '' : p.st === 'tired' ? 'Tired! Swat him!' : p.st === 'hit' ? (hp > 0 ? 'Ouch!' : 'He gives up!') : 'Dodge the pies!';
+  if (on) { // sit just under the top bar, whose height changes with the phone and its stats (two rows on a narrow phone)
+    const hud = $('hud'), top = hud ? Math.round(hud.getBoundingClientRect().bottom) + 6 : 66;
+    if (el.style.top !== top + 'px') el.style.top = top + 'px';
+  }
+  const key = on ? hp + '|' + p.st + '|' + word : '';
+  if (key === bossShown) return;
+  bossShown = key;
+  el.hidden = !on; if (!on) return;
+  el.classList.toggle('tired', p.st === 'tired');
+  el.classList.toggle('hit', p.st === 'hit');
+  el.querySelectorAll('.seg').forEach((sg, i) => sg.classList.toggle('full', i < hp));
+  $('bossSt').textContent = word;
+  el.setAttribute('aria-label', 'Pierre: ' + hp + ' of 3 hits left. ' + word);
+}
+
 /* ---------- each frame ---------- */
 function step() {
   frame++;
+  updateBoss();
   if (toastT > 0 && --toastT === 0) $('toast').classList.remove('on');
   if (hintT > 0 && --hintT === 0) { $('hint').hidden = true; hintFor = null; }
   if (roomBanner > 0) roomBanner--;
@@ -3098,7 +3140,7 @@ function drawPierre(p) {
     g.fillStyle = PINK; g.beginPath(); g.arc(10, -17 + Math.sin(frame * 0.12) * 2.2, 1.3, 0, 6.3); g.fill();
   } else { g.beginPath(); g.arc(6.4, -13.2, 1.4, 0, 6.3); g.arc(4.4, -12.6, 1.4, 0, 6.3); g.fill(); g.stroke(); }
   // head, ears and the famous cheeks (fuller while he's hoarding pies)
-  const hy = -20.5, cheek = st === 'happy' ? 0.75 : 1;
+  const hy = -20.5, cheek = st === 'happy' ? 0.75 : 0.78 + 0.22 * Math.max(0, p.hp == null ? 3 : p.hp) / 3;
   g.fillStyle = FUR; g.strokeStyle = OL; g.lineWidth = 0.75;
   g.beginPath(); g.arc(-2.8, hy - 5.4, 2.5, 0, 6.3); g.arc(3.6, hy - 6, 2.5, 0, 6.3); g.fill(); g.stroke();
   g.fillStyle = PINK; g.beginPath(); g.arc(-2.8, hy - 5.4, 1.3, 0, 6.3); g.arc(3.6, hy - 6, 1.3, 0, 6.3); g.fill();
@@ -3424,7 +3466,7 @@ GAME.onStart = () => { resize(); };
 // for automated checks only: a read-only look at the game, and a way to place Miko
 window.MikoTest = { setHearts(n) { if (M) { M.hearts = n; updateHud(); } }, get belly() { return belly; }, get touch() { return touchUI; }, get state() { return state; }, get room() { return R && R.id; }, get miko() { return M && { x: M.x, y: M.y, hearts: M.hearts, onGround: M.onGround }; }, get save() { return SAVE; },
   rooms: ROOM_DEFS.map(d => d.id), go(id, door) { SAVE.hearts = M ? M.hearts : SAVE.max; M = null; loadRoom(id, door); }, place(tx, ty) { Object.assign(M, newMiko(tx, ty), { hearts: M.hearts, inv: 0, swatT: 0, swatCd: 0, spin: 0, nap: 0, hurtT: 0, idle: 0, sq: 0 }); snapCam(); },
-  get pierre() { return W && W.pierre && { st: W.pierre.st, hp: W.pierre.hp, x: W.pierre.x }; }, get foes() { return W ? W.foes.filter(f => !f.gone).length : 0; }, items() { return W ? W.items.map(i => i.kind + (i.vis ? '' : '?')) : []; } };
+  get pierre() { return W && W.pierre && { st: W.pierre.st, hp: W.pierre.hp, x: W.pierre.x }; }, get boss() { const el = document.getElementById('boss'); return el && { shown: !el.hidden, full: el.querySelectorAll('.seg.full').length, word: document.getElementById('bossSt').textContent, label: el.getAttribute('aria-label'), tired: el.classList.contains('tired') }; }, get foes() { return W ? W.foes.filter(f => !f.gone).length : 0; }, items() { return W ? W.items.map(i => i.kind + (i.vis ? '' : '?')) : []; } };
 })();
 /* ==== APP CODE END ==== */
 
