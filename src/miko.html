@@ -15,7 +15,7 @@
  "code": "MIKO",
  "name": "Miko Finds Hazel",
  "tagline": "A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.",
- "version": "0.6",
+ "version": "0.6.1",
  "date": "5 December 2026",
  "accent": "#7A3FB0",
  "story": "Hazel, Miko’s little sister, climbed to the top of an old castle and can’t get down. Help big Miko find her!",
@@ -126,6 +126,7 @@
   "note": "These links go to other websites, run by other people. Prices and systems can change, so check each site."
  },
  "changes": [
+  "Version 0.6.1, 5 December 2026. Olive’s shop explains itself. Before, tapping something you couldn’t buy yet did nothing at all, so the shop seemed broken. Now anything Miko can’t have yet looks faded and says why under its name (“You need 2 more fish”), and tapping it explains, with where to find more fish. Buying something says so in the shop too. For older iPhones (iOS 14.4 and earlier), the layout is spelled out in a way they understand, so the menu, buttons and game should fill the screen there too.",
   "Version 0.6, 5 December 2026. Miko now runs on the game core the other games share, so the menu, the pause screen and About work the same way in all of them. Opened from DIS on a phone’s Home Screen, Back to DIS and Get the Newest Version sit on the menu, the pause screen and the end screens instead of over the top bar, and leaving in the middle of the game asks first. On Your Phone, This Version and Credits are inside About. The game itself, and your saved game, cat colours and settings, are the same.",
   "Version 0.5, 28 November 2026. Miko is now a big black and white cat, and Hazel is his little sister, with the same sort of colours but smaller (a new Black and White coat is in Cat Colours too). Miko eats a LOT: a snack bowl in each room fills a heart and rounds out his tummy, and he gets rumbly when he stands still. On the Home Screen launcher, the game’s top bar moves down so its buttons don’t cover Pause.",
   "Version 0.4, 27 November 2026. New: Make Your Own Game, for grown-ups who miss NES-style games, with links to tools for making your own, from no code at all to real NES programming.",
@@ -300,6 +301,10 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 .shop li div{flex:1;min-width:0}
 .shop b{display:block}
 .shop .b{flex:0 0 auto;min-height:48px;font-size:16px;padding:6px 12px}
+.shop em{font-style:normal;font-weight:800;color:var(--ink)}
+.shop li.no .b{opacity:.45;border-style:dashed}
+.shopnote{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--chip);border-left:4px solid var(--accent);font-weight:700}
+.shopnote:empty{display:none}
 .map{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;margin:0 0 12px}
 .cell{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:4px 6px;font-size:13px;line-height:1.2;font-weight:700;display:flex;flex-direction:column;justify-content:center}
 .cell.seen{background:var(--chip)}
@@ -318,6 +323,9 @@ h3{font-size:18px;margin:6px 0 8px;font-weight:900;line-height:1.08}
 /* Cat Colours' picture of the two cats sits in the panel (the core makes every canvas fill the screen behind the game) */
 #prev{position:static;inset:auto;touch-action:auto;display:block;width:100%;max-width:300px;height:96px;margin:4px auto 10px;border-radius:14px}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+/* 0.6.1: older iPhones (iOS 14.4 and earlier) ignore the core's inset:0, so the screen-filling parts collapse.
+   Spell it out for them. A stopgap until the game core does this itself (Kit request in the Apps Registry). */
+body,canvas,#touch,#overlay,#turn{top:0;right:0;bottom:0;left:0}
 /* ==== APP CSS END ==== */
 </style>
 </head>
@@ -357,7 +365,7 @@ h3{font-size:18px;margin:6px 0 8px;font-weight:900;line-height:1.08}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* MIKO: Miko Finds Hazel 0.6. Made with HTML App Generator 1.10.1 (game core 0.4).
+/* MIKO: Miko Finds Hazel 0.6.1. Made with HTML App Generator 1.10.1 (game core 0.4).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -2377,27 +2385,36 @@ function partyStep() {
 }
 
 /* ---------- shop ---------- */
+/* 0.6.1: nothing in the shop is switched off any more. An item Miko can't have yet looks faded, says why under its name,
+   and a tap explains it in the line under the fish count (Beth tapped and nothing happened: she had 4 fish and full hearts). */
 const SHOP = [
-  { id: 'milk', name: 'Warm Milk', what: 'Fills up your hearts.', cost: 3, can: () => M.hearts < SAVE.max, why: 'Your hearts are already full.' },
-  { id: 'catnip', name: 'Catnip Sprig', what: 'One more heart, for good.', cost: 10, can: () => SAVE.catnip < 2 && SAVE.max < 9, why: 'Olive is out of catnip.' },
-  { id: 'bell', name: 'Bell Collar', what: 'Blocks the next bump.', cost: 6, can: () => !SAVE.bell, why: 'Miko is wearing one.' },
-  { id: 'nose', name: 'Sniffy Nose', what: 'Cracked blocks with something inside sparkle.', cost: 12, can: () => !SAVE.nose, why: 'You have it.' },
-  { id: 'piemap', name: 'Pie Map', what: 'The castle map shows where pies are hiding.', cost: 8, can: () => !SAVE.piemap, why: 'You have it.' }
+  { id: 'milk', name: 'Warm Milk', a: 'some Warm Milk', what: 'Fills up your hearts.', cost: 3, can: () => M.hearts < SAVE.max, why: 'Your hearts are already full.', more: 'Warm Milk helps after a bump.' },
+  { id: 'catnip', name: 'Catnip Sprig', a: 'a Catnip Sprig', what: 'One more heart, for good.', cost: 10, can: () => SAVE.catnip < 2 && SAVE.max < 9, why: 'Olive is out of catnip.', more: '' },
+  { id: 'bell', name: 'Bell Collar', a: 'a Bell Collar', what: 'Blocks the next bump.', cost: 6, can: () => !SAVE.bell, why: 'Miko is wearing one.', more: 'After it blocks a bump, you can buy another.' },
+  { id: 'nose', name: 'Sniffy Nose', a: 'the Sniffy Nose', what: 'Cracked blocks with something inside sparkle.', cost: 12, can: () => !SAVE.nose, why: 'You have it.', more: '' },
+  { id: 'piemap', name: 'Pie Map', a: 'the Pie Map', what: 'The castle map shows where pies are hiding.', cost: 8, can: () => !SAVE.piemap, why: 'You have it.', more: 'Open the castle map to see where pies are hiding.' }
 ];
-function openShop() { showOverlay('shop'); }
+const FISH_TIP = 'Fish hide in cracked blocks, and dust bunnies, toy mice and ghosts sometimes drop one when Miko boops them.';
+let shopNote = '';              // the line under the fish count: what a tap just did, or why it couldn't
+function shopWhy(it) { return !it.can() ? it.why : SAVE.fish < it.cost ? 'You need ' + (it.cost - SAVE.fish) + ' more fish.' : ''; }
+function fishWord(n) { return n + ' fish'; }
+function openShop() { shopNote = ''; showOverlay('shop'); }
 function buy(id) {
   const it = SHOP.find(s => s.id === id); if (!it) return;
-  if (!it.can()) { sfx.no(); return; }
-  if (SAVE.fish < it.cost) { sfx.no(); say('You need ' + it.cost + ' fish.'); return; }
-  SAVE.fish -= it.cost; sfx.buy();
-  if (id === 'milk') M.hearts = SAVE.max;
-  if (id === 'catnip') { SAVE.catnip++; SAVE.max++; M.hearts = SAVE.max; }
-  if (id === 'bell') SAVE.bell = true;
-  if (id === 'nose') SAVE.nose = true;
-  if (id === 'piemap') SAVE.piemap = true;
-  SAVE.hearts = M.hearts; save(); updateHud();
-  say('You bought ' + it.name + '.');
+  if (!it.can()) { sfx.no(); shopNote = it.name + ': ' + it.why + (it.more ? ' ' + it.more : ''); }
+  else if (SAVE.fish < it.cost) { sfx.no(); shopNote = it.name + ' costs ' + fishWord(it.cost) + ', and you have ' + fishWord(SAVE.fish) + '. ' + FISH_TIP; }
+  else {
+    SAVE.fish -= it.cost; sfx.buy();
+    if (id === 'milk') M.hearts = SAVE.max;
+    if (id === 'catnip') { SAVE.catnip++; SAVE.max++; M.hearts = SAVE.max; }
+    if (id === 'bell') SAVE.bell = true;
+    if (id === 'nose') SAVE.nose = true;
+    if (id === 'piemap') SAVE.piemap = true;
+    SAVE.hearts = M.hearts; save(); updateHud();
+    shopNote = 'You bought ' + it.a + '! ' + fishWord(SAVE.fish) + ' left.';
+  }
   showOverlay('shop', id);
+  say(shopNote);
 }
 function talkPierre() {
   const tips = [['Pierre', 'Want a tip? Cats can climb walls. Hold toward a wall and keep tapping Jump.'], ['Pierre', 'You’re a big cat, aren’t you? Leave some pie for the rest of us.'], ['Pierre', 'I’m baking a new pie. Blueberry. Don’t tell anyone.'], ['Pierre', 'Hamsters carry food in their cheeks. That’s how I got the pies up here. Mostly.'], ['Pierre', 'Olive the owl has a shop somewhere in the Library. Behind a cracked wall, I think.'], ['Pierre', 'Sorry about the pie in your face. A little bit.']];
@@ -3228,8 +3245,11 @@ GAME.panel = name => {
     }
     h += cells.join('') + '</div><p class="muted">' + pieCount() + ' of ' + PIES_TOTAL + ' pies found.' + (SAVE.piemap ? '' : ' Olive sells a Pie Map that shows where the rest are.') + '</p><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>';
   } else if (name === 'shop') {
-    h = '<h2 id="pt">Olive’s Hidden Shop</h2><p>“Hoo! What can I get you?” You have <b>' + SAVE.fish + ' fish</b>.</p><ul class="shop">'
-      + SHOP.map(it => { const ok = it.can(), afford = SAVE.fish >= it.cost; return '<li><div><b>' + it.name + '</b><span class="muted">' + it.what + (ok ? '' : ' ' + it.why) + '</span></div><button class="b" data-a="buy" data-id="' + it.id + '" id="buy-' + it.id + '"' + (ok && afford ? '' : ' disabled') + ' aria-label="Buy ' + it.name + ' for ' + it.cost + ' fish">' + it.cost + ' fish</button></li>'; }).join('')
+    const none = SHOP.every(it => shopWhy(it));
+    const note = shopNote || (none ? 'Nothing here for ' + fishWord(SAVE.fish) + ' yet. ' + FISH_TIP : '');
+    h = '<h2 id="pt">Olive’s Hidden Shop</h2><p>“Hoo! What can I get you?” You have <b>' + SAVE.fish + ' fish</b>.</p>'
+      + '<p class="shopnote" id="shopNote">' + esc(note) + '</p><ul class="shop">'
+      + SHOP.map(it => { const no = shopWhy(it); return '<li' + (no ? ' class="no"' : '') + '><div><b>' + it.name + '</b><span class="muted">' + it.what + (no ? ' <em>' + no + '</em>' : '') + '</span></div><button class="b" data-a="buy" data-id="' + it.id + '" id="buy-' + it.id + '"' + (no ? ' aria-disabled="true" aria-label="' + it.name + ', ' + it.cost + ' fish. ' + no + '"' : ' aria-label="Buy ' + it.name + ' for ' + it.cost + ' fish"') + '>' + it.cost + ' fish</button></li>'; }).join('')
       + '</ul><div class="row"><button class="b go" data-a="resume">Thanks, Olive!</button></div>';
   } else if (name === 'ending') {
     const n = pieCount();
