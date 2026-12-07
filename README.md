@@ -26,7 +26,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### Crafts
 
 - [`fig/`](https://david-i-schwartz.github.io/web-mobile-apps/fig/): FIG, Fusebead Image Generator
-- [`big/`](https://david-i-schwartz.github.io/web-mobile-apps/big/): BIG, Brick Image Generator
+- [`big/`](https://david-i-schwartz.github.io/web-mobile-apps/big/): BIG, BLOCK Image Generator
 - [`tig/`](https://david-i-schwartz.github.io/web-mobile-apps/tig/): TIG, Tile Image Generator
 - [`iso-lab/`](https://david-i-schwartz.github.io/web-mobile-apps/iso-lab/): PIL, Pegboard Iso Lab
 - [`hex-cubes/`](https://david-i-schwartz.github.io/web-mobile-apps/hex-cubes/): HEX, Hex Bead Cubes

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BIG: Brick Image Generator</title>
+<title>BIG: BLOCK Image Generator</title>
 <style>
 /* Stylesheet shared with FIG, the same author's bead app (taken from FIG 1.5). */
 :root{
@@ -45,6 +45,8 @@ h3{font-size:16px;margin:14px 0 4px;font-weight:700}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ask{margin-top:10px;padding:10px 12px;border:2px solid var(--accent);border-radius:12px;background:var(--chip);color:var(--ink)}
+.ask p{margin:0;font-size:15px;overflow-wrap:anywhere}
 #vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
 #board{display:block;margin:0 auto;touch-action:manipulation}
@@ -252,7 +254,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
 </head>
 <body>
 <header>
-  <h1>BIG: Brick Image Generator</h1>
+  <h1>BIG: BLOCK Image Generator</h1>
   <p>Turn a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief. Choose the parts, join studs into bigger pieces, and get a parts list. Everything stays in this browser.</p>
 </header>
 <main class="wrap">
@@ -585,6 +587,10 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
       <div class="frow"><input type="text" id="projName" placeholder="Mosaic name" maxlength="60" aria-label="Mosaic name"></div>
       <div class="btns"><button type="button" class="btn" id="projSave">Save project file</button><label class="btn pick">Open project file<input type="file" id="projIn" accept=".json,.big.json,.lig.json,application/json"></label></div>
       <p class="sub" id="projMsg" aria-live="polite"></p>
+      <div class="ask" id="projAsk" role="group" aria-labelledby="projAskQ" hidden>
+        <p id="projAskQ"></p>
+        <div class="btns"><button type="button" class="btn" id="projKeep">Keep what I have</button><button type="button" class="btn primary" id="projGo">Open it</button></div>
+      </div>
       <p class="sub" id="saveMsg" hidden>This browser isn’t keeping your work between visits. Save a project file to keep it.</p>
         </details>
 
@@ -625,8 +631,11 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         </details>
 
     <details class="group fold" data-fold="about">
-      <summary>About This Version <span class="sub">1.2 · 28 Nov 2026</span></summary>
+      <summary>About This Version <span class="sub">1.3.2 · 7 Dec 2026</span></summary>
       <ul class="sub">
+        <li>1.3.2 (7 Dec 2026): the new name BIG: BLOCK Image Generator, in the page title, the heading, the site’s app list and the home-screen name. Nothing else changes, and projects and settings saved under the old name still open.</li>
+        <li>1.3.1 (6 Dec 2026): the question before opening a project counts changed settings and the mosaic name as work, and a picture still loading as work: the question names it, and if you open the project anyway it says the picture was not used. None of them is replaced without asking. Opening a fold or changing the view while it shows no longer makes it ask again.</li>
+        <li>1.3 (6 Dec 2026): opening a project file now asks first when there is a picture, edits or undo history on screen, because opening replaces the picture, the settings, the edits and the undo and redo history. The question shows under the Open project file button, with Keep what I have and Open it, and nothing changes until you choose. If anything changes while it shows, Open it asks again.</li>
         <li>1.2 (28 Nov 2026): every section and numbered step folds up and is remembered, and Learn the Ideas, About This Version and Credits start closed. Every tap target is at least 44 × 44 px, including the ? buttons, the file buttons, the Lists fold-out and the project-file button.</li>
         <li>1.1 (14 Nov 2026): the name BIG: Brick Image Generator (it was called LIG for its first day, and anything saved then still opens). Paste boxes for pictures, for viewers that block file pickers, with messages under the Choose image button, and one picture button at a time. The Tilted view is now 3D, and Heights and 3D say when relief is off and can turn it on. A Codes view and numbered map, with a code for every kind of part (RED22T is a Red 2 × 2 tile) in the parts list, the lists and the wanted list. Printable build sheets: a PDF with a real-size page for every section. FIG’s Compare slider. The help by the board in three parts, with a ? beside the zoom buttons too, and every heading in Title Case.</li>
         <li>1.0 (13 Nov 2026): a new app for brick mosaics, grown from an early LEGO mode for FIG.</li>
@@ -649,7 +658,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
   </div>
 </main>
 <script>
-/* BIG: Brick Image Generator 1.2. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.3.2. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -662,7 +671,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.2';
+const VERSION='1.3.2';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
@@ -1831,29 +1840,64 @@ $('pngCode').addEventListener('click',()=>savePNG('code'));
 function makeProject(){return JSON.stringify({app:'BIG',version:VERSION,saved:new Date().toISOString(),name:$('projName').value.trim().slice(0,60)||'BIG mosaic',settings:st,edits:E,image:srcUrl||null})}
 $('projSave').addEventListener('click',()=>saveFile(fileBase()+'.big.json',new Blob([makeProject()],{type:'application/json'}),$('projMsg')));
 $('projIn').addEventListener('change',e=>{
-  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;hideAsk();
   if(f.size>30e6){txt('projMsg','That file is too big to be a BIG project.');return}
   const rd=new FileReader();rd.onload=()=>openProject(String(rd.result));rd.onerror=()=>txt('projMsg','That file could not be read.');rd.readAsText(f);
 });
+/* opening replaces the picture, settings, edits and undo and redo history, so when there is work on screen it asks first, on the page */
+let pendingProject=null,askedFor='';
+/* the settings that shape the mosaic or its build sheets; views, folds, tools and part outlines are left out,
+   so looking around never counts as changed work. Paper size stays in: it changes the printed build sheets */
+const VIEW_KEYS=['tap','view','fade','labels','iso','ed','ui'];
+const mosaicSettings=s=>{const c=clone(s);VIEW_KEYS.forEach(k=>delete c[k]);if(c.join)delete c.join.lines;return JSON.stringify(c)};
+const DEFAULT_MOSAIC=mosaicSettings(tidy());
+/* what is on screen; if it changes while the question shows, Open it asks again instead of opening.
+   loadSeq counts pictures chosen, so one chosen but still loading counts as a change too */
+const workNow=()=>[srcUrl,mosaicSettings(st),JSON.stringify(E),undoStack.length,redoStack.length,loadSeq,$('projName').value.trim()].join('|');
+const hasWork=()=>!!(srcImg||picLoading||editCount()||undoStack.length||redoStack.length||mosaicSettings(st)!==DEFAULT_MOSAIC||$('projName').value.trim());
+function hideAsk(){pendingProject=null;askedFor='';$('projAsk').hidden=true;txt('projAskQ','')}
+function askBeforeOpen(o,changed){
+  const n=editCount(),name=typeof o.name==='string'&&o.name.trim()?o.name.trim().slice(0,60):'this project';
+  const hist=undoStack.length&&redoStack.length?'the undo and redo history':undoStack.length?'the undo history':redoStack.length?'edits you could redo':'';
+  const lose=[srcImg?'the picture':'',picLoading?'the picture still loading':'',n?plural(n,'edit'):'',hist,'the settings',$('projName').value.trim()?'the mosaic name':''].filter(Boolean);
+  const list=lose.length>1?lose.slice(0,-1).join(', ')+' and '+lose[lose.length-1]:lose[0];
+  pendingProject=o;askedFor=workNow();
+  /* #projMsg is a live region: when the question is asked again, it says so, because focus stays inside the question */
+  txt('projMsg',changed?'Not opened yet: your work changed, so the question below has changed.':'');
+  txt('projAskQ',(changed?'Your work changed while this question was showing. ':'')+'Open “'+name+'”? It replaces '+list+' on screen, and this can’t be undone. To keep them, choose Keep what I have, then Save project file.');
+  $('projAsk').hidden=false;$('projKeep').focus();
+}
+$('projKeep').addEventListener('click',()=>{hideAsk();txt('projMsg','Nothing was opened. Your mosaic is as it was.');$('projIn').focus()});
+$('projGo').addEventListener('click',()=>{const o=pendingProject;if(!o){hideAsk();return}
+  if(workNow()!==askedFor&&hasWork()){askBeforeOpen(o,true);return}
+  hideAsk();applyProject(o);$('projIn').focus()});
+$('projAsk').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();$('projKeep').click()}});
 function openProject(text){
+  hideAsk();
   let o;try{o=JSON.parse(text)}catch(e){txt('projMsg','That file isn’t a BIG project.');return}
   if(!o||typeof o!=='object'||(o.app!=='BIG'&&o.app!=='LIG')){txt('projMsg','That file isn’t a BIG project.');return}
+  if(hasWork()){askBeforeOpen(o);return}
+  applyProject(o);
+}
+function applyProject(o){
   st=tidy(o.settings);E=tidyEdits(o.edits);undoStack=[];redoStack=[];saveSettings();saveEdits();
   const name=typeof o.name==='string'?o.name.slice(0,60):'';$('projName').value=name;store.set('big:name',name);
   txt('projMsg','Opened “'+(name||'the mosaic')+'”.');
   if(typeof o.image==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(o.image))loadImage(o.image,false);
-  else{srcImg=null;imgCv=null;srcUrl='';store.del('big:img');rebuild()}
+  else{++loadSeq;srcImg=null;imgCv=null;srcUrl='';store.del('big:img');rebuild()}  /* ++loadSeq drops a picture still loading */
+  if(picLoading){picLoading=false;say('The picture that was still loading was not used.')}
 }
 $('projName').addEventListener('change',()=>store.set('big:name',$('projName').value.trim().slice(0,60)));
 
 /* ---------- loading a picture ---------- */
 /* picture messages go to the Picture section and, while no picture is loaded, under the big Choose image button */
 function say(m){txt('imgMsg',m);txt('emptyNote',$('empty').hidden?'':m)}
-let loadSeq=0;
+let loadSeq=0,picLoading=false;   /* picLoading: a picture the person chose is still being read */
 function loadImage(url,fresh,seq=++loadSeq){
   const im=new Image();
   im.onload=()=>{
     if(seq!==loadSeq)return;
+    picLoading=false;
     let w=im.naturalWidth,h=im.naturalHeight;const s=Math.min(1,SRC_MAX/Math.max(w,h));
     w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;
@@ -1869,13 +1913,13 @@ function loadImage(url,fresh,seq=++loadSeq){
     else{const c=st.img.crop,A=c.w*w/(c.h*h);if(Math.abs(A/aspect()-1)>0.01)reAspect()}   /* a crop saved for other sheets takes their shape */
     rebuild();
   };
-  im.onerror=()=>say('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.');
+  im.onerror=()=>{if(seq!==loadSeq)return;picLoading=false;say('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.')};
   im.src=url;
 }
 function takeFile(f){
   if(!f)return;if(f.type&&!/^image\//.test(f.type)){say('That isn’t an image file.');return}
-  say('Loading the picture…');
-  const rd=new FileReader(),seq=++loadSeq;rd.onload=()=>{if(seq===loadSeq)loadImage(rd.result,true,seq)};rd.onerror=()=>say('That file could not be read.');rd.readAsDataURL(f);
+  say('Loading the picture…');picLoading=true;
+  const rd=new FileReader(),seq=++loadSeq;rd.onload=()=>{if(seq===loadSeq)loadImage(rd.result,true,seq)};rd.onerror=()=>{if(seq!==loadSeq)return;picLoading=false;say('That file could not be read.')};rd.readAsDataURL(f);
 }
 document.querySelectorAll('.fileIn').forEach(i=>i.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];takeFile(f);e.target.value=''}));
 /* Pasting works in viewers that block file pickers. A pasted picture arrives as a file on the paste event,
@@ -1885,7 +1929,7 @@ document.addEventListener('paste',e=>{const items=e.clipboardData&&e.clipboardDa
   if(e.target.closest&&e.target.closest('.pasteBox')){e.preventDefault();say('That was text, not a picture. Copy the picture itself, then paste.')}});
 document.querySelectorAll('.pasteBox').forEach(b=>{
   b.addEventListener('input',()=>{const im=b.querySelector('img'),src=im&&im.getAttribute('src');b.textContent='';
-    if(src&&/^(data:image\/|blob:)/.test(src)){say('Loading the picture…');loadImage(src,true)}
+    if(src&&/^(data:image\/|blob:)/.test(src)){say('Loading the picture…');picLoading=true;loadImage(src,true)}
     else if(src)say('That picture could not be taken from here. Save it, then paste or choose the file.')});
   b.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)&&e.key.length===1)e.preventDefault()});
   b.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)takeFile(f)});
@@ -2262,7 +2306,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   return where;
 }
 
-homeHint({code:"BIG",name:"Brick Image Generator",url:"https://david-i-schwartz.github.io/web-mobile-apps/big/",key:"big:"});})();
+homeHint({code:"BIG",name:"BLOCK Image Generator",url:"https://david-i-schwartz.github.io/web-mobile-apps/big/",key:"big:"});})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
