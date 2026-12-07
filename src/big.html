@@ -400,12 +400,19 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
             <li><b>Leave background empty</b> clears the plain area around the subject, starting from the picture’s edges. Empty studs show the bare sheet and need no parts.</li>
             <li><b>Tolerance</b> sets how different a colour can be and still count as background.</li>
             <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture.</li>
+            <li><b>Keep only a shape</b> keeps the studs inside an oval or a rectangle, for a face in a busy photo, and leaves every stud outside it empty. Drag inside the shape in the crop picture to move it, or drag one of its round handles to resize it. Drag the crop box’s edge or square corners to move the crop. Your own painting and erasing still count outside and inside the shape.</li>
           </ul>
         </div>
         <div class="checks"><label><input type="checkbox" id="bgOn"> Leave background empty</label></div>
         <div class="row"><label for="bgTol">Tolerance</label><input type="range" id="bgTol" min="0" max="160" step="2"><output id="bgTolOut"></output></div>
         <div class="btns" id="bgPickRow"><span class="dot" id="bgDot" hidden></span><button type="button" class="btn sm" id="bgPick" aria-pressed="false">Pick background colour</button><button type="button" class="btn sm" id="bgAuto" hidden>Use the corners again</button></div>
         <p class="sub" id="bgMsg" aria-live="polite"></p>
+        <div class="checks"><label><input type="checkbox" id="keepOn"> Keep only a shape</label></div>
+        <div id="keepRow" hidden>
+          <div class="seg" role="group" aria-label="Shape to keep"><button type="button" data-k="img.keepShape" data-v="oval">Oval</button><button type="button" data-k="img.keepShape" data-v="rect">Rectangle</button></div>
+          <div class="btns"><button type="button" class="btn sm" id="keepReset">Centre the shape</button></div>
+        </div>
+        <p class="sub" id="keepMsg" aria-live="polite"></p>
 
         </details>
         <details class="mini" id="adjBox">
@@ -620,13 +627,15 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         <li><b>Dithering</b>: <a href="https://surma.dev/things/ditherpunk/" target="_blank" rel="noopener noreferrer">Ditherpunk</a> (Surma), and <a href="https://tannerhelland.com/2012/12/28/dithering-eleven-algorithms-source-code.html" target="_blank" rel="noopener noreferrer">eleven dithering algorithms</a> (Tanner Helland).</li>
         <li><b>Joining studs into parts</b>: <a href="https://en.wikipedia.org/wiki/Greedy_algorithm" target="_blank" rel="noopener noreferrer">Greedy algorithm</a> (Wikipedia).</li>
         <li><b>Fill</b>: <a href="https://en.wikipedia.org/wiki/Flood_fill" target="_blank" rel="noopener noreferrer">Flood fill</a> (Wikipedia), the idea behind the Fill tool and Leave background empty.</li>
+        <li><b>Keeping a shape</b>: <a href="https://en.wikipedia.org/wiki/Ellipse" target="_blank" rel="noopener noreferrer">Ellipse</a> (Wikipedia): a stud is kept when its centre is inside the oval, that is when (x/a)² + (y/b)² ≤ 1.</li>
         <li><b>Another mosaic tool</b>: <a href="https://studiohelp.bricklink.com/hc/en-us/articles/5625025298327" target="_blank" rel="noopener noreferrer">BrickLink Studio’s mosaic maker</a>.</li>
       </ul>
         </details>
 
     <details class="group fold" data-fold="about">
-      <summary>About This Version <span class="sub">1.3.2 · 7 Dec 2026</span></summary>
+      <summary>About This Version <span class="sub">1.4 · 7 Dec 2026</span></summary>
       <ul class="sub">
+        <li>1.4 (7 Dec 2026): Keep only a shape, in the Background step: an oval or a rectangle over the crop picture keeps just the part you want, such as a face in a busy photo, and leaves every stud outside it empty, with no parts. Drag inside the shape to move it and its round handles to resize it. It stays on the picture when you move the crop, works with Leave background empty, and is saved with your settings and in project files. Your own painting and erasing still count.</li>
         <li>1.3.2 (7 Dec 2026): the new name BIG: BLOCK Image Generator, in the page title, the heading, the site’s app list and the home-screen name. Nothing else changes, and projects and settings saved under the old name still open.</li>
         <li>1.3.1 (6 Dec 2026): the question before opening a project counts changed settings and the mosaic name as work, and a picture still loading as work: the question names it, and if you open the project anyway it says the picture was not used. None of them is replaced without asking. Opening a fold or changing the view while it shows no longer makes it ask again.</li>
         <li>1.3 (6 Dec 2026): opening a project file now asks first when there is a picture, edits or undo history on screen, because opening replaces the picture, the settings, the edits and the undo and redo history. The question shows under the Open project file button, with Keep what I have and Open it, and nothing changes until you choose. If anything changes while it shows, Open it asks again.</li>
@@ -652,7 +661,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
   </div>
 </main>
 <script>
-/* BIG: BLOCK Image Generator 1.3.2. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.4. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -665,7 +674,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.3.2';
+const VERSION='1.4';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
@@ -733,7 +742,7 @@ const depthGrey=(d,L)=>{const t=L?d/L:0,a=[62,69,82],b=[244,245,247];return'rgb(
 /* ---------- settings ---------- */
 const DEF={sheet:'b32',rot:false,across:1,down:1,
   img:{crop:{x:0,y:0,w:1,h:1},free:{x:0,y:0,w:1,h:1},sampling:'average',metric:'cie76',dither:'none',ditherAmt:100,rare:0,maxColors:ALL_COLOURS,off:[],
-    bg:false,bgTol:40,bgCol:null,bgPt:null,adjB:0,adjC:0,adjS:0,adjH:0,adjW:0,specks:0,smooth:0,outline:'none'},
+    bg:false,bgTol:40,bgCol:null,bgPt:null,keep:false,keepShape:'oval',keepBox:null,adjB:0,adjC:0,adjS:0,adjH:0,adjW:0,specks:0,smooth:0,outline:'none'},
   style:{def:'plate',by:{}},
   join:{mode:'big',shapeOff:[],sections:true,lines:true},
   depth:{on:false,levels:3,src:'light',hidden:'Black'},
@@ -741,7 +750,7 @@ const DEF={sheet:'b32',rot:false,across:1,down:1,
   ed:{tool:'paint',paint:null,style:'tile',depth:1},
   ui:{adj:false,clean:false,parts:false,legend:true,byCol:false}};
 const CHOICES={sheet:Object.keys(SHEETS),'img.sampling':['average','nearest','dominant','median'],'img.metric':['rgb','cie76','de2000','oklab'],
-  'img.dither':['none','fs','atk','ordered'],'img.outline':['none','in','out'],'style.def':STYLES,'join.mode':['big','rows','one'],
+  'img.dither':['none','fs','atk','ordered'],'img.keepShape':['oval','rect'],'img.outline':['none','in','out'],'style.def':STYLES,'join.mode':['big','rows','one'],
   'depth.src':['light','dark','paint'],tap:['inspect','mark','edit'],view:['colour','depth','tilt','code'],paper:['letter','a4'],
   'ed.tool':['paint','erase','fill','pick','style','depth'],'ed.style':STYLES};
 const LIMITS={across:[1,12],down:[1,12],'img.ditherAmt':[10,100],'img.rare':[0,40],'img.maxColors':[2,ALL_COLOURS],'img.bgTol':[0,160],
@@ -767,6 +776,7 @@ function tidy(s){
   o.img.bgCol=typeof I.bgCol==='string'&&/^#[0-9A-F]{6}$/i.test(I.bgCol)?I.bgCol.toUpperCase():null;
   o.img.bgPt=I.bgPt&&Number.isFinite(I.bgPt.x)&&Number.isFinite(I.bgPt.y)?{x:clamp(I.bgPt.x,0,1),y:clamp(I.bgPt.y,0,1)}:null;
   o.img.crop=box01(o.img.crop);o.img.free=box01(o.img.free);
+  const K=I.keepBox;o.img.keepBox=K&&typeof K==='object'&&[K.x,K.y,K.w,K.h].every(Number.isFinite)&&K.w>0&&K.h>0?box01(K):o.img.keep?keepDefault(o.img.crop):null;
   o.img.off=[...new Set(o.img.off.filter(n=>typeof n==='string'&&LEGO_BY.has(n)))];if(o.img.off.length>LEGO.length-2)o.img.off=[];
   const by={},sb=s.style&&s.style.by;if(sb&&typeof sb==='object')for(const k in sb)if(LEGO_BY.has(k)&&STYLES.includes(sb[k]))by[k]=sb[k];o.style.by=by;
   o.join.shapeOff=[...new Set(o.join.shapeOff.filter(k=>SHAPES.includes(k)))];
@@ -796,7 +806,7 @@ const saveEdits=()=>store.set('big:edits',E);
 const editCount=()=>Object.keys(E.col).length+Object.keys(E.sty).length+Object.keys(E.dep).length;
 
 /* ---------- state ---------- */
-let srcImg=null,imgCv=null,srcUrl='',conv=null,pattern=null,sel=-1,focus=null,zoom=1,prog=new Set(),progKey='',outlined=0;
+let srcImg=null,imgCv=null,srcUrl='',conv=null,pattern=null,sel=-1,focus=null,zoom=1,prog=new Set(),progKey='',outlined=0,keptOut=0;
 let undoStack=[],redoStack=[];
 
 /* ---------- picture helpers shared with FIG, the same author's bead app (taken from FIG 1.5) ---------- */
@@ -1033,7 +1043,7 @@ function assign(P,rgb,solid,empty,n,o){
 /* the whole conversion: c0 = LEGO colour number per stud (-1 empty), lum = lightness 0 to 1 per stud (for relief) */
 function convert(){
   const {W:iw,H:ih}=dims(),n=iw*ih,out={W:iw,H:ih,c0:new Int16Array(n).fill(-1),lum:new Float32Array(n)};
-  outlined=0;
+  outlined=0;keptOut=0;
   if(!srcImg)return out;
   const {w:sw,h:sh,data}=srcImg,c=cropPx();
   const rgb=new Float32Array(n*3),solid=new Uint8Array(n),mode=st.img.sampling,near=mode==='nearest';
@@ -1067,6 +1077,15 @@ function convert(){
       for(let y=0;y<ih;y++){push(y*iw);push(y*iw+iw-1)}
       if(pc&&st.img.bgPt){const x=Math.floor((st.img.bgPt.x*sw-c.x)/c.w*iw),y=Math.floor((st.img.bgPt.y*sh-c.y)/c.h*ih);if(x>=0&&x<iw&&y>=0&&y<ih)push(y*iw+x)}
       while(qu.length){const k=qu.pop(),x=k%iw,y=(k-x)/iw;if(x>0)push(k-1);if(x<iw-1)push(k+1);if(y>0)push(k-iw);if(y<ih-1)push(k+iw)}
+    }
+  }
+  /* keep only a shape: every stud whose centre is outside the oval or rectangle (fractions of the picture) is left empty */
+  if(st.img.keep){
+    const b=st.img.keepBox||keepDefault(),ox=b.x*sw,oy=b.y*sh,bw=b.w*sw,bh=b.h*sh,ov=st.img.keepShape==='oval';
+    for(let y=0;y<ih;y++)for(let x=0;x<iw;x++){
+      const px=c.x+(x+0.5)*c.w/iw,py=c.y+(y+0.5)*c.h/ih,k=y*iw+x;let inside;
+      if(ov){const u=(px-ox-bw/2)/(bw/2),v=(py-oy-bh/2)/(bh/2);inside=u*u+v*v<=1}else inside=px>=ox&&px<=ox+bw&&py>=oy&&py<=oy+bh;
+      if(!inside&&solid[k]&&!empty[k]){empty[k]=1;keptOut++}
     }
   }
   if(hasAdj())adjustRgb(rgb,n,k=>solid[k]&&!empty[k],adjArgs());
@@ -1570,6 +1589,8 @@ const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0',ADJ=[['adjB','brightness',''],['adj
 ADJ.forEach(([id,,unit])=>slider(id,v=>signed(v)+unit,v=>{st.img[id]=v;rebuild()}));
 $('adjReset').addEventListener('click',()=>{ADJ.forEach(([id])=>{st.img[id]=0});rebuild()});
 $('bgOn').addEventListener('change',e=>{st.img.bg=e.target.checked;rebuild()});
+$('keepOn').addEventListener('change',e=>{st.img.keep=e.target.checked;if(st.img.keep&&!st.img.keepBox)st.img.keepBox=keepDefault();rebuild()});
+$('keepReset').addEventListener('click',()=>{st.img.keepBox=keepDefault();rebuild()});
 $('joinSec').addEventListener('change',e=>{st.join.sections=e.target.checked;rebuild(false)});
 $('joinLines').addEventListener('change',e=>{st.join.lines=e.target.checked;saveSettings();drawPieces();styles()});
 $('depthOn').addEventListener('change',e=>{st.depth.on=e.target.checked;rebuild(false)});
@@ -1623,7 +1644,18 @@ function drawCrop(){
   g.strokeStyle=acc;g.lineWidth=2;g.strokeRect(x,y,w,h);
   g.fillStyle=acc;g.strokeStyle='#fff';g.lineWidth=1.5;
   [[x,y],[x+w,y],[x,y+h],[x+w,y+h]].forEach(([X,Y])=>{g.beginPath();g.rect(X-6,Y-6,12,12);g.fill();g.stroke()});
+  if(st.img.keep){
+    const b=st.img.keepBox||keepDefault(),kx=b.x*W,ky=b.y*H,kw=b.w*W,kh=b.h*H,path=()=>{g.beginPath();
+      if(st.img.keepShape==='oval')g.ellipse(kx+kw/2,ky+kh/2,kw/2,kh/2,0,0,Math.PI*2);else g.rect(kx,ky,kw,kh)};
+    g.save();g.beginPath();g.rect(x,y,w,h);if(st.img.keepShape==='oval')g.ellipse(kx+kw/2,ky+kh/2,kw/2,kh/2,0,0,Math.PI*2);else g.rect(kx,ky,kw,kh);
+    g.fillStyle='rgba(0,0,0,.45)';g.fill('evenodd');g.restore();
+    path();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();path();g.strokeStyle=acc;g.lineWidth=2;g.setLineDash([6,4]);g.stroke();g.setLineDash([]);
+    g.fillStyle=acc;g.strokeStyle='#fff';g.lineWidth=1.5;
+    [[kx,ky],[kx+kw,ky],[kx,ky+kh],[kx+kw,ky+kh]].forEach(([X,Y])=>{g.beginPath();g.arc(X,Y,7,0,Math.PI*2);g.fill();g.stroke()});
+  }
 }
+/* the shape to keep starts as an oval in the middle of the crop box */
+function keepDefault(c=st.img.crop){return{x:c.x+c.w*0.15,y:c.y+c.h*0.08,w:c.w*0.7,h:c.h*0.84}}
 let cdrag=null,picking=false;
 function cropPt(e){const r=$('cropCv').getBoundingClientRect();return{px:clamp((e.clientX-r.left)/r.width,0,1),py:clamp((e.clientY-r.top)/r.height,0,1),r}}
 function colourAt(px,py){
@@ -1637,6 +1669,14 @@ $('cropCv').addEventListener('pointerdown',e=>{
     if(!col){txt('bgMsg','That spot is see-through. Tap a solid colour.');return}
     st.img.bgCol=col;st.img.bgPt={x:q.px,y:q.py};st.img.bg=true;picking=false;rebuild();return}
   const {px,py,r}=cropPt(e),c=st.img.crop;
+  if(st.img.keep){
+    const b=st.img.keepBox||(st.img.keepBox=keepDefault());let kb=null,kd=24;
+    [[b.x,b.y,b.x+b.w,b.y+b.h],[b.x+b.w,b.y,b.x,b.y+b.h],[b.x,b.y+b.h,b.x+b.w,b.y],[b.x+b.w,b.y+b.h,b.x,b.y]].forEach(([cx,cy,ax,ay])=>{
+      const d=Math.hypot((px-cx)*r.width,(py-cy)*r.height);if(d<kd){kd=d;kb={mode:'kcorner',ax,ay}}});
+    if(!kb){const u=(px-b.x-b.w/2)/(b.w/2),v=(py-b.y-b.h/2)/(b.h/2);
+      if(st.img.keepShape==='oval'?u*u+v*v<=1:Math.abs(u)<=1&&Math.abs(v)<=1)kb={mode:'kmove',ox:px-b.x,oy:py-b.y}}
+    if(kb){cdrag=kb;$('cropCv').setPointerCapture(e.pointerId);e.preventDefault();return}
+  }
   const cs=[[c.x,c.y,c.x+c.w,c.y+c.h],[c.x+c.w,c.y,c.x,c.y+c.h],[c.x,c.y+c.h,c.x+c.w,c.y],[c.x+c.w,c.y+c.h,c.x,c.y]];
   let best=null,bd=26;
   cs.forEach(([cx,cy,ax,ay])=>{const d=Math.hypot((px-cx)*r.width,(py-cy)*r.height);if(d<bd){bd=d;best={mode:'corner',ax,ay}}});
@@ -1645,6 +1685,9 @@ $('cropCv').addEventListener('pointerdown',e=>{
 });
 $('cropCv').addEventListener('pointermove',e=>{
   if(!cdrag)return;const {px,py}=cropPt(e),c=st.img.crop,sw=srcImg.w,sh=srcImg.h;
+  if(cdrag.mode==='kmove'){const b=st.img.keepBox;st.img.keepBox={x:clamp(px-cdrag.ox,0,1-b.w),y:clamp(py-cdrag.oy,0,1-b.h),w:b.w,h:b.h};drawCrop();return}
+  if(cdrag.mode==='kcorner'){const {ax,ay}=cdrag,MIN=0.02,w=Math.max(MIN,Math.abs(px-ax)),h=Math.max(MIN,Math.abs(py-ay));
+    st.img.keepBox=box01({x:px>=ax?ax:ax-w,y:py>=ay?ay:ay-h,w,h});drawCrop();return}
   if(cdrag.mode==='move')st.img.crop={x:clamp(px-cdrag.ox,0,1-c.w),y:clamp(py-cdrag.oy,0,1-c.h),w:c.w,h:c.h};
   else{const {ax,ay}=cdrag,sx=px>=ax?1:-1,sy=py>=ay?1:-1,MIN=4,A=aspect();
     const dx=Math.abs(px-ax)*sw,dy=Math.abs(py-ay)*sh,maxW=(sx>0?1-ax:ax)*sw,maxH=(sy>0?1-ay:ay)*sh;
@@ -1689,6 +1732,8 @@ function sync(){
   $('cropCv').classList.toggle('picking',picking);
   const bd=$('bgDot');bd.hidden=!st.img.bgCol;bd.style.background=st.img.bgCol||'';$('bgAuto').hidden=!st.img.bgCol;
   txt('bgMsg',picking?'Now tap the background in the crop picture above.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
+  $('keepOn').checked=st.img.keep;$('keepRow').hidden=!st.img.keep;
+  txt('keepMsg',st.img.keep?(has?`Keeping the ${st.img.keepShape==='oval'?'oval':'rectangle'}: ${plural(keptOut,'stud')} outside it ${keptOut===1?'is':'are'} left empty.`+(pattern&&!pattern.c.some(c=>c>=0)?' Nothing is left: move the shape onto the picture, or press Centre the shape.':''):'Choose a picture first.'):'');
   /* adjust and clean up */
   ADJ.forEach(([id])=>put(id,st.img[id]));
   const on=ADJ.filter(([id])=>st.img[id]).map(([id,name,unit])=>name+' '+signed(st.img[id])+unit);
