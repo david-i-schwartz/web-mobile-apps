@@ -198,7 +198,7 @@ details.mini .q{margin-left:4px}
 /* 1.2: every tap target at least 44 x 44 px; headings and steps fold up */
 .q{width:44px;height:44px;margin-left:4px}
 .btn,label.btn.pick,.btn.sm{min-height:44px}
-details.mini summary{min-height:44px;display:flex;align-items:center}
+details.mini summary{min-height:44px;display:flex;align-items:center;gap:6px}   /* 1.4.1: gap keeps (off) apart from the heading */
 details.fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;list-style:revert}
 details.fold>summary h2,details.fold>summary h3{margin:0;display:inline}
 details.step{margin-top:12px}
@@ -635,8 +635,9 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         </details>
 
     <details class="group fold" data-fold="about">
-      <summary>About This Version <span class="sub">1.4 · 7 Dec 2026</span></summary>
+      <summary>About This Version <span class="sub">1.4.1 · 8 Dec 2026</span></summary>
       <ul class="sub">
+        <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
         <li>1.4 (7 Dec 2026): Keep only a shape, in the Background step: an oval or a rectangle over the crop picture keeps just the part you want, such as a face in a busy photo, and leaves every stud outside it empty, with no parts. Drag inside the shape to move it and its round handles to resize it. It stays on the picture when you move the crop, works with Leave background empty, and is saved with your settings and in project files. Your own painting and erasing still count. A new picture starts with the shape in the middle again, and the tick boxes are easier to tap (44 px). If the crop is all inside the shape, “Dragging inside the shape moves: Crop” lets you move the crop, and a small shape still moves when you drag its middle.</li>
         <li>1.3.2 (7 Dec 2026): the new name BIG: BLOCK Image Generator, in the page title, the heading, the site’s app list and the home-screen name. Nothing else changes, and projects and settings saved under the old name still open.</li>
         <li>1.3.1 (6 Dec 2026): the question before opening a project counts changed settings and the mosaic name as work, and a picture still loading as work: the question names it, and if you open the project anyway it says the picture was not used. None of them is replaced without asking. Opening a fold or changing the view while it shows no longer makes it ask again.</li>
@@ -663,7 +664,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
   </div>
 </main>
 <script>
-/* BIG: BLOCK Image Generator 1.4. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.4.1. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -676,7 +677,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.4';
+const VERSION='1.4.1';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
@@ -808,7 +809,7 @@ const saveEdits=()=>store.set('big:edits',E);
 const editCount=()=>Object.keys(E.col).length+Object.keys(E.sty).length+Object.keys(E.dep).length;
 
 /* ---------- state ---------- */
-let srcImg=null,imgCv=null,srcUrl='',conv=null,pattern=null,sel=-1,focus=null,zoom=1,prog=new Set(),progKey='',outlined=0,keptOut=0;
+let srcImg=null,imgCv=null,srcUrl='',conv=null,pattern=null,sel=-1,focus=null,zoom=1,prog=new Set(),progKey='',outlined=0;
 let undoStack=[],redoStack=[];
 
 /* ---------- picture helpers shared with FIG, the same author's bead app (taken from FIG 1.5) ---------- */
@@ -1044,8 +1045,8 @@ function assign(P,rgb,solid,empty,n,o){
 }
 /* the whole conversion: c0 = LEGO colour number per stud (-1 empty), lum = lightness 0 to 1 per stud (for relief) */
 function convert(){
-  const {W:iw,H:ih}=dims(),n=iw*ih,out={W:iw,H:ih,c0:new Int16Array(n).fill(-1),lum:new Float32Array(n)};
-  outlined=0;keptOut=0;
+  const {W:iw,H:ih}=dims(),n=iw*ih,out={W:iw,H:ih,c0:new Int16Array(n).fill(-1),lum:new Float32Array(n),kout:new Uint8Array(n)};
+  outlined=0;
   if(!srcImg)return out;
   const {w:sw,h:sh,data}=srcImg,c=cropPx();
   const rgb=new Float32Array(n*3),solid=new Uint8Array(n),mode=st.img.sampling,near=mode==='nearest';
@@ -1087,7 +1088,7 @@ function convert(){
     for(let y=0;y<ih;y++)for(let x=0;x<iw;x++){
       const px=c.x+(x+0.5)*c.w/iw,py=c.y+(y+0.5)*c.h/ih,k=y*iw+x;let inside;
       if(ov){const u=(px-ox-bw/2)/(bw/2),v=(py-oy-bh/2)/(bh/2);inside=u*u+v*v<=1}else inside=px>=ox&&px<=ox+bw&&py>=oy&&py<=oy+bh;
-      if(!inside&&solid[k]){empty[k]=1;keptOut++}   /* count every stud outside, also those the background step already emptied */
+      if(!inside&&solid[k]){empty[k]=1;out.kout[k]=1}   /* marked so the message can count what is still empty after hand edits */
     }
   }
   if(hasAdj())adjustRgb(rgb,n,k=>solid[k]&&!empty[k],adjArgs());
@@ -1737,6 +1738,7 @@ function sync(){
   const bd=$('bgDot');bd.hidden=!st.img.bgCol;bd.style.background=st.img.bgCol||'';$('bgAuto').hidden=!st.img.bgCol;
   txt('bgMsg',picking?'Now tap the background in the crop picture above.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
   $('keepOn').checked=st.img.keep;$('keepRow').hidden=!st.img.keep;
+  let keptOut=0;if(pattern&&conv&&conv.kout&&conv.kout.length===pattern.c.length)for(let k=0;k<pattern.c.length;k++)if(conv.kout[k]&&pattern.c[k]<0)keptOut++;   /* after hand edits: painted studs no longer count */
   txt('keepMsg',st.img.keep?(has?`Keeping the ${st.img.keepShape==='oval'?'oval':'rectangle'}: ${plural(keptOut,'stud')} outside it ${keptOut===1?'is':'are'} left empty.`+(pattern&&!pattern.c.some(c=>c>=0)?' Nothing is left: move the shape onto the picture, or press Centre the shape.':''):'Choose a picture first.'):'');
   /* adjust and clean up */
   ADJ.forEach(([id])=>put(id,st.img[id]));
