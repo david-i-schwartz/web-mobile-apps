@@ -202,6 +202,16 @@ details.mini summary{min-height:44px;display:flex;align-items:center;gap:6px}   
 details.fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;list-style:revert}
 details.fold>summary h2,details.fold>summary h3{margin:0;display:inline}
 details.step{margin-top:12px}
+/* 1.5: the text under the title is a tip, opened by the ? beside the title (as in FIG 1.8.1) */
+h1 .q{vertical-align:middle;margin:-6px 0 -6px 4px}
+header .tip{max-width:62ch;margin:8px 0 4px}
+/* 1.5: Learn the Ideas, On Your Phone, This Version and Credits are smaller fold-outs inside one About section */
+#aboutAll details.mini{margin-top:8px}
+#aboutAll details.mini>summary h3{font-size:16px;font-weight:700;margin:0;display:inline}
+#aboutAll details.mini>summary h3 .sub{display:inline;font-weight:400}
+#aboutAll details.mini>.sub,#aboutAll details.mini>ul{margin:4px 0 8px}
+#phoneHow ol{margin:4px 0 8px;padding-left:1.3em}
+#phoneHow li{margin:0 0 4px}
 details.step>summary h3{font-size:16px;font-weight:700}
 details.step>summary{min-height:44px;display:flex;align-items:center}
 label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
@@ -254,8 +264,14 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
 </head>
 <body>
 <header>
-  <h1>BIG: BLOCK Image Generator</h1>
-  <p>Turn a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief. Choose the parts, join studs into bigger pieces, and get a parts list. Everything stays in this browser.</p>
+  <h1>BIG: BLOCK Image Generator <button type="button" class="q" aria-expanded="false" aria-controls="t-intro" aria-label="About BIG: what it does">?</button></h1>
+  <div class="sub tip" id="t-intro" hidden>
+    <ul>
+      <li>BIG turns a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief.</li>
+      <li>Choose the parts, join studs into bigger pieces, and get a parts list and printable build sheets.</li>
+      <li>Everything stays in this browser. Tap a section’s heading to fold it away, and tap it again to open it.</li>
+    </ul>
+  </div>
 </header>
 <main class="wrap">
   <section class="stage" aria-label="Mosaic">
@@ -626,51 +642,65 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
       </details>
         </details>
 
-    <details class="group fold" data-fold="learn" id="learn">
-      <summary><h2>Learn the Ideas</h2></summary>
-      <ul class="sub">
-        <li><b>Mosaics</b>: <a href="https://bricknerd.com/home/everything-you-want-to-know-about-lego-mosaics-11-12-24" target="_blank" rel="noopener noreferrer">Everything you want to know about LEGO mosaics</a> (BrickNerd), and <a href="https://www.wikipedia.org/wiki/Lego_Art" target="_blank" rel="noopener noreferrer">LEGO Art</a> (Wikipedia).</li>
-        <li><b>Sizes</b>: <a href="https://brickfact.com/blog/guidebooks/lego-brick-dimensions" target="_blank" rel="noopener noreferrer">LEGO brick dimensions</a> (Brickfact): why a stud is 8 mm and a plate 3.2 mm.</li>
-        <li><b>Colour</b>: <a href="https://en.wikipedia.org/wiki/Color_difference" target="_blank" rel="noopener noreferrer">Color difference</a> (Wikipedia) and <a href="https://bottosson.github.io/posts/oklab/" target="_blank" rel="noopener noreferrer">Oklab</a> (Björn Ottosson).</li>
-        <li><b>Dithering</b>: <a href="https://surma.dev/things/ditherpunk/" target="_blank" rel="noopener noreferrer">Ditherpunk</a> (Surma), and <a href="https://tannerhelland.com/2012/12/28/dithering-eleven-algorithms-source-code.html" target="_blank" rel="noopener noreferrer">eleven dithering algorithms</a> (Tanner Helland).</li>
-        <li><b>Joining studs into parts</b>: <a href="https://en.wikipedia.org/wiki/Greedy_algorithm" target="_blank" rel="noopener noreferrer">Greedy algorithm</a> (Wikipedia).</li>
-        <li><b>Fill</b>: <a href="https://en.wikipedia.org/wiki/Flood_fill" target="_blank" rel="noopener noreferrer">Flood fill</a> (Wikipedia), the idea behind the Fill tool and Leave background empty.</li>
-        <li><b>Keeping a shape</b>: <a href="https://en.wikipedia.org/wiki/Ellipse" target="_blank" rel="noopener noreferrer">Ellipse</a> (Wikipedia): a stud is kept when its centre is inside the oval, that is when (x/a)² + (y/b)² ≤ 1.</li>
-        <li><b>Another mosaic tool</b>: <a href="https://studiohelp.bricklink.com/hc/en-us/articles/5625025298327" target="_blank" rel="noopener noreferrer">BrickLink Studio’s mosaic maker</a>.</li>
-      </ul>
-        </details>
-
-    <details class="group fold" data-fold="about">
-      <summary>About This Version <span class="sub">1.4.1 · 8 Dec 2026</span></summary>
-      <ul class="sub">
-        <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
-        <li>1.4 (7 Dec 2026): Keep only a shape, in the Background step: an oval or a rectangle over the crop picture keeps just the part you want, such as a face in a busy photo, and leaves every stud outside it empty, with no parts. Drag inside the shape to move it and its round handles to resize it. It stays on the picture when you move the crop, works with Leave background empty, and is saved with your settings and in project files. Your own painting and erasing still count. A new picture starts with the shape in the middle again, and the tick boxes are easier to tap (44 px). If the crop is all inside the shape, “Dragging inside the shape moves: Crop” lets you move the crop, and a small shape still moves when you drag its middle.</li>
-        <li>1.3.2 (7 Dec 2026): the new name BIG: BLOCK Image Generator, in the page title, the heading, the site’s app list and the home-screen name. Nothing else changes, and projects and settings saved under the old name still open.</li>
-        <li>1.3.1 (6 Dec 2026): the question before opening a project counts changed settings and the mosaic name as work, and a picture still loading as work: the question names it, and if you open the project anyway it says the picture was not used. None of them is replaced without asking. Opening a fold or changing the view while it shows no longer makes it ask again.</li>
-        <li>1.3 (6 Dec 2026): opening a project file now asks first when there is a picture, edits or undo history on screen, because opening replaces the picture, the settings, the edits and the undo and redo history. The question shows under the Open project file button, with Keep what I have and Open it, and nothing changes until you choose. If anything changes while it shows, Open it asks again.</li>
-        <li>1.2 (28 Nov 2026): every section and numbered step folds up and is remembered, and Learn the Ideas, About This Version and Credits start closed. Every tap target is at least 44 × 44 px, including the ? buttons, the file buttons, the Lists fold-out and the project-file button.</li>
-        <li>1.1 (14 Nov 2026): the name BIG: Brick Image Generator (it was called LIG for its first day, and anything saved then still opens). Paste boxes for pictures, for viewers that block file pickers, with messages under the Choose image button, and one picture button at a time. The Tilted view is now 3D, and Heights and 3D say when relief is off and can turn it on. A Codes view and numbered map, with a code for every kind of part (RED22T is a Red 2 × 2 tile) in the parts list, the lists and the wanted list. Printable build sheets: a PDF with a real-size page for every section. FIG’s Compare slider. The help by the board in three parts, with a ? beside the zoom buttons too, and every heading in Title Case.</li>
-        <li>1.0 (13 Nov 2026): a new app for brick mosaics, grown from an early LEGO mode for FIG.</li>
-        <li>Mosaics are built on real sheets: baseplates 48 × 48, 32 × 32 and 16 × 32, Plate 16 × 16, or the LEGO Art canvas, as many across and down as you like.</li>
-        <li>Plates, tiles, round plates and round tiles, chosen for the whole mosaic, per colour, or painted on.</li>
-        <li>Three ways to join studs into parts, with the part count for each, and 16 × 16 sections.</li>
-        <li>Relief: parts raised up to four plates on hidden plates, from the picture’s light or dark areas or painted by hand, with Heights and 3D views.</li>
-        <li>A parts list with spares, a BrickLink wanted list, project files, progress marking and editing with undo.</li>
-      </ul>
-    </details>
-    <details class="group fold" data-fold="credits">
-      <summary>Credits</summary>
-      <ul class="sub">
-        <li>BIG’s code is written for BIG and for FIG, its sister app. No code, pictures or fonts are taken from other apps.</li>
-        <li>Colour names are BrickLink’s and LEGO’s own, with BrickLink colour and part numbers, so the lists match what sellers use. The screen colours come from Rebrickable’s colour data, which Rebrickable offers free for any use.</li>
-        <li>Oklab is by Björn Ottosson, published in the public domain. CIEDE2000 follows Sharma, Wu and Dalal (2005).</li>
-        <li>LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this app. BIG is a fan-made tool.</li>
-      </ul>
+    <details class="group fold" data-fold="aboutAll" id="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini fold" data-fold="learn" id="learn">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub">
+          <li><b>Mosaics</b>: <a href="https://bricknerd.com/home/everything-you-want-to-know-about-lego-mosaics-11-12-24" target="_blank" rel="noopener noreferrer">Everything you want to know about LEGO mosaics</a> (BrickNerd), and <a href="https://www.wikipedia.org/wiki/Lego_Art" target="_blank" rel="noopener noreferrer">LEGO Art</a> (Wikipedia).</li>
+          <li><b>Sizes</b>: <a href="https://brickfact.com/blog/guidebooks/lego-brick-dimensions" target="_blank" rel="noopener noreferrer">LEGO brick dimensions</a> (Brickfact): why a stud is 8 mm and a plate 3.2 mm.</li>
+          <li><b>Colour</b>: <a href="https://en.wikipedia.org/wiki/Color_difference" target="_blank" rel="noopener noreferrer">Color difference</a> (Wikipedia) and <a href="https://bottosson.github.io/posts/oklab/" target="_blank" rel="noopener noreferrer">Oklab</a> (Björn Ottosson).</li>
+          <li><b>Dithering</b>: <a href="https://surma.dev/things/ditherpunk/" target="_blank" rel="noopener noreferrer">Ditherpunk</a> (Surma), and <a href="https://tannerhelland.com/2012/12/28/dithering-eleven-algorithms-source-code.html" target="_blank" rel="noopener noreferrer">eleven dithering algorithms</a> (Tanner Helland).</li>
+          <li><b>Joining studs into parts</b>: <a href="https://en.wikipedia.org/wiki/Greedy_algorithm" target="_blank" rel="noopener noreferrer">Greedy algorithm</a> (Wikipedia).</li>
+          <li><b>Fill</b>: <a href="https://en.wikipedia.org/wiki/Flood_fill" target="_blank" rel="noopener noreferrer">Flood fill</a> (Wikipedia), the idea behind the Fill tool and Leave background empty.</li>
+          <li><b>Keeping a shape</b>: <a href="https://en.wikipedia.org/wiki/Ellipse" target="_blank" rel="noopener noreferrer">Ellipse</a> (Wikipedia): a stud is kept when its centre is inside the oval, that is when (x/a)² + (y/b)² ≤ 1.</li>
+          <li><b>Another mosaic tool</b>: <a href="https://studiohelp.bricklink.com/hc/en-us/articles/5625025298327" target="_blank" rel="noopener noreferrer">BrickLink Studio’s mosaic maker</a>.</li>
+        </ul>
+      </details>
+      <details class="mini fold" data-fold="phone">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="phoneHow">
+          <p>BIG works on a phone or tablet at <a href="https://david-i-schwartz.github.io/web-mobile-apps/big/" target="_blank" rel="noopener noreferrer">https://david-i-schwartz.github.io/web-mobile-apps/big/</a>. Put it on the Home Screen and it opens like an app, with its own icon, and works without a connection.</p>
+          <p><b>iPhone or iPad</b> (in Safari):</p>
+          <ol><li>Tap <b>Share</b> (in the bar, or behind the ••• beside the address bar).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+          <p><b>Android</b> (in Chrome):</p>
+          <ol><li>Tap ⋮ (top right).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol>
+          <p>Opened inside another app, such as a chat or email app? Open the page in Safari or Chrome first. Best done before you start: on an iPhone or iPad the Home Screen app keeps its own copy of your work.</p>
+        </div>
+      </details>
+      <details class="mini fold" data-fold="about">
+        <summary><h3>This Version <span class="sub">1.5 · 8 Dec 2026</span></h3></summary>
+        <ul class="sub">
+          <li>1.5 (8 Dec 2026): Learn the Ideas, On Your Phone (new), This Version (it was About This Version) and Credits sit inside one About section at the end, as smaller fold-outs. About starts closed, and so does each fold-out; each heading is still at least 44 px tall to tap. The text under the title is now behind the ? beside it, so the board starts higher on a phone.</li>
+          <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
+          <li>1.4 (7 Dec 2026): Keep only a shape, in the Background step: an oval or a rectangle over the crop picture keeps just the part you want, such as a face in a busy photo, and leaves every stud outside it empty, with no parts. Drag inside the shape to move it and its round handles to resize it. It stays on the picture when you move the crop, works with Leave background empty, and is saved with your settings and in project files. Your own painting and erasing still count. A new picture starts with the shape in the middle again, and the tick boxes are easier to tap (44 px). If the crop is all inside the shape, “Dragging inside the shape moves: Crop” lets you move the crop, and a small shape still moves when you drag its middle.</li>
+          <li>1.3.2 (7 Dec 2026): the new name BIG: BLOCK Image Generator, in the page title, the heading, the site’s app list and the home-screen name. Nothing else changes, and projects and settings saved under the old name still open.</li>
+          <li>1.3.1 (6 Dec 2026): the question before opening a project counts changed settings and the mosaic name as work, and a picture still loading as work: the question names it, and if you open the project anyway it says the picture was not used. None of them is replaced without asking. Opening a fold or changing the view while it shows no longer makes it ask again.</li>
+          <li>1.3 (6 Dec 2026): opening a project file now asks first when there is a picture, edits or undo history on screen, because opening replaces the picture, the settings, the edits and the undo and redo history. The question shows under the Open project file button, with Keep what I have and Open it, and nothing changes until you choose. If anything changes while it shows, Open it asks again.</li>
+          <li>1.2 (28 Nov 2026): every section and numbered step folds up and is remembered, and Learn the Ideas, About This Version and Credits start closed. Every tap target is at least 44 × 44 px, including the ? buttons, the file buttons, the Lists fold-out and the project-file button.</li>
+          <li>1.1 (14 Nov 2026): the name BIG: Brick Image Generator (it was called LIG for its first day, and anything saved then still opens). Paste boxes for pictures, for viewers that block file pickers, with messages under the Choose image button, and one picture button at a time. The Tilted view is now 3D, and Heights and 3D say when relief is off and can turn it on. A Codes view and numbered map, with a code for every kind of part (RED22T is a Red 2 × 2 tile) in the parts list, the lists and the wanted list. Printable build sheets: a PDF with a real-size page for every section. FIG’s Compare slider. The help by the board in three parts, with a ? beside the zoom buttons too, and every heading in Title Case.</li>
+          <li>1.0 (13 Nov 2026): a new app for brick mosaics, grown from an early LEGO mode for FIG.</li>
+          <li>Mosaics are built on real sheets: baseplates 48 × 48, 32 × 32 and 16 × 32, Plate 16 × 16, or the LEGO Art canvas, as many across and down as you like.</li>
+          <li>Plates, tiles, round plates and round tiles, chosen for the whole mosaic, per colour, or painted on.</li>
+          <li>Three ways to join studs into parts, with the part count for each, and 16 × 16 sections.</li>
+          <li>Relief: parts raised up to four plates on hidden plates, from the picture’s light or dark areas or painted by hand, with Heights and 3D views.</li>
+          <li>A parts list with spares, a BrickLink wanted list, project files, progress marking and editing with undo.</li>
+        </ul>
+      </details>
+      <details class="mini fold" data-fold="credits">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub">
+          <li>BIG’s code is written for BIG and for FIG, its sister app. No code, pictures or fonts are taken from other apps.</li>
+          <li>Colour names are BrickLink’s and LEGO’s own, with BrickLink colour and part numbers, so the lists match what sellers use. The screen colours come from Rebrickable’s colour data, which Rebrickable offers free for any use.</li>
+          <li>Oklab is by Björn Ottosson, published in the public domain. CIEDE2000 follows Sharma, Wu and Dalal (2005).</li>
+          <li>LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this app. BIG is a fan-made tool.</li>
+        </ul>
+      </details>
     </details>
   </div>
 </main>
 <script>
-/* BIG: BLOCK Image Generator 1.4.1. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.5. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -683,7 +713,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.4.1';
+const VERSION='1.5';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
