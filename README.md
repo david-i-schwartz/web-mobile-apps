@@ -9,7 +9,6 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### Websites
 
-- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): GEN, Manifest
 - [`milspeak/`](https://david-i-schwartz.github.io/web-mobile-apps/milspeak/): MIL, The Civilian's Guide to Milspeak
 - [`smils/`](https://david-i-schwartz.github.io/web-mobile-apps/smils/): SMILS, SMILS — Searchable Military Speak
 - [`site-shortcuts/`](https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/): SITE, Site Shortcuts
@@ -23,6 +22,8 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
 - [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
 - [`path/`](https://david-i-schwartz.github.io/web-mobile-apps/path/): PATH, Path Comic
+- [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
+- [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
 
 ### Crafts
 
@@ -52,6 +53,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### Home
 
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
+
+### Tools
+
+- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): MNFST, Manifest
 
 ## How it works
 

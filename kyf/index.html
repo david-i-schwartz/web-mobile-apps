@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6D28D9">
+<meta name="generator" content="Manifest 1.11">
+<title>Know Your Family</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236D28D9%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EKYF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "kind": "game",
+ "code": "KYF",
+ "name": "Know Your Family",
+ "tagline": "A family party game: one person asks, everyone answers, and the asker picks a favourite without knowing who wrote it.",
+ "version": "0.1",
+ "date": "9 December 2026",
+ "accent": "#6D28D9",
+ "story": "Ask a question, any question. Everyone answers. Pick your favourite answer without knowing who wrote it. How well do you know your family?",
+ "canvasLabel": "A card table. The game itself is in the panel in front of it.",
+ "playLabel": "Play",
+ "orientation": "both",
+ "layout": {
+  "deck": 0,
+  "float": 0,
+  "keys": 0
+ },
+ "look": {
+  "light": {
+   "bg": "#2E6B57",
+   "panel": "#FFFCF5",
+   "ink": "#1E1B24",
+   "muted": "#5C5866",
+   "accent": "#6D28D9",
+   "btn": "#1E1B24",
+   "btnInk": "#FFFCF5",
+   "line": "rgba(30,27,36,.2)",
+   "pad": "rgba(255,252,245,.96)",
+   "padInk": "#1E1B24",
+   "padLine": "rgba(30,27,36,.45)"
+  },
+  "dark": {
+   "bg": "#10261F",
+   "panel": "#1F1D26",
+   "ink": "#EEEAF4",
+   "muted": "#B8B2C6",
+   "accent": "#C4B5FD",
+   "btn": "#EEEAF4",
+   "btnInk": "#1F1D26",
+   "line": "rgba(238,234,244,.24)",
+   "pad": "rgba(42,39,52,.96)",
+   "padInk": "#EEEAF4",
+   "padLine": "rgba(238,234,244,.5)"
+  }
+ },
+ "controls": {
+  "stick": false,
+  "buttons": [],
+  "pad": null,
+  "swipe": null,
+  "start": "stick"
+ },
+ "music": false,
+ "hud": {
+  "progress": null
+ },
+ "make": null,
+ "changes": [
+  "Version 0.1, 9 December 2026. The first version: play with one phone passed around, 3 to 12 players, 30 starter questions, and a game that's still there after a reload. Rooms, where everyone answers on their own phone, work between tabs on one computer for now, until our relay runs."
+ ],
+ "credits": [
+  "Game idea by Dave Schwartz and family. Built by Claude, an AI from Anthropic, with Dave Schwartz.",
+  "Scoring works like Apples to Apples (Mattel): the asker picks a favourite, and whoever wrote it keeps the card. Nothing else is taken from it.",
+  "The starter questions were written for this game. Every sound is made in your browser. Nothing you type leaves this device unless you open a room."
+ ],
+ "license": "GPL-3.0",
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/kyf/",
+ "oldCodes": [],
+ "key": "kyf:",
+ "oldKeys": [],
+ "core": "0.4.2",
+ "generator": "1.11"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.11 (game core 0.4.2). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;font:17px/1.45 var(--font);color:var(--ink)}
+#c{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
+.hide{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
+padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+.ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
+#progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
+#touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}
+body.touch #touch:not(.hide){display:block}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
+.joy{position:absolute;border-radius:50%;pointer-events:none}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+#joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
+#joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
+#joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joyZone.idle .joy{opacity:.6}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
+.tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{filter:saturate(.5) brightness(.8)}   /* 0.4.1: solid, so the play area doesn't show through (was opacity .6) */
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* the panel for the menu, pause and the game's own screens */
+#overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;
+padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
+#overlay[hidden]{display:none}
+#overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
+.panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
+.b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+/* game core 0.4.2 (Kit request 5): a switched-off button looks switched off */
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;border-style:dashed;cursor:not-allowed}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
+.links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
+.links li{margin:0 0 8px}
+.links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
+.links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+/* ---- KYF's colours and buttons (from the spec) ---- */
+:root{--bg:#2E6B57;--panel:#FFFCF5;--ink:#1E1B24;--muted:#5C5866;--accent:#6D28D9;--btn:#1E1B24;--btnInk:#FFFCF5;--line:rgba(30,27,36,.2);--pad:rgba(255,252,245,.96);--padInk:#1E1B24;--padLine:rgba(30,27,36,.45)}
+@media (prefers-color-scheme:dark){:root{--bg:#10261F;--panel:#1F1D26;--ink:#EEEAF4;--muted:#B8B2C6;--accent:#C4B5FD;--btn:#EEEAF4;--btnInk:#1F1D26;--line:rgba(238,234,244,.24);--pad:rgba(42,39,52,.96);--padInk:#EEEAF4;--padLine:rgba(238,234,244,.5)}}
+
+/* ==== APP CSS START ==== */
+/* KYF's own styles: the status in the top bar, and the table: the panel over the play area where the game happens */
+#kstat{margin:0;font-weight:800;font-size:15px;line-height:1.1;color:#fff;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#tbl{position:fixed;z-index:3;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:10px 10px 18px}
+#tbl[hidden]{display:none}
+#tbl .card{background:var(--panel);color:var(--ink);border-radius:20px;padding:16px;max-width:560px;margin:0 auto 12px;box-shadow:0 6px 22px rgba(0,0,0,.22)}
+#tbl h2{margin:0 0 10px;font-size:22px;line-height:1.2}
+#tbl h3{margin:14px 0 8px;font-size:18px}
+#tbl p{margin:0 0 10px;font-size:17px;line-height:1.4}
+#tbl label{display:block;font-weight:800;margin:0 0 6px;font-size:17px}
+#tbl input[type=text],#tbl textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);min-height:48px;margin:0 0 10px}
+#tbl textarea{min-height:92px;resize:vertical;line-height:1.35}
+#tbl input.code{text-transform:uppercase;letter-spacing:.3em;font-size:26px;font-weight:800;text-align:center}
+#tbl .left{font-size:14px;color:var(--muted);margin:-6px 0 10px;text-align:right}
+#tbl .warn{color:var(--ink);border-left:5px solid var(--accent);padding:6px 10px;background:var(--line);border-radius:8px}
+#tbl .note{font-size:15px;color:var(--muted)}
+.qcard{font-size:22px;font-weight:800;line-height:1.3;padding:14px 16px;border-radius:16px;border:3px solid var(--accent);margin:0 0 12px;overflow-wrap:anywhere}
+#tbl .qcard small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.alist{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.alist li{padding:10px 12px;border:2px solid var(--line);border-radius:14px;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.alist li b{display:block;font-size:14px;color:var(--muted)}
+.alist li.win{border-color:var(--accent);border-width:3px}
+.ans{display:block;width:100%;min-height:56px;text-align:left;border-radius:14px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);
+  font:inherit;font-size:18px;font-weight:700;line-height:1.3;padding:10px 14px;overflow-wrap:anywhere}
+.ans:active{transform:scale(.99)}
+.ans .n,.alist .n{display:inline-block;min-width:1.6em;color:var(--muted)}
+.plist{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.plist li{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box}
+.plist li.solo{padding-right:12px}
+.plist li.me{border-color:var(--accent)}
+.plist li.away{opacity:.6;border-style:dashed}
+.plist li .x{min-width:44px;min-height:32px;border:0;border-radius:999px;background:var(--line);color:var(--ink);font:inherit;font-weight:800}
+.plist .c{font-variant-numeric:tabular-nums;color:var(--muted)}
+.seg{display:flex;gap:8px;margin:0 0 12px}
+.seg .b{flex:1 1 0;min-width:0}
+.seg .b[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+#tbl .code-big{font-size:44px;font-weight:900;letter-spacing:.25em;text-align:center;margin:4px 0 6px;color:var(--accent)}
+#tbl .cover{text-align:center;padding:26px 16px}
+#tbl .cover .who{font-size:30px;font-weight:900;margin:6px 0 16px;overflow-wrap:anywhere}
+#tbl .b.small{flex:0 1 auto;min-height:44px;font-size:16px}
+/* the host's screen, read across a room: bigger words */
+#tbl.big .card{max-width:920px;padding:24px}
+#tbl.big h2{font-size:32px}
+#tbl.big p{font-size:22px}
+#tbl.big .qcard{font-size:36px}
+#tbl.big .alist li{font-size:26px}
+#tbl.big .plist li{font-size:20px}
+#tbl.big .code-big{font-size:72px}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="KYF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Know Your Family can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/kyf/">https://david-i-schwartz.github.io/web-mobile-apps/kyf/</a></p></div>
+<canvas id="c" role="img" aria-label="A card table. The game itself is in the panel in front of it."></canvas>
+
+<div id="hud" class="hide">
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+  <div class="grow"></div>
+  <!-- ==== APP STAGE START ==== -->
+<p id="kstat" aria-live="off"></p>
+<!-- ==== APP STAGE END ==== -->
+</div>
+
+<div id="touch" class="hide" aria-hidden="true">
+
+</div>
+<div id="safe"></div>
+
+<!-- ==== APP PANELS START ==== -->
+<div id="tbl" hidden></div>
+<!-- ==== APP PANELS END ==== -->
+<div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<script>
+/* KYF: Know Your Family 0.1. Made with Manifest 1.11 (game core 0.4.2).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ---------- game: the shell every game shares (game core 0.3) ----------
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
+   thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
+   layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
+   that plays one way only, and a question before Back or Refresh would end a run.
+   0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
+   switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
+   pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
+   change it in the kit, so every game gets the change. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
+
+/* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,DATE=SPEC.date,KEY=SPEC.key;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+let dark=mqDark.matches;
+if(mqDark.addEventListener)mqDark.addEventListener('change',e=>{dark=e.matches});
+const cv=$('c'),padEl=$('pad');
+
+/* ---------- saving: best effort; every key starts with the game's short name (house rule 4) ---------- */
+const store={ok:true,
+  get(k){try{return localStorage.getItem(KEY+k)}catch(e){this.ok=false;return null}},
+  set(k,v){try{localStorage.setItem(KEY+k,String(v))}catch(e){this.ok=false}},
+  del(k){try{localStorage.removeItem(KEY+k)}catch(e){}},
+  json(k,def){try{const v=JSON.parse(this.get(k)||'null');return v==null?def:v}catch(e){return def}}};
+/* a game that was renamed moves what this browser saved under its old names (SPEC.oldKeys) */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+store.set('v',VERSION);
+let soundOn=store.get('sound')!=='0';
+let musicOn=!!SPEC.music&&store.get('music')!=='0';   /* the Music button is there only when the spec says music: true */
+/* touch controls: the thumbstick with round buttons, or a bar of buttons (controls.pad). A game with both lets the player switch, and the choice is saved. */
+const PAD=SPEC.controls.pad,SWIPE=SPEC.controls.swipe,both=!!(PAD&&(SPEC.controls.stick||SPEC.controls.buttons.length));
+let ctl=PAD?(both&&['pad','stick'].includes(store.get('ctl'))?store.get('ctl'):SPEC.controls.start):'stick';
+const ctlLabel=()=>'Controls: '+(ctl==='stick'?'Thumb Stick':'Buttons');
+
+/* ---------- sound: everything is made here, nothing is loaded. A.tone and A.noise are quiet until a tap starts them. ---------- */
+const A={ctx:null,master:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.ctx.destination)}
+    if(this.ctx.state==='suspended')this.ctx.resume()}catch(e){this.ctx=null}},
+  /* a note sliding from f0 to f1 Hz */
+  tone(f0,f1,dur,type,vol,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+      gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(vol||0.3,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+dur+0.04)}catch(e){}},
+  /* a burst of hiss through a low-pass filter at freq Hz */
+  noise(dur,vol,freq,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();
+      s.buffer=buf;f.type='lowpass';f.frequency.value=freq||1000;gn.gain.value=vol||0.3;s.connect(f);f.connect(gn);gn.connect(this.master);s.start(t)}catch(e){}}};
+
+/* ---------- the hooks: the game's own code sets these ---------- */
+const GAME={
+  start:null,       /* () => begin a game (Play, Play Again, Start Over); call showPanel(null) when play begins */
+  update:null,      /* (dt) => one step of the game, dt in seconds (at most 0.05); not called while paused */
+  draw:null,        /* () => draw a frame on cv */
+  layout:null,      /* (view) => after the screen changes size; view is the play area left for the game (see below) */
+  inPlay:()=>false, /* () => true while the game is being played, so Pause and the game's keys work */
+  onPause:null,onResume:null,   /* () => as play stops and starts again */
+  toMenu:null,      /* () => tidy up before the menu shows */
+  key:null,         /* (key, down, event) => true if the game used the key; P and Escape are taken for Pause */
+  button:null,      /* (id, down) => a round touch button was pressed (down true) or let go */
+  stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
+  clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
+  how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
+  sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
+  action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
+  canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
+  swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
+  moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
+  onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
+  onStart:null      /* () => once, just before the menu first shows */
+};
+
+/* ---------- the screen: two layouts, and the parts of it kept clear ----------
+   view is the play area left for the game once the top bar, the thumbs, the notch, the home bar and the DIS corner are kept clear:
+   view.x, view.y, view.w, view.h (CSS pixels); view.mode: 'keys' (no touch controls), 'deck' (touch controls on a deck below
+   the play area: upright phones and tablets), 'float' (touch controls in the bottom corners over it: sideways phones) or
+   'pad' (a bar of buttons along the bottom, from controls.pad: the play area ends where the bar starts);
+   view.upright (taller than wide) and view.hub (the DIS bar is showing). SPEC.layout says how much room each mode leaves
+   under the play area for thumbs: {deck, float, keys}. */
+const LAY=SPEC.layout,ORIENT=SPEC.orientation;
+const view={x:0,y:0,w:0,h:0,mode:'keys',upright:true,hub:false};
+let W=0,H=0,DPR=1,hudB=60,safeT=0,safeB=0,safeL=0,safeR=0,touchUI=false;
+/* The site's launcher (DIS) adds Back and Refresh buttons at the top left (#hh-bar) when a game is opened from it on a Home Screen.
+   Keep the top bar and the menus clear of them: slide the top bar over if there's room (sideways phones, computers),
+   otherwise drop it below them (upright phones). Taken from Pablo vs. Oakley 0.5.1. */
+function clearCorner(){
+  const hb=document.getElementById('hh-bar'),hud=$('hud'),ov=$('overlay'),turn=$('turn');
+  hud.style.paddingLeft=hud.style.paddingTop='';ov.style.paddingTop='';if(turn)turn.style.paddingTop='';
+  let on=false;
+  if(hb&&getComputedStyle(hb).display!=='none'){
+    const r=hb.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+      on=true;
+      const h=hud.getBoundingClientRect(),cs=getComputedStyle(hud),padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+      const need=r.right+8-h.left,grow=hud.querySelector('#prog,.grow');   /* the left padding that clears the buttons */
+      const room=(grow?grow.getBoundingClientRect().width:0)-(need-padL);
+      if(need>padL){if(room>=120)hud.style.paddingLeft=need+'px';else hud.style.paddingTop=Math.max(padT,r.bottom+6-h.top)+'px'}
+      const os=getComputedStyle(ov),oL=parseFloat(os.paddingLeft)||0,oR=parseFloat(os.paddingRight)||0;
+      const pw=Math.min(460,W-oL-oR),pl=(W-pw)/2;
+      if(pl<r.right+4)ov.style.paddingTop=Math.max(parseFloat(os.paddingTop)||0,r.bottom+8)+'px';
+      if(turn)turn.style.paddingTop=(r.bottom+16)+'px';
+    }
+  }
+  document.body.classList.toggle('hub',on);
+  return on;
+}
+function layout(){
+  DPR=Math.min(window.devicePixelRatio||1,2.5);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const sf=getComputedStyle($('safe'));   /* measured, because env() alone can't be read from script */
+  safeT=parseFloat(sf.paddingTop)||0;safeB=parseFloat(sf.paddingBottom)||0;safeL=parseFloat(sf.paddingLeft)||0;safeR=parseFloat(sf.paddingRight)||0;
+  document.body.dataset.ctl=ctl;          /* body[data-ctl=pad] or body[data-ctl=stick]: set first, so the bar of buttons can be measured */
+  view.hub=clearCorner();
+  hudB=$('hud').getBoundingClientRect().bottom||60;
+  view.upright=H>=W;
+  view.mode=!touchUI?'keys':ctl==='pad'?'pad':W>H&&H<520?'float':'deck';
+  /* where the play area ends: above the bar of buttons (measured) in pad mode, otherwise a set room under it */
+  const padTop=view.mode==='pad'&&padEl?padEl.getBoundingClientRect().top:0;
+  const endY=view.mode==='pad'?(padTop||H-LAY.deck):H-LAY[view.mode]-safeB;
+  view.x=safeL;view.w=Math.max(0,W-safeL-safeR);view.y=hudB;view.h=Math.max(0,endY-hudB);
+  document.body.dataset.mode=view.mode;   /* so a game's CSS can follow it: body[data-mode=float] */
+  placeStick();
+  checkTurn();
+  if(GAME.layout)GAME.layout(view);
+}
+/* a game that plays one way only shows Turn Your Phone the other way on a phone (Safari can't lock the screen), and pauses */
+let turned=false;
+function checkTurn(){
+  const t=$('turn');if(!t)return;
+  const wrong=touchUI&&(ORIENT==='upright'?W>H&&H<520:ORIENT==='sideways'?H>W&&W<520:false);
+  if(wrong===turned)return;
+  turned=wrong;t.hidden=!wrong;
+  if(wrong){pause();say(t.textContent.trim())}
+}
+/* touch controls show on touch screens, and on any screen once it's touched; computers use the keys */
+function setTouch(){if(touchUI)return;touchUI=true;document.body.classList.add('touch');layout()}
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){touchUI=true;document.body.classList.add('touch')}
+addEventListener('touchstart',()=>{setTouch();A.init()},{passive:true});
+
+/* ---------- the thumbstick: pinned in the bottom-left corner (as in Miko Finds Hazel 0.3.2) ----------
+   Only touches inside its zone count, measured from the stick's middle, so a touch right of it moves right at once. */
+const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};
+const stickZone=$('joyZone'),stickBase=$('joyBase'),stickKnob=$('joyKnob'),STICK_R=54;
+function stickHome(){const h=stickZone.getBoundingClientRect().height||230+safeB;return{x:92+safeL,y:Math.max(70,h-92-safeB)}}   /* the zone's height, even while it's hidden */
+function placeStick(){if(!stickZone||stick.id!==null)return;const h=stickHome();
+  stickBase.style.left=stickKnob.style.left=h.x+'px';stickBase.style.top=stickKnob.style.top=h.y+'px'}
+function stickMove(e){
+  if(e.pointerId!==stick.id)return;
+  const r=stickZone.getBoundingClientRect();let dx=e.clientX-r.left-stick.ox,dy=e.clientY-r.top-stick.oy;const d=Math.hypot(dx,dy);
+  if(d>STICK_R){dx*=STICK_R/d;dy*=STICK_R/d}
+  stickKnob.style.left=(stick.ox+dx)+'px';stickKnob.style.top=(stick.oy+dy)+'px';
+  let jx=dx/STICK_R,jy=dy/STICK_R;if(Math.hypot(jx,jy)<0.18)jx=jy=0;
+  stick.x=jx;stick.y=jy;if(GAME.stick)GAME.stick(stick);
+}
+function stickEnd(){if(!stickZone)return;stick.id=null;stick.x=stick.y=0;stick.on=false;stickZone.classList.add('idle');placeStick();if(GAME.stick)GAME.stick(stick)}
+if(stickZone){
+  stickZone.addEventListener('pointerdown',e=>{
+    e.preventDefault();setTouch();A.init();if(stick.id!==null)return;
+    const h=stickHome();stick.id=e.pointerId;stick.ox=h.x;stick.oy=h.y;stick.on=true;stickZone.classList.remove('idle');
+    try{stickZone.setPointerCapture(e.pointerId)}catch(_){}
+    stickMove(e)});
+  stickZone.addEventListener('pointermove',stickMove);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stickZone.addEventListener(t,e=>{if(e.pointerId===stick.id)stickEnd()}));
+}
+/* running speed from the stick: nothing near the middle, then faster the farther out, full speed three-quarters of the way */
+const stickRun=x=>{const m=Math.abs(x);return m<0.18?0:Math.sign(x)*Math.min(1,(m-0.18)/0.57)};
+
+/* ---------- round touch buttons (from the spec), held down with a finger ---------- */
+document.querySelectorAll('#touch .tb').forEach(el=>{
+  const id=el.dataset.b;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(GAME.button)GAME.button(id,true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');
+    if(GAME.button)GAME.button(id,false)}));
+});
+$('touch').addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the bar of buttons (controls.pad): the same GAME.button(id, down) as the round buttons; the ids are the spec's ---------- */
+document.querySelectorAll('#pad .pb').forEach(el=>{
+  const id=el.dataset.p;let lastDown=-1e9;
+  const press=()=>{el.classList.add('down');if(GAME.button)GAME.button(id,true)};
+  const lift=()=>{if(!el.classList.contains('down'))return;el.classList.remove('down');if(GAME.button)GAME.button(id,false)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();lastDown=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,lift));
+  el.addEventListener('click',()=>{if(performance.now()-lastDown>700){press();lift()}});   /* a keyboard or a switch: Enter or Space is a click with no touch before it */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+/* change a button's words or look while playing, on the round button and the pad button with that id:
+   setBtn('E','Lay Egg'); setBtn('E','3',{fill:0.4,wait:true}); fill 0 to 1 shows a bar filling the button (null takes it away); wait and hot are looks (hot pulses). */
+function setBtn(id,label,o){
+  for(const el of [$('b'+id),$('p'+id)]){
+    if(!el)continue;
+    if(typeof label==='string'){const sp=el.querySelector('span');if(sp&&sp.textContent!==label)sp.textContent=label}
+    if(o){
+      if('fill' in o){if(o.fill==null||o.fill===false)el.classList.remove('filling');else{el.classList.add('filling');el.style.setProperty('--p',String(clamp(+o.fill||0,0,1)))}}
+      if('wait' in o)el.classList.toggle('wait',!!o.wait);
+      if('hot' in o)el.classList.toggle('hot',!!o.hot);
+    }
+  }
+}
+/* switching between the thumbstick and the bar of buttons (only when the game has both) */
+function setControls(c){if(!both||c===ctl||!['pad','stick'].includes(c))return;ctl=c;store.set('ctl',c);letGo();layout()}
+
+/* ---------- swipes (controls.swipe): left, right, up, down or tap, on the game itself, while it's being played ---------- */
+if(SWIPE){
+  let sw=null;
+  cv.addEventListener('pointerdown',e=>{if(!paused&&!panelName&&GAME.inPlay())sw={x:e.clientX,y:e.clientY,done:false,t:performance.now()}});
+  cv.addEventListener('pointermove',e=>{
+    if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(Math.abs(dx)<SWIPE.min&&Math.abs(dy)<SWIPE.min)return;
+    sw.done=true;if(GAME.swipe)GAME.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'))});
+  cv.addEventListener('pointerup',()=>{if(sw&&!sw.done&&performance.now()-sw.t<SWIPE.tap&&GAME.swipe)GAME.swipe('tap');sw=null});
+  cv.addEventListener('pointercancel',()=>{sw=null});
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+function clearInput(){stick.x=stick.y=0;if(GAME.clearInput)GAME.clearInput()}
+function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
+  document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
+
+/* ---------- words for screen readers, and the progress bar in the top bar ---------- */
+function say(m){const l=$('live');l.textContent='';l.textContent=m}
+let lastProg=-1;
+function setProg(p,force){const f=$('fill');if(!f)return;const v=Math.round(clamp(p,0,1)*100);if(v===lastProg&&!force)return;
+  lastProg=v;f.style.width=v+'%';$('bar').setAttribute('aria-valuenow',v)}
+
+/* ---------- menus and screens ----------
+   One panel over the game. The menu has the title, the story, Play, then sections that fold up and are remembered
+   (house rule 10): How to Play open, the rest closed to start. Pause has Keep Playing, Sound and Menu. */
+let panelName='menu',paused=false,manual=false;
+let leaveGo=null,leaveKind='',leaveBack=null;
+const fold={};
+const homeBox=$('homeHow');
+const soundLabel=()=>'Sound: '+(soundOn?'On':'Off');
+const soundBtn=()=>'<button class="b" data-a="sound" aria-pressed="'+soundOn+'">'+soundLabel()+'</button>';
+const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
+/* beside Sound: Music (if the spec says music), the Controls switch (if the game has a thumbstick and a bar of buttons), then the game's own extras */
+const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
+  +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
+const body=x=>typeof x==='function'?x():(x||'');
+function allSections(){
+  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'}];
+  for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
+  const M=SPEC.make;
+  if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
+    +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
+      +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
+    +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+  return s;
+}
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
+function menuHtml(){
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+    +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
+    +body(GAME.menuNotes)+allSections().map(det).join('')
+    +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
+}
+/* game core 0.4.2: inside another page (Manifest's preview, a Claude page) the game doesn't take the focus from that page unless it has it */
+function focusIn(el){try{if(window.top!==window&&!document.hasFocus())return;el.focus({preventScroll:true})}catch(e){}}
+function showPanel(name){
+  panelName=name;
+  const ov=$('overlay'),pn=$('panel'),on=!!name;
+  ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
+  if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
+  const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+  const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
+  const first=pn.querySelector('.go');if(first)focusIn(first);
+}
+function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
+/* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
+const hubShort=()=>{const h=window.HOME_HUB;return h&&h.short?String(h.short):'the launcher'};
+function leaveGuard(kind,go){
+  const busy=GAME.canLeave?!GAME.canLeave():paused||GAME.inPlay();
+  if(!busy)return true;
+  leaveBack=panelName;pause();
+  leaveGo=go;leaveKind=kind;showPanel('leave');say(kind==='back'?'Go back? This run will end.':'Get the newest version? This run will end.');
+  return false;
+}
+function leaveHtml(){
+  const back=leaveKind==='back';
+  return'<h2 id="pt">'+(back?'Go Back to '+esc(hubShort())+'?':'Get the Newest Version?')+'</h2><p>This run will end.</p>'
+    +'<div class="row"><button class="b go" data-a="stay">Keep Playing</button></div><div class="row"><button class="b" data-a="leave">'+(back?'Go Back':'Get It')+'</button></div>';
+}
+function stay(){leaveGo=null;if(leaveBack===null)resume();else showPanel(leaveBack)}
+function resume(){if(!paused)return;paused=false;A.init();if(GAME.onResume)GAME.onResume();showPanel(null);last=0}
+function toMenu(){paused=false;clearInput();if(GAME.toMenu)GAME.toMenu();showPanel('menu')}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){A.init();if(GAME.start)GAME.start()}
+  else if(a==='resume')resume();
+  else if(a==='menu')toMenu();
+  else if(a==='stay')stay();
+  else if(a==='leave'){const go=leaveGo;leaveGo=null;if(go)go()}
+  else if(a==='sound'){soundOn=!soundOn;store.set('sound',soundOn?'1':'0');b.textContent=soundLabel();b.setAttribute('aria-pressed',soundOn);
+    if(soundOn){A.init();A.tone(880,880,0.12,'sine',0.16)}}
+  else if(a==='music'){musicOn=!musicOn;store.set('music',musicOn?'1':'0');b.textContent=musicLabel();b.setAttribute('aria-pressed',musicOn);if(GAME.onMusic)GAME.onMusic(musicOn)}
+  else if(a==='ctl'){setControls(ctl==='stick'?'pad':'stick');b.textContent=ctlLabel();say(ctlLabel()+'.')}
+  else if(GAME.action)GAME.action(a,b);
+});
+$('panel').addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;
+  if(k&&k in fold){fold[k]=e.target.open;store.set('fold',JSON.stringify(fold))}},true);
+$('bP').addEventListener('click',pause);
+
+/* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key,t=e.target,onBtn=t&&t.closest&&t.closest('button,summary,a');
+  if(onBtn&&(k===' '||k==='Enter'))return;
+  /* game core 0.4.2 (Kit request 8): keys typed into a text box are the player's words, not Pause or the game's keys */
+  if(t&&(t.isContentEditable||(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))))return;
+  const pk=k==='p'||k==='P'||k==='Escape';
+  if(paused){if(pk){resume();e.preventDefault()}return}
+  if(!GAME.inPlay())return;
+  if(pk){pause();e.preventDefault();return}
+  if(GAME.key&&GAME.key(k,true,e)){e.preventDefault();A.init()}
+});
+addEventListener('keyup',e=>{if(GAME.key)GAME.key(e.key,false,e)});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('resize',layout);
+addEventListener('load',layout);
+/* the DIS bar can arrive or leave after the page is drawn */
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==='hh-bar')))layout()}).observe(document.body,{childList:true})}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+/* some phones only allow sound after a finished tap */
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
+
+/* ---------- the frame loop ---------- */
+let last=0;
+function frame(ts){
+  const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual&&!paused&&GAME.update)GAME.update(dt);
+  if(GAME.draw)GAME.draw();
+  requestAnimationFrame(frame);
+}
+/* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
+const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
+  get ctl(){return ctl},get musicOn(){return musicOn},
+  pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
+window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
+
+function boot(){
+  const saved=store.json('fold',{});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
+  layout();
+  if(GAME.onStart)GAME.onStart();
+  showPanel('menu');
+  requestAnimationFrame(frame);
+}
+
+/* ==== APP CODE START ==== */
+/* KYF's own code: Know Your Family. Everything between the APP CODE markers is kept when the generator upgrades the core.
+   A party game for a family. Each round one person asks a question they make up and everyone else writes an answer. The asker
+   picks the answer they like best without knowing who wrote it, and whoever wrote it keeps the question as a card, as in
+   Apples to Apples. The first to win the number of cards chosen at the start wins.
+   Two ways to play. One phone, passed around: nothing leaves the phone. Or a room: one screen everyone can see hosts, and
+   everyone else answers on their own phone. The host's device holds the one true game and checks every message (house rule
+   N5); each phone is sent only what its player may see. Rooms need a relay to carry messages between devices (N3). Until ours
+   runs, a room works only between tabs on one computer, which is also how rooms are tested. */
+const g=cv.getContext('2d'),tbl=$('tbl');
+const LIM={name:20,q:200,a:140,max:12,min:3,msg:4000,perSec:20};
+const TARGETS=[3,5,7];
+const IDEAS=[
+  'What should this family’s motto be?','What would the dog say if it could talk for one minute?','What’s the best thing to eat at midnight?',
+  'What’s the worst name for a boat?','What’s the best excuse for being late?','What would you take to a desert island?',
+  'What’s the best superpower for doing chores?','Describe this family in three words.','What would a movie about our family be called?',
+  'What’s the worst thing to find in your sandwich?','What’s the best smell in the world?','If the house could talk, what would it complain about?',
+  'What’s a terrible idea for a theme park ride?','What should be a holiday, but isn’t?','What’s the best thing about being a kid?',
+  'What’s the best thing about being a grown-up?','What’s the most useless invention you can think of?','What do cats think about all day?',
+  'What’s the best way to spend a rainy Saturday?','What would you name a pet rock?','What’s a weird pizza topping that might actually work?',
+  'What’s the most important rule in this house?','What’s the best thing to bring on a road trip?','What would you put in a time capsule?',
+  'What job would be the most fun for just one day?','What’s the strangest thing you could cook for breakfast?',
+  'What sound should you make when you sit down?','What’s the best thing to shout from a rooftop?','What would you do with a free afternoon and $20?',
+  'What’s the best name for a new family tradition?'];
+const tidy=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const rid=()=>{const c='abcdefghijkmnpqrstuvwxyz23456789',a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.random()*256}
+  let s='';for(const x of a)s+=c[x%c.length];return s};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+let ideaBag=[];
+const idea=()=>{if(!ideaBag.length)ideaBag=shuffle(IDEAS.slice());return ideaBag.pop()};
+
+/* where things are: mode is null (choosing how to play), 'one' (one phone, passed around), 'host' (a room's shared screen)
+   or 'phone' (a player's own phone in a room). G is the one true game, on the device that holds it; V is what a phone was
+   last sent. sub is a step before a game starts (the rooms notice, joining). */
+let state='menu',mode=null,G=null,V=null,sub='',err='',L=null,dirty=true,lastDark=null,big=false,forget=false;
+
+/* ---------- the game: the same rules on one phone and on a room's host ---------- */
+function newGame(m){return{m,players:[],target:5,round:0,ask:-1,phase:'lobby',q:'',need:[],ans:[],order:[],won:-1,pass:0,cover:true,last:null}}
+const here=p=>!!p&&!p.away&&!p.gone;
+const asker=()=>G&&G.players[G.ask];
+const byId=id=>G.players.find(p=>p.id===id);
+const playing=()=>G.players.filter(p=>!p.gone);
+function uniqueName(n,self){const base=tidy(n,LIM.name)||'Player';let name=base,i=2;
+  while(G.players.some(p=>p!==self&&!p.gone&&p.name.toLowerCase()===name.toLowerCase()))name=base.slice(0,LIM.name-3)+' '+(i++);
+  return name}
+function addPlayer(n,id){
+  if(playing().length>=LIM.max)return null;
+  const p={id:id||rid(),name:'',cards:[],away:false,gone:false};p.name=uniqueName(n,p);G.players.push(p);return p}
+const most=()=>Math.max(0,...G.players.map(p=>p.cards.length));
+function startGame(){
+  G.players=G.players.filter(p=>!p.gone);for(const p of G.players)p.cards=[];
+  G.round=0;G.ask=-1;G.last=null;
+  if(mode==='one')store.set('names',JSON.stringify(G.players.map(p=>p.name)));
+  store.set('target',G.target);
+  nextRound();
+}
+function nextRound(){
+  const n=G.players.length;let i=G.ask;
+  for(let k=0;k<n;k++){i=(i+1)%n;if(here(G.players[i]))break}
+  Object.assign(G,{ask:i,round:G.round+1,phase:'ask',q:'',need:[],ans:[],order:[],won:-1,pass:0,cover:true});
+  A.tone(392,523,0.1,'triangle',0.16);changed();announce();
+}
+function setQ(t){
+  t=tidy(t,LIM.q);if(G.phase!=='ask'||!t)return false;
+  G.q=t;G.need=G.players.filter((p,i)=>i!==G.ask&&here(p)).map(p=>p.id);
+  Object.assign(G,{ans:[],pass:0,cover:true,phase:'answer'});
+  A.tone(523,659,0.1,'triangle',0.16);changed();announce();return true}
+function setA(id,t){
+  t=tidy(t,LIM.a);if(G.phase!=='answer'||!t||!G.need.includes(id))return false;
+  const old=G.ans.find(a=>a.id===id);if(old)old.t=t;else{G.ans.push({id,t});A.tone(660,660,0.06,'sine',0.12)}
+  if(!allIn())changed();return true}
+/* everyone who is still here has answered: on to the asker's pick */
+function allIn(){
+  if(G.phase!=='answer'||!G.ans.length)return false;
+  const waiting=G.need.filter(id=>!G.ans.some(a=>a.id===id)&&(mode==='one'||here(byId(id))));
+  if(waiting.length)return false;toPick();return true}
+function toPick(){
+  if(G.phase!=='answer'||!G.ans.length)return;
+  G.order=shuffle(G.ans.map((a,i)=>i));G.phase='pick';G.cover=true;changed();announce()}
+function pickA(n){
+  if(G.phase!=='pick')return false;const i=G.order[n];if(i==null||!G.ans[i])return false;
+  const a=G.ans[i],w=byId(a.id);G.won=i;if(w)w.cards.push(G.q);
+  G.last={q:G.q,w:w?w.name:'',t:a.t};G.phase=most()>=G.target?'over':'result';
+  A.tone(523,523,0.1,'triangle',0.2);A.tone(659,659,0.1,'triangle',0.2,0.1);A.tone(784,784,0.18,'triangle',0.2,0.2);
+  if(G.phase==='over')A.tone(1047,1047,0.3,'triangle',0.2,0.34);
+  changed();announce();return true}
+/* the asker has gone: their turn passes on */
+function skipTurn(){if(['ask','answer','pick'].includes(G.phase))nextRound()}
+
+function announce(){
+  if(!G)return;const a=asker(),an=a?a.name:'';
+  const m={ask:'Round '+G.round+'. '+an+' asks.',answer:an+' asks: '+G.q+' Everyone else, write an answer.',
+    pick:an+', pick your favourite answer.',result:G.last?G.last.w+' wins the card.':'',over:G.last?winners()+' wins the game!':''}[G.phase];
+  if(m)say(m)}
+function winners(){const top=most(),w=G.players.filter(p=>p.cards.length===top).map(p=>p.name);
+  return w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0]||''}
+const ranked=()=>G.players.filter(p=>!p.gone||p.cards.length).slice().sort((a,b)=>b.cards.length-a.cards.length);
+
+/* one phone: the game is kept after every step, so a reload or a call doesn't lose it */
+function changed(){
+  if(mode==='one'&&G)store.set('game',JSON.stringify(G));
+  if(mode==='host')sendViews();
+  render();
+}
+function loadGame(){
+  const s=store.json('game',null);if(!s||typeof s!=='object'||s.m!=='one'||!Array.isArray(s.players))return null;
+  const o=newGame('one'),ids=new Set();o.target=TARGETS.includes(+s.target)?+s.target:5;
+  for(const p of s.players.slice(0,LIM.max)){if(!p||typeof p!=='object')continue;let id=tidy(p.id,24);if(!id||ids.has(id))id=rid();ids.add(id);
+    o.players.push({id,name:tidy(p.name,LIM.name)||'Player',cards:(Array.isArray(p.cards)?p.cards:[]).map(c=>tidy(c,LIM.q)).filter(Boolean).slice(0,99),away:false,gone:false})}
+  if(o.players.length<LIM.min)return null;
+  o.round=Math.max(1,Math.min(9999,Math.floor(+s.round)||1));o.ask=Math.max(0,Math.min(o.players.length-1,Math.floor(+s.ask)||0));
+  o.phase=['ask','answer','pick','result','over'].includes(s.phase)?s.phase:'ask';o.q=tidy(s.q,LIM.q);
+  o.need=(Array.isArray(s.need)?s.need:[]).filter(id=>ids.has(id)&&id!==o.players[o.ask].id);
+  o.ans=(Array.isArray(s.ans)?s.ans:[]).filter(a=>a&&o.need.includes(a.id)).map(a=>({id:a.id,t:tidy(a.t,LIM.a)})).filter(a=>a.t);
+  const ord=Array.isArray(s.order)?s.order.map(Number):[];
+  o.order=ord.length===o.ans.length&&new Set(ord).size===ord.length&&ord.every(i=>i>=0&&i<o.ans.length)?ord:shuffle(o.ans.map((a,i)=>i));
+  o.pass=Math.max(0,Math.min(o.need.length,Math.floor(+s.pass)||0));o.cover=true;
+  o.won=Number.isInteger(s.won)&&o.ans[s.won]?s.won:-1;
+  o.last=s.last&&typeof s.last==='object'?{q:tidy(s.last.q,LIM.q),w:tidy(s.last.w,LIM.name),t:tidy(s.last.t,LIM.a)}:null;
+  if(o.phase!=='ask'&&!o.q)o.phase='ask';
+  if(o.phase==='pick'&&!o.ans.length)o.phase='answer';
+  if((o.phase==='result'||o.phase==='over')&&!o.last)o.phase='ask';
+  return o}
+let saved=loadGame();
+function savedNames(){const v=store.json('names',[]);return Array.isArray(v)?v.map(n=>tidy(n,LIM.name)).filter(Boolean).slice(0,LIM.max):[]}
+
+/* ---------- rooms: small messages between the host and the phones (house rules N1 to N6) ----------
+   A transport carries strings between the devices in one room. 'tabs' works between tabs on one computer (BroadcastChannel),
+   for trying rooms out and for tests. Our relay (N3) will be the other one; RELAY stays empty until it runs, and then the
+   notice says its address before anything is sent (N2). Every message is checked and anything malformed is dropped (N6). */
+const RELAY='';
+const NET={code:'',tx:null,me:'',seen:{},rate:{},timer:0,last:0,heard:0,tries:0,pend:null,viewKey:''};
+const PID=(()=>{try{let v=sessionStorage.getItem(KEY+'pid');if(!v||!/^[a-z0-9]{12}$/.test(v)){v=rid();sessionStorage.setItem(KEY+'pid',v)}return v}catch(e){return rid()}})();
+const TX={
+  tabs(code,on){
+    if(typeof BroadcastChannel!=='function')return null;let ch;
+    try{ch=new BroadcastChannel(KEY+'room:'+code)}catch(e){return null}
+    ch.onmessage=e=>on(e.data);
+    return{where:'this browser only, between tabs on this computer. Nothing leaves this computer',send:s=>{try{ch.postMessage(s)}catch(e){}},close:()=>{try{ch.close()}catch(e){}}}}};
+const KINDS={hi:1,q:1,a:1,pk:1,ping:1,bye:1,view:1,no:1,end:1};
+function send(k,to,d){
+  if(!NET.tx)return;const s=JSON.stringify({v:1,r:NET.code,f:NET.me,t:to,k,d:d||{}});
+  if(s.length<=LIM.msg)NET.tx.send(s)}
+function receive(s){
+  if(typeof s!=='string'||s.length>LIM.msg)return;let p;try{p=JSON.parse(s)}catch(e){return}
+  if(!p||typeof p!=='object'||p.v!==1||p.r!==NET.code||!KINDS[p.k]||typeof p.f!=='string'||typeof p.t!=='string'||p.f.length>24||p.t.length>24)return;
+  if(p.d==null||typeof p.d!=='object'||Array.isArray(p.d))return;
+  if(mode==='host')hostGets(p);else if(mode==='phone')phoneGets(p)}
+const CODE_LETTERS='BCDFGHJKMNPQRSTVWXZ';
+const newCode=()=>{let c='';const a=new Uint8Array(4);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<4;i++)a[i]=Math.random()*256}for(const x of a)c+=CODE_LETTERS[x%CODE_LETTERS.length];return c};
+const okCode=c=>new RegExp('^['+CODE_LETTERS+']{4}$').test(c);
+
+/* the host: opens the room, holds the game, and sends each phone its own view */
+function openRoom(){
+  closeNet();const code=newCode(),tx=TX.tabs(code,receive);
+  if(!tx){err='This browser can’t open a room. Play with one phone instead.';render();return}
+  Object.assign(NET,{code,tx,me:'host',seen:{},rate:{}});
+  mode='host';sub='';G=newGame('room');G.target=TARGETS.includes(+store.get('target'))?+store.get('target'):5;
+  NET.timer=setInterval(hostTick,2000);
+  say('Room '+code.split('').join(' ')+' is open. Join it from a phone.');changed();
+}
+function hostGets(p){
+  if(p.t!=='host'||p.f==='host')return;
+  const now=Date.now(),r=NET.rate[p.f]||(NET.rate[p.f]={t:now,n:0});   /* at most LIM.perSec messages a second from each phone (N6) */
+  if(now-r.t>1000){r.t=now;r.n=0}if(++r.n>LIM.perSec)return;
+  NET.seen[p.f]=now;let pl=byId(p.f);
+  if(p.k==='hi'){
+    const nick=tidy(p.d.n,LIM.name);if(!nick)return;
+    if(!pl){const back=G.players.find(x=>(x.away||x.gone)&&x.name.toLowerCase()===nick.toLowerCase());   /* the same nickname coming back after a phone restarted */
+      if(back){back.id=p.f;pl=back}}
+    if(pl){if(pl.away||pl.gone){pl.away=false;pl.gone=false;say(pl.name+' is back.');changed()}else sendView(pl);return}
+    pl=addPlayer(nick,p.f);
+    if(!pl){send('no',p.f,{why:'full'});return}
+    A.tone(880,1175,0.08,'sine',0.14);say(pl.name+' joined.');changed();return}
+  if(!pl)return;
+  if(pl.away){pl.away=false;changed()}
+  if(p.k==='q'){if(G.phase==='ask'&&asker()===pl)setQ(p.d.t);else sendView(pl)}
+  else if(p.k==='a'){if(!setA(pl.id,p.d.t))sendView(pl)}
+  else if(p.k==='pk'){if(!(G.phase==='pick'&&asker()===pl&&Number.isInteger(p.d.n)&&pickA(p.d.n)))sendView(pl)}
+  else if(p.k==='bye'){pl.gone=true;pl.away=true;say(pl.name+' left.');if(!allIn())changed()}
+}
+function hostTick(){
+  if(mode!=='host')return;const now=Date.now();let ch=false;
+  for(const p of G.players){if(p.gone)continue;const away=now-(NET.seen[p.id]||0)>12000;if(away!==p.away){p.away=away;ch=true}}
+  if(allIn())return;
+  if(ch)changed();else if(now-NET.last>6000)sendViews();
+}
+function viewFor(p){
+  const a=asker(),me=a===p,v={s:G.phase,code:NET.code,you:p.name,round:G.round,target:G.target,mine:p.cards.length,
+    asker:a?a.name:'',me,scores:ranked().map(x=>[x.name,x.cards.length,x.away?1:0])};
+  if(G.phase==='lobby')v.n=playing().length;
+  if(G.phase!=='lobby'&&G.phase!=='ask')v.q=G.q;
+  if(G.phase==='answer'){v.need=G.need.includes(p.id);const m=G.ans.find(x=>x.id===p.id);v.ans=m?m.t:'';v.got=G.ans.length;v.of=G.need.length}
+  if(G.phase==='pick'&&me)v.list=G.order.map(i=>G.ans[i].t);   /* only the asker gets the answers, and never who wrote them (N5) */
+  if(G.phase==='result'||G.phase==='over'){v.last=G.last;v.who=G.ans.map((x,i)=>[byId(x.id)?byId(x.id).name:'',x.t,i===G.won?1:0])}
+  if(G.phase==='over'){v.cards=p.cards.slice();v.top=winners()}
+  return v}
+function sendView(p){if(!p.gone)send('view',p.id,viewFor(p))}
+function sendViews(){NET.last=Date.now();for(const p of G.players)sendView(p)}
+function closeRoom(){if(mode==='host'&&NET.tx){send('end','*',{});}closeNet()}
+
+/* a phone: joins with a code and a nickname, shows what the host sends, and keeps trying if the room goes quiet */
+function joinRoom(code,nick){
+  closeNet();code=tidy(code,8).toUpperCase().replace(/[^A-Z]/g,'');nick=tidy(nick,LIM.name);
+  if(!okCode(code)){err='A room code is 4 letters, like '+CODE_LETTERS.slice(0,4)+'.';render();return}
+  if(!nick){err='Type a nickname first.';render();return}
+  const tx=TX.tabs(code,receive);if(!tx){err='This browser can’t join a room.';render();return}
+  store.set('nick',nick);
+  Object.assign(NET,{code,tx,me:PID,heard:0,tries:0,pend:null,viewKey:'',nick});
+  mode='phone';V=null;err='';sub='joining';
+  send('hi','host',{n:nick});NET.timer=setInterval(phoneTick,2000);render();
+}
+function phoneGets(p){
+  if(p.f!=='host'||(p.t!==PID&&p.t!=='*'))return;
+  NET.heard=Date.now();NET.tries=0;
+  if(p.k==='end'){closeNet();mode='phone';V=null;sub='ended';render();say('The host closed the room.');return}
+  if(p.k==='no'){closeNet();sub='join';err=p.d.why==='full'?'That room is full ('+LIM.max+' players).':'The room said no.';mode=null;render();return}
+  if(p.k!=='view')return;
+  const v=tidyView(p.d);if(!v)return;
+  const key=JSON.stringify(v),was=V;V=v;if(sub==='joining')sub='';
+  if(sub==='change'&&v.s!=='answer')sub='';
+  if(NET.pend){const k=NET.pend.k;if((k==='q'&&v.s!=='ask')||(k==='a'&&(v.s!=='answer'||v.ans))||(k==='pk'&&v.s!=='pick'))NET.pend=null}
+  if(key===NET.viewKey)return;NET.viewKey=key;
+  if(!was||was.s!==v.s||was.round!==v.round){phoneSays(v);if(v.me&&(v.s==='ask'||v.s==='pick'))A.tone(660,880,0.12,'triangle',0.18)}
+  render()}
+/* what a phone was sent is checked too: the right kinds, the right lengths, nothing else */
+function tidyView(d){
+  if(!['lobby','ask','answer','pick','result','over'].includes(d.s))return null;
+  const n=(x,hi)=>Math.max(0,Math.min(hi,Math.floor(+x)||0)),t=(x,k)=>tidy(x,k);
+  const v={s:d.s,code:t(d.code,4),you:t(d.you,LIM.name),round:n(d.round,9999),target:n(d.target,9),mine:n(d.mine,99),asker:t(d.asker,LIM.name),me:d.me===true,
+    scores:(Array.isArray(d.scores)?d.scores:[]).slice(0,LIM.max).filter(Array.isArray).map(s=>[t(s[0],LIM.name),n(s[1],99),s[2]?1:0])};
+  if(d.n!=null)v.n=n(d.n,LIM.max);
+  if(d.q!=null)v.q=t(d.q,LIM.q);
+  if(d.s==='answer'){v.need=d.need===true;v.ans=t(d.ans,LIM.a);v.got=n(d.got,LIM.max);v.of=n(d.of,LIM.max)}
+  if(Array.isArray(d.list))v.list=d.list.slice(0,LIM.max).map(x=>t(x,LIM.a));
+  if(d.last&&typeof d.last==='object')v.last={q:t(d.last.q,LIM.q),w:t(d.last.w,LIM.name),t:t(d.last.t,LIM.a)};
+  if(Array.isArray(d.who))v.who=d.who.slice(0,LIM.max).filter(Array.isArray).map(w=>[t(w[0],LIM.name),t(w[1],LIM.a),w[2]?1:0]);
+  if(Array.isArray(d.cards))v.cards=d.cards.slice(0,99).map(c=>t(c,LIM.q));
+  if(d.top!=null)v.top=t(d.top,200);
+  return v}
+function phoneSays(v){
+  const m={lobby:'You’re in room '+v.code+'. Waiting for the host to start.',ask:v.me?'Your turn to ask. Write a question.':v.asker+' is asking.',
+    answer:v.me?'Waiting for answers.':v.need?v.asker+' asks: '+v.q+' Write your answer.':'You’re in from the next round.',
+    pick:v.me?'Pick your favourite answer.':v.asker+' is picking.',result:v.last?v.last.w+' wins the card.':'',over:(v.top||'')+' wins the game!'}[v.s];
+  if(m)say(m)}
+function phoneTick(){
+  if(mode!=='phone'||!NET.tx)return;const now=Date.now();
+  if(!NET.heard){if(++NET.tries>4){closeNet();mode=null;sub='join';err='No room '+NET.code+' answered. Check the code, and that the room is still open.';render();return}
+    send('hi','host',{n:NET.nick});return}
+  if(now-NET.heard>15000){send('hi','host',{n:NET.nick});if(!V||!V.lost){if(V)V.lost=true;render();say('Lost the room. Trying again.')}return}
+  if(V&&V.lost){V.lost=false;render()}
+  if(NET.pend&&now-NET.pend.at>3000){NET.pend.at=now;send(NET.pend.k,'host',NET.pend.d)}   /* not taken yet: send it again */
+  send('ping','host',{});
+}
+function phoneDo(k,d){NET.pend={k,d,at:Date.now()};send(k,'host',d);render()}
+function leaveRoom(){if(mode==='phone'&&NET.tx)send('bye','host',{});closeNet()}
+function closeNet(){if(NET.timer)clearInterval(NET.timer);NET.timer=0;if(NET.tx)NET.tx.close();NET.tx=null}
+addEventListener('pagehide',()=>{if(mode==='host')closeRoom();else if(mode==='phone')leaveRoom()});
+
+/* ---------- the screens: everything on the table is drawn from G (one phone, host) or V (a phone in a room) ---------- */
+const btn=(label,act,cls,extra)=>'<button class="b'+(cls?' '+cls:'')+'" type="button" data-do="'+act+'"'+(extra||'')+'>'+esc(label)+'</button>';
+const card=h=>'<div class="card">'+h+'</div>';
+const qbox=(q,who)=>'<div class="qcard">'+(who?'<small>'+(who===true?'You ask':esc(who)+' asks')+'</small>':'')+esc(q)+'</div>';
+function chips(list,opts){opts=opts||{};
+  return'<ul class="plist">'+list.map(p=>'<li class="'+(opts.x?'':'solo ')+(p.me?'me ':'')+(p.away?'away':'')+'">'+esc(p.name)
+    +(p.c!=null?' <span class="c">'+p.c+'</span>':'')+(p.away?' <span class="c">(away)</span>':'')
+    +(opts.x?'<button class="x" type="button" data-do="drop" data-id="'+esc(p.id)+'" aria-label="Take '+esc(p.name)+' out">×</button>':'')+'</li>').join('')+'</ul>'}
+const scoreChips=()=>chips(ranked().map(p=>({name:p.name,c:p.cards.length,away:p.away,me:p===asker()})));
+const targetSeg=()=>'<p class="note" id="tl">Cards to win</p><div class="seg" role="group" aria-labelledby="tl">'+TARGETS.map(t=>btn(String(t),'target',null,' data-n="'+t+'" aria-pressed="'+(G.target===t)+'"')).join('')+'</div>';
+function form(id,label,max,big,go,value,ph){
+  return'<form data-f="'+id+'"><label for="'+id+'">'+esc(label)+'</label>'
+    +(big?'<textarea id="'+id+'" maxlength="'+max+'" rows="3"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'+esc(value||'')+'</textarea>'
+      :'<input type="text" id="'+id+'" maxlength="'+max+'" autocomplete="off" autocapitalize="sentences"'+(ph?' placeholder="'+esc(ph)+'"':'')+' value="'+esc(value||'')+'">')
+    +'<p class="left" data-left="'+id+'"></p><div class="row"><button class="b go" type="submit">'+esc(go)+'</button></div></form>'}
+
+function choose(){
+  let h='<h2>How Are You Playing?</h2>';
+  if(err)h+='<p class="warn" role="alert">'+esc(err)+'</p>';
+  if(saved)h+='<div class="row">'+btn('Keep Playing: Round '+saved.round+', '+plural(saved.players.length,'Player'),'resume','go')+'</div>';
+  h+='<div class="row">'+btn('One Phone, Passed Around','one',saved?'':'go')+'</div><div class="row">'+btn('Everyone on Their Own Phone','rooms')+'</div>';
+  if(saved)h+='<div class="row">'+btn(forget?'Tap Again to Drop the Saved Game':'Drop the Saved Game','forget','small')+'</div>';
+  if(!store.ok)h+='<p class="note">This browser isn’t keeping games, so a reload starts over.</p>';
+  return card(h)}
+function roomsInfo(){
+  let h='<h2>Everyone on Their Own Phone</h2>';
+  if(!RELAY)h+='<p>Rooms need a small relay to pass answers between phones, and ours isn’t running yet.</p>'
+    +'<p>You can try a room now in several tabs on one computer: one tab hosts, and each of the others joins as a player.</p>';
+  h+='<p class="note"><b>What a room sends:</b> nicknames, questions and answers, to the other devices in the room, through '
+    +(RELAY?esc(RELAY):TX.tabs?'this browser only, between tabs on this computer. Nothing leaves this computer':'')+'. Nothing is kept after the room closes, and no one needs an account.</p>'
+    +'<div class="row">'+btn('Host on This Screen','host','go')+'</div><div class="row">'+btn('Join a Room','join')+'</div><div class="row">'+btn('Back','back','small')+'</div>';
+  return card(h)}
+function joinScreen(){
+  let h='<h2>Join a Room</h2>';if(err)h+='<p class="warn" role="alert">'+esc(err)+'</p>';
+  h+='<form data-f="join"><label for="jc">Room code</label><input type="text" id="jc" class="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">'
+    +'<label for="jn">Your nickname</label><input type="text" id="jn" maxlength="'+LIM.name+'" autocomplete="off" value="'+esc(store.get('nick')||'')+'">'
+    +'<p class="note">The host and the other players see your nickname. Your answers show without it until the asker picks.</p>'
+    +'<div class="row"><button class="b go" type="submit">Join</button></div></form><div class="row">'+btn('Back','rooms','small')+'</div>';
+  return card(h)}
+
+/* one phone and the host share these, with the host's words for a room */
+function lobby(){
+  const room=mode==='host';let h;
+  if(room){
+    h='<h2>Room</h2><p class="code-big" aria-label="Room code '+esc(NET.code.split('').join(' '))+'">'+esc(NET.code)+'</p>'
+      +'<p>On each phone, open Know Your Family, tap Play, then Everyone on Their Own Phone, then Join a Room, and type <b>'+esc(NET.code)+'</b>.</p>';
+    const ps=playing();h+='<h3>'+(ps.length?plural(ps.length,'Player'):'No one yet')+'</h3>'+(ps.length?chips(ps.map(p=>({name:p.name,away:p.away}))):'<p class="note">Waiting for phones to join.</p>');
+  }else{
+    h='<h2>Who’s Playing?</h2>'+form('pn','Add a player',LIM.name,false,'Add','', 'A name');
+    const ps=playing();h+=ps.length?chips(ps.map(p=>({id:p.id,name:p.name})),{x:true}):'<p class="note">Add 3 to '+LIM.max+' players, in the order you’re sitting.</p>';
+    const last=savedNames();if(!ps.length&&last.length>=LIM.min)h+='<div class="row">'+btn('Same Players as Last Time: '+last.join(', '),'lastnames')+'</div>';
+  }
+  h+=targetSeg();const n=playing().filter(p=>!p.away).length;
+  h+=n>=LIM.min?'<div class="row">'+btn('Start the Game','start','go')+'</div>':'<p class="note">'+(LIM.min-n)+' more '+(LIM.min-n===1?'player':'players')+' to go.</p>';
+  if(room)h+='<div class="row">'+btn('Close the Room','close','small')+'</div>';
+  return card(h)}
+function roundScreen(){
+  const a=asker(),an=a?esc(a.name):'',room=mode==='host';let h='';
+  if(G.phase==='ask'){
+    if(room){h='<h2>Round '+G.round+'</h2><p><b>'+an+'</b> is writing a question on their phone.</p>';
+      if(!here(a))h+='<p class="warn">'+an+' is away.</p><div class="row">'+btn('Skip '+a.name+'’s Turn','skip')+'</div>'}
+    else h='<h2>Round '+G.round+': '+an+' Asks</h2><p class="note">Everyone else, look away while '+an+' writes.</p>'
+      +form('qq','Your question',LIM.q,true,'Ask It','','Anything you like')+'<div class="row">'+btn('Give Me an Idea','idea','small')+'</div>';
+  }else if(G.phase==='answer'){
+    h=qbox(G.q,a&&a.name);
+    if(room){const got=G.ans.length,of=G.need.length;
+      h+='<p><b>'+got+' of '+of+'</b> answers are in.</p>'+chips(G.need.map(id=>byId(id)).filter(Boolean).map(p=>({name:(G.ans.some(x=>x.id===p.id)?'✓ ':'')+p.name,away:p.away})));
+      if(got&&got<of)h+='<div class="row">'+btn('Show the Answers Now','now')+'</div>'}
+    else{const id=G.need[G.pass],p=id&&byId(id);
+      if(!p)h+='<div class="row">'+btn('Show the Answers','now','go')+'</div>';
+      else if(G.cover)h='<div class="cover"><p>Pass the phone to</p><p class="who">'+esc(p.name)+'</p>'+'<div class="row">'+btn('I’m '+p.name,'uncover','go')+'</div>'
+        +'<p class="note">'+(G.pass+1)+' of '+G.need.length+' answers. </p><div class="row">'+btn('Skip '+p.name,'skipone','small')+'</div></div>';
+      else h+=form('aa',p.name+', your answer',LIM.a,true,'Done','');
+    }
+  }else if(G.phase==='pick'){
+    if(!room&&G.cover)return card('<div class="cover"><p>Pass the phone back to</p><p class="who">'+an+'</p><div class="row">'+btn('I’m '+a.name,'uncover','go')+'</div></div>');
+    h=qbox(G.q,a&&a.name);
+    if(room){h+='<ol class="alist">'+G.order.map((i,n)=>'<li><span class="n">'+(n+1)+'.</span> '+esc(G.ans[i].t)+'</li>').join('')+'</ol><p><b>'+an+'</b>, pick your favourite on your phone.</p>';
+      if(!here(a))h+='<p class="warn">'+an+' is away.</p><div class="row">'+btn('Skip '+a.name+'’s Turn','skip')+'</div>'}
+    else h+='<p>'+an+', pick your favourite.</p><div class="alist">'+G.order.map((i,n)=>'<button class="ans" type="button" data-do="pick" data-n="'+n+'"><span class="n">'+(n+1)+'.</span> '+esc(G.ans[i].t)+'</button>').join('')+'</div>';
+  }else if(G.phase==='result'||G.phase==='over'){
+    const l=G.last||{},over=G.phase==='over';
+    h=over?'<h2>'+esc(winners())+' Wins the Game!</h2>':'<h2>'+esc(l.w)+' Wins the Card</h2>';
+    h+=qbox(l.q,a&&a.name)+'<h3>Who Wrote What</h3><ul class="alist">'+G.ans.map((x,i)=>({x,i})).sort((p,q)=>(q.i===G.won)-(p.i===G.won))
+      .map(({x,i})=>'<li'+(i===G.won?' class="win"':'')+'><b>'+esc(byId(x.id)?byId(x.id).name:'')+(i===G.won?' (picked)':'')+'</b>'+esc(x.t)+'</li>').join('')+'</ul>';
+    if(over){h+='<h3>Cards Won</h3><ul class="alist">'+ranked().map(p=>'<li><b>'+esc(p.name)+': '+plural(p.cards.length,'card')+'</b>'+(p.cards.map(esc).join(' · ')||'None this time')+'</li>').join('')+'</ul>'
+      +'<div class="row">'+btn('Play Again','again','go')+'</div><div class="row">'+btn(room?'Back to the Room':'New Players','players')+'</div>'+(room?'<div class="row">'+btn('Close the Room','close','small')+'</div>':'')}
+    else{const n=G.players.length;let i=G.ask;for(let k=0;k<n;k++){i=(i+1)%n;if(here(G.players[i]))break}
+      h+='<div class="row">'+btn('Next Round: '+G.players[i].name+' Asks','next','go')+'</div>'}
+  }
+  if(G.phase!=='over')h+='<h3>Cards</h3>'+scoreChips()+'<p class="note">First to '+plural(G.target,'card')+' wins.</p>';
+  return card(h)}
+
+/* a phone in a room */
+function phoneScreen(){
+  if(sub==='joining')return card('<h2>Joining Room '+esc(NET.code)+'…</h2><p class="note">Looking for the host.</p><div class="row">'+btn('Cancel','leave','small')+'</div>');
+  if(sub==='ended')return card('<h2>The Room Closed</h2><p>The host closed the room. Thanks for playing!</p><div class="row">'+btn('Done','back','go')+'</div>');
+  const v=V;if(!v)return card('<p>Waiting for the host.</p>');
+  let h=v.lost?'<p class="warn" role="status">Lost the room. Trying to reach it again…</p>':'';
+  const pend=NET.pend;
+  if(v.s==='lobby')h+='<h2>You’re In, '+esc(v.you)+'!</h2><p>Waiting for the host to start the game.</p>';
+  else if(v.s==='ask'){
+    if(v.me)h+=pend&&pend.k==='q'?'<h2>Sending your question…</h2>':'<h2>Round '+v.round+': Your Turn to Ask</h2>'+form('qq','Your question',LIM.q,true,'Ask It','','Anything you like')+'<div class="row">'+btn('Give Me an Idea','idea','small')+'</div>';
+    else h+='<h2>Round '+v.round+'</h2><p><b>'+esc(v.asker)+'</b> is writing a question.</p>';
+  }else if(v.s==='answer'){
+    h+=qbox(v.q,v.me?true:v.asker);
+    if(v.me)h+='<p><b>'+v.got+' of '+v.of+'</b> answers are in.</p>';
+    else if(!v.need)h+='<p>You joined in the middle of a round. You’re in from the next one.</p>';
+    else if(pend&&pend.k==='a')h+='<p>Sending your answer…</p>';
+    else if(v.ans&&sub!=='change')h+='<p>Your answer: <b>'+esc(v.ans)+'</b></p><p class="note">Waiting for the others.</p><div class="row">'+btn('Change My Answer','change','small')+'</div>';
+    else h+=form('aa','Your answer',LIM.a,true,'Send','');
+  }else if(v.s==='pick'){
+    h+=qbox(v.q,v.me?true:v.asker);
+    if(v.me&&v.list)h+=pend&&pend.k==='pk'?'<p>Sending your pick…</p>':'<p>Pick your favourite. You can’t see who wrote what.</p><div class="alist">'+v.list.map((t,n)=>'<button class="ans" type="button" data-do="ppick" data-n="'+n+'"><span class="n">'+(n+1)+'.</span> '+esc(t)+'</button>').join('')+'</div>';
+    else h+='<p><b>'+esc(v.asker)+'</b> is picking a favourite.</p>';
+  }else if(v.s==='result'||v.s==='over'){
+    const l=v.last||{},mine=l.w===v.you;
+    h+=v.s==='over'?'<h2>'+esc(v.top)+' Wins the Game!</h2>':'<h2>'+(mine?'You Win the Card!':esc(l.w)+' Wins the Card')+'</h2>';
+    h+=qbox(l.q,v.asker)+'<ul class="alist">'+(v.who||[]).slice().sort((a,b)=>b[2]-a[2]).map(w=>'<li'+(w[2]?' class="win"':'')+'><b>'+esc(w[0])+(w[2]?' (picked)':'')+'</b>'+esc(w[1])+'</li>').join('')+'</ul>';
+    if(v.s==='over')h+='<h3>Your Cards</h3>'+(v.cards&&v.cards.length?'<ul class="alist">'+v.cards.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>':'<p class="note">None this time.</p>');
+    h+='<p class="note">The host starts the next '+(v.s==='over'?'game':'round')+'.</p>';
+  }
+  if(v.s!=='lobby')h+='<h3>Cards</h3>';
+  h+=chips(v.scores.map(s=>({name:s[0],c:v.s==='lobby'?null:s[1],away:!!s[2],me:s[0]===v.you})));
+  if(v.s!=='lobby'&&v.s!=='over')h+='<p class="note">First to '+plural(v.target,'card')+' wins.</p>';
+  h+='<div class="row">'+btn('Leave the Room','leave','small')+'</div>';
+  return card(h)}
+
+/* draw the table, keeping whatever is being typed and where the focus was */
+function render(){
+  if(state!=='play'){stat();return}
+  const keep={},act=document.activeElement,fid=act&&tbl.contains(act)?act.id:'';
+  tbl.querySelectorAll('input,textarea').forEach(e=>{if(e.id)keep[e.id]=e.value});
+  let h;
+  if(mode==='phone')h=phoneScreen();
+  else if(mode==='one'||mode==='host')h=G.phase==='lobby'?lobby():roundScreen();
+  else h=sub==='rooms'?roomsInfo():sub==='join'?joinScreen():choose();
+  tbl.innerHTML=h;
+  tbl.querySelectorAll('input,textarea').forEach(e=>{if(e.id in keep&&!e.value)e.value=keep[e.id];counter(e)});
+  const f=fid&&$(fid);if(f){try{f.focus({preventScroll:true})}catch(e){}}
+  big=!!(mode==='host'&&L&&L.w>=900);tbl.classList.toggle('big',big);
+  stat();
+}
+function counter(e){const p=tbl.querySelector('[data-left="'+e.id+'"]');if(!p)return;const n=+e.getAttribute('maxlength')-e.value.length;p.textContent=n<=30?n+' left':''}
+function focusFirst(){const e=tbl.querySelector('input,textarea,.b.go,.ans');if(e){try{e.focus({preventScroll:true})}catch(x){}}}
+function stat(){
+  let t='';
+  if(state==='play'){
+    if(mode==='phone'&&NET.code)t='Room '+NET.code+(V?' · '+V.you:'');
+    else if(G&&mode==='host'&&G.phase==='lobby')t='Room '+NET.code;
+    else if(G&&G.phase!=='lobby'){const a=asker();t=(mode==='host'?'Room '+NET.code+' · ':'')+'Round '+G.round+(a?' · '+a.name+' asks':'')}
+  }
+  $('kstat').textContent=t}
+
+/* ---------- taps, typing and keys on the table ---------- */
+tbl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b)return;A.init();const d=b.dataset.do,kb=e.detail===0;
+  if(d!=='forget')forget=false;
+  if(d==='one'){mode='one';G=newGame('one');G.target=TARGETS.includes(+store.get('target'))?+store.get('target'):5;err='';render();focusFirst();return}
+  if(d==='resume'){mode='one';G=saved;saved=null;err='';G.cover=true;render();announce();focusFirst();return}
+  if(d==='forget'){if(!forget){forget=true;b.textContent='Tap Again to Drop the Saved Game';say('Tap again to drop the saved game.');return}
+    forget=false;store.del('game');saved=null;render();say('Dropped.');return}
+  if(d==='rooms'){sub='rooms';err='';closeNet();mode=null;render();return}
+  if(d==='back'){sub='';err='';closeNet();mode=null;V=null;render();return}
+  if(d==='host'){openRoom();return}
+  if(d==='join'){sub='join';err='';render();focusFirst();return}
+  if(d==='leave'){leaveRoom();mode=null;V=null;sub='rooms';render();return}
+  if(mode==='phone'&&V){
+    if(d==='idea'){const q=$('qq');if(q){q.value=idea();counter(q);q.focus()}return}
+    if(d==='change'){sub='change';render();focusFirst();return}
+    if(d==='ppick'){const n=+b.dataset.n;phoneDo('pk',{n});return}
+    return}
+  if(!G)return;
+  if(d==='target'){G.target=+b.dataset.n;store.set('target',G.target);changed();return}
+  if(d==='drop'){const p=byId(b.dataset.id);if(p){G.players=G.players.filter(x=>x!==p);changed();say(p.name+' is out.')}return}
+  if(d==='lastnames'){for(const n of savedNames())addPlayer(n);changed();return}
+  if(d==='start'||d==='again'){startGame();focusFirst();return}
+  if(d==='players'){for(const p of G.players)p.cards=[];G.phase='lobby';G.round=0;G.ask=-1;if(mode==='one')store.del('game');changed();return}
+  if(d==='close'){closeRoom();mode=null;G=null;sub='rooms';render();say('The room is closed.');return}
+  if(d==='idea'){const q=$('qq');if(q){q.value=idea();counter(q);q.focus()}return}
+  if(d==='uncover'){G.cover=false;changed();focusFirst();return}
+  if(d==='skipone'){const id=G.need[G.pass];G.need=G.need.filter(x=>x!==id);if(!G.need.length){skipTurn();return}if(G.pass>=G.need.length)G.pass=G.need.length;G.cover=true;if(!allIn())changed();return}
+  if(d==='now'){toPick();return}
+  if(d==='pick'){pickA(+b.dataset.n);focusFirst();return}
+  if(d==='next'){nextRound();focusFirst();return}
+  if(d==='skip'){skipTurn();return}
+  if(kb)focusFirst();
+});
+tbl.addEventListener('submit',e=>{
+  e.preventDefault();A.init();const f=e.target.dataset.f;
+  if(f==='join'){joinRoom($('jc').value,$('jn').value);return}
+  const el=f==='pn'?$('pn'):f==='qq'?$('qq'):f==='aa'?$('aa'):null;if(!el)return;
+  const val=tidy(el.value,+el.getAttribute('maxlength'));
+  if(!val){say(f==='pn'?'Type a name first.':f==='qq'?'Write a question first.':'Write an answer first.');el.focus();return}
+  if(mode==='phone'){el.value='';if(f==='qq')phoneDo('q',{t:val});else if(f==='aa'){sub='';phoneDo('a',{t:val})}return}
+  if(!G)return;
+  if(f==='pn'){if(!addPlayer(val)){say('That’s the most players ('+LIM.max+').');return}el.value='';changed();const n=$('pn');if(n)n.focus();say(val+' added.');return}
+  if(f==='qq'){el.value='';setQ(val);focusFirst();return}
+  if(f==='aa'){const id=G.need[G.pass];el.value='';if(setA(id,val)&&G.phase==='answer'){G.pass++;G.cover=true;if(G.pass>=G.need.length)toPick();else changed()}focusFirst();return}
+});
+tbl.addEventListener('input',e=>{if(e.target.matches('input,textarea'))counter(e.target)});
+/* typing in a box is typing, not the game's keys: P and Escape would pause otherwise. Enter in a question or answer box sends it. */
+tbl.addEventListener('keydown',e=>{
+  if(!e.target.matches('input,textarea'))return;e.stopPropagation();
+  if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();const f=e.target.closest('form');if(f){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}}
+});
+
+/* ---------- the card table behind it all ---------- */
+GAME.draw=()=>{
+  if(dark!==lastDark){lastDark=dark;dirty=true}if(!dirty)return;dirty=false;
+  const lk=SPEC.look[dark?'dark':'light'];g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=lk.bg;g.fillRect(0,0,W,H);
+  for(let i=0;i<16;i++){const x=hash(i)*W,y=hash(i+40)*H,r=(hash(i+80)-0.5)*0.9,w=52+hash(i+120)*26;
+    g.save();g.translate(x,y);g.rotate(r);g.fillStyle=dark?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';g.strokeStyle=dark?'rgba(255,255,255,.12)':'rgba(255,255,255,.2)';
+    g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(-w/2,-w*0.7,w,w*1.4,8);else g.rect(-w/2,-w*0.7,w,w*1.4);g.fill();g.stroke();
+    g.fillStyle=dark?'rgba(255,255,255,.14)':'rgba(255,255,255,.26)';g.font='800 '+Math.round(w*0.55)+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',0,2);g.restore()}
+};
+GAME.update=()=>{};
+GAME.layout=v=>{
+  L={x:v.x,y:v.y,w:v.w,h:v.h};dirty=true;
+  Object.assign(tbl.style,{left:v.x+'px',top:v.y+'px',width:v.w+'px',height:v.h+'px'});
+  const was=big;big=mode==='host'&&v.w>=900;if(was!==big)tbl.classList.toggle('big',big);
+};
+
+/* ---------- the hooks the game core calls ---------- */
+GAME.start=()=>{state='play';mode=null;G=null;V=null;sub='';err='';saved=loadGame();showPanel(null);tbl.hidden=false;render();focusFirst()};
+GAME.inPlay=()=>state==='play';
+GAME.onPause=()=>{tbl.hidden=true};
+GAME.onResume=()=>{tbl.hidden=state!=='play';render()};
+GAME.toMenu=()=>{if(mode==='host')closeRoom();else if(mode==='phone')leaveRoom();state='menu';mode=null;G=null;V=null;sub='';tbl.hidden=true;saved=loadGame();stat()};
+GAME.onStart=()=>{stat()};
+/* leaving a room ends it for everyone, so ask first; one phone's game is kept, so nothing is lost */
+GAME.canLeave=()=>!(state==='play'&&(mode==='host'||mode==='phone'));
+GAME.key=()=>false;
+GAME.how=()=>'<p>One person asks a question they make up. Everyone else writes an answer. The asker picks the answer they like best, '
+  +'without knowing who wrote it, and whoever wrote it wins the question as a card. Then the next person asks.</p>'
+  +'<ul><li>The first to win the number of cards you chose (3, 5 or 7) wins the game.</li>'
+  +'<li>Stuck for a question? Tap <b>Give Me an Idea</b>.</li>'
+  +'<li><b>One phone:</b> pass it around. Each person answers in private, then passes it on. The game is kept, so you can stop and come back.</li>'
+  +'<li><b>Everyone on their own phone:</b> one screen everyone can see (a TV, a laptop or a tablet) hosts the room. Everyone else joins on their own phone with the room’s code. People can join between rounds.</li>'
+  +'<li>3 to '+LIM.max+' players.</li></ul>';
+GAME.menuNotes=()=>{const s=loadGame();
+  return(s?'<p class="muted">A game for '+plural(s.players.length,'player')+' is saved at round '+s.round+'. Tap Play to keep going.</p>':'')
+    +(store.ok?'':'<p class="muted">This browser isn’t keeping games, so a reload starts over.</p>')};
+const ideasList=()=>'<p>Thirty questions to start with. Your own are better: the best ones are about your family.</p><ul>'+IDEAS.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>';
+const roomsText=()=>'<p><b>One phone:</b> nothing you type leaves the phone. The game is kept in this browser until it ends.</p>'
+  +'<p><b>Everyone on their own phone:</b> nicknames, questions and answers pass between the devices in the room. '
+  +(RELAY?'They go through our relay at '+esc(RELAY)+'.':'For now rooms work only between tabs on one computer, so nothing leaves the computer. When our relay runs, they’ll go through it, and this screen will say its address before anything is sent.')
+  +' The relay keeps nothing: no accounts, nicknames only, and a room is forgotten when it closes.</p>'
+  +'<p>The host’s screen holds the game. Each phone gets only what its player may see: the asker sees the answers without names, and names show only after the pick.</p>';
+const link=(name,url,text)=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer"><b>'+esc(name)+'</b>'+esc(text)
+  +'<small>Opens '+esc(url.replace(/^https:\/\/(www\.)?/,'').split('/')[0])+'</small></a></li>';
+const learnText=()=>'<p>Know Your Family is a judge game: each round a different player is the judge, and the others try to please them. '
+  +'Hiding who wrote each answer means the best answer wins, not the favourite person, and guessing who wrote what afterward is half the fun.</p>'
+  +'<p>Letting the asker make up the question turns family jokes into the game. A printed deck can only guess what your family finds funny.</p><ul class="links">'
+  +link('Apples to Apples','https://en.wikipedia.org/wiki/Apples_to_Apples','The card game whose scoring this follows: a rotating judge picks a favourite, and its player keeps the card.')
+  +link('Quiplash','https://en.wikipedia.org/wiki/Quiplash','A party game where everyone types answers on their own phone and a shared screen shows them. Rooms here work the same way.')
+  +'</ul><p class="muted">These links go to other websites, run by other people.</p>';
+GAME.sections=[{id:'ideas',title:'Question Ideas',html:ideasList},{id:'rooms',title:'Rooms and Privacy',html:roomsText},{id:'learn',title:'Learn the Ideas',html:learnText}];
+/* for tests */
+window.__kyf={get mode(){return mode},get G(){return G},get V(){return V},get NET(){return{code:NET.code,me:NET.me,pend:NET.pend}},get sub(){return sub},
+  PID,LIM,IDEAS,TX,receive,loadGame};
+/* ==== APP CODE END ==== */
+
+boot();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

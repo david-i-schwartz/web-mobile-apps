@@ -38,7 +38,7 @@ function bead(px,size,ink,cx,cy,R,H){   /* a bead: a disc with a hole, with soft
 }
 function iconPixels(size,code,accent){
   const px=iconBase(size,accent),ink=rgbOf(inkFor(accent));
-  const chars=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4).split('').filter(c=>FONT[c]);
+  const chars=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6).split('').filter(c=>FONT[c]);
   if(!chars.length)return px;
   const cols=chars.length*6-1,cell=Math.min(size*0.74/cols,size*0.56/7),ox=(size-cols*cell)/2,oy=(size-7*cell)/2,R=0.47*cell,H=0.15*cell;
   chars.forEach((ch,i)=>{const f=FONT[ch];for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(f[r*5+c]==='1')bead(px,size,ink,ox+(i*6+c+0.5)*cell,oy+(r+0.5)*cell,R,H)});

@@ -14,7 +14,7 @@
   "sections": [
     {
       "name": "Websites",
-      "blurb": "Reference sites, and the tool that makes apps like these."
+      "blurb": "Reference sites."
     },
     {
       "name": "Games",
@@ -39,6 +39,10 @@
     {
       "name": "Home",
       "blurb": "Everyday tools for around the house."
+    },
+    {
+      "name": "Tools",
+      "blurb": "Manifest, the tool that makes apps and games like these."
     }
   ],
   "apps": [
@@ -65,12 +69,12 @@
     },
     {
       "file": "src/generator.html",
-      "code": "GEN",
+      "code": "MNFST",
       "name": "Manifest",
       "tagline": "Make single-file apps like these: fill in a short spec, watch the app take shape, download it.",
       "accent": "#3D4FB5",
       "folder": "generator",
-      "section": "Websites"
+      "section": "Tools"
     },
     {
       "file": "src/iso-lab.html",
@@ -234,6 +238,20 @@
     {
       "file": "src/path.html",
       "folder": "path",
+      "section": "Games"
+    },
+    {
+      "file": "src/kyf.html",
+      "folder": "kyf",
+      "section": "Games"
+    },
+    {
+      "file": "src/five-oclock.html",
+      "folder": "five-oclock",
+      "code": "SHAVE",
+      "name": "Five O'Clock Shadow of the Colossus",
+      "tagline": "Climb three giant, grumpy colossi and shave them before five o'clock. An unofficial parody.",
+      "accent": "#b8432b",
       "section": "Games"
     }
   ],
