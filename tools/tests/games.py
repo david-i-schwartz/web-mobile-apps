@@ -1,4 +1,4 @@
-"""Checks for the game core (kit 1.10.3, game core 0.4.1), on small games made from specs: the starter game, the three layouts
+"""Checks for the game core (Manifest 1.11, game core 0.4.2), on small games made from specs: the starter game, the three layouts
 (keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
 the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
 they end a run), and, from 0.3,
@@ -283,6 +283,18 @@ with sync_playwright() as p:
     # the waiting look is solid
     pg.evaluate("document.querySelector('#touch .tb').classList.add('wait')")
     check(pg.evaluate("getComputedStyle(document.querySelector('#touch .tb.wait')).opacity") == '1', 'a waiting button stays solid (opacity 1)')
+    c.close()
+
+    # game core 0.4.2 (Kit request 8): P or Escape typed in a text box doesn't pause; (Kit request 5) a switched-off .b looks switched off
+    c, pg = page(BOTH, 1280, 900)
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300)
+    pg.evaluate("(()=>{const i=document.createElement('input');i.id='typeBox';i.setAttribute('aria-label','Name');i.style.cssText='position:fixed;top:80px;left:20px;z-index:99';document.body.appendChild(i)})()")
+    pg.focus('#typeBox'); pg.keyboard.type('Pop up'); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    check(not pg.evaluate('__gamecore.paused') and pg.input_value('#typeBox') == 'Pop up', 'P and Escape typed in a text box don\'t pause the game')
+    pg.evaluate("document.activeElement.blur()"); pg.keyboard.press('p'); pg.wait_for_timeout(150)
+    check(pg.evaluate('__gamecore.paused'), 'P outside a text box still pauses')
+    pg.evaluate("(()=>{const b=document.createElement('button');b.className='b';b.id='offB';b.textContent='Off';b.disabled=true;document.getElementById('overlay').appendChild(b)})()")
+    check(pg.evaluate("(()=>{const s=getComputedStyle(document.getElementById('offB'));return +s.opacity<1&&s.borderStyle==='dashed'})()"), 'a switched-off button looks switched off')
     c.close()
 
     check(not errs, f'no console errors ({errs[:3]})')

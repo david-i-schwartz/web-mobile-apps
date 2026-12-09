@@ -277,18 +277,20 @@ function menuHtml(){
     +body(GAME.menuNotes)+allSections().map(det).join('')
     +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
 }
+/* game core 0.4.2: inside another page (Manifest's preview, a Claude page) the game doesn't take the focus from that page unless it has it */
+function focusIn(el){try{if(window.top!==window&&!document.hasFocus())return;el.focus({preventScroll:true})}catch(e){}}
 function showPanel(name){
   panelName=name;
   const ov=$('overlay'),pn=$('panel'),on=!!name;
   ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
   $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
-  if(!on){pn.innerHTML='';placeStick();try{cv.focus({preventScroll:true})}catch(e){}return}
+  if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
   const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
     +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
     :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
   pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
   const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
-  const first=pn.querySelector('.go');if(first){try{first.focus({preventScroll:true})}catch(e){}}
+  const first=pn.querySelector('.go');if(first)focusIn(first);
 }
 function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
 /* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
@@ -327,8 +329,10 @@ $('bP').addEventListener('click',pause);
 
 /* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
 addEventListener('keydown',e=>{
-  const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button,summary,a');
+  const k=e.key,t=e.target,onBtn=t&&t.closest&&t.closest('button,summary,a');
   if(onBtn&&(k===' '||k==='Enter'))return;
+  /* game core 0.4.2 (Kit request 8): keys typed into a text box are the player's words, not Pause or the game's keys */
+  if(t&&(t.isContentEditable||(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))))return;
   const pk=k==='p'||k==='P'||k==='Escape';
   if(paused){if(pk){resume();e.preventDefault()}return}
   if(!GAME.inPlay())return;

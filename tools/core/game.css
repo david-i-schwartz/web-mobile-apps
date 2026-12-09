@@ -77,6 +77,8 @@ touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
 .b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
 .b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+/* game core 0.4.2 (Kit request 5): a switched-off button looks switched off */
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;border-style:dashed;cursor:not-allowed}
 .panel details{border-top:1px solid var(--line)}
 .panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
 .panel summary::-webkit-details-marker{display:none}

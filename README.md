@@ -56,7 +56,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### Tools
 
-- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): GEN, Manifest
+- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): MNFST, Manifest
 
 ## How it works
 
