@@ -1733,7 +1733,7 @@ $('cropCv').addEventListener('pointermove',e=>{
 });
 const endDrag=()=>{if(!cdrag)return;cdrag=null;txt('cropMsg','');rebuild()};
 $('cropCv').addEventListener('pointerup',endDrag);
-$('cropCv').addEventListener('mousedown',e=>e.preventDefault());   /* clicks and taps don't take the keyboard focus, so Page Down still scrolls; Tab still reaches it */
+$('cropCv').addEventListener('mousedown',e=>{e.preventDefault();const a=document.activeElement;if(a&&a!==$('cropCv')&&a!==document.body&&a.blur)a.blur()});   /* clicks and taps don't take the keyboard focus, so Page Down still scrolls (Tab still reaches it), and the last control lets go of it, so arrow keys can't change a slider by mistake */
 /* 1.6: the crop box, or the shape when Keep only a shape is on and Shape is chosen, moves with the arrow keys and resizes with + and −.
    Shift makes bigger steps. The mosaic is re-made once the keys stop, as at the end of a drag. */
 let keyTimer=0;
