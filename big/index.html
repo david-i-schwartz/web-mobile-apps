@@ -381,11 +381,11 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
           <ul>
             <li>The crop box keeps the shape of your sheets. Drag inside it to move it, or drag a corner to zoom in or out.</li>
             <li>Dashed lines show where one sheet ends and the next begins.</li>
-            <li><b>With a keyboard</b>: tab to the crop picture, then use the arrow keys to move the crop box and + or − to make it bigger or smaller. Hold Shift for bigger steps.</li>
+            <li><b>With a keyboard</b>: tab to the crop picture, then use the arrow keys to move the crop box (hold Shift for bigger moves), + or − to make it a little bigger or smaller, and Page Up or Page Down for bigger steps.</li>
             <li><b>Auto-trim edges</b> cuts off flat borders, like a plain background around a logo.</li>
           </ul>
         </div>
-        <div id="cropWrap"><canvas id="cropCv" tabindex="0" role="application" aria-label="Crop box over the picture. Arrow keys move the crop box; plus and minus make it bigger or smaller; hold Shift for bigger steps."></canvas></div>
+        <div id="cropWrap"><canvas id="cropCv" tabindex="0" role="application" aria-label="Crop box over the picture. Arrow keys move the crop box, with Shift for bigger moves; plus and minus make it a little bigger or smaller; Page Up and Page Down make bigger steps."></canvas></div>
         </details>
         <div class="btns"><button type="button" class="btn sm" id="autoTrim">Auto-trim edges</button><button type="button" class="btn sm" id="cropReset">Reset crop</button></div>
         <p class="sub" id="cropMsg" aria-live="polite"></p>
@@ -424,7 +424,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
             <li><b>Leave background empty</b> clears the plain area around the subject, starting from the picture’s edges. Empty studs show the bare sheet and need no parts.</li>
             <li><b>Tolerance</b> sets how different a colour can be and still count as background.</li>
             <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture.</li>
-            <li><b>Keep only a shape</b> keeps the studs inside an oval or a rectangle, for a face in a busy photo, and leaves every stud outside it empty. Drag inside the shape in the crop picture to move it, or drag one of its round handles to resize it. Drag a square corner of the crop box to resize the crop, or drag inside the crop but outside the shape to move it. If the crop is all inside the shape, choose Crop under “Dragging inside the shape and the arrow keys move” to move the crop instead. With a keyboard, choose Shape there, tab to the crop picture, and use the arrow keys to move the shape and + or − to resize it (Shift for bigger steps). Your own painting and erasing still count outside and inside the shape.</li>
+            <li><b>Keep only a shape</b> keeps the studs inside an oval or a rectangle, for a face in a busy photo, and leaves every stud outside it empty. Drag inside the shape in the crop picture to move it, or drag one of its round handles to resize it. Drag a square corner of the crop box to resize the crop, or drag inside the crop but outside the shape to move it. If the crop is all inside the shape, choose Crop under “Dragging inside the shape and the arrow keys move” to move the crop instead. With a keyboard, choose Shape there, tab to the crop picture, and use the arrow keys to move the shape (Shift for bigger moves), + or − to resize it a little, and Page Up or Page Down for bigger steps. Your own painting and erasing still count outside and inside the shape.</li>
           </ul>
         </div>
         <div class="checks"><label><input type="checkbox" id="bgOn"> Leave background empty</label></div>
@@ -673,7 +673,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
       <details class="mini fold" data-fold="about">
         <summary><h3>This Version <span class="sub">1.6 · 9 Dec 2026</span></h3></summary>
         <ul class="sub">
-          <li>1.6 (9 Dec 2026): the crop box and the Keep only a shape shape can be placed with a keyboard. Tab to the crop picture, then use the arrow keys to move the box and + or − to make it bigger or smaller; hold Shift for bigger steps. With Keep only a shape on, the switch “Dragging inside the shape and the arrow keys move” says which one the keys move. A message says where it is after each step, and the crop picture shows a focus ring.</li>
+          <li>1.6 (9 Dec 2026): the crop box and the Keep only a shape shape can be placed with a keyboard. Tab to the crop picture, then use the arrow keys to move the box (hold Shift for bigger moves), + or − to make it a little bigger or smaller, and Page Up or Page Down for bigger steps. With Keep only a shape on, the switch “Dragging inside the shape and the arrow keys move” says which one the keys move. A message says where it is after each step, and the crop picture shows a focus ring.</li>
           <li>1.5 (8 Dec 2026): Learn the Ideas, On Your Phone (new), This Version (it was About This Version) and Credits sit inside one About section at the end, as smaller fold-outs. About starts closed, and so does each fold-out; each heading is still at least 44 px tall to tap. The text under the title is now behind the ? beside it, so the board starts higher on a phone.</li>
           <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
           <li>1.4 (7 Dec 2026): Keep only a shape, in the Background step: an oval or a rectangle over the crop picture keeps just the part you want, such as a face in a busy photo, and leaves every stud outside it empty, with no parts. Drag inside the shape to move it and its round handles to resize it. It stays on the picture when you move the crop, works with Leave background empty, and is saved with your settings and in project files. Your own painting and erasing still count. A new picture starts with the shape in the middle again, and the tick boxes are easier to tap (44 px). If the crop is all inside the shape, “Dragging inside the shape moves: Crop” lets you move the crop, and a small shape still moves when you drag its middle.</li>
@@ -1743,11 +1743,11 @@ $('cropCv').addEventListener('pointerup',endDrag);
    Shift makes bigger steps. The mosaic is re-made once the keys stop, as at the end of a drag. */
 let keyTimer=0;
 function cropLabel(){const shape=st.img.keep&&keepDrag==='shape',t=shape?'the shape to keep':'the crop box';
-  $('cropCv').setAttribute('aria-label',`Crop box over the picture. Arrow keys move ${t}; plus and minus make it bigger or smaller; hold Shift for bigger steps.`)}
+  $('cropCv').setAttribute('aria-label',`Crop box over the picture. Arrow keys move ${t}, with Shift for bigger moves; plus and minus make it a little bigger or smaller; Page Up and Page Down make bigger steps.`)}
 const pct=v=>Math.round(v*100)+'%';
 $('cropCv').addEventListener('keydown',e=>{
   if(!srcImg||picking||e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key,mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k],grow=k==='+'||k==='='?1:k==='-'||k==='_'||k==='−'?-1:0;
+  const k=e.key,mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k],grow=k==='+'||k==='='||k==='PageUp'?1:k==='-'||k==='_'||k==='−'||k==='PageDown'?-1:0,big=k==='PageUp'||k==='PageDown';
   if(!mv&&!grow)return;
   e.preventDefault();
   const step=e.shiftKey?0.1:0.01,shape=st.img.keep&&keepDrag==='shape',sw=srcImg.w,sh=srcImg.h;
@@ -1755,19 +1755,19 @@ $('cropCv').addEventListener('keydown',e=>{
   if(shape){
     const b=st.img.keepBox||(st.img.keepBox=keepDefault());let{x,y,w,h}=b;
     if(mv){x=clamp(x+mv[0]*step,0,1-w);y=clamp(y+mv[1]*step,0,1-h)}
-    else{const f=1+grow*(e.shiftKey?0.25:0.05),cx=x+w/2,cy=y+h/2,m=Math.min(1/w,1/h);const g=Math.min(Math.max(f,0.02/Math.min(w,h)),m);
+    else{const f=1+grow*(big?0.25:0.05),cx=x+w/2,cy=y+h/2,m=Math.min(1/w,1/h);const g=Math.min(Math.max(f,0.02/Math.min(w,h)),m);
       w*=g;h*=g;x=clamp(cx-w/2,0,1-w);y=clamp(cy-h/2,0,1-h)}
     st.img.keepBox={x,y,w,h};
     msg=`Shape: ${pct(w)} wide and ${pct(h)} tall, ${pct(x)} from the left and ${pct(y)} from the top of the picture.`;
   }else{
     const c=st.img.crop,A=aspect();let{x,y,w,h}=c;
     if(mv){x=clamp(x+mv[0]*step,0,1-w);y=clamp(y+mv[1]*step,0,1-h)}
-    else{const f=1+grow*(e.shiftKey?0.25:0.05);let W=Math.max(4,c.w*sw*f);W=Math.min(W,sw,sh*A);const H=W/A,cx=x+w/2,cy=y+h/2;
+    else{const f=1+grow*(big?0.25:0.05);let W=Math.max(4,c.w*sw*f);W=Math.min(W,sw,sh*A);const H=W/A,cx=x+w/2,cy=y+h/2;
       w=W/sw;h=H/sh;x=clamp(cx-w/2,0,1-w);y=clamp(cy-h/2,0,1-h)}
     st.img.crop={x,y,w,h};
     msg=`Crop: ${pct(w)} of the picture’s width, ${pct(x)} from the left and ${pct(y)} from the top.`;
   }
-  drawCrop();txt('cropMsg',msg);
+  saveSettings();drawCrop();txt('cropMsg',msg);
   clearTimeout(keyTimer);keyTimer=setTimeout(()=>rebuild(),300);
 });
 $('cropCv').addEventListener('pointercancel',endDrag);
