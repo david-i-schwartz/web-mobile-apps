@@ -9,7 +9,6 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### Websites
 
-- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): GEN, Manifest
 - [`milspeak/`](https://david-i-schwartz.github.io/web-mobile-apps/milspeak/): MIL, The Civilian's Guide to Milspeak
 - [`smils/`](https://david-i-schwartz.github.io/web-mobile-apps/smils/): SMILS, SMILS — Searchable Military Speak
 - [`site-shortcuts/`](https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/): SITE, Site Shortcuts
@@ -53,6 +52,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### Home
 
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
+
+### Tools
+
+- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): GEN, Manifest
 
 ## How it works
 
