@@ -1,7 +1,9 @@
 """Real-browser checks of apps made by the generator: python3 tests/apps.py
 Makes four kinds of app from examples/tig.json (full, free size, blank editor, panels only), opens each on a desktop and a
-phone-sized window, and clicks through the shared features. Fails on any console error. Screenshots go to tests/out/."""
-import json, os, subprocess, sys, tempfile, copy
+phone-sized window, and clicks through the shared features. Fails on any console error. Screenshots go to tests/out/.
+1.10.4 (ARL round 1, F3 and ChatGPT D4, D6): a damaged project leaves the work on screen and in storage exactly as it was,
+even after a reload; a later project wins over an earlier one still loading; sliders are 44 px tall to tap."""
+import base64, json, os, subprocess, sys, tempfile, copy
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, 'out')
@@ -47,6 +49,10 @@ with sync_playwright() as p:
         pg.set_input_files('#empty .fileIn', os.path.join(HERE, 'pics', 'scene.png')); pg.wait_for_timeout(700)
         check(pg.is_visible('#board') and cells(pg) == 36 * 36, f'picture becomes 36 x 36 tiles (got {cells(pg)})')
         check('loaded' in pg.inner_text('#imgMsg'), 'picture message')
+        pg.evaluate("window.__was=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)"); pg.wait_for_timeout(200)
+        hs = pg.evaluate("[...document.querySelectorAll('input[type=range]')].filter(e=>e.offsetParent).map(e=>[e.id,Math.round(e.getBoundingClientRect().height)])")
+        check(hs and all(h >= 44 for _, h in hs), f'every slider is at least 44 px tall to tap ({len(hs)} sliders, smallest {min(h for _, h in hs) if hs else 0} px)')
+        pg.evaluate("document.querySelectorAll('details').forEach((d,i)=>d.open=window.__was[i])"); pg.wait_for_timeout(200)
         # boards: three across makes 36 x 12 * 3
         pg.click('#zfit')
         pg.click('[data-step="size.across"][data-d="1"]'); pg.wait_for_timeout(400)
@@ -116,6 +122,46 @@ with sync_playwright() as p:
         check(not pg.inner_text('#pct').startswith('0 of'), 'progress came back: ' + pg.inner_text('#pct'))
         pg.reload(); pg.wait_for_timeout(900)
         check(cells(pg) == 36 * 36, 'work is still there after a reload')
+        check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
+
+        print(f'== damaged projects leave the work alone, {size}')
+        # 1.10.4 (core 1.7.1; ARL round 1 F3, ChatGPT D4): nothing changes until every part, picture included, has been read
+        ctx, pg, errs = page_for(br, apps['full'], w, h)
+        pg.set_input_files('#projIn', proj); pg.wait_for_timeout(900)
+        pg.click('[data-k="tap"][data-v="edit"]'); pg.locator('#paintSw [data-pc="4"]').click(); tap_cell(pg, 0.1, 0.1); pg.wait_for_timeout(200)  # one more edit, so there is undo history
+        def snap(): return pg.evaluate("JSON.stringify(Object.keys(localStorage).filter(k=>k.startsWith('tig:')).sort().map(k=>[k,localStorage.getItem(k)]))")
+        def screen(): return (pg.evaluate("Array.from(document.querySelectorAll('#board [data-i] > :first-child')).map(e=>e.getAttribute('fill')||'').join('')"), pg.input_value('#projName'), pg.inner_text('#pct'), pg.inner_text('#imgMsg'))
+        s0, v0 = snap(), screen(); check(v0[1] == 'Test scene' and len(v0[0]) > 0, 'work in place: picture, edits, progress and a name')
+        good = json.load(open(proj))
+        scene = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(HERE, 'pics', 'scene.png'), 'rb').read()).decode()
+        bad = {'a broken picture': ({**good, 'name': 'Broken file', 'settings': {}, 'image': 'data:image/png;base64,AAAA'}, 'couldn’t be read'),
+               'a picture that is not a picture': ({**good, 'name': 'Not a picture', 'image': 'hello'}, 'damaged'),
+               'a picture that is a number': ({**good, 'name': 'Number', 'image': 12345}, 'damaged'),
+               'empty JSON': ({}, 'isn’t a TIG project'), 'another app’s project': ({**good, 'app': 'BIG'}, 'isn’t a TIG project'),
+               'a list': ([], 'isn’t a TIG project')}
+        for what, (body, want) in bad.items():
+            f = os.path.join(OUT, 'bad-project.tig.json'); json.dump(body, open(f, 'w'))
+            pg.set_input_files('#projIn', f); pg.wait_for_timeout(700)
+            check(want in pg.inner_text('#projMsg') and snap() == s0 and screen() == v0, f'{what}: refused ({pg.inner_text("#projMsg")[:60]}); storage and screen unchanged')
+        f = os.path.join(OUT, 'not-json.tig.json'); open(f, 'w').write('not json at all'); pg.set_input_files('#projIn', f); pg.wait_for_timeout(500)
+        check(snap() == s0 and screen() == v0, 'a file that isn’t JSON: refused, nothing changed')
+        pg.click('#undo'); pg.wait_for_timeout(150)
+        check(pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('tig:edits')).col).length") == nedits, 'undo history survived the failed opens')
+        pg.click('#redo'); pg.wait_for_timeout(150); s1, v1 = snap(), screen()
+        pg.reload(); pg.wait_for_timeout(900)
+        check(snap() == s1 and pg.input_value('#projName') == 'Test scene' and cells(pg) == 36 * 36, 'after a reload the earlier work is still there')
+        # an older project (no edits, no progress, settings missing newer fields) opens completely
+        old = os.path.join(OUT, 'older.tig.json'); json.dump({'app': 'TIG', 'version': '1.0', 'core': '1.0', 'name': 'Older one', 'settings': {'size': {}}, 'image': scene}, open(old, 'w'))
+        pg.set_input_files('#projIn', old); pg.wait_for_timeout(900)
+        check(pg.input_value('#projName') == 'Older one' and 'Opened' in pg.inner_text('#projMsg') and cells(pg) > 0 and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('tig:edits')).col).length") == 0, 'an older project opens completely')
+        # two opens in a row: the later one wins, even if the earlier picture finishes last
+        p1 = os.path.join(OUT, 'first.tig.json'); p2 = os.path.join(OUT, 'second.tig.json')
+        json.dump({**good, 'name': 'First'}, open(p1, 'w')); json.dump({'app': 'TIG', 'name': 'Second', 'settings': {}, 'image': None}, open(p2, 'w'))
+        # pictures take 0.8 s to finish, so the first project is still loading when the second opens
+        pg.evaluate("window.__Image=window.Image;window.Image=function(){const im=new window.__Image();let h=null;Object.defineProperty(im,'onload',{set(f){h=f;im.addEventListener('load',()=>setTimeout(()=>h&&h(),800))},get(){return h}});return im};0")
+        pg.set_input_files('#projIn', p1); pg.wait_for_timeout(300); pg.set_input_files('#projIn', p2); pg.wait_for_timeout(1500)
+        pg.evaluate("window.Image=window.__Image;0")
+        check(pg.input_value('#projName') == 'Second' and pg.evaluate("localStorage.getItem('tig:name')") == '"Second"' and not pg.is_visible('#board'), 'a later project wins over an earlier one still loading')
         check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
 
         print(f'== free size, bead shape, {size}')

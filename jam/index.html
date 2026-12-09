@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C2410C">
-<meta name="generator" content="Manifest 1.10.3">
+<meta name="generator" content="Manifest 1.10.4">
 <title>JAM: Jam Cutter</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C2410C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EJAM%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -255,12 +255,12 @@
  "key": "jam:",
  "oldKeys": [],
  "ext": ".jam.json",
- "core": "1.7",
- "generator": "1.10.3"
+ "core": "1.7.1",
+ "generator": "1.10.4"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.10.3 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.10.4 (core 1.7.1). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -339,7 +339,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
 .row label{color:var(--muted);font-size:15px}
 .row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;min-height:28px;accent-color:var(--accent)}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
 #cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
 #cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
 /* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
@@ -651,10 +651,10 @@ details>summary{min-height:44px;box-sizing:border-box;padding-top:8px;padding-bo
     </details>
   </div>
 </main>
-<p class="foot">JAM 1.5, made with Manifest 1.10.3. One file, no server: everything stays in this browser.</p>
+<p class="foot">JAM 1.5, made with Manifest 1.10.4. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* JAM: Jam Cutter 1.5. Made with Manifest 1.10.3 (core 1.7).
+/* JAM: Jam Cutter 1.5. Made with Manifest 1.10.4 (core 1.7.1).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';

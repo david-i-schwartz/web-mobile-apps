@@ -14,8 +14,14 @@ const fs=require('fs'),path=require('path'),zlib=require('zlib'),G=require('./ge
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
 const [cmd,a,b,c]=process.argv.slice(2);
-const read=f=>fs.readFileSync(f,'utf8');
-const specFrom=f=>f.endsWith('.html')?(()=>{const r=G.readApp(read(f));if(r.error)fail(r.error);return r.spec})():JSON.parse(read(f));
+const read=f=>{try{return fs.readFileSync(f,'utf8')}catch(e){fail(`Can't read ${f}: ${e.code==='ENOENT'?'there is no such file':e.message}.`)}};
+/* 1.10.4: a spec file must be JSON holding a set of settings; anything else stops with a plain message, never a default app (ARL round 1, F1) */
+function specFrom(f){
+  if(f.endsWith('.html')){const r=G.readApp(read(f));if(r.error)fail(r.error);return r.spec}
+  let s;try{s=JSON.parse(read(f))}catch(e){fail(`${f} isn't a spec file: it isn't valid JSON (${e.message}).`)}
+  if(!s||typeof s!=='object'||Array.isArray(s))fail(`${f} isn't a spec file: a spec is a set of settings in braces, { }.`);
+  return s;
+}
 function fail(m){console.error(m);process.exit(1)}
 function write(out,r){fs.writeFileSync(out,r.html);for(const n of r.notes)console.error('Note: '+n);
   console.log(`Made ${out}: ${r.spec.code}: ${r.spec.name} ${r.spec.version} (${r.spec.kind==="game"?"game core":"core"} ${r.spec.core}), ${(r.html.length/1024).toFixed(0)} KB.`)}
@@ -33,7 +39,10 @@ function site(cfg,dir,out){
   const base=(cfg.base||'').replace(/\/?$/,'/'),apps=[];fs.mkdirSync(out,{recursive:true});
   for(const a of cfg.apps){
     let html=read(path.resolve(dir,a.file));const folder=(a.folder||'').trim()||null;
-    const r0=G.readApp(html),code=(a.code||(r0.error?W.infoOf(html,a).code:r0.spec.code)).toLowerCase(),f=folder||code,url=base?base+f+'/':'';
+    const r0=G.readApp(html);
+    /* 1.10.4: an app made here whose sections are damaged stops the build, so it isn't served as if it were hand-made */
+    if(r0.why==='sections')fail(`${a.file}: ${r0.error}`);
+    const code=(a.code||(r0.error?W.infoOf(html,a).code:r0.spec.code)).toLowerCase(),f=folder||code,url=base?base+f+'/':'';
     if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules'].includes(f))fail(`"${f}" can't be a folder name: use lowercase letters, digits and hyphens, and not src, tools or tests.`);
     if(apps.some(x=>x.folder===f))fail(`Two apps want the folder "${f}". Give one a different "folder" in site.json.`);
     if(!r0.error&&url){const s={...r0.spec,homeUrl:url};html=G.generate(s,files,r0.regions).html}
@@ -59,8 +68,9 @@ function site(cfg,dir,out){
   const line=x=>`- [\`${x.folder}/\`](${base?base+x.folder+'/':x.folder+'/'}): ${x.code}, ${x.name}`;
   const list=groups.length?groups.map(g=>`### ${g.name}\n\n${g.apps.map(line).join('\n')}`).join('\n\n'):apps.map(line).join('\n');
   if(cfg.readme)fs.writeFileSync(path.join(out,'README.md'),cfg.readme.map(l=>l==='__APPS__'?list:l).join('\n')+'\n');
-  console.log(`Made the site in ${out}: a front page and ${apps.length} apps.`);
+  console.log(`Made the site in ${out}: a front page and ${apps.length} app${apps.length===1?'':'s'}.`);
 }
+try{
 if(cmd==='new'&&a&&b)write(b,G.generate(specFrom(a),files));
 else if(cmd==='upgrade'&&a&&b){const r=G.readApp(read(a));if(r.error)fail(r.error);write(b,G.generate(c?specFrom(c):r.spec,files,r.regions))}
 else if(cmd==='spec'&&a){const r=G.readApp(read(a));if(r.error)fail(r.error);console.log(JSON.stringify(r.spec,null,2))}
@@ -69,3 +79,4 @@ else if(cmd==='test-brief'&&a)console.log(G.testBrief(specFrom(a)));
 else if(cmd==='web'&&a&&b){const r=writeWeb(read(a),b,flags(process.argv.slice(5)));console.log(`Made the web folder ${b} for ${r.info.code}.`)}
 else if(cmd==='site'&&a&&b)site(JSON.parse(read(a)),path.dirname(path.resolve(a)),b);
 else fail('Usage:\n  node cli.js new spec.json app.html\n  node cli.js upgrade old-app.html app.html [spec.json]\n  node cli.js spec app.html\n  node cli.js brief spec.json|app.html\n  node cli.js test-brief spec.json|app.html\n  node cli.js web app.html folder [--code X --name N --accent #hex --url https://...]\n  node cli.js site site.json folder');
+}catch(e){fail('That didn\u2019t work: '+(e&&e.message||e))}   /* a plain message, not a stack trace */

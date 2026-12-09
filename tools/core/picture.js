@@ -428,27 +428,37 @@ emptyWhy=()=>srcImg||st.blank?'':'Choose a picture to turn it into '+APP.unit.ma
 /* ---------- loading a picture ---------- */
 /* picture messages go to the Picture section and, while no picture is loaded, under the big Choose image button */
 function picSay(m){txt('imgMsg',m);const e=$('empty'),onGrid=!!e&&!e.hidden;txt('emptyNote',onGrid?m:'');if(m&&!onGrid)reveal($('imgMsg'));say(m)}
-function loadImage(url,fresh,seq=++loadSeq){
+/* A picture is decoded into temporary state first (decodeImage), and only put in place by useImage. Opening a project uses
+   the two apart, so a project whose picture can't be read changes nothing (core 1.7.1). */
+function decodeImage(url,done,failed){
   const im=new Image();
   im.onload=()=>{
-    if(seq!==loadSeq)return;
     let w=im.naturalWidth,h=im.naturalHeight;const s=Math.min(1,SRC_MAX/Math.max(w,h));
+    if(!w||!h){failed('That file could not be read as an image.');return}
     w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;
     const cx=cv.getContext('2d');cx.imageSmoothingEnabled=s<1;cx.drawImage(im,0,0,w,h);
-    let data;try{data=cx.getImageData(0,0,w,h).data}catch(e){picSay('That image could not be read here. Try saving it as a PNG or JPEG first.');return}
-    srcImg={w,h,data};imgCv=cv;picking=false;
-    try{srcUrl=cv.toDataURL('image/png');store.set(KEY+'img',srcUrl)}catch(e){srcUrl=url}
-    if(fresh){
-      st.img.bgCol=null;st.img.bgPt=null;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);
-      st.img.sampling=im.naturalWidth<=GRID.maxW&&im.naturalHeight<=GRID.maxW?'nearest':'average';
-      txt('cropMsg','');picSay(`${im.naturalWidth} × ${im.naturalHeight} px loaded.`);
-    }
-    else if(lockA()){const c=st.img.crop,A=c.w*w/(c.h*h);if(Math.abs(A/lockA()-1)>0.01)reAspect()}   /* a crop saved for other boards takes their shape */
-    rebuild();
+    let data;try{data=cx.getImageData(0,0,w,h).data}catch(e){failed('That image could not be read here. Try saving it as a PNG or JPEG first.');return}
+    let png='';try{png=cv.toDataURL('image/png')}catch(e){}
+    done({w,h,data,cv,png,url,nw:im.naturalWidth,nh:im.naturalHeight});
   };
-  im.onerror=()=>picSay('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.');
+  im.onerror=()=>failed('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.');
   im.src=url;
+}
+function useImage(d,fresh){
+  srcImg={w:d.w,h:d.h,data:d.data};imgCv=d.cv;picking=false;
+  if(d.png){srcUrl=d.png;store.set(KEY+'img',srcUrl)}else srcUrl=d.url;
+  if(fresh){
+    st.img.bgCol=null;st.img.bgPt=null;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);
+    st.img.sampling=d.nw<=GRID.maxW&&d.nh<=GRID.maxW?'nearest':'average';
+    txt('cropMsg','');picSay(`${d.nw} × ${d.nh} px loaded.`);
+  }
+  else if(lockA()){const c=st.img.crop,A=c.w*d.w/(c.h*d.h);if(Math.abs(A/lockA()-1)>0.01)reAspect()}   /* a crop saved for other boards takes their shape */
+  rebuild();
+}
+/* a late result from an earlier load (or one a project open has replaced) is dropped */
+function loadImage(url,fresh,seq=++loadSeq){
+  decodeImage(url,d=>{if(seq===loadSeq)useImage(d,fresh)},m=>{if(seq===loadSeq)picSay(m)});
 }
 function takeFile(f){
   if(!f)return;if(f.type&&!/^image\//.test(f.type)){picSay('That isn’t an image file.');return}

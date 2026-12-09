@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7A3FB0">
-<meta name="generator" content="Manifest 1.10.3">
+<meta name="generator" content="Manifest 1.10.4">
 <title>TIG: Tile Image Generator</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%237A3FB0%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ETIG%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -172,12 +172,12 @@
  "key": "tig:",
  "oldKeys": [],
  "ext": ".tig.json",
- "core": "1.7",
- "generator": "1.10.3"
+ "core": "1.7.1",
+ "generator": "1.10.4"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.10.3 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.10.4 (core 1.7.1). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -256,7 +256,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
 .row label{color:var(--muted);font-size:15px}
 .row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;min-height:28px;accent-color:var(--accent)}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
 #cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
 #cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
 /* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
@@ -564,10 +564,10 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
     </details>
   </div>
 </main>
-<p class="foot">TIG 1.5, made with Manifest 1.10.3. One file, no server: everything stays in this browser.</p>
+<p class="foot">TIG 1.5, made with Manifest 1.10.4. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* TIG: Tile Image Generator 1.5. Made with Manifest 1.10.3 (core 1.7).
+/* TIG: Tile Image Generator 1.5. Made with Manifest 1.10.4 (core 1.7.1).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1530,27 +1530,37 @@ emptyWhy=()=>srcImg||st.blank?'':'Choose a picture to turn it into '+APP.unit.ma
 /* ---------- loading a picture ---------- */
 /* picture messages go to the Picture section and, while no picture is loaded, under the big Choose image button */
 function picSay(m){txt('imgMsg',m);const e=$('empty'),onGrid=!!e&&!e.hidden;txt('emptyNote',onGrid?m:'');if(m&&!onGrid)reveal($('imgMsg'));say(m)}
-function loadImage(url,fresh,seq=++loadSeq){
+/* A picture is decoded into temporary state first (decodeImage), and only put in place by useImage. Opening a project uses
+   the two apart, so a project whose picture can't be read changes nothing (core 1.7.1). */
+function decodeImage(url,done,failed){
   const im=new Image();
   im.onload=()=>{
-    if(seq!==loadSeq)return;
     let w=im.naturalWidth,h=im.naturalHeight;const s=Math.min(1,SRC_MAX/Math.max(w,h));
+    if(!w||!h){failed('That file could not be read as an image.');return}
     w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;
     const cx=cv.getContext('2d');cx.imageSmoothingEnabled=s<1;cx.drawImage(im,0,0,w,h);
-    let data;try{data=cx.getImageData(0,0,w,h).data}catch(e){picSay('That image could not be read here. Try saving it as a PNG or JPEG first.');return}
-    srcImg={w,h,data};imgCv=cv;picking=false;
-    try{srcUrl=cv.toDataURL('image/png');store.set(KEY+'img',srcUrl)}catch(e){srcUrl=url}
-    if(fresh){
-      st.img.bgCol=null;st.img.bgPt=null;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);
-      st.img.sampling=im.naturalWidth<=GRID.maxW&&im.naturalHeight<=GRID.maxW?'nearest':'average';
-      txt('cropMsg','');picSay(`${im.naturalWidth} × ${im.naturalHeight} px loaded.`);
-    }
-    else if(lockA()){const c=st.img.crop,A=c.w*w/(c.h*h);if(Math.abs(A/lockA()-1)>0.01)reAspect()}   /* a crop saved for other boards takes their shape */
-    rebuild();
+    let data;try{data=cx.getImageData(0,0,w,h).data}catch(e){failed('That image could not be read here. Try saving it as a PNG or JPEG first.');return}
+    let png='';try{png=cv.toDataURL('image/png')}catch(e){}
+    done({w,h,data,cv,png,url,nw:im.naturalWidth,nh:im.naturalHeight});
   };
-  im.onerror=()=>picSay('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.');
+  im.onerror=()=>failed('That file could not be read as an image. Photos in HEIC format often can’t be: save it as a JPEG or PNG and try again.');
   im.src=url;
+}
+function useImage(d,fresh){
+  srcImg={w:d.w,h:d.h,data:d.data};imgCv=d.cv;picking=false;
+  if(d.png){srcUrl=d.png;store.set(KEY+'img',srcUrl)}else srcUrl=d.url;
+  if(fresh){
+    st.img.bgCol=null;st.img.bgPt=null;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);
+    st.img.sampling=d.nw<=GRID.maxW&&d.nh<=GRID.maxW?'nearest':'average';
+    txt('cropMsg','');picSay(`${d.nw} × ${d.nh} px loaded.`);
+  }
+  else if(lockA()){const c=st.img.crop,A=c.w*d.w/(c.h*d.h);if(Math.abs(A/lockA()-1)>0.01)reAspect()}   /* a crop saved for other boards takes their shape */
+  rebuild();
+}
+/* a late result from an earlier load (or one a project open has replaced) is dropped */
+function loadImage(url,fresh,seq=++loadSeq){
+  decodeImage(url,d=>{if(seq===loadSeq)useImage(d,fresh)},m=>{if(seq===loadSeq)picSay(m)});
 }
 function takeFile(f){
   if(!f)return;if(f.type&&!/^image\//.test(f.type)){picSay('That isn’t an image file.');return}
@@ -1751,20 +1761,38 @@ $('projIn').addEventListener('change',e=>{
   if(f.size>PROJ_MAX){txt('projMsg','That file is too big to be a '+SPEC.code+' project.');return}
   const rd=new FileReader();rd.onload=()=>openProject(String(rd.result));rd.onerror=()=>txt('projMsg','That file could not be read.');rd.readAsText(f);
 });
+/* Core 1.7.1 (Manifest 1.10.4, ARL round 1, F3): every part of the file is read, tidied and checked, and its picture decoded
+   into temporary state, before anything is put in place. Only then do the app's own data, the settings, edits, progress,
+   name and picture all change together, and only then does it say "Opened". A file that fails leaves the work on screen
+   and in storage exactly as it was, and says why. A late result from an earlier open or picture is dropped. */
 function openProject(text){
-  let o;try{o=JSON.parse(text)}catch(e){txt('projMsg','That file isn’t a '+SPEC.code+' project.');return}
-  if(!o||typeof o!=='object'||![SPEC.code,...(SPEC.oldCodes||[])].includes(o.app)){txt('projMsg','That file isn’t a '+SPEC.code+' project.');return}
-  st=tidy(o.settings);saveSettings();
-  if(HAS.edit){E=tidyEdits(o.edits);undoStack=[];redoStack=[];saveEdits()}
-  if(HAS.progress){const P=o.progress;pendingProg=P&&Number.isInteger(P.W)&&Number.isInteger(P.H)&&Array.isArray(P.keys)?{W:P.W,H:P.H,keys:P.keys.filter(k=>typeof k==='string'&&/^\d{1,4},\d{1,4}$/.test(k)).slice(0,200000)}:null;progKey=''}
-  if(APP.projectIn)APP.projectIn(o.data);
-  const name=typeof o.name==='string'?o.name.slice(0,60):'';$('projName').value=name;store.set(KEY+'name',name);
-  txt('projMsg','Opened “'+(name||'the project')+'”.');say('Project opened.');
-  if(HAS.picture){
-    if(typeof o.image==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(o.image)){loadImage(o.image,false);return}
-    srcImg=null;imgCv=null;srcUrl='';store.del(KEY+'img');
+  const no=m=>{txt('projMsg',m);reveal($('projMsg'));say(m)},notOurs='That file isn’t a '+SPEC.code+' project.';
+  let o;try{o=JSON.parse(text)}catch(e){no(notOurs);return}
+  if(!o||typeof o!=='object'||Array.isArray(o)||![SPEC.code,...(SPEC.oldCodes||[])].includes(o.app)){no(notOurs);return}
+  const ns=tidy(o.settings),nE=HAS.edit?tidyEdits(o.edits):null;
+  let nP=null;
+  if(HAS.progress){const P=o.progress;nP=P&&Number.isInteger(P.W)&&Number.isInteger(P.H)&&Array.isArray(P.keys)?{W:P.W,H:P.H,keys:P.keys.filter(k=>typeof k==='string'&&/^\d{1,4},\d{1,4}$/.test(k)).slice(0,200000)}:null}
+  const name=typeof o.name==='string'?o.name.slice(0,60):'';
+  let image=null;
+  if(HAS.picture&&o.image!=null){   /* no picture is null (a project saved before one was chosen); anything else must be a picture */
+    if(typeof o.image!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/.test(o.image)){no('The picture in that project is damaged, so the project wasn’t opened. Your work is as it was.');return}
+    image=o.image;
   }
-  rebuild();
+  const seq=HAS.picture?++loadSeq:0;
+  const commit=pic=>{
+    if(HAS.picture&&seq!==loadSeq)return;
+    if(APP.projectIn){try{APP.projectIn(o.data)}catch(e){no('The app’s own part of that project couldn’t be read, so the project wasn’t opened.');return}}
+    st=ns;saveSettings();
+    if(HAS.edit){E=nE;undoStack=[];redoStack=[];saveEdits()}
+    if(HAS.progress){pendingProg=nP;progKey=''}
+    $('projName').value=name;store.set(KEY+'name',name);
+    txt('projMsg','Opened “'+(name||'the project')+'”.');say('Project opened.');
+    if(HAS.picture){if(pic){useImage(pic,false);return}srcImg=null;imgCv=null;srcUrl='';store.del(KEY+'img')}
+    rebuild();
+  };
+  if(!image){commit(null);return}
+  txt('projMsg','Opening the project…');
+  decodeImage(image,commit,()=>{if(seq===loadSeq)no('The picture in that project couldn’t be read, so the project wasn’t opened. Your work is as it was.')});
 }
 
 /* ---------- export: a picture of the pattern, and lists to copy or save ---------- */
