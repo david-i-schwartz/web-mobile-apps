@@ -1,11 +1,11 @@
-/* HTML App Generator: turns an app spec into one self-contained HTML file built on the core that FIG and BIG share.
+/* Manifest (called Manifest until 1.10.2): turns an app spec into one self-contained HTML file built on the core that FIG and BIG share.
    Runs in a browser (the generator page) and in Node (cli.js). No outside code.
    generate(spec, files, regions) -> {html, spec, notes}   files: the core files by name (core/*.js, core/core.css, html/*.html)
    readApp(html) -> {spec, regions} | {error}              reads an app this generator made, so it can be upgraded
    brief(spec) -> text                                     the build brief to hand to Claude or another AI with the app */
 (function(root){
 'use strict';
-const GEN_VERSION='1.10.1',CORE_VERSION='1.7',GAME_CORE_VERSION='0.4';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only */
+const GEN_VERSION='1.10.2',CORE_VERSION='1.7',GAME_CORE_VERSION='0.4';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.*/
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
@@ -76,7 +76,7 @@ function tidySpec(s){
       .map(l=>{const e={title:str(l.title,80,l.url.trim()),url:l.url.trim()};const src=str(l.source,60);if(src)e.source=src;return e});
     if(links.length)o.learn.push({topic:str(t.topic,40,'Read more'),links})}
   o.changes=(Array.isArray(s.changes)?s.changes:[]).map(c=>str(c,300)).filter(Boolean).slice(0,40);
-  if(!o.changes.length)o.changes=['First version, made with HTML App Generator '+GEN_VERSION+'.'];
+  if(!o.changes.length)o.changes=['First version, made with Manifest '+GEN_VERSION+'.'];
   o.credits=(Array.isArray(s.credits)?s.credits:[]).map(c=>str(c,300)).filter(Boolean).slice(0,20);
   o.homeUrl=typeof s.homeUrl==='string'&&/^https:\/\/[^\s"<>]+$/i.test(s.homeUrl.trim())?s.homeUrl.trim():'';
   if(s.homeUrl&&!o.homeUrl)notes.push('The web address must start with https://, so it is left out.');
@@ -159,7 +159,7 @@ function generate(specIn,files,regions){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="${spec.accent}">
-<meta name="generator" content="HTML App Generator ${GEN_VERSION}">
+<meta name="generator" content="Manifest ${GEN_VERSION}">
 <title>${esc(spec.code+': '+spec.name)}</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
@@ -167,7 +167,7 @@ function generate(specIn,files,regions){
 ${json}
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator ${GEN_VERSION} (core ${CORE_VERSION}). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest ${GEN_VERSION} (core ${CORE_VERSION}). Upgrade it with the generator rather than editing it here. ==== */
 ${need('core/core.css').trim()}
 /* ---- ${spec.code}'s accent colours (from the spec) ---- */
 ${theme}
@@ -185,10 +185,10 @@ ${region('css',hasRegions?R.css:'')}
 ${F.board?tpl(need('html/stage.html'),{...vars,appStage:'    '+region('stage',hasRegions?R.stage:'')},flags):''}  <div class="controls${F.board?'':' solo'}">
 ${controls}  </div>
 </main>
-<p class="foot">${esc(spec.code)} ${esc(spec.version)}, made with HTML App Generator ${GEN_VERSION}. One file, no server: everything stays in this browser.</p>
+<p class="foot">${esc(spec.code)} ${esc(spec.version)}, made with Manifest ${GEN_VERSION}. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* ${spec.code}: ${spec.name} ${spec.version}. Made with HTML App Generator ${GEN_VERSION} (core ${CORE_VERSION}).
+/* ${spec.code}: ${spec.name} ${spec.version}. Made with Manifest ${GEN_VERSION} (core ${CORE_VERSION}).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -267,7 +267,7 @@ function tidyGameSpec(s){
       .map(t=>({name:str(t.name,40,t.url.trim()),url:t.url.trim(),text:str(t.text,200,'')}));
     if(tools.length)o.make={intro:str(M.intro,300,''),tools,note:str(M.note,200,'')}}
   o.changes=(Array.isArray(s.changes)?s.changes:[]).map(c=>str(c,800)).filter(Boolean).slice(0,40);
-  if(!o.changes.length)o.changes=['Version '+o.version+', '+o.date+'. The first version, made with HTML App Generator '+GEN_VERSION+'.'];
+  if(!o.changes.length)o.changes=['Version '+o.version+', '+o.date+'. The first version, made with Manifest '+GEN_VERSION+'.'];
   o.credits=(Array.isArray(s.credits)?s.credits:[]).map(c=>str(c,400)).filter(Boolean).slice(0,20);
   o.license=str(s.license,40,'GPL-3.0');
   o.homeUrl=typeof s.homeUrl==='string'&&/^https:\/\/[^\s"<>]+$/i.test(s.homeUrl.trim())?s.homeUrl.trim():'';
@@ -322,7 +322,7 @@ function generateGame(specIn,files,regions){
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="${spec.accent}">
-<meta name="generator" content="HTML App Generator ${GEN_VERSION}">
+<meta name="generator" content="Manifest ${GEN_VERSION}">
 <title>${esc(spec.name)}</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
@@ -330,7 +330,7 @@ function generateGame(specIn,files,regions){
 ${json}
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). Upgrade it with the generator rather than editing it here. ==== */
 ${need('core/game.css').trim()}
 /* ---- ${spec.code}'s colours and buttons (from the spec) ---- */
 ${theme}
@@ -362,7 +362,7 @@ ${region('panels',hasRegions?R.panels:'')}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* ${spec.code}: ${spec.name} ${spec.version}. Made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
+/* ${spec.code}: ${spec.name} ${spec.version}. Made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -387,7 +387,7 @@ function between(html,[a,b]){const i=html.indexOf(a);if(i<0)return null;const j=
 function readApp(html){
   if(typeof html!=='string')return{error:'That file could not be read.'};
   const m=html.match(/<script type="application\/json" id="app-spec">([\s\S]*?)<\/script>/);
-  if(!m)return{error:'That file wasn’t made by HTML App Generator, so there is no spec in it to read.'};
+  if(!m)return{error:'That file wasn’t made by Manifest (or by HTML App Generator, its old name), so there is no spec in it to read.'};
   let spec;try{spec=JSON.parse(m[1])}catch(e){return{error:'The spec in that file is damaged, so it can’t be read.'}}
   const regions={};for(const k in MARK){const t=between(html,MARK[k]);regions[k]=t==null?'':k==='code'?t.replace(/<\\\/script/gi,'</script').replace(/<\\!--/g,'<!--'):k==='css'?t.replace(/<\\\/style/gi,'</style'):t}
   if(between(html,MARK.code)==null)return{error:'That file has a spec but no APP CODE markers, so its own code can’t be found.'};
@@ -411,7 +411,7 @@ const RULES=spec=>[
 function brief(specIn){
   if(specIn&&specIn.kind==='game')return briefGame(specIn);
   const {spec}=tidySpec(specIn),F=spec.features,on=FEATURES.filter(f=>F[f]);
-  return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML app made with HTML App Generator ${GEN_VERSION} (core ${CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a sister app of FIG (Fusebead Image Generator) and BIG (Brick Image Generator) and shares their core.
+  return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML app made with Manifest ${GEN_VERSION} (core ${CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a sister app of FIG (Fusebead Image Generator) and BIG (Brick Image Generator) and shares their core.
 
 What I want next:
 [Describe the feature or change here.]
@@ -438,7 +438,7 @@ function testBrief(specIn){
     'Every control has a label or aria-label; messages that change are in aria-live areas; focus outlines show; touch targets are at least 44 px.',
     'Every section with a heading folds up when its heading is tapped (with the mouse, a finger, or Enter or Space on the keyboard) and stays as it was left after a reload. Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (headings still 44 px to tap); About and the four inside it start closed, the rest start open. A ? in a heading opens its help, and its section if folded, without folding the section. Something the app shows by itself, such as an error, opens its section first.',
     'Text from files, storage or the spec is escaped before it goes into the page (esc), and CSV lists guard against spreadsheet formulas (csv).',
-    `The core parts match HTML App Generator core ${CORE_VERSION}: the app's own work should only be in the APP CSS, APP STAGE, APP PANELS and APP CODE sections. Flag any edit to the core.`];
+    `The core parts match Manifest core ${CORE_VERSION}: the app's own work should only be in the APP CSS, APP STAGE, APP PANELS and APP CODE sections. Flag any edit to the core.`];
   if(F.board)checks.push(`The grid: zoom in, out and Fit; tapping a ${u.one} in Inspect shows its colour and place; the arrow keys move the selection.`+(spec.boards.length?' Adding and removing boards across and down changes the size and the readout.':' The width slider changes the size.'));
   if(F.picture)checks.push('Picture to grid: choose a photo, a pixel-art picture with transparent pixels, and a file that isn\u2019t a picture (a clear message, no crash). Try every step: crop and auto-trim, background (and picking its colour), adjustments, leaving colours out and Max colours, each Match by and Sample by choice, each dithering choice, clean-up. Paste a picture too.');
   if(F.edit)checks.push(`Editing: paint a line by dragging, fill, erase, pick; undo and redo; clear all edits and undo that. Edits stay after changing a picture setting.`);
@@ -447,7 +447,7 @@ function testBrief(specIn){
   if(F.export)checks.push('Export: Save picture gives a PNG; each list shows, copies and saves.');
   checks.push('The work is still there after reloading the page; if storage is blocked (private window), the app says it isn\u2019t keeping work.');
   checks.push(`On a phone, from the web address${spec.homeUrl?' ('+spec.homeUrl+')':''}: a card shows the taps that put the app on the Home Screen (Share, Add to Home Screen, Add on iPhone and iPad; on a site with a launcher such as DIS, the iPhone and iPad card offers the launcher instead), "Not now" hides it, and On your phone keeps the steps and a Get the Newest Version button. Opened from the launcher on a Home Screen, ‹ DIS (or the launcher's name) starts the header, above the title and first in tab order, and This Version has Get the Newest Version; nothing floats over the page. With scripts turned off (as in a phone\u2019s file preview), only a note with the web address shows.`);
-  return`Please test ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML app (attached), made with HTML App Generator ${GEN_VERSION}.
+  return`Please test ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML app (attached), made with Manifest ${GEN_VERSION}.
 Another AI may have built or changed it. You are the independent tester: check it against the rules and the checklist below rather than trusting it, and don't change the file. Report what you find.
 
 If you can run code or a browser, open the file and try it. If you can't, read the code, and mark the checks you could only judge by reading.
@@ -501,7 +501,7 @@ const PADWORDS=spec=>{
   return t};
 function briefGame(specIn){
   const {spec}=tidyGameSpec(specIn),B=spec.controls.buttons;
-  return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a game, so it uses the game core, not the picture apps' core.
+  return`I'm building ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}). The file is attached. You may be any AI assistant: nothing here depends on a particular one. It is a game, so it uses the game core, not the picture apps' core.
 
 What I want next:
 [Describe the feature or change here.]
@@ -545,7 +545,7 @@ function testBriefGame(specIn){
   checks.push('Saves: scores and settings are still there after a reload, saved under keys that start with "'+spec.key+'"; with storage blocked (a private window) the game says it isn’t keeping scores.');
   checks.push('Play the game from the start to the end, or run its bot, and say how far you got.');
   checks.push(`On a phone, from the web address${spec.homeUrl?' ('+spec.homeUrl+')':''}: a card shows the taps that put the game on the Home Screen, "Not now" hides it, and On Your Phone keeps the steps and a Get the Newest Version button. With scripts turned off (as in a phone’s file preview), only a note with the web address shows.`);
-  return`Please test ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game (attached), made with HTML App Generator ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
+  return`Please test ${spec.code}: ${spec.name} (version ${spec.version}), a single-file HTML game (attached), made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
 Another AI may have built or changed it. You are the independent tester: check it against the rules and the checklist below rather than trusting it, and don't change the file. Report what you find.
 
 If you can run code or a browser, open the file and try it. If you can't, read the code, and mark the checks you could only judge by reading.

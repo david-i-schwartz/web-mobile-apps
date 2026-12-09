@@ -266,7 +266,7 @@ function allSections(){
     {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
     {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
     {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
-      +'<p class="muted">Made with HTML App Generator '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
   return s;
 }
 const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);

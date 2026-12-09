@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* HTML App Generator from the command line, for Claude or any other AI (or a person) working on a computer.
+/* Manifest (formerly HTML App Generator) from the command line, for Claude or any other AI (or a person) working on a computer.
      node cli.js new spec.json app.html             make an app from a spec
      node cli.js upgrade old-app.html app.html      remake an app on this core, keeping its spec and APP regions
      node cli.js upgrade old-app.html app.html spec.json   the same, with a new spec

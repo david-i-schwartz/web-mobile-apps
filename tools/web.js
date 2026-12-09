@@ -134,7 +134,7 @@ function webFolder(html,given,files){
 `;
   /* apps the generator didn't make get the Home Screen helper; script text is made safe for a <script> block */
   const mark='hh-'+'helper';   /* written in two parts so this file, embedded in the generator page, never looks like a page that has it */
-  const helper=info.generated||html.includes(`id="${mark}"`)?'':`<script id="${mark}">/* Home Screen helper from HTML App Generator ${G.GEN_VERSION} */
+  const helper=info.generated||html.includes(`id="${mark}"`)?'':`<script id="${mark}">/* Home Screen helper from Manifest ${G.GEN_VERSION} */
 (function(){${files[HOME_JS_NAME].replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--')}
 homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},url:${JSON.stringify(info.url)},key:${JSON.stringify(info.code.toLowerCase()+':')}});})();
 </script>

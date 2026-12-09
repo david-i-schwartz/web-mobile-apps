@@ -9,7 +9,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
 
 - `src/` holds the published copy of each app: one HTML file per app. The master copies live in the owner's RIT Google Drive, under `Claude Apps`.
 - `site.json` lists the apps: which file, which folder, and the name and colour for apps that don't carry a spec.
-- `tools/` is the build tool, from HTML App Generator's kit. It needs Node 18 or later and nothing to install.
+- `tools/` is the build tool, from Manifest's kit (Manifest was called HTML App Generator until 1.10.2). It needs Node 18 or later and nothing to install.
 - `fig/`, `big/` and the other app folders, plus `index.html` (the front page) and `README.md`, are **built**. Never edit them by hand: every build rewrites them.
 - `HOUSE-RULES.md` lists the rules every app follows. Read it.
 - `LICENSE` is GPL-3.0. Don't change it.
@@ -27,7 +27,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
    - `section`: where the app goes on the front page. Use one of the names in `"sections"` at the top of `site.json`: Websites, Games, Crafts, Teaching or Administration. To show an app in two sections, give a list, such as `["Games", "Teaching"]`. If you aren't sure which fits, ask the owner. An app without a section still builds, but it lands under More Apps and the build prints a note.
    - `code`: 2 to 6 capital letters or digits. It's drawn as beads on the Home Screen icon.
    - `accent`: the app's main colour. If you leave it out, the build uses the page's `--accent` colour, or teal.
-   - An app made with HTML App Generator has a spec inside it, so `file` and `folder` are enough.
+   - An app made with Manifest (or HTML App Generator) has a spec inside it, so `file` and `folder` are enough.
 5. **Build**, from the repository's top folder:
    ```
    node tools/cli.js site site.json .
@@ -47,8 +47,8 @@ To move an app, change its `section` in `site.json`. To add, rename or reorder s
 
 ## Update the generator's core
 
-When HTML App Generator gets a new version, do these steps in one commit:
-1. Copy the new kit's `cli.js`, `generate.js`, `web.js`, `core/`, `html/` and `tests/phones.py` into `tools/` (`tests/phones.py` goes to `tools/tests/`). The kit is on RIT Drive as `html-app-generator-<version>-kit.zip`. Use version 1.4 or later: older kits don't know the front page's sections, and the page would go back to one long list.
+When Manifest gets a new version, do these steps in one commit:
+1. Copy the new kit's `cli.js`, `generate.js`, `web.js`, `core/`, `html/` and `tests/phones.py` into `tools/` (`tests/phones.py` goes to `tools/tests/`). The kit is on RIT Drive as `manifest-<version>-kit.zip` (before 1.10.2, `html-app-generator-<version>-kit.zip`). Use version 1.4 or later: older kits don't know the front page's sections, and the page would go back to one long list.
 2. Put the new generator page in `src/generator.html`.
 3. Build. Apps made with the generator are remade on the new core automatically.
 

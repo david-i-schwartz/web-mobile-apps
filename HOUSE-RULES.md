@@ -1,6 +1,6 @@
 # House rules
 
-These are the rules for FIG, BIG, every app and game made with HTML App Generator, and CIG. Any AI assistant (Claude, ChatGPT, Gemini, Qwen or another) and any person working on these products should follow them. Nothing here depends on one AI.
+These are the rules for FIG, BIG, every app and game made with Manifest (called HTML App Generator until December 2026), and CIG. Any AI assistant (Claude, ChatGPT, Gemini, Qwen or another) and any person working on these products should follow them. Nothing here depends on one AI.
 
 Rules 1 to 18 are written for single-file HTML apps. A product of another kind follows them too, except where its own section at the end of this file changes one. Each repository's `AGENTS.md` says which section applies to it. This file is the same in every repository that carries it and in RIT Drive `Claude Apps`: change it in one place, then copy it to the others.
 
@@ -18,7 +18,7 @@ Rules 1 to 18 are written for single-file HTML apps. A product of another kind f
 
 10. **One way of laying out the page.** Section headings are in Title Case ("Save and Open", "Learn the Ideas"). Every section with a heading folds up; reference sections start closed. Tapping a heading opens or closes its section, and the app remembers how each one was left. Learn the Ideas, On Your Phone, This Version and Credits sit inside one section called About, at the end, which starts closed; inside it they fold up too, with smaller headings that are still 44 px to tap, and start closed. The help by the grid is one tip in labelled parts (placing cells, Sizing, then Views when the app has views), and a ? beside the zoom buttons opens the same tip, centred on them. A section's ? help starts by saying what the section is or does, in plain words. A view that needs a setting (BIG's Heights needs Relief) says so where it shows and offers to turn it on. Getting a picture in works the same everywhere: one Choose image button at a time (on the grid until there is a picture, then Choose another image in the panel), a paste box beside it because some viewers block file pickers, and picture messages shown under the button. Compare, under the grid, slides the picture over the result. Opened from the launcher, ‹ DIS sits at the start of the app's header and Get the Newest Version sits in This Version, so nothing floats over the page. Without the launcher, nothing changes.
 
-## Apps made with HTML App Generator
+## Apps made with Manifest
 
 11. **Own code goes only in the APP sections** (APP CSS, APP STAGE, APP PANELS, APP CODE). The core is shared by every app: improve it in the generator's kit, then upgrade the apps.
 12. **The spec is the source of truth** for name, version, colours, sizes, changes, credits and learn links. It's the `app-spec` block at the top of the file.
@@ -59,7 +59,7 @@ For CIG, the Critical Infrastructure Game (inspired by Jack Voltaic), and any la
 
 ## Games
 
-For games made with HTML App Generator's game core: Pablo vs. Oakley, Turkey Gets Away, Miko Finds Hazel and the games after them. A game that people play together on different devices also follows Networked games. Rules 1 to 18 apply, with these changes and additions.
+For games made with Manifest's game core: Pablo vs. Oakley, Turkey Gets Away, Miko Finds Hazel and the games after them. A game that people play together on different devices also follows Networked games. Rules 1 to 18 apply, with these changes and additions.
 
 ### Changes to rules 1 to 18
 
