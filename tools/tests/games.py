@@ -1,0 +1,292 @@
+"""Checks for the game core (kit 1.10.3, game core 0.4.1), on small games made from specs: the starter game, the three layouts
+(keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
+the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
+they end a run), and, from 0.3,
+a bar of buttons beside the thumbstick (with a Controls switch), swipes, buttons that change while playing, extra
+buttons on the menu and pause screen, and a Music button.
+    python3 tests/games.py            (from the kit folder; needs Node and Playwright with Chromium)"""
+import functools, http.server, json, os, pathlib, subprocess, sys, tempfile, threading
+from playwright.sync_api import sync_playwright
+
+KIT = pathlib.Path(__file__).resolve().parent.parent
+TMP = pathlib.Path(tempfile.mkdtemp())
+OUT = KIT / 'tests' / 'out'; OUT.mkdir(exist_ok=True)
+# served over http, as on the site: Chromium sometimes drops a file:// page's session storage across a reload
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+SRV = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(_Quiet, directory=str(TMP)))
+threading.Thread(target=SRV.serve_forever, daemon=True).start()
+BASE = f'http://127.0.0.1:{SRV.server_address[1]}/'
+fails = []
+def check(cond, msg):
+    print(('ok ' if cond else 'FAIL ') + msg)
+    if not cond: fails.append(msg)
+
+def make(name, spec):
+    sp, out = TMP / (name + '.json'), TMP / (name + '.html')
+    sp.write_text(json.dumps(spec))
+    subprocess.run(['node', str(KIT / 'cli.js'), 'new', str(sp), str(out)], check=True, capture_output=True)
+    return BASE + out.name
+
+
+PARTS_CODE = """const g=cv.getContext('2d');window.__log=[];let st='menu';
+GAME.start=()=>{st='play';showPanel(null)};GAME.inPlay=()=>st==='play';GAME.toMenu=()=>{st='menu'};GAME.update=()=>{};
+GAME.draw=()=>{g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#345';g.fillRect(0,0,W,H)};GAME.how=()=>'<p>How</p>';
+GAME.button=(id,d)=>window.__log.push('b:'+id+':'+(d?1:0));GAME.swipe=d=>window.__log.push('s:'+d);GAME.onMusic=on=>window.__log.push('m:'+(on?1:0));
+GAME.moreButtons=where=>'<button class="b" data-a="extra">Extra '+where+'</button>';GAME.action=(a,b)=>{if(a==='extra')window.__log.push('x')};
+GAME.panel=n=>n==='won'?'<h2 id="pt">You Won</h2><div class="row"><button class="b go" data-a="play">Play Again</button></div>':'';
+"""
+def make_parts(name, spec):
+    d = TMP / (name + '-parts'); d.mkdir()
+    (d / 'spec.json').write_text(json.dumps(spec)); (d / 'app-code.js').write_text(PARTS_CODE)
+    out = TMP / (name + '.html')
+    subprocess.run(['node', str(KIT / 'build-parts.js'), str(d), str(out)], check=True, capture_output=True)
+    return BASE + out.name
+
+BTN = [{'id': 'J', 'label': 'JUMP', 'bg': 'rgba(251,191,36,.92)', 'ink': '#2b1d12'},
+       {'id': 'D', 'label': 'SHOOT', 'bg': 'rgba(167,139,250,.92)', 'ink': '#1e1240'},
+       {'id': 'S', 'label': 'SPEAR', 'bg': 'rgba(134,239,172,.92)', 'ink': '#14532d'}]
+BOTH = make('both', {'kind': 'game', 'code': 'BOTH', 'name': 'Both Ways', 'controls': {'stick': True, 'buttons': BTN},
+                     'hud': {'progress': {'label': 'Course', 'aria': 'How far along'}}})
+UP = make('up', {'kind': 'game', 'code': 'UPRT', 'name': 'Upright Only', 'orientation': 'upright', 'controls': {'stick': True, 'buttons': BTN[:2]}})
+
+PAD_ROWS = {'rows': [[{'id': 'G', 'label': 'GOBBLE', 'w': 2}, {'id': 'E', 'label': 'EGG', 'w': 2}],
+                     [{'id': 'L', 'label': '◀', 'aria': 'Left'}, {'id': 'R', 'label': '▶', 'aria': 'Right'}, {'id': 'J', 'label': 'JUMP', 'w': 2}]]}
+PADG = make_parts('padg', {'kind': 'game', 'code': 'PADG', 'name': 'Pad Game', 'orientation': 'upright', 'music': True,
+                           'controls': {'stick': True, 'buttons': BTN[:1], 'pad': PAD_ROWS, 'swipe': True}})
+PADONLY = make_parts('padonly', {'kind': 'game', 'code': 'PADO', 'name': 'Pad Only', 'orientation': 'upright',
+                                 'controls': {'stick': False, 'buttons': [], 'pad': PAD_ROWS}})
+
+IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+HUB = ("window.HOME_HUB={name:\"Dave's Interesting Stuff\",short:'DIS',url:'about:blank',how:'about:blank',flag:'dis:in'};"
+       "Object.defineProperty(navigator,'standalone',{get:()=>true});try{sessionStorage.setItem('dis:in','1')}catch(e){}")
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    errs = []
+    def page(url, w, h, touch=True, hub=False, ua=None):
+        kw = {'viewport': {'width': w, 'height': h}}
+        if touch: kw.update(has_touch=True, is_mobile=True)
+        if ua: kw['user_agent'] = ua
+        c = b.new_context(**kw)
+        if hub: c.add_init_script(HUB)
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(url); pg.wait_for_timeout(300)
+        return c, pg
+    V = lambda pg: pg.evaluate('JSON.parse(JSON.stringify(__gamecore.view))')
+
+    # --- the three layouts and the play area each leaves ---
+    c, pg = page(BOTH, 390, 844)
+    v = V(pg)
+    check(v['mode'] == 'deck' and abs(v['y'] + v['h'] - (844 - 150)) < 1 and v['upright'], f'upright phone: deck layout, play area ends 150 px up ({v})')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300)
+    t3 = pg.evaluate("[...document.querySelectorAll('#touch .tb')].map(e=>{const r=e.getBoundingClientRect();return {id:e.dataset.b,x:r.x,y:r.y,w:r.width,h:r.height}})")
+    tb = {t['id']: t for t in t3}
+    check(pg.evaluate("document.getElementById('touch').classList.contains('n3')"), 'three buttons use the three-button arrangement')
+    check(tb['S']['y'] + tb['S']['h'] <= tb['D']['y'] and tb['J']['w'] >= 96 and tb['D']['w'] >= 66 and tb['S']['w'] >= 60, f'SPEAR sits above SHOOT, JUMP is the big one ({t3})')
+    check(all(t['y'] >= v['y'] + v['h'] - 1 for t in t3), 'upright: no round button covers the play area')
+    sk = pg.locator('#joyBase').bounding_box()
+    check(sk['y'] + sk['height'] / 2 >= v['y'] + v['h'] and sk['x'] < 60, f'upright: the stick sits on the deck, bottom left ({sk})')
+    pg.set_viewport_size({'width': 844, 'height': 390}); pg.wait_for_timeout(300)
+    v = V(pg)
+    check(v['mode'] == 'float' and abs(v['y'] + v['h'] - (390 - 30)) < 1 and not v['upright'], f'sideways phone: controls float, play area runs to 30 px from the bottom ({v})')
+    c.close()
+    c, pg = page(BOTH, 1280, 900, touch=False)
+    v = V(pg)
+    check(v['mode'] == 'keys' and abs(v['y'] + v['h'] - (900 - 36)) < 1, f'computer: keyboard layout ({v})')
+    c.close()
+
+    # --- Turn Your Phone, for a game that plays upright only ---
+    c, pg = page(UP, 390, 844)
+    check(pg.locator('#turn').count() == 1 and not pg.is_visible('#turn'), 'upright-only game: no turn screen when upright')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(200)
+    pg.set_viewport_size({'width': 844, 'height': 390}); pg.wait_for_timeout(300)
+    check(pg.is_visible('#turn') and pg.is_visible('text=Turn your phone upright to play.'), 'turned sideways: Turn Your Phone shows')
+    check(pg.evaluate('__gamecore.paused'), 'and the game pauses')
+    pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(300)
+    check(not pg.is_visible('#turn') and pg.is_visible('text=Keep Playing'), 'turned back: the turn screen goes, and Keep Playing waits')
+    c.close()
+    c, pg = page(UP, 1280, 720, touch=False)
+    check(not pg.is_visible('#turn'), 'a wide computer screen never gets the turn screen')
+    c.close()
+    c, pg = page(BOTH, 844, 390)
+    check(pg.locator('#turn').count() == 0, 'a game that plays both ways has no turn screen')
+    c.close()
+
+    # --- game core 0.4, opened from DIS on a Home Screen: its buttons live in the game's own screens (rule G4), and ask before ending a run (G5) ---
+    c, pg = page(BOTH, 390, 844)
+    plain_v = None
+    check(pg.locator('[data-hub]').count() >= 1 and pg.evaluate("[...document.querySelectorAll('[data-hub]')].every(e => e.hidden && !e.children.length)"),
+          'without DIS: every slot is empty and hidden')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300); plain_v = V(pg); plain_bp = pg.locator('#bP').bounding_box()
+    pg.keyboard.press('p'); pg.wait_for_timeout(150)
+    check(pg.locator('#panel [data-hub]').is_hidden(), 'without DIS: the pause screen has no launcher buttons')
+    c.close()
+    c, pg = page(BOTH, 390, 844, hub=True, ua=IPHONE)
+    row = pg.locator('#panel [data-hub="icons"]')
+    check(pg.locator('#hh-bar').count() == 0 and not pg.evaluate('__gamecore.view.hub'), 'opened from DIS: no floating bar, so the play area is not squeezed')
+    check(row.is_visible() and row.locator('a').inner_text() == '‹ DIS' and row.locator('button').inner_text() == '↻', 'the menu has ‹ DIS and ↻ in its top row')
+    rb = row.bounding_box(); h1 = pg.locator('#panel h1').bounding_box()
+    check(rb['y'] + rb['height'] <= h1['y'] + 1, 'above the title, nothing overlapping')
+    sizes = [x.bounding_box() for x in row.locator('a, button').all()]
+    check(all(x['height'] >= 43.5 and x['width'] >= 43.5 for x in sizes), 'both at least 44 px')
+    pg.screenshot(path=str(OUT / 'game-dis-menu-390.png'))
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300)
+    vis = pg.evaluate("[...document.querySelectorAll('[data-hub] a, [data-hub] button, #hh-bar')].filter(e => e.offsetParent !== null && e.getBoundingClientRect().width > 0).length")
+    check(vis == 0, 'while playing, nothing of DIS shows on the screen')
+    check(V(pg) == plain_v and pg.locator('#bP').bounding_box() == plain_bp, 'and the play area and Pause are where they are without DIS')
+    pg.evaluate('window.__mark = 1')
+    pg.keyboard.press('p'); pg.wait_for_timeout(200)
+    words = pg.locator('#panel [data-hub="words"]')
+    check(pg.evaluate("document.activeElement && document.activeElement.dataset.a") == 'resume', 'paused: Keep Playing comes first')
+    check(words.is_visible() and [x.inner_text() for x in words.locator('a, button').all()] == ['‹ Back to DIS', '↻ Get the Newest Version'], 'paused: Back to DIS and Get the Newest Version, with words')
+    menu_b = pg.locator('#panel [data-a=menu]').bounding_box(); wb = words.bounding_box()
+    check(wb['y'] >= menu_b['y'] + menu_b['height'] and all(x.bounding_box()['height'] >= 43.5 for x in words.locator('a, button').all()), 'under Sound and Menu, each at least 44 px')
+    pg.screenshot(path=str(OUT / 'game-dis-pause-390.png'))
+    words.locator('button').click(); pg.wait_for_timeout(300)
+    check(pg.evaluate('window.__mark') == 1 and pg.is_visible('text=Get the Newest Version?') and pg.is_visible('text=This run will end.'), 'Get the Newest Version asks first: this run will end')
+    pg.click('[data-a=stay]'); pg.wait_for_timeout(200)
+    check(pg.evaluate('__gamecore.panel') == 'paused' and pg.is_visible('text=Keep Playing'), 'Keep Playing goes back to the pause screen')
+    pg.locator('#panel [data-hub="words"] a').click(); pg.wait_for_timeout(300)
+    check(pg.is_visible('text=Go Back to DIS?') and pg.evaluate('__gamecore.paused'), 'Back to DIS asks first too')
+    pg.click('[data-a=stay]'); pg.wait_for_timeout(200)
+    pg.locator('#panel [data-hub="words"] button').click(); pg.wait_for_timeout(200)
+    with pg.expect_navigation():
+        pg.click('[data-a=leave]')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate('typeof window.__mark') == 'undefined', 'Get It reloads the game')
+    try: pg.wait_for_function("()=>/up to date/.test(document.body.innerText)", timeout=4000); told = True
+    except Exception: told = False
+    check(told, 'and it says it is up to date')
+    pg.evaluate('window.__mark = 2')
+    with pg.expect_navigation():
+        pg.click('#panel [data-hub="icons"] button')
+    pg.wait_for_timeout(300)
+    check(pg.evaluate('typeof window.__mark') == 'undefined', 'on the menu, ↻ reloads at once (nothing to lose)')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(200); pg.keyboard.press('p'); pg.wait_for_timeout(150)
+    pg.locator('#panel [data-hub="words"] a').click(); pg.wait_for_timeout(200)
+    with pg.expect_navigation():
+        pg.click('[data-a=leave]')
+    check(pg.url == 'about:blank', 'Go Back goes to the launcher')
+    c.close()
+    c, pg = page(BOTH, 390, 844, hub=True, ua=IPHONE)
+    with pg.expect_navigation():
+        pg.click('#panel [data-hub="icons"] a')
+    check(pg.url == 'about:blank', 'on the menu, ‹ DIS goes back at once')
+    c.close()
+    c, pg = page(BOTH, 844, 390, ua=IPHONE)   # Play is pressed from script: without DIS the Home Screen card sits over it
+    pg.evaluate("document.querySelector('[data-a=play]').click()"); pg.wait_for_timeout(300); plain_side = (pg.locator('#bP').bounding_box(), V(pg)); c.close()
+    c, pg = page(BOTH, 844, 390, hub=True, ua=IPHONE)
+    pg.evaluate("document.querySelector('[data-a=play]').click()"); pg.wait_for_timeout(300); bp = pg.locator('#bP').bounding_box()
+    check((bp, V(pg)) == plain_side and pg.locator('#hh-bar').count() == 0, f'sideways: the top bar and play area are where they are without DIS ({bp})')
+    pg.keyboard.press('p'); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'game-dis-pause-844.png'))
+    c.close()
+    c, pg = page(UP, 390, 844, hub=True, ua=IPHONE)
+    pg.click('[data-a=play]'); pg.wait_for_timeout(200)
+    pg.set_viewport_size({'width': 844, 'height': 390}); pg.wait_for_timeout(300)
+    tb = pg.locator('#turn [data-hub="back"] a')
+    check(pg.is_visible('#turn') and tb.is_visible() and tb.inner_text() == '‹ Back to DIS', 'Turn Your Phone has Back to DIS')
+    c.close()
+    c, pg = page(PADG, 390, 844, hub=True, ua=IPHONE)
+    pg.evaluate("__gamecore.showPanel('won')"); pg.wait_for_timeout(150)
+    eb = pg.locator('#panel [data-hub="back"] a')
+    check(eb.is_visible() and eb.inner_text() == '‹ Back to DIS', "the game's own end screen has Back to DIS")
+    check(pg.evaluate("document.activeElement && document.activeElement.dataset.a") == 'play', 'and its own first button keeps the focus')
+    pg.screenshot(path=str(OUT / 'game-dis-won-390.png'))
+    c.close()
+
+    # --- game core 0.3: the bar of buttons, swipes, live buttons, extra buttons and Music ---
+    LOG = lambda pg: pg.evaluate('window.__log')
+    box = lambda pg, sel: pg.locator(sel).bounding_box()
+    def hold(pg, sel, ms=120):
+        bx = box(pg, sel); pg.mouse.move(bx['x'] + bx['width'] / 2, bx['y'] + bx['height'] / 2); pg.mouse.down(); pg.wait_for_timeout(ms); pg.mouse.up()
+    c, pg = page(PADG, 390, 844)
+    v = V(pg)
+    check(v['mode'] == 'pad' and pg.evaluate('document.body.dataset.ctl') == 'pad', f'a game with a bar of buttons starts on it: mode pad ({v["mode"]})')
+    check(pg.locator('[data-a=music]').count() == 1 and pg.inner_text('[data-a=music]') == 'Music: On', 'the menu has a Music button beside Sound, on')
+    check(pg.locator('[data-a=ctl]').inner_text() == 'Controls: Buttons' and pg.locator('[data-a=extra]').inner_text() == 'Extra menu',
+          'it has the Controls switch (a thumbstick and a bar) and the game\'s own extra button on the menu')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300)
+    v = V(pg); pb = box(pg, '#pad')
+    check(abs(v['y'] + v['h'] - pb['y']) < 1.5 and pb['y'] + pb['height'] <= 844 + 0.5, f'the play area ends where the bar starts ({v["y"] + v["h"]:.0f} / {pb["y"]:.0f})')
+    check(not pg.evaluate("getComputedStyle(document.getElementById('touch')).display !== 'none' && document.body.dataset.ctl==='pad'"), 'the thumbstick and round buttons are off while the bar is on')
+    boxes = pg.evaluate("[...document.querySelectorAll('#pad .pb')].map(e=>{const r=e.getBoundingClientRect();return [e.id,r.x,r.y,r.width,r.height]})")
+    check(all(w >= 44 and h >= 44 for _, _, _, w, h in boxes) and len(boxes) == 5, f'five buttons, each at least 44 px each way ({[(i, round(w), round(h)) for i, _, _, w, h in boxes]})')
+    over = [(a[0], b2[0]) for i, a in enumerate(boxes) for b2 in boxes[i + 1:] if a[1] < b2[1] + b2[3] and b2[1] < a[1] + a[3] and a[2] < b2[2] + b2[4] and b2[2] < a[2] + a[4]]
+    check(not over and all(x >= 0 and x + w <= 390 for _, x, _, w, _ in boxes), f'none overlap, all inside the screen ({over})')
+    hold(pg, '#pJ')
+    check(LOG(pg)[-2:] == ['b:J:1', 'b:J:0'], f'a button pressed and let go reaches the game ({LOG(pg)[-2:]})')
+    bx = box(pg, '#pE'); pg.mouse.move(bx['x'] + 20, bx['y'] + 20); pg.mouse.down(); pg.wait_for_timeout(80)
+    pg.evaluate("dispatchEvent(new Event('blur'))"); pg.wait_for_timeout(80); pg.mouse.up()
+    check(LOG(pg).count('b:E:0') == 1 and LOG(pg).count('b:E:1') == 1, f'losing focus lets a held button go once ({[x for x in LOG(pg) if x.startswith("b:E")]})')
+    # swipes on the game itself
+    def drag(pg, x0, y0, x1, y1):
+        pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move((x0 + x1) / 2, (y0 + y1) / 2); pg.mouse.move(x1, y1); pg.mouse.up(); pg.wait_for_timeout(60)
+    n = len(LOG(pg))
+    drag(pg, 200, 400, 120, 400); drag(pg, 200, 400, 290, 400); drag(pg, 200, 400, 200, 330); drag(pg, 200, 400, 200, 470)
+    pg.mouse.move(200, 400); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(60)
+    check(LOG(pg)[n:] == ['s:left', 's:right', 's:up', 's:down', 's:tap'], f'swipes and a tap are told apart ({LOG(pg)[n:]})')
+    n = len(LOG(pg)); drag(pg, 200, 400, 205, 403); pg.wait_for_timeout(450)
+    check('s:left' not in LOG(pg)[n:] and 's:up' not in LOG(pg)[n:], 'a tiny wobble is not a swipe')
+    # buttons that change while playing
+    pg.evaluate("__gamecore.setBtn('E','3',{fill:0.4,wait:true})")
+    check(pg.inner_text('#pE') == '3' and pg.evaluate("document.getElementById('pE').classList.contains('filling')") and pg.evaluate("getComputedStyle(document.getElementById('pE')).getPropertyValue('--p')") == '0.4'
+          and pg.evaluate("document.getElementById('pE').classList.contains('wait')"), 'setBtn changes the words and shows a fill and a wait')
+    pg.evaluate("__gamecore.setBtn('E','EGG',{fill:null,wait:false,hot:true})")
+    check(pg.inner_text('#pE') == 'EGG' and not pg.evaluate("document.getElementById('pE').classList.contains('filling')") and pg.evaluate("document.getElementById('pE').classList.contains('hot')"), 'and puts them back, or pulses')
+    pg.evaluate("__gamecore.setBtn('J','HOP')")
+    check(pg.inner_text('#pJ') == 'HOP' and pg.inner_text('#bJ') == 'HOP', 'one setBtn changes the round button and the bar button with that id')
+    # pause screen: Sound, Music, Controls, the game's extra
+    pg.keyboard.press('p'); pg.wait_for_timeout(200)
+    check([pg.inner_text(f'[data-a={a}]') for a in ('sound', 'music', 'ctl', 'extra')] == ['Sound: On', 'Music: On', 'Controls: Buttons', 'Extra paused'], 'the pause screen has Sound, Music, Controls and the game\'s extra button')
+    pg.click('[data-a=extra]'); pg.click('[data-a=music]'); pg.wait_for_timeout(100)
+    check(LOG(pg)[-2:] == ['x', 'm:0'] and pg.inner_text('[data-a=music]') == 'Music: Off', 'the extra button and Music reach the game')
+    pg.click('[data-a=ctl]'); pg.wait_for_timeout(200)
+    check(pg.inner_text('[data-a=ctl]') == 'Controls: Thumb Stick' and V(pg)['mode'] == 'deck' and pg.evaluate('document.body.dataset.ctl') == 'stick', 'Controls switches to the thumbstick: deck layout')
+    pg.click('[data-a=resume]'); pg.wait_for_timeout(200)
+    v = V(pg)
+    check(pg.evaluate("getComputedStyle(document.getElementById('touch')).display") == 'block' and pg.evaluate("getComputedStyle(document.getElementById('pad')).display") == 'none'
+          and abs(v['y'] + v['h'] - (844 - 150)) < 1, 'the thumbstick and round button show, the bar is off, and the play area is the deck layout again')
+    pg.reload(); pg.wait_for_timeout(400)
+    check(pg.evaluate('document.body.dataset.ctl') == 'stick' and pg.inner_text('[data-a=music]') == 'Music: Off' and pg.inner_text('[data-a=ctl]') == 'Controls: Thumb Stick', 'Controls and Music are remembered after a reload')
+    pg.click('[data-a=ctl]'); pg.wait_for_timeout(200)
+    check(V(pg)['mode'] == 'pad', 'and Controls switches back to the buttons')
+    c.close()
+    # a game with only a bar of buttons, and a game with none: no Controls or Music button
+    c, pg = page(PADONLY, 390, 844)
+    check(V(pg)['mode'] == 'pad' and pg.locator('[data-a=ctl]').count() == 0 and pg.locator('[data-a=music]').count() == 0, 'a game with only a bar has no Controls or Music button')
+    c.close()
+    c, pg = page(BOTH, 390, 844)
+    check(pg.locator('[data-a=ctl]').count() == 0 and pg.locator('[data-a=music]').count() == 0 and pg.locator('#pad').count() == 0, 'a game made as before gets no bar, no Controls and no Music button')
+    c.close()
+    c, pg = page(PADG, 1280, 900, touch=False)
+    check(V(pg)['mode'] == 'keys' and pg.evaluate("getComputedStyle(document.getElementById('pad')).display") == 'none', 'on a computer the bar is not shown (the keys do the same)')
+    c.close()
+
+    # --- 0.4.1 (kit 1.10.3): Kit requests 4, 1 and 2 ---
+    # Safari on iOS 14.4 and earlier ignores inset: take every inset out of a copy and the full-screen parts must still fill the screen
+    import re as _re
+    src = (TMP / 'both.html').read_text(encoding='utf-8')
+    (TMP / 'both-noinset.html').write_text(_re.sub(r'inset:-?\d+(px)?;', '', src), encoding='utf-8')
+    check('inset:' not in _re.sub(r'(safe-area-inset|clip-path:inset|box-shadow:inset)', '', (TMP / 'both-noinset.html').read_text(encoding='utf-8')), 'the copy without inset has no inset left')
+    c, pg = page(BASE + 'both-noinset.html', 390, 844)
+    full = lambda sel: pg.evaluate(f"(()=>{{const r=document.querySelector('{sel}').getBoundingClientRect();return [r.x,r.y,r.width,r.height]}})()")
+    check(full('#overlay') == [0, 0, 390, 844], f'without inset: the menu fills the screen ({full("#overlay")})')
+    pg.click('[data-a=play]'); pg.wait_for_timeout(300)
+    check(full('#touch') == [0, 0, 390, 844] and full('#c') == [0, 0, 390, 844], f'without inset: the touch layer and the canvas fill the screen ({full("#touch")}, {full("#c")})')
+    jb = pg.locator('#joyBase').bounding_box()
+    check(jb and jb['width'] > 40 and jb['y'] > 600, f'without inset: the thumbstick shows on the deck ({jb})')
+    # a second canvas is the game's own: the core's full-screen rule is only for #c
+    pg.evaluate("(()=>{const k=document.createElement('canvas');k.id='extra';k.width=100;k.height=50;document.getElementById('overlay').appendChild(k)})()")
+    check(pg.evaluate("getComputedStyle(document.getElementById('extra')).position") == 'static', 'a second canvas is not pulled full screen')
+    # the waiting look is solid
+    pg.evaluate("document.querySelector('#touch .tb').classList.add('wait')")
+    check(pg.evaluate("getComputedStyle(document.querySelector('#touch .tb.wait')).opacity") == '1', 'a waiting button stays solid (opacity 1)')
+    c.close()
+
+    check(not errs, f'no console errors ({errs[:3]})')
+    b.close()
+
+print('\n' + ('All checks passed.' if not fails else f'{len(fails)} failed'))
+sys.exit(1 if fails else 0)

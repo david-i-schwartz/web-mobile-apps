@@ -1,0 +1,157 @@
+{
+  "code": "TIG",
+  "name": "Tile Image Generator",
+  "tagline": "Turn a picture into a tile mosaic on mesh sheets, then follow it tile by tile. Everything stays in this browser.",
+  "version": "1.5",
+  "date": "4 Dec 2026",
+  "unit": {
+    "one": "tile",
+    "many": "tiles"
+  },
+  "shape": "rounded",
+  "pitch": 20,
+  "accent": "#7A3FB0",
+  "features": {
+    "board": true,
+    "picture": true,
+    "edit": true,
+    "progress": true,
+    "project": true,
+    "export": true
+  },
+  "grid": {
+    "minW": 4,
+    "maxW": 120,
+    "defW": 36,
+    "defH": 36,
+    "maxCells": 14400
+  },
+  "boards": [
+    {
+      "name": "Mesh sheet 12 × 12",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "name": "Mesh sheet 15 × 15",
+      "w": 15,
+      "h": 15
+    }
+  ],
+  "palette": [
+    {
+      "name": "White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "name": "Light grey",
+      "hex": "#C8CCD2"
+    },
+    {
+      "name": "Dark grey",
+      "hex": "#5E636B"
+    },
+    {
+      "name": "Black",
+      "hex": "#15171B"
+    },
+    {
+      "name": "Red",
+      "hex": "#D7262E"
+    },
+    {
+      "name": "Orange",
+      "hex": "#F07D1A"
+    },
+    {
+      "name": "Yellow",
+      "hex": "#F6CF2A"
+    },
+    {
+      "name": "Lime",
+      "hex": "#9BCB3C"
+    },
+    {
+      "name": "Green",
+      "hex": "#2E9A4B"
+    },
+    {
+      "name": "Teal",
+      "hex": "#138C8C"
+    },
+    {
+      "name": "Light blue",
+      "hex": "#6CB8E6"
+    },
+    {
+      "name": "Blue",
+      "hex": "#2457B8"
+    },
+    {
+      "name": "Purple",
+      "hex": "#6E3FA3"
+    },
+    {
+      "name": "Pink",
+      "hex": "#EE8CB4"
+    },
+    {
+      "name": "Tan",
+      "hex": "#D9B98C"
+    },
+    {
+      "name": "Brown",
+      "hex": "#7A4A2A"
+    }
+  ],
+  "sets": [
+    {
+      "name": "Greys",
+      "colours": [
+        "White",
+        "Light grey",
+        "Dark grey",
+        "Black"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "topic": "Colour",
+      "links": [
+        {
+          "title": "Color difference",
+          "url": "https://en.wikipedia.org/wiki/Color_difference",
+          "source": "Wikipedia"
+        },
+        {
+          "title": "Oklab",
+          "url": "https://bottosson.github.io/posts/oklab/",
+          "source": "Björn Ottosson"
+        }
+      ]
+    },
+    {
+      "topic": "Dithering",
+      "links": [
+        {
+          "title": "Dither",
+          "url": "https://en.wikipedia.org/wiki/Dither",
+          "source": "Wikipedia"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "1.5: on HTML App Generator 1.10 (core 1.7). Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section. Opened from DIS on a Home Screen, ‹ DIS starts the header and Get the Newest Version is in This Version, instead of buttons floating over the corner.",
+    "1.4: on HTML App Generator 1.7 (core 1.5). The iPhone and iPad steps under On Your Phone follow where Safari now keeps Share, and a Get the Newest Version button fetches the latest copy. On iPhone and iPad the card offers DIS, and TIG opened from DIS has a ‹ DIS button at the top left.",
+    "1.3: sections fold up. Tap a heading to open or close its section, and TIG remembers how you left each one. Learn the Ideas, On Your Phone, About This Version and Credits start closed. The ? buttons and small buttons are bigger targets for fingers.",
+    "1.2: one picture button at a time, and the Compare slider under the grid, with a Views section in the grid help.",
+    "1.1: the help by the grid comes in two parts, Tile Placement and Sizing, with a ? beside the zoom buttons too; the Picture help says what the section does; every section heading is in Title Case.",
+    "An example app, made to show what Manifest builds."
+  ],
+  "credits": [
+    "TIG is an example made with Manifest (called HTML App Generator until December 2026), the kit behind FIG and BIG's shared core."
+  ],
+  "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/tig/"
+}
