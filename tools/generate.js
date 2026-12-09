@@ -5,7 +5,7 @@
    brief(spec) -> text                                     the build brief to hand to Claude or another AI with the app */
 (function(root){
 'use strict';
-const GEN_VERSION='1.10.2',CORE_VERSION='1.7',GAME_CORE_VERSION='0.4';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.*/
+const GEN_VERSION='1.10.3',CORE_VERSION='1.7',GAME_CORE_VERSION='0.4.1';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).*/
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
@@ -360,7 +360,7 @@ ${region('panels',hasRegions?R.panels:'')}
 <div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
 <div hidden><div id="homeHow"></div></div>
 <p id="live" class="sr" aria-live="polite"></p>
-<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
 /* ${spec.code}: ${spec.name} ${spec.version}. Made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
