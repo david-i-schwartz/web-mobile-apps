@@ -41,6 +41,39 @@ jobs:
       - name: House rules (every app)
         run: python3 tools/tests/house_rules.py .
 
+  manifest-kit:
+    name: Manifest kit tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Put the generator page where the kit's tests expect it
+        run: |
+          ver=$(node -e 'console.log(require("./tools/generate.js").GEN_VERSION)')
+          mkdir -p tools/dist
+          cp src/generator.html "tools/dist/manifest-${ver}.html"
+      - name: Apps made with the kit (tools/tests/apps.py)
+        run: python3 tools/tests/apps.py
+      - name: The generator page (tools/tests/page.py)
+        env:
+          NOT_GENERATED_APP: README.md
+        run: python3 tools/tests/page.py
+      - name: Games on the game core (tools/tests/games.py)
+        run: python3 tools/tests/games.py
+
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
