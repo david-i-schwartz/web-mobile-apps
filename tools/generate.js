@@ -5,11 +5,15 @@
    brief(spec) -> text                                     the build brief to hand to Claude or another AI with the app */
 (function(root){
 'use strict';
-const GEN_VERSION='1.10.3',CORE_VERSION='1.7',GAME_CORE_VERSION='0.4.1';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).*/
+const GEN_VERSION='1.10.4',GEN_DATE='9 Dec 2026',CORE_VERSION='1.7.1',GAME_CORE_VERSION='0.4.1';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).  1.10.4: core 1.7.1, from ARL round 1: a damaged app file (a spec that isn't an app's, or a section marker missing, doubled or out of order) is refused with a plain message instead of being half read, on the page and in cli.js; opening a project changes nothing until every part, picture included, has been read; the form keeps colour names with commas and board ids; the app's name can't end its script comment; sliders 44 px tall; the page's downloads are off while the form can't make an app; build.js remakes the example TIG.*/
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
 const SHAPES=['bead','circle','square','rounded','stud'];
+/* text from the spec written into a script comment (1.10.4; ARL round 1, ChatGPT D3): one line, with the two characters that
+   could end the comment, end the script or start an HTML comment ("*" followed by "/", and "<") made harmless, so a name
+   that tries to break out stays inert text */
+const inComment=t=>String(t).replace(/[\r\n\u2028\u2029]+/g,' ').replace(/\*\//g,'* /').replace(/</g,'\u2039');
 const MARK={
   css:['/* ==== APP CSS START ==== */','/* ==== APP CSS END ==== */'],
   stage:['<!-- ==== APP STAGE START ==== -->','<!-- ==== APP STAGE END ==== -->'],
@@ -188,7 +192,7 @@ ${controls}  </div>
 <p class="foot">${esc(spec.code)} ${esc(spec.version)}, made with Manifest ${GEN_VERSION}. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* ${spec.code}: ${spec.name} ${spec.version}. Made with Manifest ${GEN_VERSION} (core ${CORE_VERSION}).
+/* ${inComment(spec.code+': '+spec.name+' '+spec.version)}. Made with Manifest ${GEN_VERSION} (core ${CORE_VERSION}).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -362,7 +366,7 @@ ${region('panels',hasRegions?R.panels:'')}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* ${spec.code}: ${spec.name} ${spec.version}. Made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
+/* ${inComment(spec.code+': '+spec.name+' '+spec.version)}. Made with Manifest ${GEN_VERSION} (game core ${GAME_CORE_VERSION}).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -384,14 +388,38 @@ boot();
 /* ---------- reading an app back, to upgrade it ---------- */
 function between(html,[a,b]){const i=html.indexOf(a);if(i<0)return null;const j=html.indexOf(b,i+a.length);if(j<0)return null;
   let t=html.slice(i+a.length,j);if(t.startsWith('\n'))t=t.slice(1);if(t.endsWith('\n'))t=t.slice(0,-1);return t}
+/* 1.10.4 (ARL round 1, F1 and F2): a damaged file is refused with a plain message instead of being half read.
+   - The spec must be a set of settings with the app's short name (code): every version since 1.0 writes one. Anything else
+     (null, a list, a number, a string, {}) is damage, not an app.
+   - Each section's two markers must each be there once, start before end, with no other section's marker inside. A section
+     with neither marker is damage too, with one exception that is how the generator has always made files: since 1.0 an app
+     without the grid (features.board false) has no APP STAGE. Games (1.8 on) always have all four.
+   The result says what kind of problem it was in "why": "file", "none" (no spec: not made here), "spec" or "sections". */
+const NAMES={css:'APP CSS',stage:'APP STAGE',panels:'APP PANELS',code:'APP CODE'},MARKS=Object.values(MARK).flat();
+const count=(h,s)=>{let n=0;for(let i=h.indexOf(s);i>=0;i=h.indexOf(s,i+s.length))n++;return n};
 function readApp(html){
-  if(typeof html!=='string')return{error:'That file could not be read.'};
+  if(typeof html!=='string')return{error:'That file could not be read.',why:'file'};
   const m=html.match(/<script type="application\/json" id="app-spec">([\s\S]*?)<\/script>/);
-  if(!m)return{error:'That file wasn’t made by Manifest (or by HTML App Generator, its old name), so there is no spec in it to read.'};
-  let spec;try{spec=JSON.parse(m[1])}catch(e){return{error:'The spec in that file is damaged, so it can’t be read.'}}
-  const regions={};for(const k in MARK){const t=between(html,MARK[k]);regions[k]=t==null?'':k==='code'?t.replace(/<\\\/script/gi,'</script').replace(/<\\!--/g,'<!--'):k==='css'?t.replace(/<\\\/style/gi,'</style'):t}
-  if(between(html,MARK.code)==null)return{error:'That file has a spec but no APP CODE markers, so its own code can’t be found.'};
-  return{spec,regions,core:spec.core||'?'};
+  if(!m)return{error:'That file wasn’t made by Manifest (or by HTML App Generator, its old name), so there is no spec in it to read.',why:'none'};
+  let spec;try{spec=JSON.parse(m[1])}catch(e){return{error:'The spec in that file is damaged, so it can’t be read.',why:'spec'}}
+  if(!spec||typeof spec!=='object'||Array.isArray(spec)||typeof spec.code!=='string'||!spec.code.trim())
+    return{error:'The spec in that file is damaged: it isn’t a set of settings with the app’s short name (code), so it can’t be read.',why:'spec'};
+  const damaged=(k,what)=>({error:`The ${NAMES[k]} section of that file is damaged: ${what}. Nothing was made from it, so none of the app’s own code is lost. Put the marker back, or use an older copy of the file, and try again.`,why:'sections',section:k});
+  const regions={},noGrid=spec.kind!=='game'&&!!spec.features&&typeof spec.features==='object'&&spec.features.board===false;
+  for(const k of['code','css','stage','panels']){
+    const[a,b]=MARK[k],na=count(html,a),nb=count(html,b);
+    if(!na&&!nb){
+      if(k==='code')return{error:'That file has a spec but no APP CODE markers, so its own code can’t be found.',why:'sections',section:k};
+      if(k==='stage'&&noGrid){regions[k]='';continue}
+      return damaged(k,'both of its markers are missing');
+    }
+    if(na!==1||nb!==1)return damaged(k,!na?'its start marker is missing':!nb?'its end marker is missing':'one of its markers is there more than once');
+    if(html.indexOf(b)<html.indexOf(a))return damaged(k,'its end marker comes before its start');
+    const t=between(html,MARK[k]);
+    if(MARKS.some(x=>t.includes(x)))return damaged(k,'another section’s marker is inside it');
+    regions[k]=k==='code'?t.replace(/<\\\/script/gi,'</script').replace(/<\\!--/g,'<!--'):k==='css'?t.replace(/<\\\/style/gi,'</style'):t;
+  }
+  return{spec,regions,core:typeof spec.core==='string'&&spec.core?spec.core:'?'};
 }
 
 /* ---------- the house rules, shared by both briefs (and by HOUSE-RULES.md in the kit) ---------- */
@@ -469,12 +497,21 @@ Be specific and brief. Don't list things that work unless the table needs them.`
 
 /* ---------- plain-text forms of the list fields, for the generator page ---------- */
 const lines=t=>String(t||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));
+/* The form's text fields, read and written. Since 1.10.4 (ARL round 1, ChatGPT D2) writing then reading gives back the same
+   spec: a colour's name may have commas in it (the hex colour is the first part after the name that is exactly #RRGGBB), and
+   a board keeps its id (written as "id …" after the size, only when it isn't the one its name would give). */
 const text={
-  palette:{read:t=>lines(t).map(l=>{const p=l.split(',').map(x=>x.trim());return{name:p[0],hex:(p[1]||'').toUpperCase(),code:p[2]||''}}),
+  palette:{read:t=>lines(t).map(l=>{const p=l.split(',');let i=p.findIndex((x,j)=>j>0&&isHex(x));if(i<0)i=1;
+      return{name:p.slice(0,i).join(',').trim(),hex:(p[i]||'').trim().toUpperCase(),code:p.slice(i+1).join(',').trim()}}),
     write:a=>a.map(c=>[c.name,c.hex].concat(c.code?[c.code]:[]).join(', ')).join('\n')},
-  boards:{read:t=>lines(t).map(l=>{const m=l.match(/^(.*?)[,:]?\s*(\d+)\s*[x×*]\s*(\d+)\s*$/i);return m?{name:m[1].trim()||`${m[2]} × ${m[3]}`,w:+m[2],h:+m[3]}:null}).filter(Boolean),
-    write:a=>a.map(b=>`${b.name}, ${b.w} × ${b.h}`).join('\n')},
-  sets:{read:t=>lines(t).map(l=>{const i=l.indexOf(':');return i<0?null:{name:l.slice(0,i).trim(),colours:l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean)}}).filter(Boolean),
+  boards:{read:t=>lines(t).map(l=>{const m=l.match(/^(.*?)[,:]?\s*(\d+)\s*[x×*]\s*(\d+)\s*(?:,?\s*id\s+([a-z0-9-]+))?\s*$/i);
+      return m?{name:m[1].trim()||`${m[2]} × ${m[3]}`,w:+m[2],h:+m[3],...(m[4]?{id:m[4].toLowerCase()}:{})}:null}).filter(Boolean),
+    write:a=>a.map(b=>`${b.name}, ${b.w} × ${b.h}`+(b.id&&b.id!==slug(b.name)?`, id ${b.id}`:'')).join('\n')},
+  /* a set's colours are split at commas, but pieces that together make one of the palette's names (given as names) stay one name */
+  sets:{read:(t,names)=>{const known=new Set((names||[]).map(n=>String(n).trim()));
+      return lines(t).map(l=>{const i=l.indexOf(':');if(i<0)return null;const p=l.slice(i+1).split(',').map(x=>x.trim()),out=[];
+        for(let j=0;j<p.length;j++){let k=p.length;while(k>j+1&&!known.has(p.slice(j,k).join(', ')))k--;out.push(p.slice(j,k).join(', '));j=k-1}
+        return{name:l.slice(0,i).trim(),colours:out.filter(Boolean)}}).filter(Boolean)},
     write:a=>a.map(s=>s.name+': '+s.colours.join(', ')).join('\n')},
   learn:{read:t=>{const by=new Map();for(const l of lines(t)){const p=l.split('|').map(x=>x.trim());if(p.length<3)continue;
       if(!by.has(p[0]))by.set(p[0],[]);by.get(p[0]).push({title:p[1],url:p[2],source:p[3]||''})}return[...by].map(([topic,links])=>({topic,links}))},
@@ -565,7 +602,7 @@ Report in this form:
 Be specific and brief. Don't list things that work unless the table needs them.`;
 }
 
-const api={GEN_VERSION,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
+const api={GEN_VERSION,GEN_DATE,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
   coreFiles:['core/base.js','core/home.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html','core/game.js','core/game.css']};
 root.AppGen=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
