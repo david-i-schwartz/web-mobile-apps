@@ -1,10 +1,10 @@
-/* ---------- game core 0.3: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+/* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-body{position:fixed;inset:0;font:17px/1.45 var(--font);color:var(--ink)}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+body{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;font:17px/1.45 var(--font);color:var(--ink)}
+#c{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
@@ -22,7 +22,7 @@ padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal
 #fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
 
 /* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
-#touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+#touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}
 body.touch #touch:not(.hide){display:block}
 #joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
 .joy{position:absolute;border-radius:50%;pointer-events:none}
@@ -54,7 +54,7 @@ display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight
 /* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
 .tb,.pb{overflow:hidden}
 .tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
-.tb.wait,.pb.wait{opacity:.6;filter:saturate(.5)}
+.tb.wait,.pb.wait{filter:saturate(.5) brightness(.8)}   /* 0.4.1: solid, so the play area doesn't show through (was opacity .6) */
 .tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
 @keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
 @media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
@@ -62,7 +62,7 @@ display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 
 /* the panel for the menu, pause and the game's own screens */
-#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+#overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;
 padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
 #overlay[hidden]{display:none}
 #overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
@@ -100,7 +100,7 @@ touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);
 .links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 
 /* a game that plays one way only: shown the other way on a phone */
-#turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+#turn{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
 padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
 #turn[hidden]{display:none}
 #turn p{margin:0}
@@ -108,6 +108,6 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 
 /* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
 .nojs-note{display:none}
-.nojs .nojs-note{display:block;position:fixed;inset:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
 .nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
 .nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}

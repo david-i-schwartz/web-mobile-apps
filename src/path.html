@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3730A3">
-<meta name="generator" content="HTML App Generator 1.10.1">
+<meta name="generator" content="Manifest 1.10.3">
 <title>Path Comic</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233730A3%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EPATH%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -80,19 +80,19 @@
  "oldCodes": [],
  "key": "path:",
  "oldKeys": [],
- "core": "0.4",
- "generator": "1.10.1"
+ "core": "0.4.1",
+ "generator": "1.10.3"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by HTML App Generator 1.10.1 (game core 0.4). Upgrade it with the generator rather than editing it here. ==== */
-/* ---------- game core 0.3: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+/* ==== CORE CSS: made by Manifest 1.10.3 (game core 0.4.1). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-body{position:fixed;inset:0;font:17px/1.45 var(--font);color:var(--ink)}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+body{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;font:17px/1.45 var(--font);color:var(--ink)}
+#c{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
@@ -110,7 +110,7 @@ padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal
 #fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
 
 /* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
-#touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+#touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}
 body.touch #touch:not(.hide){display:block}
 #joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
 .joy{position:absolute;border-radius:50%;pointer-events:none}
@@ -142,7 +142,7 @@ display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight
 /* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
 .tb,.pb{overflow:hidden}
 .tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
-.tb.wait,.pb.wait{opacity:.6;filter:saturate(.5)}
+.tb.wait,.pb.wait{filter:saturate(.5) brightness(.8)}   /* 0.4.1: solid, so the play area doesn't show through (was opacity .6) */
 .tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
 @keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
 @media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
@@ -150,7 +150,7 @@ display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 
 /* the panel for the menu, pause and the game's own screens */
-#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+#overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;
 padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
 #overlay[hidden]{display:none}
 #overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
@@ -188,7 +188,7 @@ touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);
 .links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 
 /* a game that plays one way only: shown the other way on a phone */
-#turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+#turn{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
 padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
 #turn[hidden]{display:none}
 #turn p{margin:0}
@@ -196,7 +196,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 
 /* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
 .nojs-note{display:none}
-.nojs .nojs-note{display:block;position:fixed;inset:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
 .nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
 .nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
 /* ---- PATH's colours and buttons (from the spec) ---- */
@@ -254,9 +254,9 @@ font-weight:800;font-size:16px;line-height:1.15;padding:6px 10px;text-align:cent
 <div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
 <div hidden><div id="homeHow"></div></div>
 <p id="live" class="sr" aria-live="polite"></p>
-<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* PATH: Path Comic 0.1. Made with HTML App Generator 1.10.1 (game core 0.4).
+/* PATH: Path Comic 0.1. Made with Manifest 1.10.3 (game core 0.4.1).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -697,7 +697,7 @@ function allSections(){
     {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
     {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
     {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
-      +'<p class="muted">Made with HTML App Generator '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
   return s;
 }
 const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
