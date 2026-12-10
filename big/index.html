@@ -423,7 +423,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
           <ul>
             <li><b>Leave background empty</b> clears the plain area around the subject, starting from the picture’s edges. Empty studs show the bare sheet and need no parts.</li>
             <li><b>Tolerance</b> sets how different a colour can be and still count as background.</li>
-            <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture.</li>
+            <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture. Escape stops picking.</li>
             <li><b>Keep only a shape</b> keeps the studs inside an oval or a rectangle, for a face in a busy photo, and leaves every stud outside it empty. Drag inside the shape in the crop picture to move it, or drag one of its round handles to resize it. Drag a square corner of the crop box to resize the crop, or drag inside the crop but outside the shape to move it. If the crop is all inside the shape, choose Crop under “Dragging inside the shape and the arrow keys move” to move the crop instead. With a keyboard, choose Shape there, tab to the crop picture, and use the arrow keys to move the shape (Shift for bigger moves), + or − to resize it a little, and Page Up or Page Down for bigger steps. Your own painting and erasing still count outside and inside the shape.</li>
           </ul>
         </div>
@@ -671,8 +671,9 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         </div>
       </details>
       <details class="mini fold" data-fold="about">
-        <summary><h3>This Version <span class="sub">1.6 · 9 Dec 2026</span></h3></summary>
+        <summary><h3>This Version <span class="sub">1.6.1 · 10 Dec 2026</span></h3></summary>
         <ul class="sub">
+          <li>1.6.1 (10 Dec 2026): clicking, dragging or tapping anywhere on the crop picture, the crop box and the shape included, takes the focus off the last slider or button, so arrow keys can’t change it by mistake; a text box keeps it, so a phone keyboard stays open. While you pick a background colour, the crop picture says the keys don’t move anything, and Escape stops picking. Choosing Crop or Shape under Keep only a shape no longer counts as changed work when you open a project, and opening a project keeps your choice.</li>
           <li>1.6 (9 Dec 2026): the crop box and the Keep only a shape shape can be placed with a keyboard. Tab to the crop picture, then use the arrow keys to move the box (hold Shift for bigger moves), + or − to make it a little bigger or smaller, and Page Up or Page Down for bigger steps. With Keep only a shape on, the switch “Dragging inside the shape and the arrow keys move” says which one the keys move, and is remembered. A message says where it is after each step, and the crop picture shows a focus ring.</li>
           <li>1.5 (8 Dec 2026): Learn the Ideas, On Your Phone (new), This Version (it was About This Version) and Credits sit inside one About section at the end, as smaller fold-outs. About starts closed, and so does each fold-out; each heading is still at least 44 px tall to tap. The text under the title is now behind the ? beside it, so the board starts higher on a phone.</li>
           <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
@@ -703,7 +704,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
   </div>
 </main>
 <script>
-/* BIG: BLOCK Image Generator 1.6. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.6.1. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -716,7 +717,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.6';
+const VERSION='1.6.1';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
@@ -1705,7 +1706,10 @@ function colourAt(px,py){
   for(let y=Math.max(0,cy-1);y<=Math.min(h-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(w-1,cx+1);x++){const i=(y*w+x)*4;if(data[i+3]>=128){r+=data[i];g+=data[i+1];b+=data[i+2];m++}}
   return m?'#'+[r,g,b].map(v=>Math.round(v/m).toString(16).padStart(2,'0')).join('').toUpperCase():null;
 }
+const typing=a=>a.isContentEditable||a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&['text','search','url','email','tel','password'].includes(a.type);
+const letGo=()=>{const a=document.activeElement;if(a&&a!==$('cropCv')&&a!==document.body&&!typing(a)&&a.blur)a.blur()};   /* the last control lets go of the keyboard, so arrow keys can't change a slider by mistake; a text box keeps it, as arrows only move its cursor and a phone keyboard would close mid-drag */
 $('cropCv').addEventListener('pointerdown',e=>{
+  letGo();   /* 1.6.1: also for drags and taps on the crop box, which don't fire mousedown */
   if(!srcImg)return;
   if(picking){e.preventDefault();const q=cropPt(e),col=colourAt(q.px,q.py);
     if(!col){txt('bgMsg','That spot is see-through. Tap a solid colour.');return}
@@ -1739,16 +1743,21 @@ $('cropCv').addEventListener('pointermove',e=>{
 });
 const endDrag=()=>{if(!cdrag)return;cdrag=null;txt('cropMsg','');rebuild()};
 $('cropCv').addEventListener('pointerup',endDrag);
-$('cropCv').addEventListener('mousedown',e=>{e.preventDefault();const a=document.activeElement;if(a&&a!==$('cropCv')&&a!==document.body&&a.blur)a.blur()});   /* clicks and taps don't take the keyboard focus, so Page Down still scrolls (Tab still reaches it), and the last control lets go of it, so arrow keys can't change a slider by mistake */
+$('cropCv').addEventListener('mousedown',e=>{e.preventDefault();letGo()});   /* clicks and taps don't take the keyboard focus, so Page Down still scrolls (Tab still reaches it), and the last control lets go of it, so arrow keys can't change a slider by mistake */
 /* 1.6: the crop box, or the shape when Keep only a shape is on and Shape is chosen, moves with the arrow keys and resizes with + and −.
    Shift makes bigger steps. The mosaic is re-made once the keys stop, as at the end of a drag. */
 let keyTimer=0;
-function cropLabel(){const shape=st.img.keep&&st.img.keepDrag==='shape',t=shape?'the shape to keep':'the crop box';
+function cropLabel(){if(picking){$('cropCv').setAttribute('aria-label','Crop picture. Picking a background colour: tap or click the background in the picture. Escape stops picking.');return}
+  const shape=st.img.keep&&st.img.keepDrag==='shape',t=shape?'the shape to keep':'the crop box';
   $('cropCv').setAttribute('aria-label',`Crop box over the picture. Arrow keys move ${t}, with Shift for bigger moves; plus and minus make it a little bigger or smaller; Page Up and Page Down make bigger steps.`)}
 const pct=v=>Math.round(v*100)+'%';
 const sizeStep=(grow,big)=>{const s=big?1.25:1.05;return grow>0?s:1/s};   /* a step down undoes a step up exactly */
 $('cropCv').addEventListener('keydown',e=>{
-  if(!srcImg||picking||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!srcImg||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(picking){   /* 1.6.1: say why the keys do nothing, and let Escape stop picking */
+    if(e.key==='Escape'){e.preventDefault();picking=false;sync();txt('bgMsg','Stopped picking. The background colour is unchanged.');return}
+    if(/^(Arrow|Page)/.test(e.key)||'+=-_−'.includes(e.key)&&e.key.length===1){e.preventDefault();txt('bgMsg','While picking a colour the keys don’t move anything. Tap or click the background in the crop picture, or press Escape to stop picking.')}
+    return}
   const k=e.key,mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k],grow=k==='+'||k==='='||k==='PageUp'?1:k==='-'||k==='_'||k==='−'||k==='PageDown'?-1:0,big=k==='PageUp'||k==='PageDown';
   if(!mv&&!grow)return;
   e.preventDefault();
@@ -1781,6 +1790,7 @@ $('autoTrim').addEventListener('click',()=>{
   st.img.free={x:b.x,y:b.y,w:b.w,h:b.h};st.img.crop=fitBox(st.img.free);txt('cropMsg','Trimmed.');rebuild();
 });
 $('cropReset').addEventListener('click',()=>{if(!srcImg)return;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);txt('cropMsg','');rebuild()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!picking||e.defaultPrevented)return;picking=false;sync();txt('bgMsg','Stopped picking. The background colour is unchanged.')});   /* 1.6.1: Escape stops picking wherever the keyboard focus is */
 $('bgPick').addEventListener('click',()=>{picking=!picking;sync();if(picking)$('cropWrap').scrollIntoView({block:'center',behavior:'smooth'})});
 $('bgAuto').addEventListener('click',()=>{st.img.bgCol=null;st.img.bgPt=null;picking=false;rebuild()});
 
@@ -1808,7 +1818,7 @@ function sync(){
   $('bgPick').setAttribute('aria-pressed',String(picking));txt('bgPick',picking?'Cancel picking':'Pick background colour');
   $('cropCv').classList.toggle('picking',picking);
   const bd=$('bgDot');bd.hidden=!st.img.bgCol;bd.style.background=st.img.bgCol||'';$('bgAuto').hidden=!st.img.bgCol;
-  txt('bgMsg',picking?'Now tap the background in the crop picture above.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
+  txt('bgMsg',picking?'Now tap the background in the crop picture above. Press Escape to stop picking.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
   $('keepOn').checked=st.img.keep;$('keepRow').hidden=!st.img.keep;
   document.querySelectorAll('[data-kd]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.kd===st.img.keepDrag)));
   cropLabel();
@@ -1968,7 +1978,7 @@ let pendingProject=null,askedFor='';
 /* the settings that shape the mosaic or its build sheets; views, folds, tools and part outlines are left out,
    so looking around never counts as changed work. Paper size stays in: it changes the printed build sheets */
 const VIEW_KEYS=['tap','view','fade','labels','iso','ed','ui'];
-const mosaicSettings=s=>{const c=clone(s);VIEW_KEYS.forEach(k=>delete c[k]);if(c.join)delete c.join.lines;return JSON.stringify(c)};
+const mosaicSettings=s=>{const c=clone(s);VIEW_KEYS.forEach(k=>delete c[k]);if(c.join)delete c.join.lines;if(c.img)delete c.img.keepDrag;return JSON.stringify(c)};   /* 1.6.1: Crop or Shape under Keep only a shape is a tool choice too */
 const DEFAULT_MOSAIC=mosaicSettings(tidy());
 /* what is on screen; if it changes while the question shows, Open it asks again instead of opening.
    loadSeq counts pictures chosen, so one chosen but still loading counts as a change too */
@@ -1999,7 +2009,7 @@ function openProject(text){
   applyProject(o);
 }
 function applyProject(o){
-  st=tidy(o.settings);E=tidyEdits(o.edits);undoStack=[];redoStack=[];saveSettings();saveEdits();
+  const kd=st.img.keepDrag;st=tidy(o.settings);st.img.keepDrag=kd;E=tidyEdits(o.edits);   /* 1.6.1: the remembered Crop or Shape choice stays when a project opens */undoStack=[];redoStack=[];saveSettings();saveEdits();
   const name=typeof o.name==='string'?o.name.slice(0,60):'';$('projName').value=name;store.set('big:name',name);
   txt('projMsg','Opened “'+(name||'the mosaic')+'”.');
   if(typeof o.image==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(o.image))loadImage(o.image,false);
