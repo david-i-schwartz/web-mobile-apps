@@ -1,0 +1,100 @@
+# Accessibility scan, REPORT ONLY (ARAS-A11Y-001 B1). Runs axe-core and keyboard heuristics on FIG, BIG and ISO-LAB.
+# Findings never fail this workflow. It fails only when the harness itself did not produce complete, healthy evidence
+# (a crash, a missing or unassessed check, a control that misbehaved, two runs that disagree), so a green run means the
+# scan really ran, not that the apps are accessible. Separate from audit.yml, which is unchanged.
+# Every action is pinned to a full commit SHA; Python packages by hash; axe-core by package-lock integrity.
+name: a11y-report
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  a11y:
+    name: Accessibility scan (report only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Known-positive calibration: the frozen pre-fix FIG (c2601ab, FIG 1.8.1) must keep showing nested-interactive.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: c2601ab467764ea85edc397f498061911450540a
+          path: .a11y-calib
+          sparse-checkout: fig
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install pinned tools (Playwright by hash, Chromium, axe-core by lockfile)
+        run: |
+          python -m pip install --require-hashes -r tests/a11y/requirements.txt
+          python -m playwright install --with-deps chromium
+          npm ci --ignore-scripts --prefix tests/a11y
+      - name: Build the site from src/, site.json and tools/
+        run: node tools/cli.js site site.json .
+      - name: Baseline on the same commit (house rules for the scanned apps)
+        id: baseline
+        continue-on-error: true
+        run: python3 tools/tests/house_rules.py . fig big iso-lab
+      - name: B1 scan, run A
+        id: scan_a
+        continue-on-error: true
+        run: python3 -I tests/a11y/a11y_scan.py --site . --out a11y-out/run-a fig big iso-lab
+      - name: B1 scan, run B (kept separately for the determinism check)
+        id: scan_b
+        continue-on-error: true
+        run: python3 -I tests/a11y/a11y_scan.py --site . --out a11y-out/run-b fig big iso-lab
+      - name: Determinism (stable fields of run A and run B)
+        id: determinism
+        continue-on-error: true
+        run: python3 -I tests/a11y/determinism.py a11y-out/run-a/evidence.json a11y-out/run-b/evidence.json --out a11y-out/determinism.json
+      - name: Same-commit comparison with the baseline
+        id: compare
+        continue-on-error: true
+        run: |
+          cp tools/tests/out/house-rules.json a11y-out/baseline-house-rules.json || true
+          python3 -I tests/a11y/compare_baseline.py --baseline a11y-out/baseline-house-rules.json --b1 a11y-out/run-a/evidence.json --commit "$(git rev-parse HEAD)" --out a11y-out/compare.json
+      - name: Controls (calibration, mutation and restoration, failure cases)
+        id: controls
+        continue-on-error: true
+        run: python3 -I tests/a11y/run_controls.py --site . --calib-site .a11y-calib --out a11y-out/controls
+      - name: Summary and harness health (fails only if the scan did not run completely)
+        if: always()
+        env:
+          OUTCOME_BASELINE: ${{ steps.baseline.outcome }}
+          OUTCOME_SCAN_A: ${{ steps.scan_a.outcome }}
+          OUTCOME_SCAN_B: ${{ steps.scan_b.outcome }}
+          OUTCOME_DETERMINISM: ${{ steps.determinism.outcome }}
+          OUTCOME_COMPARE: ${{ steps.compare.outcome }}
+          OUTCOME_CONTROLS: ${{ steps.controls.outcome }}
+        run: |
+          {
+            echo "## Environment"
+            echo '```'
+            python3 --version; node --version
+            python3 -m pip freeze | grep -iE '^(playwright|greenlet|pyee)=='
+            sha256sum tests/a11y/node_modules/axe-core/axe.min.js tests/a11y/fixture-64.png fig/index.html big/index.html iso-lab/index.html .a11y-calib/fig/index.html || true
+            echo '```'
+          } > a11y-out/environment.md
+          status=0
+          python3 -I tests/a11y/ci_summary.py a11y-out > a11y-out/summary.md || status=$?
+          cat a11y-out/summary.md a11y-out/environment.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: a11y-evidence
+          path: a11y-out/
+          if-no-files-found: error

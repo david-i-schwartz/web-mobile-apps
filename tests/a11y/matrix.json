@@ -1,0 +1,37 @@
+{
+  "_about": "Declared check matrix for tests/a11y/a11y_scan.py (ARAS-A11Y-001 B1). Every app lists the states it supports; every other state is recorded as unsupported with the reason given here. Each supported state has readiness postconditions (JavaScript expressions that must be true before axe runs). Expected checks = every supported state x viewport x scheme (C1.axe), plus a Tab walk and a focus-style heuristic per viewport (C2). Anything expected and not produced is recorded as missing.",
+  "viewports": [["390x844", 390, 844], ["1280x900", 1280, 900]],
+  "schemes": ["light", "dark"],
+  "axe_tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "tab_budget": 200,
+  "states": {
+    "load": "The page as it first opens, in a fresh browser profile.",
+    "all-sections-open": "Every <details> section open. Already-open sections count: the postcondition is that none is closed.",
+    "blank-board": "An empty board started with the app's own button.",
+    "image-loaded": "The 64 x 64 fixture image chosen through the app's own image picker.",
+    "image-loaded-all-open": "image-loaded, then every <details> section open."
+  },
+  "apps": {
+    "fig": {
+      "ready": ["document.readyState==='complete'", "!!document.querySelector('#vp')", "!!document.querySelector('#empty') && !document.querySelector('#empty').hidden"],
+      "supported": ["load", "all-sections-open", "blank-board", "image-loaded", "image-loaded-all-open"],
+      "blank_board": {"click": "#blankGo", "ready": ["document.querySelector('#empty').hidden", "!document.querySelector('#picBtns').hidden"]},
+      "image_ready": ["document.querySelector('#empty').hidden", "(()=>{const c=document.querySelector('#cropCv');return !!c && c.getClientRects().length>0 && !(c.width===300 && c.height===150)})()"]
+    },
+    "big": {
+      "ready": ["document.readyState==='complete'", "!!document.querySelector('#vp')", "!!document.querySelector('#empty') && !document.querySelector('#empty').hidden"],
+      "supported": ["load", "all-sections-open", "image-loaded", "image-loaded-all-open"],
+      "unsupported": {"blank-board": "BIG has no empty-board mode; it always starts from a picture."},
+      "image_ready": ["document.querySelector('#empty').hidden", "(()=>{const c=document.querySelector('#cropCv');return !!c && c.getClientRects().length>0 && !(c.width===300 && c.height===150)})()"]
+    },
+    "iso-lab": {
+      "ready": ["document.readyState==='complete'", "(()=>{const b=document.querySelector('#board');return !!b && b.getClientRects().length>0 && b.width>0})()"],
+      "supported": ["load", "all-sections-open"],
+      "unsupported": {
+        "blank-board": "The pegboard is always editable; there is no separate empty-board step.",
+        "image-loaded": "ISO-LAB has no image picker.",
+        "image-loaded-all-open": "ISO-LAB has no image picker."
+      }
+    }
+  }
+}
