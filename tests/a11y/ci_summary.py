@@ -77,7 +77,8 @@ else:
     h = ev['harness']
     out += [f"**OK.** {h['produced']}/{h['expected']} expected checks produced and assessed; "
             f"{ev['summary']['by_status'].get('unsupported', 0)} declared unsupported; controls {len(ctl['controls'])}/{len(ctl['controls'])} as expected; "
-            f"two runs agree on {det['checks_compared']} checks."]
+            f"two runs agree on {det['checks_compared']} checks; baseline complete for {len(cmp_['per_app'])} apps at the same commit"
+            + (f"; reporting controls {len(rctl['controls'])}/{len(rctl['controls'])} as expected" if rctl else '') + '.']
 out += ['', '## 2. Findings (axe violations in verified states)', '']
 if ev and ev['summary']['findings']:
     out += ['| App : rule | Checks | Baseline (house rules) |', '|---|---|---|']
