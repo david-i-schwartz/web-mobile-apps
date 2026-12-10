@@ -51,7 +51,7 @@ jobs:
       - name: B1 scan, run A
         id: scan_a
         continue-on-error: true
-        run: python3 -I tests/a11y/a11y_scan.py --site . --out a11y-out/run-a --browser /nonexistent/chromium fig big iso-lab  # TEMPORARY failure-visibility demo; reverted in the next commit
+        run: python3 -I tests/a11y/a11y_scan.py --site . --out a11y-out/run-a fig big iso-lab
       - name: B1 scan, run B (kept separately for the determinism check)
         id: scan_b
         continue-on-error: true
