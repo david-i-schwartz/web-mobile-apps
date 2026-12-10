@@ -1,6 +1,7 @@
 # Accessibility scan, REPORT ONLY (ARAS-A11Y-001 B1). Runs axe-core and keyboard heuristics on FIG, BIG and ISO-LAB.
 # Findings never fail this workflow. It fails only when the harness itself did not produce complete, healthy evidence
-# (a crash, a missing or unassessed check, a control that misbehaved, two runs that disagree), so a green run means the
+# (a crash, a missing or unassessed check, a control that misbehaved, two runs that disagree, or baseline evidence that is
+# absent, empty, partial or from an unstated commit), so a green run means the
 # scan really ran, not that the apps are accessible. Separate from audit.yml, which is unchanged.
 # Every action is pinned to a full commit SHA; Python packages by hash; axe-core by package-lock integrity.
 name: a11y-report
@@ -44,10 +45,17 @@ jobs:
           npm ci --ignore-scripts --prefix tests/a11y
       - name: Build the site from src/, site.json and tools/
         run: node tools/cli.js site site.json .
+      # House-rules failures are the audit workflow's job; here the baseline only has to exist and be complete.
+      # If house_rules.py stops before writing its JSON, the copy fails, this step fails and the summary is NOT OK.
       - name: Baseline on the same commit (house rules for the scanned apps)
         id: baseline
         continue-on-error: true
-        run: python3 tools/tests/house_rules.py . fig big iso-lab
+        run: |
+          mkdir -p a11y-out
+          rc=0
+          python3 tools/tests/house_rules.py . fig big iso-lab || rc=$?
+          echo "house_rules.py exit code: $rc" | tee a11y-out/baseline-exit.txt
+          cp tools/tests/out/house-rules.json a11y-out/baseline-house-rules.json
       - name: B1 scan, run A
         id: scan_a
         continue-on-error: true
@@ -63,13 +71,19 @@ jobs:
       - name: Same-commit comparison with the baseline
         id: compare
         continue-on-error: true
-        run: |
-          cp tools/tests/out/house-rules.json a11y-out/baseline-house-rules.json || true
-          python3 -I tests/a11y/compare_baseline.py --baseline a11y-out/baseline-house-rules.json --b1 a11y-out/run-a/evidence.json --commit "$(git rev-parse HEAD)" --out a11y-out/compare.json
+        run: >-
+          python3 -I tests/a11y/compare_baseline.py --baseline a11y-out/baseline-house-rules.json
+          --baseline-commit "$(git rev-parse HEAD)"
+          --baseline-command "python3 tools/tests/house_rules.py . fig big iso-lab"
+          --b1 a11y-out/run-a/evidence.json --out a11y-out/compare.json
       - name: Controls (calibration, mutation and restoration, failure cases)
         id: controls
         continue-on-error: true
         run: python3 -I tests/a11y/run_controls.py --site . --calib-site .a11y-calib --out a11y-out/controls
+      - name: Reporting controls (absent, empty, partial and unprovenanced baselines; mixed fail and incomplete record)
+        id: report_controls
+        continue-on-error: true
+        run: python3 -I tests/a11y/run_report_controls.py --evidence a11y-out --baseline a11y-out/baseline-house-rules.json --commit "$(git rev-parse HEAD)" --out a11y-out/report-controls
       - name: Summary and harness health (fails only if the scan did not run completely)
         if: always()
         env:
@@ -79,6 +93,8 @@ jobs:
           OUTCOME_DETERMINISM: ${{ steps.determinism.outcome }}
           OUTCOME_COMPARE: ${{ steps.compare.outcome }}
           OUTCOME_CONTROLS: ${{ steps.controls.outcome }}
+          OUTCOME_REPORT_CONTROLS: ${{ steps.report_controls.outcome }}
+          REQUIRE_REPORT_CONTROLS: "1"
         run: |
           {
             echo "## Environment"

@@ -82,6 +82,31 @@ def stable_view(ev):
     return {'apps': ev['apps'], 'checks': rows, 'counts': ev.get('summary', {}).get('by_status')}
 
 
+def triage_queue(checks):
+    """Manual-review queue, one entry per check id. A check enters it when it was validly assessed (pass, fail or
+    incomplete) and has unresolved evidence: axe incomplete results, or a keyboard heuristic flagged incomplete.
+    A fail check keeps its status and its confirmed findings; its incomplete results are queued here as well."""
+    items = {}
+    for c in checks:
+        if c['status'] not in ('pass', 'fail', 'incomplete'):
+            continue
+        axe_inc = [f"{x['rule']}:{x['nodes']}" for x in c.get('incomplete', [])]
+        heur = (c.get('triage') or []) + ([f"unstyled focus on {len(c['unstyled'])} element(s)"] if c.get('unstyled') else [])
+        if c.get('check', '').startswith('C2') and c['status'] == 'incomplete' and not heur:
+            heur = ['heuristic flagged incomplete']
+        if not axe_inc and not heur:
+            continue
+        items[c['id']] = {'id': c['id'], 'check': c.get('check'), 'status': c['status'],
+                          'confirmed_violations': [v['rule'] for v in c.get('violations', [])],
+                          'axe_incomplete': axe_inc, 'heuristic': heur}
+    q = sorted(items.values(), key=lambda x: x['id'])
+    return {'checks': len(q),
+            'with_axe_incomplete': sum(1 for x in q if x['axe_incomplete']),
+            'with_heuristic': sum(1 for x in q if x['heuristic']),
+            'mixed_fail_and_incomplete': sum(1 for x in q if x['status'] == 'fail'),
+            'items': q}
+
+
 def summarise(ev, expected):
     produced = {c['id'] for c in ev['checks']}
     for cid in expected:
@@ -108,7 +133,7 @@ def summarise(ev, expected):
                 rules.setdefault(f"{c['app']}:{v['rule']}", []).append(c['id'])
     ev['summary'] = {'by_status': by,
                      'findings': {k: len(v) for k, v in sorted(rules.items())},
-                     'triage_incomplete': sum(1 for c in ev['checks'] if c['status'] == 'incomplete')}
+                     'triage': triage_queue(ev['checks'])}
     ev['stable_sha256'] = hashlib.sha256(json.dumps(stable_view(ev), sort_keys=True).encode()).hexdigest()
 
 
