@@ -55,7 +55,7 @@ jobs:
           rc=0
           python3 tools/tests/house_rules.py . fig big iso-lab || rc=$?
           echo "house_rules.py exit code: $rc" | tee a11y-out/baseline-exit.txt
-          echo "TEMPORARY failure demo F2: baseline not copied"
+          cp tools/tests/out/house-rules.json a11y-out/baseline-house-rules.json
       - name: B1 scan, run A
         id: scan_a
         continue-on-error: true
