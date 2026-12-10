@@ -219,8 +219,8 @@ details.step>summary{min-height:44px;display:flex;align-items:center}
    and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
 details.group,details.mini,details.step,details[data-ui]{position:relative}   /* BIG: its steps are details.step, not data-ui */
 details.group>summary{padding-right:38px}
-details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
-details.group>.q.fq{top:4px;right:6px}
+details>.q.fq{position:absolute;top:0;right:0;margin:0}   /* BIG's ? is a drawn 44 px circle with no see-through border, so it needs no -10px (the kit's has one) */
+details.group>.q.fq{top:14px;right:16px}   /* BIG's group padding is 14px 16px, and its heading has no -10px margin */
 label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 .pick input[type=file]{top:-1px;left:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
 
