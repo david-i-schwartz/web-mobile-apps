@@ -73,6 +73,8 @@ jobs:
         run: python3 tools/tests/page.py
       - name: Games on the game core (tools/tests/games.py)
         run: python3 tools/tests/games.py
+      - name: No button inside a summary (tools/tests/summary.py)
+        run: python3 tools/tests/summary.py
 
   codeql:
     name: CodeQL

@@ -1,8 +1,8 @@
 <!--part:sizeGroup-->    <details class="group" id="sizeGroup" data-ui="sizeSec" open>
-      <summary><h2>Size <button type="button" class="q" aria-expanded="false" aria-controls="t-size" aria-label="Help: size">?</button></h2></summary>
+      <summary><h2>Size</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-size" aria-label="Help: size">?</button>
 {{{size}}}    </details>
 <!--part:progress-->    <details class="group" id="progGroup" data-ui="progSec" open hidden>
-      <summary><h2>Progress <button type="button" class="q" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button></h2></summary>
+      <summary><h2>Progress</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button>
       <div class="sub tip" id="t-prog" hidden><p>Choose Mark placed above the grid, then tap {{many}} as you place them. Tap a colour below to show only that colour.</p></div>
       <div class="bar"><span id="barFill"></span></div>
       <p id="pct"></p>
@@ -14,7 +14,7 @@
       <div class="btns"><button type="button" class="btn sm" id="resetProg">Reset progress</button></div>
     </details>
 <!--part:project-->    <details class="group" id="projGroup" data-ui="projSec" open>
-      <summary><h2>Save and Open <button type="button" class="q" aria-expanded="false" aria-controls="t-proj" aria-label="Help: project files">?</button></h2></summary>
+      <summary><h2>Save and Open</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-proj" aria-label="Help: project files">?</button>
       <div class="sub tip" id="t-proj" hidden><p>A project file keeps <!--if:picture-->the picture, <!--/if:picture-->every setting<!--if:edit-->, your edits<!--/if:edit--><!--if:progress--> and your progress<!--/if:progress-->, so your work reopens exactly. It stays on your device: nothing is uploaded.</p></div>
       <div class="frow"><input type="text" id="projName" placeholder="Project name" maxlength="60" aria-label="Project name"></div>
       <div class="btns"><button type="button" class="btn" id="projSave">Save project file</button><label class="btn pick">Open project file<input type="file" id="projIn" accept="{{exts}},.json,application/json"></label></div>
