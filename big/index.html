@@ -673,7 +673,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
       <details class="mini fold" data-fold="about">
         <summary><h3>This Version <span class="sub">1.6.1 · 10 Dec 2026</span></h3></summary>
         <ul class="sub">
-          <li>1.6.1 (10 Dec 2026): clicking, dragging or tapping anywhere on the crop picture, the crop box and the shape included, takes the focus off the last slider or box, so arrow keys can’t change it by mistake. While you pick a background colour, the crop picture says the keys don’t move anything, and Escape stops picking. Choosing Crop or Shape under Keep only a shape no longer counts as changed work when you open a project, and opening a project keeps your choice.</li>
+          <li>1.6.1 (10 Dec 2026): clicking, dragging or tapping anywhere on the crop picture, the crop box and the shape included, takes the focus off the last slider or button, so arrow keys can’t change it by mistake; a text box keeps it, so a phone keyboard stays open. While you pick a background colour, the crop picture says the keys don’t move anything, and Escape stops picking. Choosing Crop or Shape under Keep only a shape no longer counts as changed work when you open a project, and opening a project keeps your choice.</li>
           <li>1.6 (9 Dec 2026): the crop box and the Keep only a shape shape can be placed with a keyboard. Tab to the crop picture, then use the arrow keys to move the box (hold Shift for bigger moves), + or − to make it a little bigger or smaller, and Page Up or Page Down for bigger steps. With Keep only a shape on, the switch “Dragging inside the shape and the arrow keys move” says which one the keys move, and is remembered. A message says where it is after each step, and the crop picture shows a focus ring.</li>
           <li>1.5 (8 Dec 2026): Learn the Ideas, On Your Phone (new), This Version (it was About This Version) and Credits sit inside one About section at the end, as smaller fold-outs. About starts closed, and so does each fold-out; each heading is still at least 44 px tall to tap. The text under the title is now behind the ? beside it, so the board starts higher on a phone.</li>
           <li>1.4.1 (8 Dec 2026): the Keep only a shape message counts only the studs outside the shape that are still empty, so studs you paint there no longer count, and the (off) beside 4. Adjust Picture and 7. Clean Up has a space before it.</li>
@@ -1706,7 +1706,8 @@ function colourAt(px,py){
   for(let y=Math.max(0,cy-1);y<=Math.min(h-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(w-1,cx+1);x++){const i=(y*w+x)*4;if(data[i+3]>=128){r+=data[i];g+=data[i+1];b+=data[i+2];m++}}
   return m?'#'+[r,g,b].map(v=>Math.round(v/m).toString(16).padStart(2,'0')).join('').toUpperCase():null;
 }
-const letGo=()=>{const a=document.activeElement;if(a&&a!==$('cropCv')&&a!==document.body&&a.blur)a.blur()};   /* the last control lets go of the keyboard, so arrow keys can't change a slider by mistake */
+const typing=a=>a.isContentEditable||a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&['text','search','url','email','tel','password'].includes(a.type);
+const letGo=()=>{const a=document.activeElement;if(a&&a!==$('cropCv')&&a!==document.body&&!typing(a)&&a.blur)a.blur()};   /* the last control lets go of the keyboard, so arrow keys can't change a slider by mistake; a text box keeps it, as arrows only move its cursor and a phone keyboard would close mid-drag */
 $('cropCv').addEventListener('pointerdown',e=>{
   letGo();   /* 1.6.1: also for drags and taps on the crop box, which don't fire mousedown */
   if(!srcImg)return;
