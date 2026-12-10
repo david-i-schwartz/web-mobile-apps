@@ -24,6 +24,7 @@ On another platform, drop `--require-hashes` and install `playwright==1.63.0`; t
 | `run_controls.py` | Nine control runs (K1 to K9) that show the scan sees what it should and fails loudly when it should. |
 | `determinism.py` | Compares two separately kept runs on their stable fields. |
 | `compare_baseline.py` | Same-commit comparison with `tools/tests/house_rules.py`. |
+| `verify_help_fix.py` | Checks a rebuilt app's fix for G01 (Help ? inside a summary): none left, ? after the summary, title still folds, ? works on its own and by keyboard, fold remembered. Run by hand per app; not part of the workflow. |
 | `ci_summary.py` | The workflow summary: health, findings and triage as three separate sections. |
 | `fixture-64.png` | The 64 x 64 test image for image-loaded states. |
 
