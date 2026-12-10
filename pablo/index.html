@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3F8A33">
-<meta name="generator" content="Manifest 1.11.1">
+<meta name="generator" content="Manifest 1.12">
 <title>Pablo vs. Oakley</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233F8A33%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%230A1608%22%3EPABL%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -153,11 +153,11 @@
  "key": "pablo:",
  "oldKeys": [],
  "core": "0.4.2",
- "generator": "1.11.1"
+ "generator": "1.12"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.11.1 (game core 0.4.2). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.12 (game core 0.4.2). Upgrade it with the generator rather than editing it here. ==== */
 /* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -298,7 +298,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 <meta name="apple-mobile-web-app-title" content="PABLO">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","how":"../install/","flag":"dis:in"};</script>
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../general-games/","how":"../install/","flag":"dis:in"};</script>
 </head>
 <body>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Pablo vs. Oakley can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/pablo/">https://david-i-schwartz.github.io/web-mobile-apps/pablo/</a></p></div>
@@ -331,7 +331,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* PABLO: Pablo vs. Oakley 0.6. Made with Manifest 1.11.1 (game core 0.4.2).
+/* PABLO: Pablo vs. Oakley 0.6. Made with Manifest 1.12 (game core 0.4.2).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -366,7 +366,7 @@ function homeHint(cfg){
   const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
   /* the launcher, if the site has one (checked, since it comes from the page) */
   let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
-  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
   let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
   /* pictures of the buttons to tap (drawn here, not taken from any system) */
   const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
@@ -468,7 +468,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
      asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
   const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
-  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
   const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
   function fillHub(root){
     root=root||d;
@@ -476,7 +476,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
       el.setAttribute('data-hub-done','');
       if(!inHub){el.hidden=true;el.innerHTML='';return}
       const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
-      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
       const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
       el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
         :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
@@ -488,7 +488,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
   if(inHub&&!slots&&!d.getElementById('hh-bar')){
     const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
-    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
     backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
     /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
     const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};

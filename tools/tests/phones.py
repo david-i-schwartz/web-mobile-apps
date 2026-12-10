@@ -51,10 +51,20 @@ def check_front_links(page):
         if u.path.endswith('/') or os.path.isdir(full): full = os.path.join(full, 'index.html')
         if not os.path.isfile(full): bad.append(ref)
     check(not bad, f'{page}: all {n} links to this site go to pages that exist' + (': missing ' + ', '.join(bad[:8]) if bad else ''))
-print('== links on the front page')
-for page in ('index.html', 'install/index.html'):
-    if os.path.isfile(os.path.join(SITE, page)): check_front_links(page)
 CFG = os.path.join(SITE, 'site.json')
+# 1.12: categories (tiles on the front page, a hub page per category)
+CATS = [c for c in (json.load(open(CFG)).get('categories', []) if os.path.exists(CFG) else []) if isinstance(c, dict) and c.get('name')]
+HUBS = [c['folder'] for c in CATS if not c.get('link') and os.path.isfile(os.path.join(SITE, c.get('folder', ''), 'index.html'))]
+def BACK(folder):   # where an app's ‹ button goes: its first category's page (1.12, core 1.7.3), else the front page
+    for a in (json.load(open(CFG))['apps'] if os.path.exists(CFG) else []):
+        if (a.get('folder') or '') == folder:
+            for n in ([a['category']] if isinstance(a.get('category'), str) else a.get('category') or []):
+                for c in CATS:
+                    if c['name'] == n.strip() and not c.get('link'): return '../' + c['folder'] + '/'
+    return '../'
+print('== links on the front page' + (' and the category pages' if HUBS else ''))
+for page in ['index.html', 'install/index.html'] + [h + '/index.html' for h in HUBS]:
+    if os.path.isfile(os.path.join(SITE, page)): check_front_links(page)
 FOLDERS = [a.get('folder') or a.get('code', '').lower() for a in json.load(open(CFG))['apps']] if os.path.exists(CFG) else ['fig', 'big', 'tig', 'generator']
 OTHERS = [f for f in FOLDERS if f != 'tig' and 'id="hh-helper"' in open(os.path.join(SITE, f, 'index.html'), encoding='utf-8').read()]
 UA = {
@@ -88,7 +98,40 @@ with sync_playwright() as p:
     check(sorted(icons) == ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] and all(open(os.path.join(SITE, f), 'rb').read(4) == b'\x89PNG' for f in icons),
           'the front page has its own Home Screen icon, not an app\'s')
     SECTIONS = [(s if isinstance(s, str) else s.get('name', '')).strip() for s in json.load(open(CFG)).get('sections', [])] if os.path.exists(CFG) else []
-    if SECTIONS:
+    if CATS:
+        APPS = json.load(open(CFG))['apps']
+        catof = lambda a: [x.strip() for x in ([a['category']] if isinstance(a.get('category'), str) else a.get('category') or [])]
+        want = [c for c in CATS if c.get('link') or any(c['name'] in catof(a) for a in APPS)]
+        tiles = pg.eval_on_selector_all('.tile', 'els => els.map(e => [e.querySelector("b").textContent, e.getAttribute("href")])')
+        check([t[0] for t in tiles] == [c['name'] for c in want], 'a tile per category, in order: ' + ', '.join(t[0] for t in tiles))
+        check(all(t[1] == (c.get('link') or c['folder'] + '/') for t, c in zip(tiles, want)), 'each tile opens its category page, or its other site')
+        check(pg.locator('.sec').count() == 0 and not pg.locator('#found').is_visible() and pg.locator('#tiles').is_visible(), 'the front page shows tiles, not the long list')
+        check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'nothing sticks out sideways at phone width')
+        pg.screenshot(path=os.path.join(OUT, 'site-iphone-front.png'), full_page=True)
+        a0 = APPS[0]; code0 = (a0.get('code') or a0.get('folder')).lower()
+        pg.fill('#find', code0); pg.wait_for_timeout(200)
+        vis = pg.eval_on_selector_all('#found .app', 'els => els.filter(e => !e.hidden).map(e => e.getAttribute("href"))')
+        check(pg.locator('#found').is_visible() and not pg.locator('#tiles').is_visible() and (a0['folder'] + '/') in vis, f'Find an App: typing "{code0}" lists {a0["folder"]} and hides the tiles')
+        pg.fill('#find', 'zzqqxx'); pg.wait_for_timeout(200)
+        check('No app matches' in pg.inner_text('#foundMsg'), 'Find an App says when nothing matches')
+        pg.fill('#find', ''); pg.wait_for_timeout(200)
+        check(pg.locator('#tiles').is_visible() and not pg.locator('#found').is_visible(), 'clearing the box brings the tiles back')
+        for c in CATS:
+            if c.get('link'): continue
+            mine = sorted(a['folder'] for a in APPS if c['name'] in catof(a))
+            f = os.path.join(SITE, c['folder'], 'index.html')
+            if not mine: check(not os.path.exists(f), f'{c["folder"]}/: no page for an empty category'); continue
+            pg.goto(BASE + c['folder'] + '/'); pg.wait_for_timeout(300)
+            got = sorted(h.strip('/').split('/')[-1] for h in pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href"))'))
+            check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.back a').get_attribute('href') == '../'
+                  and pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{c["folder"]}/: lists its {len(mine)} app{"s" if len(mine) != 1 else ""}, with a way back')
+            for a in APPS:
+                if catof(a) and catof(a)[0] == c['name']:
+                    t = open(os.path.join(SITE, a['folder'], 'index.html'), encoding='utf-8').read()
+                    if 'window.HOME_HUB=' in t: check('"back":"../' + c['folder'] + '/"' in t, f'{a["folder"]}: its ‹ button goes to {c["folder"]}/')
+        pg.goto(BASE + HUBS[0] + '/'); pg.wait_for_timeout(300); pg.screenshot(path=os.path.join(OUT, 'site-iphone-hub.png'), full_page=True)
+        pg.goto(BASE); pg.wait_for_timeout(300)
+    elif SECTIONS:
         heads = [h.strip() for h in pg.locator('.sec > h2').all_inner_texts()]
         check(heads == [s for s in SECTIONS if s in heads] and 'More Apps' not in heads, 'sections in order, every app in one: ' + ', '.join(heads))
         jumps = pg.eval_on_selector_all('.jump a', 'els => els.map(e => [e.getAttribute("href"), !!document.querySelector(e.getAttribute("href"))])')
@@ -112,6 +155,9 @@ with sync_playwright() as p:
     for f in FOLDERS:
         m = json.loads(pg.evaluate(f"fetch('{f}/manifest.webmanifest').then(r=>r.text())"))
         check(m['display'] == 'standalone' and m['start_url'] == './' and len(m['icons']) == 3, f'{f}: manifest ' + m['name'])
+    if CATS:   # a tile, then an app on its page
+        pg.goto(BASE + HUBS[0] + '/'); pg.wait_for_timeout(300)
+        first = pg.locator('.app').first.get_attribute('href').strip('/').split('/')[-1]
     pg.locator('.app').first.click(); pg.wait_for_timeout(600)
     check(pg.url.endswith('/' + first + '/'), 'tapping an app opens it')
     pg.screenshot(path=os.path.join(OUT, 'site-iphone-fig.png')); ctx.close()
@@ -190,7 +236,7 @@ with sync_playwright() as p:
         # kit 1.10 (core 1.7): an app the generator made has the DIS slot: ‹ DIS starts its header, ↻ is in This Version, nothing floats
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init=flag)
         back = pg.locator('header [data-hub="back-icon"] a')
-        check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == '../' and card(pg).count() == 0,
+        check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == BACK('tig') and card(pg).count() == 0,
               f'tig: ‹ {S} starts the header, no floating bar, no card')
         bb = back.bounding_box(); h1 = pg.locator('header h1').bounding_box()
         check(bb['height'] >= 43.5 and bb['width'] >= 43.5 and bb['y'] + bb['height'] <= h1['y'] + 1, f'tig: ‹ {S} is at least 44 px and sits above the title')
@@ -213,10 +259,10 @@ with sync_playwright() as p:
         for f in ['fig', 'seventh']:
             ctx, pg, errs = open_as(br, 'iphone', f + '/', init=flag)
             bar = pg.locator('#hh-bar'); back = bar.locator('a')
-            check(bar.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == '../' and card(pg).count() == 0, f'{f}: ‹ {S} at the top left, no card')
+            check(bar.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == BACK(f) and card(pg).count() == 0, f'{f}: ‹ {S} at the top left, no card')
             r = [b.bounding_box() for b in bar.locator('a, button').all()]; check(all(b['height'] >= 43.5 and b['width'] >= 43.5 for b in r), f'{f}: ‹ {S} and ↻ are at least 44 px')
             if f == 'seventh':
-                back.click(); pg.wait_for_timeout(500); check(pg.url == BASE, f'‹ {S} goes back to the list')
+                back.click(); pg.wait_for_timeout(500); check(pg.url == BASE + BACK(f)[3:], f'‹ {S} goes back to the list' + (' of its category' if BACK(f) != '../' else ''))
             check(not errs, f'{f}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init="Object.defineProperty(navigator,'standalone',{get:()=>true});")
         check(pg.locator('#hh-bar').count() == 0 and pg.locator('[data-hub] a').count() == 0 and pg.locator('[data-hub="back-icon"]').is_hidden(),

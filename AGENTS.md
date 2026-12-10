@@ -10,7 +10,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
 - `src/` holds the published copy of each app: one HTML file per app. The master copies live in the owner's RIT Google Drive, under `Claude Apps`.
 - `site.json` lists the apps: which file, which folder, and the name and colour for apps that don't carry a spec.
 - `tools/` is the build tool, from Manifest's kit (Manifest was called HTML App Generator until 1.10.2). It needs Node 18 or later and nothing to install.
-- `fig/`, `big/` and the other app folders, plus `index.html` (the front page) and `README.md`, are **built**. Never edit them by hand: every build rewrites them.
+- `fig/`, `big/` and the other app folders, the category pages (`general-games/`, `bead-craft/` and so on), plus `index.html` (the front page) and `README.md`, are **built**. Never edit them by hand: every build rewrites them.
 - `HOUSE-RULES.md` lists the rules every app follows. Read it.
 - `LICENSE` is GPL-3.0. Don't change it.
 
@@ -24,7 +24,8 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
    {"file": "src/milspeak.html", "folder": "milspeak", "code": "MIL", "name": "Civilian's Guide to Milspeak",
     "tagline": "One plain sentence about what it does.", "accent": "#2E5AAC", "section": "Websites"}
    ```
-   - `section`: where the app goes on the front page. Use one of the names in `"sections"` at the top of `site.json`: Websites, Games, Crafts, Teaching or Administration. To show an app in two sections, give a list, such as `["Games", "Teaching"]`. If you aren't sure which fits, ask the owner. An app without a section still builds, but it lands under More Apps and the build prints a note.
+   - `category`: which tile the app sits under on the front page (Manifest 1.12). Use one of the names in `"categories"` at the top of `site.json`: General Games, Religious Games, Cyber Games, Chaplain Games, Bead & Craft, Comics, Reference, Teaching, Everyday or Make Your Own. A list, such as `["Cyber Games", "Teaching"]`, puts it under both; its ‹ DIS button goes to the first. The build stops if the name isn't in the list. Put the same category in the app's row of the Apps Registry (column Category). If you aren't sure which fits, ask the owner. Apps keep their own folder and address whatever their category.
+   - `section`: the older grouping, still used for the README's headings when there are no categories. Use one of the names in `"sections"` at the top of `site.json`: Websites, Games, Crafts, Teaching or Administration. To show an app in two sections, give a list, such as `["Games", "Teaching"]`. If you aren't sure which fits, ask the owner. An app without a section still builds, but it lands under More Apps and the build prints a note.
    - `code`: 2 to 6 capital letters or digits. It's drawn as beads on the Home Screen icon.
    - `accent`: the app's main colour. If you leave it out, the build uses the page's `--accent` colour, or teal.
    - An app made with Manifest (or HTML App Generator) has a spec inside it, so `file` and `folder` are enough.
@@ -41,9 +42,9 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
 
 Replace `src/<folder>.html` with the new version. Then build, check, commit and push, as in steps 5 to 7. People who added the app to their Home Screen get the new version the next time they open it online.
 
-## Move an app or change the sections
+## Move an app or change the categories
 
-To move an app, change its `section` in `site.json`. To add, rename or reorder sections, edit `"sections"` (each has a `name` and a one-line `blurb`; the front page shows them in that order) and update the apps that use them. Then build, check, commit and push. Only `index.html` and `README.md` should change.
+To move an app to another tile, change its `category` in `site.json` (and in the Apps Registry); its address doesn't change. To add a category, add `{"name", "folder", "blurb", "accent"}` to `"categories"` (or `{"name", "link", "blurb"}` for a tile that opens another site); the front page shows them in that order, and a category with no apps is left out. To change the older sections, change an app's `section` in `site.json`. To add, rename or reorder sections, edit `"sections"` (each has a `name` and a one-line `blurb`; the front page shows them in that order) and update the apps that use them. Then build, check, commit and push. Only `index.html`, `README.md` and the category folders should change.
 
 ## Update the generator's core
 
