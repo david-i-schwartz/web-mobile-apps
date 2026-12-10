@@ -22,8 +22,9 @@ On another platform, drop `--require-hashes` and install `playwright==1.63.0`; t
 | `matrix.json` | The declared inventory: apps, the states each supports (with readiness postconditions), states each does not have (with reasons), viewports, colour schemes, axe tags. |
 | `a11y_scan.py` | The scan. Writes `evidence.json` and the full axe result for every check under `raw/`. |
 | `run_controls.py` | Nine control runs (K1 to K9) that show the scan sees what it should and fails loudly when it should. |
+| `run_report_controls.py` | Reporting controls R0 to R8: absent, empty, partial and unprovenanced baselines must make the comparison and the summary unhealthy; a check with both a violation and incomplete results stays `fail` and is also queued for triage. |
 | `determinism.py` | Compares two separately kept runs on their stable fields. |
-| `compare_baseline.py` | Same-commit comparison with `tools/tests/house_rules.py`. |
+| `compare_baseline.py` | Same-commit comparison with `tools/tests/house_rules.py`. Healthy only if the baseline is present, well formed, complete for every scanned app (8 house-rules checks each) and from the same, stated commit. |
 | `verify_help_fix.py` | Checks a rebuilt app's fix for G01 (Help ? inside a summary): none left, ? after the summary, title still folds, ? works on its own and by keyboard, fold remembered. Run by hand per app; not part of the workflow. |
 | `ci_summary.py` | The workflow summary: health, findings and triage as three separate sections. |
 | `fixture-64.png` | The 64 x 64 test image for image-loaded states. |
@@ -38,7 +39,9 @@ Each expected check ends in exactly one status:
 - `missing`: expected, never produced (crash, interruption, browser failure).
 - `not_run`: reserved. The scan no longer uses it for a state whose setup "found nothing to do"; that case is now checked by postcondition.
 
-`harness.health` is `ok` only when every expected check was produced and assessed. A terminal receipt (`harness.status` = `terminal_error` or `interrupted`, with the error) is written even when the browser fails to start or the run is stopped.
+`harness.health` is `ok` only when every expected check was produced and assessed.
+
+`summary.triage` is the manual-review queue, one entry per check: every validly assessed check with axe incomplete results or a flagged keyboard heuristic. A `fail` check keeps its status and findings and also appears in the queue when it has incomplete results. A terminal receipt (`harness.status` = `terminal_error` or `interrupted`, with the error) is written even when the browser fails to start or the run is stopped.
 
 ## Controls (run_controls.py)
 
