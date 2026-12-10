@@ -5,7 +5,7 @@
    brief(spec) -> text                                     the build brief to hand to Claude or another AI with the app */
 (function(root){
 'use strict';
-const GEN_VERSION='1.11',GEN_DATE='9 Dec 2026',CORE_VERSION='1.7.1',GAME_CORE_VERSION='0.4.2';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).  1.10.4: core 1.7.1, from ARL round 1: a damaged app file (a spec that isn't an app's, or a section marker missing, doubled or out of order) is refused with a plain message instead of being half read, on the page and in cli.js; opening a project changes nothing until every part, picture included, has been read; the form keeps colour names with commas and board ids; the app's name can't end its script comment; sliders 44 px tall; the page's downloads are off while the form can't make an app; build.js remakes the example TIG.  1.11: Home Screen icons spell up to six letters (the whole code, so MNFST and TURKEY show in full); the page makes, opens, upgrades and saves games too (a Game choice); the page's code is MNFST (keys mnfst:, moved from gen:); game core 0.4.2: a switched-off button looks switched off, and P or Escape typed in a text box no longer pauses (Kit requests 5 and 8); the test brief describes an app with no grid from its spec.*/
+const GEN_VERSION='1.11.1',GEN_DATE='9 Dec 2026',CORE_VERSION='1.7.2',GAME_CORE_VERSION='0.4.2';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).  1.10.4: core 1.7.1, from ARL round 1: a damaged app file (a spec that isn't an app's, or a section marker missing, doubled or out of order) is refused with a plain message instead of being half read, on the page and in cli.js; opening a project changes nothing until every part, picture included, has been read; the form keeps colour names with commas and board ids; the app's name can't end its script comment; sliders 44 px tall; the page's downloads are off while the form can't make an app; build.js remakes the example TIG.  1.11: Home Screen icons spell up to six letters (the whole code, so MNFST and TURKEY show in full); the page makes, opens, upgrades and saves games too (a Game choice); the page's code is MNFST (keys mnfst:, moved from gen:); game core 0.4.2: a switched-off button looks switched off, and P or Escape typed in a text box no longer pauses (Kit requests 5 and 8); the test brief describes an app with no grid from its spec.  1.11.1: core 1.7.2: a section's ? no longer sits inside its <summary> (a button inside a button, ARL round 1 F4 and A11Y G01): it comes right after the </summary>, shown at the end of the heading's row while the section is open; an app's own panels written the old way are moved the same way when the app is made or upgraded.*/
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
@@ -117,12 +117,22 @@ const STARTER_CODE=code=>`
      APP.projectOut = () => data, APP.projectIn = data => {}   your own data in project files (tidy what you read)
    Your own settings: addSettings({mine:{on:false}}) here, then <input type="checkbox" data-k="mine.on"> in APP PANELS.
    Your own sections fold up like the core's (house rule 10): in APP PANELS write each one as
-     <details class="group" id="mySec" data-ui="mySec" open><summary><h2>Title <button type="button" class="q"
-       aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button></h2></summary> … </details>
+     <details class="group" id="mySec" data-ui="mySec" open><summary><h2>Title</h2></summary><button type="button" class="q fq"
+       aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button> … </details>
+   (the ? goes just after </summary>, never inside it: a button can't sit inside the summary, which is a button itself)
    with its own data-ui name (letters and digits), so the app remembers whether it's open. Leave out "open" for a
    reference section that should start closed. Before showing something in a section that may be folded, call reveal(el).
    Helpers: $, esc, clamp, plural, units, txt, say, reveal, store (keys start with KEY), saveFile, csv, watch, rebuild, sync, refresh. */
 `;
+
+/* core 1.7.2 (ARL round 1 F4, A11Y G01): a ? button inside a <summary> is a button inside a button, which screen readers
+   and keyboards can't use properly. qOut moves every ? out of its <summary> to just after the </summary>, with the class fq
+   (core.css shows it at the end of the heading's row). It is applied to the core's own sections and to an app's own panels,
+   so a panel written the old way is fixed when the app is made or upgraded. Running it twice changes nothing. */
+function qOut(html){
+  return html.replace(/<summary\b([^>]*)>([\s\S]*?)<\/summary>/g,(m,attrs,inner)=>{const qs=[];
+    inner=inner.replace(/[ \t]*<button\b[^>]*\bclass="q(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/button>/g,b=>{qs.push(b.trim().replace(/\bclass="q(\s[^"]*)?"/,(c,more)=>'class="q fq'+(more&&!/\bfq\b/.test(more)?more:'')+'"'));return''});
+    return '<summary'+attrs+'>'+inner.replace(/\s+(<\/h[2-4]>)/g,'$1')+'</summary>'+qs.join('')})}
 
 /* ---------- the app ---------- */
 function generate(specIn,files,regions){
@@ -144,7 +154,7 @@ function generate(specIn,files,regions){
     return a+(t.startsWith('\n')?'':'\n')+t+(t.endsWith('\n')?'':'\n')+b};
   const hasRegions=R&&typeof R.code==='string';
   const code=hasRegions?R.code:STARTER_CODE(spec.code);
-  const panels=hasRegions?(R.panels||''):(F.board?'':part('starterPanel'));
+  const panels=qOut(hasRegions?(R.panels||''):(F.board?'':part('starterPanel')));
   const accentDark=spec.accentDark||lighten(spec.accent,0.35);
   const theme=`:root{--accent:${spec.accent};--accent-ink:${inkFor(spec.accent)}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:${accentDark};--accent-ink:${inkFor(accentDark)}}}
@@ -450,7 +460,7 @@ How the file is laid out:
 - The core parts it uses: ${on.join(', ')||'base only'}. They are shared by every app the generator makes. Don't edit them in this file. If a core change is needed, write it up separately so it can go into the generator for all the apps.
 - The app's own work goes only between the markers: ${F.board?'APP CSS (styles), APP STAGE (under the grid), APP PANELS (panels in the side column) and APP CODE (script)':'APP CSS (styles), APP PANELS (the app\u2019s own sections) and APP CODE (script); an app without the grid has no APP STAGE'}. The generator keeps these when it upgrades the core.
 - The hooks and helpers are listed in the comment at the top of APP CODE.
-- Every section with a heading folds up (house rule 10). Write each of the app's own sections in APP PANELS as a fold-out, like the core's: <details class="group" data-ui="mySec" open><summary><h2>Title <button type="button" class="q" aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button></h2></summary> … </details>. Give each one its own data-ui name (letters and digits) so the app remembers whether it is open, keep its id if code uses it, and leave out "open" only for reference sections that should start closed. The core keeps a ? in a heading from folding the section. Before the app shows something by itself in a section that may be folded (a message, an error, a section it unhides), call reveal(element) to open it.
+- Every section with a heading folds up (house rule 10). Write each of the app's own sections in APP PANELS as a fold-out, like the core's: <details class="group" data-ui="mySec" open><summary><h2>Title</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button> … </details>. A ? goes just after </summary>, never inside it (a button inside the summary, itself a button, can't be used with a keyboard or screen reader); the core shows it at the end of the heading. Give each one its own data-ui name (letters and digits) so the app remembers whether it is open, keep its id if code uses it, and leave out "open" only for reference sections that should start closed. Before the app shows something by itself in a section that may be folded (a message, an error, a section it unhides), call reveal(element) to open it.
 
 House rules (the same ones FIG and BIG follow):
 ${RULES(spec).map(r=>'- '+r).join('\n')}
@@ -603,7 +613,7 @@ Report in this form:
 Be specific and brief. Don't list things that work unless the table needs them.`;
 }
 
-const api={GEN_VERSION,GEN_DATE,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
+const api={qOut,GEN_VERSION,GEN_DATE,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
   coreFiles:['core/base.js','core/home.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html','core/game.js','core/game.css']};
 root.AppGen=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
