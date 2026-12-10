@@ -423,7 +423,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
           <ul>
             <li><b>Leave background empty</b> clears the plain area around the subject, starting from the picture’s edges. Empty studs show the bare sheet and need no parts.</li>
             <li><b>Tolerance</b> sets how different a colour can be and still count as background.</li>
-            <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture.</li>
+            <li><b>Pick background colour</b> lets you tap the colour to clear in the crop picture. Escape stops picking.</li>
             <li><b>Keep only a shape</b> keeps the studs inside an oval or a rectangle, for a face in a busy photo, and leaves every stud outside it empty. Drag inside the shape in the crop picture to move it, or drag one of its round handles to resize it. Drag a square corner of the crop box to resize the crop, or drag inside the crop but outside the shape to move it. If the crop is all inside the shape, choose Crop under “Dragging inside the shape and the arrow keys move” to move the crop instead. With a keyboard, choose Shape there, tab to the crop picture, and use the arrow keys to move the shape (Shift for bigger moves), + or − to resize it a little, and Page Up or Page Down for bigger steps. Your own painting and erasing still count outside and inside the shape.</li>
           </ul>
         </div>
@@ -1789,6 +1789,7 @@ $('autoTrim').addEventListener('click',()=>{
   st.img.free={x:b.x,y:b.y,w:b.w,h:b.h};st.img.crop=fitBox(st.img.free);txt('cropMsg','Trimmed.');rebuild();
 });
 $('cropReset').addEventListener('click',()=>{if(!srcImg)return;st.img.free={x:0,y:0,w:1,h:1};st.img.crop=fitBox(st.img.free);txt('cropMsg','');rebuild()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!picking||e.defaultPrevented)return;picking=false;sync();txt('bgMsg','Stopped picking. The background colour is unchanged.')});   /* 1.6.1: Escape stops picking wherever the keyboard focus is */
 $('bgPick').addEventListener('click',()=>{picking=!picking;sync();if(picking)$('cropWrap').scrollIntoView({block:'center',behavior:'smooth'})});
 $('bgAuto').addEventListener('click',()=>{st.img.bgCol=null;st.img.bgPt=null;picking=false;rebuild()});
 
@@ -1816,7 +1817,7 @@ function sync(){
   $('bgPick').setAttribute('aria-pressed',String(picking));txt('bgPick',picking?'Cancel picking':'Pick background colour');
   $('cropCv').classList.toggle('picking',picking);
   const bd=$('bgDot');bd.hidden=!st.img.bgCol;bd.style.background=st.img.bgCol||'';$('bgAuto').hidden=!st.img.bgCol;
-  txt('bgMsg',picking?'Now tap the background in the crop picture above.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
+  txt('bgMsg',picking?'Now tap the background in the crop picture above. Press Escape to stop picking.':st.img.bgCol&&st.img.bg?'Emptying the colour you picked. If a rim of it stays, raise the tolerance.':st.img.bgCol?'Tick Leave background empty to use the colour you picked.':'');
   $('keepOn').checked=st.img.keep;$('keepRow').hidden=!st.img.keep;
   document.querySelectorAll('[data-kd]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.kd===st.img.keepDrag)));
   cropLabel();
