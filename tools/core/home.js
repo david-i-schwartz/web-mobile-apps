@@ -30,7 +30,7 @@ function homeHint(cfg){
   const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
   /* the launcher, if the site has one (checked, since it comes from the page) */
   let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
-  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
   let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
   /* pictures of the buttons to tap (drawn here, not taken from any system) */
   const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
@@ -132,7 +132,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
      asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
   const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
-  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
   const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
   function fillHub(root){
     root=root||d;
@@ -140,7 +140,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
       el.setAttribute('data-hub-done','');
       if(!inHub){el.hidden=true;el.innerHTML='';return}
       const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
-      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
       const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
       el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
         :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
@@ -152,7 +152,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
   if(inHub&&!slots&&!d.getElementById('hh-bar')){
     const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
-    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
     backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
     /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
     const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};

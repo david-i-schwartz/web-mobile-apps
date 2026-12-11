@@ -9,7 +9,8 @@
      node cli.js web app.html folder [--code FIG --name "..." --accent #0E7C7B --url https://...]
                                                     make a web folder for hosting: index.html, Home Screen icons, offline helper
      node cli.js site site.json folder              make a whole site: a front page plus a web folder for each app in site.json
-                                                    (with "sections" in site.json and a "section" on each app, the front page groups them) */
+                                                    (with "sections" in site.json and a "section" on each app, the front page groups them;
+                                                    1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page) */
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),G=require('./generate.js'),W=require('./web.js');
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
@@ -37,6 +38,16 @@ function writeWeb(html,out,given){
    site's address for them written into their spec first, so a phone's file preview can point people to the real app. */
 function site(cfg,dir,out){
   const base=(cfg.base||'').replace(/\/?$/,'/'),apps=[];fs.mkdirSync(out,{recursive:true});
+  /* 1.12: categories. Each listed category needs a folder name of its own; an app's category must be one of them */
+  const catList=(cfg.categories||[]).map(c=>typeof c==='string'?{name:c}:c).filter(c=>c&&String(c.name||'').trim());
+  const catFolder=n=>{const c=catList.find(x=>String(x.name).trim()===n);return c&&!c.link?String(c.folder).trim():null};
+  for(const c of catList){
+    if(c.link){if(!/^https:\/\//.test(String(c.link)))fail(`Category "${c.name}": its "link" must start with https://.`);continue}
+    const f=String(c.folder||'').trim();
+    if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules','install'].includes(f))fail(`Category "${c.name}" needs a "folder" of lowercase letters, digits and hyphens (not src, tools, tests or install).`);
+    if(cfg.apps.some(a=>((a.folder||'').trim()||'')===f))fail(`Category "${c.name}" and an app both want the folder "${f}". Give one a different folder.`);
+  }
+  if(catList.length)for(const a of cfg.apps)for(const n of W.catsOf(a))if(!catList.some(c=>String(c.name).trim()===n))fail(`${a.file}: its category "${n}" isn't in the "categories" list in site.json.`);
   for(const a of cfg.apps){
     let html=read(path.resolve(dir,a.file));const folder=(a.folder||'').trim()||null;
     const r0=G.readApp(html);
@@ -46,14 +57,22 @@ function site(cfg,dir,out){
     if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules'].includes(f))fail(`"${f}" can't be a folder name: use lowercase letters, digits and hyphens, and not src, tools or tests.`);
     if(apps.some(x=>x.folder===f))fail(`Two apps want the folder "${f}". Give one a different "folder" in site.json.`);
     if(!r0.error&&url){const s={...r0.spec,homeUrl:url};html=G.generate(s,files,r0.regions).html}
-    const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
-    const r=writeWeb(html,path.join(out,f),{...a,url,hub});apps.push({...r.info,folder:f,section:a.section});
+    /* the app's ‹ DIS button goes to its first category's hub, when there is one */
+    const home=W.catsOf(a).map(catFolder).find(Boolean);
+    const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',back:home?'../'+home+'/':'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
+    const r=writeWeb(html,path.join(out,f),{...a,url,hub});apps.push({...r.info,folder:f,section:a.section,category:a.category});
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
   }
-  const groups=W.groupApps(cfg.sections,apps);
+  const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
   for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
-  fs.writeFileSync(path.join(out,'index.html'),W.siteIndex({title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,app:cfg.app},apps,files));
+  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app};
+  fs.writeFileSync(path.join(out,'index.html'),W.siteIndex(siteInfo,apps,files));
+  /* 1.12: one hub page per category, in its own folder */
+  for(const c of cats){if(c.link)continue;
+    if(c.id==='more-apps')console.error(`Note: ${c.apps.map(x=>x.folder).join(', ')} ${c.apps.length===1?'has':'have'} no "category" from the "categories" list in site.json, so ${c.apps.length===1?'it goes':'they go'} under More Apps.`);
+    fs.mkdirSync(path.join(out,c.folder),{recursive:true});fs.writeFileSync(path.join(out,c.folder,'index.html'),W.siteIndex(siteInfo,apps,files,c));
+    console.log(`  ${c.folder}/  hub: ${c.name} (${c.apps.length} app${c.apps.length===1?'':'s'})`)}
   /* the front page's own Home Screen icons, so it doesn't use the first app's */
   for(const ic of W.SITE_ICONS)fs.writeFileSync(path.join(out,ic.name),W.pngFrom(W.siteIconPixels(ic.size,cfg.accent||'#3D4FB5'),ic.size,b=>zlib.deflateSync(b,{level:9})));
   fs.writeFileSync(path.join(out,'.nojekyll'),'');
@@ -66,7 +85,8 @@ function site(cfg,dir,out){
   }
   /* the README's app list follows site.json: a line "__APPS__" becomes one line per app, under a heading per section if there are sections */
   const line=x=>`- [\`${x.folder}/\`](${base?base+x.folder+'/':x.folder+'/'}): ${x.code}, ${x.name}`;
-  const list=groups.length?groups.map(g=>`### ${g.name}\n\n${g.apps.map(line).join('\n')}`).join('\n\n'):apps.map(line).join('\n');
+  const byCat=cats.length?cats.map(c=>`### ${c.name}\n\n${c.link?`- [${c.name}](${c.link}): another site`:c.apps.map(line).join('\n')}`).join('\n\n'):'';
+  const list=byCat||(groups.length?groups.map(g=>`### ${g.name}\n\n${g.apps.map(line).join('\n')}`).join('\n\n'):apps.map(line).join('\n'));
   if(cfg.readme)fs.writeFileSync(path.join(out,'README.md'),cfg.readme.map(l=>l==='__APPS__'?list:l).join('\n')+'\n');
   console.log(`Made the site in ${out}: a front page and ${apps.length} app${apps.length===1?'':'s'}.`);
 }

@@ -179,11 +179,28 @@ function groupApps(sections,apps){
   return groups.filter(g=>g.apps.length);
 }
 
+/* ---------- 1.12: categories. site.json can list "categories" ([{name, blurb, folder, accent, link}]) and give each app a
+   "category" (a name, or a list). The front page then shows one tile per category, and each category gets a hub page in its
+   own folder that lists its apps. Apps keep their own
+   addresses. A tile with a "link" opens another site instead of a hub. Returns [{name, id, folder, blurb, accent, link, apps}]
+   in the categories' order, empty hubs left out, and apps with no known category last under "More Apps". ---------- */
+function catsOf(a){return[].concat(a.category||[]).map(s=>String(s).trim()).filter(Boolean)}
+function groupCats(categories,apps){
+  const named=(categories||[]).map(c=>typeof c==='string'?{name:c}:c).filter(c=>c&&String(c.name||'').trim());
+  if(!named.length)return[];
+  const known=new Set(named.map(c=>String(c.name).trim()));
+  const groups=named.map(c=>{const name=String(c.name).trim();return{name,id:slug(name),folder:String(c.folder||slug(name)).trim(),blurb:c.blurb||'',accent:c.accent||'',link:c.link||'',
+    apps:c.link?[]:apps.filter(a=>catsOf(a).includes(name))}});
+  const rest=apps.filter(a=>!catsOf(a).some(n=>known.has(n)));
+  if(rest.length)groups.push({name:'More Apps',id:'more-apps',folder:'more-apps',blurb:'',accent:'',link:'',apps:rest});
+  return groups.filter(g=>g.link||g.apps.length);
+}
+
 /* ---------- DIS: the front page as a launcher (site.json "app": {name, short, version, date, changes}) ----------
    Added to the Home Screen once, it opens every app inside it. Everything here stays on the device: settings are kept
    under dis: keys, and a saves file is made and read in the browser. */
 function device(app,apps){
-  const play=apps.some(a=>[].concat(a.section||[]).some(x=>/game/i.test(String(x))));   /* a site with games talks about playing */
+  const play=apps.some(a=>[].concat(a.section||[],a.category||[]).some(x=>/game/i.test(String(x))));   /* a site with games talks about playing */
   const opts=apps.map(a=>`<option value="${esc(a.folder)}">${esc(a.code)}: ${esc(a.name)}</option>`).join('');
   return`  <section class="dis" aria-label="On this device">
     <details class="group" id="dis-device" data-ui="device">
@@ -297,16 +314,39 @@ function installPage(html,site){
   return out;
 }
 
+/* 1.12: Find an App, on a front page with category tiles: typing hides the tiles and lists the apps that match */
+const FIND_JS=String.raw`
+  var fi=document.getElementById('find'),fd=document.getElementById('found'),ft=document.getElementById('tiles'),fm=document.getElementById('foundMsg');
+  if(fi&&fd&&ft){var items=[].slice.call(fd.querySelectorAll('.app'));
+    var run=function(){var q=fi.value.trim().toLowerCase(),n=0;
+      items.forEach(function(a){var hit=!!q&&q.split(/\s+/).every(function(w){return a.getAttribute('data-find').indexOf(w)>=0});a.hidden=!hit;if(hit)n++});
+      fd.hidden=!q;ft.hidden=!!q;fm.hidden=!q;fm.textContent=!q?'':n?n+' '+(n===1?'app matches':'apps match')+'.':'No app matches that. Try fewer letters, or clear the box to see the categories.'};
+    fi.addEventListener('input',run);run()}
+`;
 /* ---------- the front page that lists the apps ---------- */
-function siteIndex(site,apps,files){
-  const css=files['core/core.css'],app=site.app&&site.app.name&&site.app.short?site.app:null;
-  const cardsOf=list=>list.map(a=>`      <a class="app" href="${esc(a.folder)}/">
-        <img src="${esc(a.folder)}/icon-192.png" alt="" width="64" height="64">
+function siteIndex(site,apps,files,hub){
+  /* 1.12: with hub (one of groupCats' groups) this is that category's hub page, one folder down: links start with ../ */
+  const css=files['core/core.css'],app=site.app&&site.app.name&&site.app.short?site.app:null,up=hub?'../':'';
+  const cardsOf=list=>list.map(a=>`      <a class="app" href="${up}${esc(a.folder)}/" data-find="${esc((a.code+' '+a.name+' '+(a.tagline||'')).toLowerCase())}">
+        <img src="${up}${esc(a.folder)}/icon-192.png" alt="" width="64" height="64">
         <span><b>${esc(a.code)}: ${esc(a.name)}</b><span class="sub">${esc(a.tagline||'')}</span></span>
       </a>`).join('\n');
-  const groups=groupApps(site.sections,apps);
-  const listing=!groups.length?`  <nav class="list" aria-label="Apps">
+  const cats=hub?[]:groupCats(site.categories,apps),list=hub?hub.apps:apps;
+  const groups=hub?[]:groupApps(site.sections,list);
+  const tiles=cats.length?`  <div class="find" role="search"><label for="find">Find an App</label><input type="search" id="find" placeholder="Name or code" autocomplete="off"></div>
+  <p class="sub found-msg" id="foundMsg" role="status" hidden></p>
+  <div class="list" id="found" hidden>
 ${cardsOf(apps)}
+  </div>
+  <nav class="tiles" id="tiles" aria-label="Categories">
+${cats.map(c=>{const ext=!!c.link,n=c.apps.length;
+  return`    <a class="tile" href="${esc(ext?c.link:c.folder+'/')}"${c.accent?` style="--c:${esc(c.accent)}"`:''}>
+      <b>${esc(c.name)}</b>${c.blurb?`<span class="sub">${esc(c.blurb)}</span>`:''}
+      <span class="n">${ext?'Opens another site ↗':`${n} ${n===1?'app':'apps'}`}</span>
+    </a>`}).join('\n')}
+  </nav>`:'';
+  const listing=tiles||(!groups.length?`  <nav class="list" aria-label="Apps">
+${cardsOf(list)}
   </nav>`:`  <nav class="jump" aria-label="Sections">
 ${groups.map(g=>`    <a href="#${esc(g.id)}">${esc(g.name)} <span class="n">${g.apps.length}<span class="sr"> ${g.apps.length===1?'app':'apps'}</span></span></a>`).join('\n')}
   </nav>
@@ -315,7 +355,7 @@ ${groups.map(g=>`  <section class="sec" id="${esc(g.id)}" aria-labelledby="h-${e
     <div class="list">
 ${cardsOf(g.apps)}
     </div>
-  </section>`).join('\n')}`;
+  </section>`).join('\n')}`);
   /* the Instructions button: one place for how to open an app and put it on a Home Screen, with the visitor's device
      opened first. The steps and button pictures match what core/home.js shows inside each app. */
   const ic=p=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
@@ -343,7 +383,7 @@ ${cardsOf(g.apps)}
           <li>If you see <b>Open as Web App</b>, make sure it is switched on.</li>
           <li>Tap <b>Add</b>.</li>
         </ol>
-        <p class="sub"><a class="show" href="install/">Not sure which screen you have? Show me how, with pictures</a></p>
+        <p class="sub"><a class="show" href="${up}install/">Not sure which screen you have? Show me how, with pictures</a></p>
         <p class="sub">Best done before you start: on an iPhone or iPad, the Home Screen app keeps its own copy of your work, separate from Safari’s.</p>
       </details>
       <details class="dev" data-dev="android">
@@ -372,13 +412,13 @@ ${cardsOf(g.apps)}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="${esc(site.accent)}">
-<title>${esc(app?app.name:site.title)}</title>${app?`
-<link rel="manifest" href="manifest.webmanifest">
+<title>${hub?esc(hub.name)+' · ':''}${esc(app?app.name:site.title)}</title>${app?`
+<link rel="manifest" href="${up}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="${esc(app.short)}">
 <meta name="mobile-web-app-capable" content="yes">`:''}
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="icon" href="icon-512.png" sizes="512x512">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="${up}icon-192.png" sizes="192x192">
+<link rel="icon" href="${up}icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <style>
 ${css.trim()}
 :root{--accent:${site.accent};--accent-ink:${inkFor(site.accent)}}
@@ -418,23 +458,34 @@ ${css.trim()}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
 .more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 header,.foot{max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible,.back a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
+.find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
+.back{max-width:760px;margin:4px auto 0;padding:0 16px}.back a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
+.app[hidden]{display:none}
 </style>
 </head>
 <body>
-<header>
-  <h1>${esc(app?app.name:site.title)}</h1>
-  <p>${esc(site.tagline)}</p>
+${hub?`<nav class="back" aria-label="Back"><a href="../">‹ ${esc(app?app.short:site.title)}</a></nav>
+`:''}<header>
+  <h1>${esc(hub?hub.name:app?app.name:site.title)}</h1>
+  <p>${esc(hub?hub.blurb:site.tagline)}</p>
 </header>
 <main>
-${help}${app?`
+${help}${app&&!hub?`
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install ${esc(app.short)}</button></p>`:''}
 ${listing}
-${app?device(app,apps):''}
+${app&&!hub?device(app,apps):''}
   <p class="more"><a href="#instructions">How to put an app on your phone or tablet</a></p>
 </main>
 <p class="foot">${esc(site.foot||'')}</p>
 <script>
-(function(){${app?launcherJs(app):''}
+(function(){${app&&!hub?launcherJs(app):''}${cats.length?FIND_JS:''}
   /* open the steps for this device, and open Instructions when a link goes to it */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
@@ -451,7 +502,7 @@ ${app?device(app,apps):''}
 }
 
 const SITE_ICONS=[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}];
-const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,infoOf,inkFor,HOME_JS_NAME};
+const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME};
 root.AppWeb=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

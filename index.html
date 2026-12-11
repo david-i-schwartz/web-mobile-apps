@@ -237,6 +237,16 @@ details.group>.q.fq{top:4px;right:6px}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
 .more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 header,.foot{max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible,.back a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
+.find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
+.back{max-width:760px;margin:4px auto 0;padding:0 16px}.back a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
+.app[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -290,179 +300,171 @@ header,.foot{max-width:760px}
     </div>
   </details>
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install DIS</button></p>
-  <nav class="jump" aria-label="Sections">
-    <a href="#websites">Websites <span class="n">3<span class="sr"> apps</span></span></a>
-    <a href="#games">Games <span class="n">9<span class="sr"> apps</span></span></a>
-    <a href="#crafts">Crafts <span class="n">7<span class="sr"> apps</span></span></a>
-    <a href="#music">Music <span class="n">1<span class="sr"> app</span></span></a>
-    <a href="#teaching">Teaching <span class="n">4<span class="sr"> apps</span></span></a>
-    <a href="#administration">Administration <span class="n">1<span class="sr"> app</span></span></a>
-    <a href="#home">Home <span class="n">1<span class="sr"> app</span></span></a>
-    <a href="#tools">Tools <span class="n">1<span class="sr"> app</span></span></a>
-  </nav>
-  <section class="sec" id="websites" aria-labelledby="h-websites">
-    <h2 id="h-websites">Websites</h2>
-    <p class="sub">Reference sites.</p>
-    <div class="list">
-      <a class="app" href="milspeak/">
-        <img src="milspeak/icon-192.png" alt="" width="64" height="64">
-        <span><b>MIL: The Civilian&#39;s Guide to Milspeak</b><span class="sub">A plain-language guide to military ranks, structures, codes and terms.</span></span>
-      </a>
-      <a class="app" href="smils/">
-        <img src="smils/icon-192.png" alt="" width="64" height="64">
-        <span><b>SMILS: SMILS — Searchable Military Speak</b><span class="sub">Search 782 military terms, jump to the section that explains them, and keep a list of anything missing.</span></span>
-      </a>
-      <a class="app" href="site-shortcuts/">
-        <img src="site-shortcuts/icon-192.png" alt="" width="64" height="64">
-        <span><b>SITE: Site Shortcuts</b><span class="sub">One tap to the right Pages CMS form for david-i-schwartz.github.io: add a paper, news, a post or photos.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="games" aria-labelledby="h-games">
-    <h2 id="h-games">Games</h2>
-    <p class="sub">Short games that run in a browser.</p>
-    <div class="list">
-      <a class="app" href="seventh/">
-        <img src="seventh/icon-192.png" alt="" width="64" height="64">
-        <span><b>SEV: Seventh</b><span class="sub">A short platformer about rest: gather manna for six days, and on the seventh, stop.</span></span>
-      </a>
-      <a class="app" href="one-way/">
-        <img src="one-way/icon-192.png" alt="" width="64" height="64">
-        <span><b>ONE: One Way</b><span class="sub">A tiny game: a stick figure, a path, a blank gravestone and one direction.</span></span>
-      </a>
-      <a class="app" href="ipar/">
-        <img src="ipar/icon-192.png" alt="" width="64" height="64">
-        <span><b>IPAR: Image, Preserve, Analyze, Report</b><span class="sub">A playable digital-forensics case: image, preserve, analyze and report on a real disk image.</span></span>
-      </a>
-      <a class="app" href="turkey/">
-        <img src="turkey/icon-192.png" alt="" width="64" height="64">
-        <span><b>TURKEY: Turkey Gets Away</b><span class="sub">Help a turkey called Turkey run across the forest: jump logs, dodge trees, and lay eggs so the hunters slip.</span></span>
-      </a>
-      <a class="app" href="miko/">
-        <img src="miko/icon-192.png" alt="" width="64" height="64">
-        <span><b>MIKO: Miko Finds Hazel</b><span class="sub">A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.</span></span>
-      </a>
-      <a class="app" href="pablo/">
-        <img src="pablo/icon-192.png" alt="" width="64" height="64">
-        <span><b>PABLO: Pablo vs. Oakley</b><span class="sub">Run Pablo through a spike course, put Oakley the dinosaur to sleep with sleepy darts, and free the man he grabbed.</span></span>
-      </a>
-      <a class="app" href="path/">
-        <img src="path/icon-192.png" alt="" width="64" height="64">
-        <span><b>PATH: Path Comic</b><span class="sub">A four-panel comic strip where you pick what happens next. 24 endings to find.</span></span>
-      </a>
-      <a class="app" href="kyf/">
-        <img src="kyf/icon-192.png" alt="" width="64" height="64">
-        <span><b>KYF: Know Your Family</b><span class="sub">A family party game: one person asks, everyone answers, and the asker picks a favourite without knowing who wrote it.</span></span>
-      </a>
-      <a class="app" href="five-oclock/">
-        <img src="five-oclock/icon-192.png" alt="" width="64" height="64">
-        <span><b>SHAVE: Five O&#39;Clock Shadow of the Colossus</b><span class="sub">Climb three giant, grumpy colossi and shave them before five o&#39;clock. An unofficial parody.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="crafts" aria-labelledby="h-crafts">
-    <h2 id="h-crafts">Crafts</h2>
-    <p class="sub">Pattern makers for fuse beads, bricks and tiles.</p>
-    <div class="list">
-      <a class="app" href="fig/">
+  <div class="find" role="search"><label for="find">Find an App</label><input type="search" id="find" placeholder="Name or code" autocomplete="off"></div>
+  <p class="sub found-msg" id="foundMsg" role="status" hidden></p>
+  <div class="list" id="found" hidden>
+      <a class="app" href="fig/" data-find="fig fusebead image generator turn an image into a bead pattern on square, hex or iso pegboards. isolate a colour, tap beads off as you place them, and work one chunk at a time. progress is saved in this browser. you can also edit the pattern by hand, in layers if you like, design one on an empty board, keep several patterns, and print a chart for each board, at true size if you like.">
         <img src="fig/icon-192.png" alt="" width="64" height="64">
         <span><b>FIG: Fusebead Image Generator</b><span class="sub">Turn an image into a bead pattern on square, hex or iso pegboards. Isolate a colour, tap beads off as you place them, and work one chunk at a time. Progress is saved in this browser. You can also edit the pattern by hand, in layers if you like, design one on an empty board, keep several patterns, and print a chart for each board, at true size if you like.</span></span>
       </a>
-      <a class="app" href="big/">
+      <a class="app" href="big/" data-find="big block image generator turn a picture into a brick mosaic on real lego® baseplates and plates, flat or raised in relief. choose the parts, join studs into bigger pieces, and get a parts list. everything stays in this browser.">
         <img src="big/icon-192.png" alt="" width="64" height="64">
         <span><b>BIG: BLOCK Image Generator</b><span class="sub">Turn a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief. Choose the parts, join studs into bigger pieces, and get a parts list. Everything stays in this browser.</span></span>
       </a>
-      <a class="app" href="tig/">
+      <a class="app" href="tig/" data-find="tig tile image generator turn a picture into a tile mosaic on mesh sheets, then follow it tile by tile. everything stays in this browser.">
         <img src="tig/icon-192.png" alt="" width="64" height="64">
         <span><b>TIG: Tile Image Generator</b><span class="sub">Turn a picture into a tile mosaic on mesh sheets, then follow it tile by tile. Everything stays in this browser.</span></span>
       </a>
-      <a class="app" href="iso-lab/">
-        <img src="iso-lab/icon-192.png" alt="" width="64" height="64">
-        <span><b>PIL: Pegboard Iso Lab</b><span class="sub">Design 3D-illusion bead patterns: isometric shapes, tessellations, seeded terrain and pipe tiles, on a pegboard.</span></span>
-      </a>
-      <a class="app" href="hex-cubes/">
-        <img src="hex-cubes/icon-192.png" alt="" width="64" height="64">
-        <span><b>HEX: Hex Bead Cubes</b><span class="sub">Tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.</span></span>
-      </a>
-      <a class="app" href="iso-designer/">
-        <img src="iso-designer/icon-192.png" alt="" width="64" height="64">
-        <span><b>ISO: Iso Bead Designer</b><span class="sub">Stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.</span></span>
-      </a>
-      <a class="app" href="fbf/">
-        <img src="fbf/icon-192.png" alt="" width="64" height="64">
-        <span><b>FBF: Fusebead Finder</b><span class="sub">Browse every 5 mm fuse bead colour at three stores, match a colour scheme to real beads, and build a shopping list with a link to each bag. It never places an order, and everything stays in this browser.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="music" aria-labelledby="h-music">
-    <h2 id="h-music">Music</h2>
-    <p class="sub">Tools for band practice.</p>
-    <div class="list">
-      <a class="app" href="jam/">
-        <img src="jam/icon-192.png" alt="" width="64" height="64">
-        <span><b>JAM: Jam Cutter</b><span class="sub">Finds where the band is playing in a practice recording, cuts each take into MP3s, and lets you name, keep or toss them. Everything stays on this device.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="teaching" aria-labelledby="h-teaching">
-    <h2 id="h-teaching">Teaching</h2>
-    <p class="sub">Practice tools and cases for learning.</p>
-    <div class="list">
-      <a class="app" href="torah-tutor/">
-        <img src="torah-tutor/icon-192.png" alt="" width="64" height="64">
-        <span><b>TORAH: Torah Tutor</b><span class="sub">Karaoke-style Torah trope practice: sing along, one word at a time, build from the end, slow it down, loop any part. Lessons come from Torah Tutor Teacher.</span></span>
-      </a>
-      <a class="app" href="torah-teacher/">
-        <img src="torah-teacher/icon-192.png" alt="" width="64" height="64">
-        <span><b>TTEACH: Torah Tutor Teacher</b><span class="sub">Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.</span></span>
-      </a>
-      <a class="app" href="ipar/">
-        <img src="ipar/icon-192.png" alt="" width="64" height="64">
-        <span><b>IPAR: Image, Preserve, Analyze, Report</b><span class="sub">A playable digital-forensics case: image, preserve, analyze and report on a real disk image.</span></span>
-      </a>
-      <a class="app" href="h4ckc0rps-studio/">
-        <img src="h4ckc0rps-studio/icon-192.png" alt="" width="64" height="64">
-        <span><b>HCMS: H4ckC0rps Minigame Studio</b><span class="sub">Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&amp;CK and D3FEND. Everything stays in this browser.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="administration" aria-labelledby="h-administration">
-    <h2 id="h-administration">Administration</h2>
-    <p class="sub">Planning tools for running an academic department.</p>
-    <div class="list">
-      <a class="app" href="year-planner/">
-        <img src="year-planner/icon-192.png" alt="" width="64" height="64">
-        <span><b>YRP: RIT Department Year Planner</b><span class="sub">One academic year of recurring tasks, dates and owners for an RIT department, written for roles instead of people.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="home" aria-labelledby="h-home">
-    <h2 id="h-home">Home</h2>
-    <p class="sub">Everyday tools for around the house.</p>
-    <div class="list">
-      <a class="app" href="shopping-list/">
-        <img src="shopping-list/icon-192.png" alt="" width="64" height="64">
-        <span><b>SHOP: Shopping List</b><span class="sub">A quick shopping list for one phone: add things fast, check them off in the store, and add the usual things back with one tap. Your list stays on this device.</span></span>
-      </a>
-    </div>
-  </section>
-  <section class="sec" id="tools" aria-labelledby="h-tools">
-    <h2 id="h-tools">Tools</h2>
-    <p class="sub">Manifest, the tool that makes apps and games like these.</p>
-    <div class="list">
-      <a class="app" href="generator/">
+      <a class="app" href="generator/" data-find="mnfst manifest make single-file apps like these: fill in a short spec, watch the app take shape, download it.">
         <img src="generator/icon-192.png" alt="" width="64" height="64">
         <span><b>MNFST: Manifest</b><span class="sub">Make single-file apps like these: fill in a short spec, watch the app take shape, download it.</span></span>
       </a>
-    </div>
-  </section>
+      <a class="app" href="iso-lab/" data-find="pil pegboard iso lab design 3d-illusion bead patterns: isometric shapes, tessellations, seeded terrain and pipe tiles, on a pegboard.">
+        <img src="iso-lab/icon-192.png" alt="" width="64" height="64">
+        <span><b>PIL: Pegboard Iso Lab</b><span class="sub">Design 3D-illusion bead patterns: isometric shapes, tessellations, seeded terrain and pipe tiles, on a pegboard.</span></span>
+      </a>
+      <a class="app" href="milspeak/" data-find="mil the civilian&#39;s guide to milspeak a plain-language guide to military ranks, structures, codes and terms.">
+        <img src="milspeak/icon-192.png" alt="" width="64" height="64">
+        <span><b>MIL: The Civilian&#39;s Guide to Milspeak</b><span class="sub">A plain-language guide to military ranks, structures, codes and terms.</span></span>
+      </a>
+      <a class="app" href="smils/" data-find="smils smils — searchable military speak search 782 military terms, jump to the section that explains them, and keep a list of anything missing.">
+        <img src="smils/icon-192.png" alt="" width="64" height="64">
+        <span><b>SMILS: SMILS — Searchable Military Speak</b><span class="sub">Search 782 military terms, jump to the section that explains them, and keep a list of anything missing.</span></span>
+      </a>
+      <a class="app" href="torah-tutor/" data-find="torah torah tutor karaoke-style torah trope practice: sing along, one word at a time, build from the end, slow it down, loop any part. lessons come from torah tutor teacher.">
+        <img src="torah-tutor/icon-192.png" alt="" width="64" height="64">
+        <span><b>TORAH: Torah Tutor</b><span class="sub">Karaoke-style Torah trope practice: sing along, one word at a time, build from the end, slow it down, loop any part. Lessons come from Torah Tutor Teacher.</span></span>
+      </a>
+      <a class="app" href="torah-teacher/" data-find="tteach torah tutor teacher make torah tutor lessons: add a recording, paste the hebrew, tap in the timing, and send the lesson to your student.">
+        <img src="torah-teacher/icon-192.png" alt="" width="64" height="64">
+        <span><b>TTEACH: Torah Tutor Teacher</b><span class="sub">Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.</span></span>
+      </a>
+      <a class="app" href="seventh/" data-find="sev seventh a short platformer about rest: gather manna for six days, and on the seventh, stop.">
+        <img src="seventh/icon-192.png" alt="" width="64" height="64">
+        <span><b>SEV: Seventh</b><span class="sub">A short platformer about rest: gather manna for six days, and on the seventh, stop.</span></span>
+      </a>
+      <a class="app" href="shards/" data-find="shards shards shards arrive, restless and out of tune. stay with one, turn it, place it, and rest. a quiet game about loss and the new selves it weaves.">
+        <img src="shards/icon-192.png" alt="" width="64" height="64">
+        <span><b>SHARDS: Shards</b><span class="sub">Shards arrive, restless and out of tune. Stay with one, turn it, place it, and rest. A quiet game about loss and the new selves it weaves.</span></span>
+      </a>
+      <a class="app" href="one-way/" data-find="one one way a tiny game: a stick figure, a path, a blank gravestone and one direction.">
+        <img src="one-way/icon-192.png" alt="" width="64" height="64">
+        <span><b>ONE: One Way</b><span class="sub">A tiny game: a stick figure, a path, a blank gravestone and one direction.</span></span>
+      </a>
+      <a class="app" href="hex-cubes/" data-find="hex hex bead cubes tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.">
+        <img src="hex-cubes/icon-192.png" alt="" width="64" height="64">
+        <span><b>HEX: Hex Bead Cubes</b><span class="sub">Tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.</span></span>
+      </a>
+      <a class="app" href="iso-designer/" data-find="iso iso bead designer stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.">
+        <img src="iso-designer/icon-192.png" alt="" width="64" height="64">
+        <span><b>ISO: Iso Bead Designer</b><span class="sub">Stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.</span></span>
+      </a>
+      <a class="app" href="year-planner/" data-find="yrp rit department year planner one academic year of recurring tasks, dates and owners for an rit department, written for roles instead of people.">
+        <img src="year-planner/icon-192.png" alt="" width="64" height="64">
+        <span><b>YRP: RIT Department Year Planner</b><span class="sub">One academic year of recurring tasks, dates and owners for an RIT department, written for roles instead of people.</span></span>
+      </a>
+      <a class="app" href="ipar/" data-find="ipar image, preserve, analyze, report a playable digital-forensics case: image, preserve, analyze and report on a real disk image.">
+        <img src="ipar/icon-192.png" alt="" width="64" height="64">
+        <span><b>IPAR: Image, Preserve, Analyze, Report</b><span class="sub">A playable digital-forensics case: image, preserve, analyze and report on a real disk image.</span></span>
+      </a>
+      <a class="app" href="site-shortcuts/" data-find="site site shortcuts one tap to the right pages cms form for david-i-schwartz.github.io: add a paper, news, a post or photos.">
+        <img src="site-shortcuts/icon-192.png" alt="" width="64" height="64">
+        <span><b>SITE: Site Shortcuts</b><span class="sub">One tap to the right Pages CMS form for david-i-schwartz.github.io: add a paper, news, a post or photos.</span></span>
+      </a>
+      <a class="app" href="jam/" data-find="jam jam cutter finds where the band is playing in a practice recording, cuts each take into mp3s, and lets you name, keep or toss them. everything stays on this device.">
+        <img src="jam/icon-192.png" alt="" width="64" height="64">
+        <span><b>JAM: Jam Cutter</b><span class="sub">Finds where the band is playing in a practice recording, cuts each take into MP3s, and lets you name, keep or toss them. Everything stays on this device.</span></span>
+      </a>
+      <a class="app" href="shopping-list/" data-find="shop shopping list a quick shopping list for one phone: add things fast, check them off in the store, and add the usual things back with one tap. your list stays on this device.">
+        <img src="shopping-list/icon-192.png" alt="" width="64" height="64">
+        <span><b>SHOP: Shopping List</b><span class="sub">A quick shopping list for one phone: add things fast, check them off in the store, and add the usual things back with one tap. Your list stays on this device.</span></span>
+      </a>
+      <a class="app" href="turkey/" data-find="turkey turkey gets away help a turkey called turkey run across the forest: jump logs, dodge trees, and lay eggs so the hunters slip.">
+        <img src="turkey/icon-192.png" alt="" width="64" height="64">
+        <span><b>TURKEY: Turkey Gets Away</b><span class="sub">Help a turkey called Turkey run across the forest: jump logs, dodge trees, and lay eggs so the hunters slip.</span></span>
+      </a>
+      <a class="app" href="miko/" data-find="miko miko finds hazel a cosy castle climb: big miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister hazel. it saves itself, and the lives never run out.">
+        <img src="miko/icon-192.png" alt="" width="64" height="64">
+        <span><b>MIKO: Miko Finds Hazel</b><span class="sub">A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.</span></span>
+      </a>
+      <a class="app" href="pablo/" data-find="pablo pablo vs. oakley run pablo through a spike course, put oakley the dinosaur to sleep with sleepy darts, and free the man he grabbed.">
+        <img src="pablo/icon-192.png" alt="" width="64" height="64">
+        <span><b>PABLO: Pablo vs. Oakley</b><span class="sub">Run Pablo through a spike course, put Oakley the dinosaur to sleep with sleepy darts, and free the man he grabbed.</span></span>
+      </a>
+      <a class="app" href="fbf/" data-find="fbf fusebead finder browse every 5 mm fuse bead colour at three stores, match a colour scheme to real beads, and build a shopping list with a link to each bag. it never places an order, and everything stays in this browser.">
+        <img src="fbf/icon-192.png" alt="" width="64" height="64">
+        <span><b>FBF: Fusebead Finder</b><span class="sub">Browse every 5 mm fuse bead colour at three stores, match a colour scheme to real beads, and build a shopping list with a link to each bag. It never places an order, and everything stays in this browser.</span></span>
+      </a>
+      <a class="app" href="h4ckc0rps-studio/" data-find="hcms h4ckc0rps minigame studio brainstorm, build out and hand off new h4ckc0rps minigames from mitre att&amp;ck and d3fend. everything stays in this browser.">
+        <img src="h4ckc0rps-studio/icon-192.png" alt="" width="64" height="64">
+        <span><b>HCMS: H4ckC0rps Minigame Studio</b><span class="sub">Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&amp;CK and D3FEND. Everything stays in this browser.</span></span>
+      </a>
+      <a class="app" href="path/" data-find="path path comic a four-panel comic strip where you pick what happens next. 24 endings to find.">
+        <img src="path/icon-192.png" alt="" width="64" height="64">
+        <span><b>PATH: Path Comic</b><span class="sub">A four-panel comic strip where you pick what happens next. 24 endings to find.</span></span>
+      </a>
+      <a class="app" href="kyf/" data-find="kyf know your family a family party game: one person asks, everyone answers, and the asker picks a favourite without knowing who wrote it.">
+        <img src="kyf/icon-192.png" alt="" width="64" height="64">
+        <span><b>KYF: Know Your Family</b><span class="sub">A family party game: one person asks, everyone answers, and the asker picks a favourite without knowing who wrote it.</span></span>
+      </a>
+      <a class="app" href="five-oclock/" data-find="shave five o&#39;clock shadow of the colossus climb three giant, grumpy colossi and shave them before five o&#39;clock. an unofficial parody.">
+        <img src="five-oclock/icon-192.png" alt="" width="64" height="64">
+        <span><b>SHAVE: Five O&#39;Clock Shadow of the Colossus</b><span class="sub">Climb three giant, grumpy colossi and shave them before five o&#39;clock. An unofficial parody.</span></span>
+      </a>
+  </div>
+  <nav class="tiles" id="tiles" aria-label="Categories">
+    <a class="tile" href="general-games/" style="--c:#C2410C">
+      <b>General Games</b><span class="sub">Short games that run in a browser, for anyone.</span>
+      <span class="n">5 apps</span>
+    </a>
+    <a class="tile" href="spiritual-games/" style="--c:#7C5A1E">
+      <b>Spiritual Games</b><span class="sub">Games about faith, practice and the inner life.</span>
+      <span class="n">2 apps</span>
+    </a>
+    <a class="tile" href="cyber-games/" style="--c:#0F766E">
+      <b>Cyber Games</b><span class="sub">Games and tools for learning cybersecurity and digital forensics.</span>
+      <span class="n">2 apps</span>
+    </a>
+    <a class="tile" href="https://david-i-schwartz.github.io/chaplain-games-site/" style="--c:#5B4B8A">
+      <b>Chaplain Games</b><span class="sub">Small, experimental games about chaplaincy, on their own site.</span>
+      <span class="n">Opens another site ↗</span>
+    </a>
+    <a class="tile" href="bead-craft/" style="--c:#BE185D">
+      <b>Bead &amp; Craft</b><span class="sub">Pattern makers for fuse beads, bricks and tiles.</span>
+      <span class="n">7 apps</span>
+    </a>
+    <a class="tile" href="comics/" style="--c:#1D4ED8">
+      <b>Comics</b><span class="sub">Comics you read and steer.</span>
+      <span class="n">1 app</span>
+    </a>
+    <a class="tile" href="reference/" style="--c:#475569">
+      <b>Reference</b><span class="sub">Reference sites and shortcuts.</span>
+      <span class="n">3 apps</span>
+    </a>
+    <a class="tile" href="teaching/" style="--c:#15803D">
+      <b>Teaching</b><span class="sub">Practice tools, cases and planning for teaching.</span>
+      <span class="n">4 apps</span>
+    </a>
+    <a class="tile" href="everyday/" style="--c:#A16207">
+      <b>Everyday</b><span class="sub">Everyday tools for home and band practice.</span>
+      <span class="n">2 apps</span>
+    </a>
+    <a class="tile" href="make/" style="--c:#3D4FB5">
+      <b>Make Your Own</b><span class="sub">Manifest, the tool that makes apps and games like these.</span>
+      <span class="n">1 app</span>
+    </a>
+    <a class="tile" href="https://david-i-schwartz.github.io/engineeringification/" style="--c:#B45309">
+      <b>Engineering</b><span class="sub">Engineering and proposal tools, on the Engineeringification site.</span>
+      <span class="n">Opens another site ↗</span>
+    </a>
+  </nav>
   <section class="dis" aria-label="On this device">
     <details class="group" id="dis-device" data-ui="device">
       <summary><h2>Your Saves and Settings</h2></summary>
       <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you play.</p>
       <h3><label for="disStart">Start Straight In</label></h3>
       <p class="sub">Open one app as soon as DIS starts from the Home Screen, for example on a child’s phone. Its ‹ DIS button still brings you here.</p>
-      <div class="row"><select id="disStart"><option value="">No, show the list of apps</option><option value="fig">FIG: Fusebead Image Generator</option><option value="big">BIG: BLOCK Image Generator</option><option value="tig">TIG: Tile Image Generator</option><option value="generator">MNFST: Manifest</option><option value="iso-lab">PIL: Pegboard Iso Lab</option><option value="milspeak">MIL: The Civilian&#39;s Guide to Milspeak</option><option value="smils">SMILS: SMILS — Searchable Military Speak</option><option value="torah-tutor">TORAH: Torah Tutor</option><option value="torah-teacher">TTEACH: Torah Tutor Teacher</option><option value="seventh">SEV: Seventh</option><option value="one-way">ONE: One Way</option><option value="hex-cubes">HEX: Hex Bead Cubes</option><option value="iso-designer">ISO: Iso Bead Designer</option><option value="year-planner">YRP: RIT Department Year Planner</option><option value="ipar">IPAR: Image, Preserve, Analyze, Report</option><option value="site-shortcuts">SITE: Site Shortcuts</option><option value="jam">JAM: Jam Cutter</option><option value="shopping-list">SHOP: Shopping List</option><option value="turkey">TURKEY: Turkey Gets Away</option><option value="miko">MIKO: Miko Finds Hazel</option><option value="pablo">PABLO: Pablo vs. Oakley</option><option value="fbf">FBF: Fusebead Finder</option><option value="h4ckc0rps-studio">HCMS: H4ckC0rps Minigame Studio</option><option value="path">PATH: Path Comic</option><option value="kyf">KYF: Know Your Family</option><option value="five-oclock">SHAVE: Five O&#39;Clock Shadow of the Colossus</option></select></div>
+      <div class="row"><select id="disStart"><option value="">No, show the list of apps</option><option value="fig">FIG: Fusebead Image Generator</option><option value="big">BIG: BLOCK Image Generator</option><option value="tig">TIG: Tile Image Generator</option><option value="generator">MNFST: Manifest</option><option value="iso-lab">PIL: Pegboard Iso Lab</option><option value="milspeak">MIL: The Civilian&#39;s Guide to Milspeak</option><option value="smils">SMILS: SMILS — Searchable Military Speak</option><option value="torah-tutor">TORAH: Torah Tutor</option><option value="torah-teacher">TTEACH: Torah Tutor Teacher</option><option value="seventh">SEV: Seventh</option><option value="shards">SHARDS: Shards</option><option value="one-way">ONE: One Way</option><option value="hex-cubes">HEX: Hex Bead Cubes</option><option value="iso-designer">ISO: Iso Bead Designer</option><option value="year-planner">YRP: RIT Department Year Planner</option><option value="ipar">IPAR: Image, Preserve, Analyze, Report</option><option value="site-shortcuts">SITE: Site Shortcuts</option><option value="jam">JAM: Jam Cutter</option><option value="shopping-list">SHOP: Shopping List</option><option value="turkey">TURKEY: Turkey Gets Away</option><option value="miko">MIKO: Miko Finds Hazel</option><option value="pablo">PABLO: Pablo vs. Oakley</option><option value="fbf">FBF: Fusebead Finder</option><option value="h4ckc0rps-studio">HCMS: H4ckC0rps Minigame Studio</option><option value="path">PATH: Path Comic</option><option value="kyf">KYF: Know Your Family</option><option value="five-oclock">SHAVE: Five O&#39;Clock Shadow of the Colossus</option></select></div>
       <p class="msg sub" id="disStartMsg" role="status"></p>
       <h3>Back Up My Saves</h3>
       <p class="sub">Puts every app’s saved games and settings on this device into one file. Restore it in DIS on the Home Screen, or on another phone, to carry on there. Torah Tutor lessons aren’t included: keep their lesson files.</p>
@@ -475,7 +477,7 @@ header,.foot{max-width:760px}
     </details>
     <details class="group" id="dis-about" data-ui="about">
       <summary><h2>About This Version</h2></summary>
-      <p><b>DIS 0.1</b>, 28 Nov 2026. First version. The front page becomes DIS: add it to your Home Screen once and every app opens from it. New: Show Me How pictures for iPhone and iPad, in Safari and Chrome, Start Straight In, Back Up My Saves and Restore, and an Install button on Android.</p>
+      <p><b>DIS 0.2.1</b>, 10 Dec 2026. The Religious Games tile is now Spiritual Games, for games about faith, practice and the inner life, and its page is now spiritual-games/. Shards, a quiet game about loss and the new selves it weaves, joins Seventh there.</p>
       <p class="sub">DIS is Dave&#39;s Interesting Stuff, made by Dave Schwartz with Claude.</p>
     </details>
   </section>
@@ -539,6 +541,13 @@ header,.foot{max-width:760px}
   var ui={};try{ui=JSON.parse(get('dis:ui')||'{}')||{}}catch(x){ui={}}if(typeof ui!=='object'||Array.isArray(ui))ui={};
   [].forEach.call(document.querySelectorAll('.dis details[data-ui]'),function(el){var k=el.getAttribute('data-ui');if(typeof ui[k]==='boolean')el.open=ui[k];
     el.addEventListener('toggle',function(){ui[k]=el.open;put('dis:ui',JSON.stringify(ui))})});
+
+  var fi=document.getElementById('find'),fd=document.getElementById('found'),ft=document.getElementById('tiles'),fm=document.getElementById('foundMsg');
+  if(fi&&fd&&ft){var items=[].slice.call(fd.querySelectorAll('.app'));
+    var run=function(){var q=fi.value.trim().toLowerCase(),n=0;
+      items.forEach(function(a){var hit=!!q&&q.split(/\s+/).every(function(w){return a.getAttribute('data-find').indexOf(w)>=0});a.hidden=!hit;if(hit)n++});
+      fd.hidden=!q;ft.hidden=!!q;fm.hidden=!q;fm.textContent=!q?'':n?n+' '+(n===1?'app matches':'apps match')+'.':'No app matches that. Try fewer letters, or clear the box to see the categories.'};
+    fi.addEventListener('input',run);run()}
 
   /* open the steps for this device, and open Instructions when a link goes to it */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);

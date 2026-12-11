@@ -1,4 +1,4 @@
-/* ---------- game: the shell every game shares (game core 0.3) ----------
+/* ---------- game: the shell every game shares (game core 0.5: game controllers) ----------
    Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
    thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
    layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
@@ -229,7 +229,7 @@ if(SWIPE){
 }
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 
-function clearInput(){stick.x=stick.y=0;if(GAME.clearInput)GAME.clearInput()}
+function clearInput(){stick.x=stick.y=0;gp.x=gp.y=0;for(const id in gp.down)gp.down[id]=false;if(GAME.clearInput)GAME.clearInput()}
 function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
   document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
 
@@ -254,7 +254,7 @@ const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" a
   +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
 const body=x=>typeof x==='function'?x():(x||'');
 function allSections(){
-  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'}];
+  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'+(PAD_IDS.length||SPEC.controls&&SPEC.controls.stick?'<p class="muted">A game controller works too: the stick or the D-pad moves, '+PAD_IDS.slice(0,4).map((id,i)=>['A','B','X','Y'][i]+' is '+esc(padName(id))).join(', ')+(PAD_IDS.length?', and ':'')+'Start pauses.</p>':'')}];
   for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
   const M=SPEC.make;
   if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
@@ -269,6 +269,7 @@ function allSections(){
       +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
   return s;
 }
+function padName(id){const el=$('b'+id)||$('p'+id);const t=el&&(el.getAttribute('aria-label')||el.textContent||'').trim();return t||id}
 const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
 const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
 function menuHtml(){
@@ -350,10 +351,61 @@ addEventListener('orientationchange',()=>setTimeout(layout,250));
 /* some phones only allow sound after a finished tap */
 ['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
 
+/* ---------- game controllers (game core 0.5): read each frame while one is connected. The left stick or the D-pad is the
+   thumbstick; A, B, X, Y, then the shoulder buttons are the game's buttons in the spec's order (round buttons, else the bar);
+   Start pauses and resumes. On a menu or pause screen the D-pad moves between buttons and A presses one; B is Keep Playing.
+   Standard mapping only (W3C Gamepad): buttons 0 to 3 face, 4 and 5 shoulders, 9 Start, 12 to 15 D-pad. */
+const PAD_IDS=(()=>{const r=[...document.querySelectorAll('#touch .tb')].map(e=>e.dataset.b);return r.length?r:[...document.querySelectorAll('#pad .pb')].map(e=>e.dataset.p)})();
+const PAD_FACE=[0,1,2,3,4,5];
+const gp={on:false,prev:{},down:{},x:0,y:0,moved:false};
+function padRead(){
+  let list=[];try{list=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[]}catch(e){list=[]}
+  const p=list.find(g=>g&&g.connected!==false);if(!p)return null;
+  const b=i=>{const x=p.buttons&&p.buttons[i];return!!(x&&(typeof x==='object'?x.pressed||x.value>0.5:x>0.5))};
+  let x=+(p.axes&&p.axes[0])||0,y=+(p.axes&&p.axes[1])||0;
+  if(b(14))x=-1;else if(b(15))x=1;
+  if(b(12))y=-1;else if(b(13))y=1;
+  return{x,y,b};
+}
+function padMenu(press){
+  const pn=$('panel');if(!pn)return;
+  const items=[...pn.querySelectorAll('button:not([disabled]),summary,a[href]')].filter(e=>e.offsetParent!==null);
+  if(!items.length)return;
+  const at=items.indexOf(document.activeElement);
+  if(press(12)||press(13)){const n=at<0?0:(at+(press(13)?1:-1)+items.length)%items.length;items[n].focus()}
+  else if(press(0)){(at>=0?items[at]:pn.querySelector('.go')||items[0]).click()}
+  else if(press(1)&&panelName==='paused')resume();
+}
+function padPoll(){
+  const r=padRead();
+  if(!r){if(gp.on){gp.on=false;padRelease()}return}
+  if(!gp.on){gp.on=true;say('Game controller connected.')}
+  const now={};for(const i of [0,1,2,3,4,5,9,12,13,14,15])now[i]=r.b(i);
+  const press=i=>now[i]&&!gp.prev[i];
+  if(Object.keys(now).some(press))A.init();
+  if(press(9)){if(paused)resume();else if(!panelName&&GAME.inPlay())pause()}
+  else if(panelName&&!turned)padMenu(press);
+  else if(!paused&&!panelName){
+    /* the stick: only while no finger is on the thumbstick */
+    if(stick.id===null){let x=r.x,y=r.y;const m=Math.hypot(x,y);if(m<0.18)x=y=0;else if(m>1){x/=m;y/=m}
+      if(x!==gp.x||y!==gp.y){gp.x=x;gp.y=y;stick.x=x;stick.y=y;stick.on=!!(x||y);if(GAME.stick)GAME.stick(stick)}}
+    PAD_FACE.forEach((i,n)=>{const id=PAD_IDS[n];if(!id||now[i]===!!gp.down[id])return;gp.down[id]=now[i];
+      for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.toggle(el.id[0]==='b'?'on':'down',now[i]);
+      if(GAME.button)GAME.button(id,now[i])});
+  }
+  gp.prev=now;
+}
+function padRelease(){
+  if(gp.x||gp.y){gp.x=gp.y=0;if(stick.id===null){stick.x=stick.y=0;stick.on=false;if(GAME.stick)GAME.stick(stick)}}
+  for(const id in gp.down)if(gp.down[id]){gp.down[id]=false;for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.remove('on','down');if(GAME.button)GAME.button(id,false)}
+}
+addEventListener('gamepaddisconnected',()=>{if(!padRead()){gp.on=false;padRelease()}});
+
 /* ---------- the frame loop ---------- */
 let last=0;
 function frame(ts){
   const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual)padPoll();
   if(!manual&&!paused&&GAME.update)GAME.update(dt);
   if(GAME.draw)GAME.draw();
   requestAnimationFrame(frame);
@@ -361,6 +413,7 @@ function frame(ts){
 /* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
 const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
   get ctl(){return ctl},get musicOn(){return musicOn},
+  get gamepad(){return{on:gp.on,x:gp.x,y:gp.y,down:{...gp.down}}},padPoll,
   pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
 window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
 

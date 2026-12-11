@@ -4,13 +4,81 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.1",
-    "date": "28 Nov 2026",
-    "changes": "First version. The front page becomes DIS: add it to your Home Screen once and every app opens from it. New: Show Me How pictures for iPhone and iPad, in Safari and Chrome, Start Straight In, Back Up My Saves and Restore, and an Install button on Android."
+    "version": "0.2.1",
+    "date": "10 Dec 2026",
+    "changes": "The Religious Games tile is now Spiritual Games, for games about faith, practice and the inner life, and its page is now spiritual-games/. Shards, a quiet game about loss and the new selves it weaves, joins Seventh there."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
   "foot": "Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.",
+  "categories": [
+    {
+      "name": "General Games",
+      "folder": "general-games",
+      "accent": "#C2410C",
+      "blurb": "Short games that run in a browser, for anyone."
+    },
+    {
+      "name": "Spiritual Games",
+      "folder": "spiritual-games",
+      "accent": "#7C5A1E",
+      "blurb": "Games about faith, practice and the inner life."
+    },
+    {
+      "name": "Cyber Games",
+      "folder": "cyber-games",
+      "accent": "#0F766E",
+      "blurb": "Games and tools for learning cybersecurity and digital forensics."
+    },
+    {
+      "name": "Chaplain Games",
+      "link": "https://david-i-schwartz.github.io/chaplain-games-site/",
+      "accent": "#5B4B8A",
+      "blurb": "Small, experimental games about chaplaincy, on their own site."
+    },
+    {
+      "name": "Bead & Craft",
+      "folder": "bead-craft",
+      "accent": "#BE185D",
+      "blurb": "Pattern makers for fuse beads, bricks and tiles."
+    },
+    {
+      "name": "Comics",
+      "folder": "comics",
+      "accent": "#1D4ED8",
+      "blurb": "Comics you read and steer."
+    },
+    {
+      "name": "Reference",
+      "folder": "reference",
+      "accent": "#475569",
+      "blurb": "Reference sites and shortcuts."
+    },
+    {
+      "name": "Teaching",
+      "folder": "teaching",
+      "accent": "#15803D",
+      "blurb": "Practice tools, cases and planning for teaching."
+    },
+    {
+      "name": "Everyday",
+      "folder": "everyday",
+      "accent": "#A16207",
+      "blurb": "Everyday tools for home and band practice."
+    },
+    {
+      "name": "Make Your Own",
+      "folder": "make",
+      "accent": "#3D4FB5",
+      "blurb": "Manifest, the tool that makes apps and games like these."
+    },
+    {
+      "name": "Engineering",
+      "link": "https://david-i-schwartz.github.io/engineeringification/",
+      "accent": "#B45309",
+      "blurb": "Engineering and proposal tools, on the Engineeringification site."
+    }
+  ],
   "sections": [
     {
       "name": "Websites",
@@ -52,7 +120,8 @@
       "name": "Fusebead Image Generator",
       "folder": "fig",
       "section": "Crafts",
-      "tagline": "Turn an image into a bead pattern on square, hex or iso pegboards. Isolate a colour, tap beads off as you place them, and work one chunk at a time. Progress is saved in this browser. You can also edit the pattern by hand, in layers if you like, design one on an empty board, keep several patterns, and print a chart for each board, at true size if you like."
+      "tagline": "Turn an image into a bead pattern on square, hex or iso pegboards. Isolate a colour, tap beads off as you place them, and work one chunk at a time. Progress is saved in this browser. You can also edit the pattern by hand, in layers if you like, design one on an empty board, keep several patterns, and print a chart for each board, at true size if you like.",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/big.html",
@@ -60,12 +129,14 @@
       "name": "BLOCK Image Generator",
       "folder": "big",
       "section": "Crafts",
-      "tagline": "Turn a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief. Choose the parts, join studs into bigger pieces, and get a parts list. Everything stays in this browser."
+      "tagline": "Turn a picture into a brick mosaic on real LEGO® baseplates and plates, flat or raised in relief. Choose the parts, join studs into bigger pieces, and get a parts list. Everything stays in this browser.",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/tig.html",
       "folder": "tig",
-      "section": "Crafts"
+      "section": "Crafts",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/generator.html",
@@ -74,7 +145,8 @@
       "tagline": "Make single-file apps like these: fill in a short spec, watch the app take shape, download it.",
       "accent": "#3D4FB5",
       "folder": "generator",
-      "section": "Tools"
+      "section": "Tools",
+      "category": "Make Your Own"
     },
     {
       "file": "src/iso-lab.html",
@@ -83,7 +155,8 @@
       "name": "Pegboard Iso Lab",
       "tagline": "Design 3D-illusion bead patterns: isometric shapes, tessellations, seeded terrain and pipe tiles, on a pegboard.",
       "accent": "#F2C230",
-      "section": "Crafts"
+      "section": "Crafts",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/milspeak.html",
@@ -92,7 +165,8 @@
       "name": "The Civilian's Guide to Milspeak",
       "tagline": "A plain-language guide to military ranks, structures, codes and terms.",
       "accent": "#F97316",
-      "section": "Websites"
+      "section": "Websites",
+      "category": "Reference"
     },
     {
       "file": "src/smils.html",
@@ -101,7 +175,8 @@
       "name": "SMILS — Searchable Military Speak",
       "tagline": "Search 782 military terms, jump to the section that explains them, and keep a list of anything missing.",
       "accent": "#15534A",
-      "section": "Websites"
+      "section": "Websites",
+      "category": "Reference"
     },
     {
       "file": "src/torah-tutor.html",
@@ -110,7 +185,8 @@
       "name": "Torah Tutor",
       "tagline": "Karaoke-style Torah trope practice: sing along, one word at a time, build from the end, slow it down, loop any part. Lessons come from Torah Tutor Teacher.",
       "accent": "#2B4C9B",
-      "section": "Teaching"
+      "section": "Teaching",
+      "category": "Teaching"
     },
     {
       "file": "src/torah-teacher.html",
@@ -119,7 +195,8 @@
       "name": "Torah Tutor Teacher",
       "tagline": "Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.",
       "accent": "#6B3FA0",
-      "section": "Teaching"
+      "section": "Teaching",
+      "category": "Teaching"
     },
     {
       "file": "src/seventh.html",
@@ -128,7 +205,15 @@
       "name": "Seventh",
       "tagline": "A short platformer about rest: gather manna for six days, and on the seventh, stop.",
       "accent": "#2C5AA0",
-      "section": "Games"
+      "section": "Games",
+      "category": "Spiritual Games"
+    },
+    {
+      "file": "src/shards.html",
+      "folder": "shards",
+      "code": "SHARDS",
+      "section": "Games",
+      "category": "Spiritual Games"
     },
     {
       "file": "src/one-way.html",
@@ -137,7 +222,8 @@
       "name": "One Way",
       "tagline": "A tiny game: a stick figure, a path, a blank gravestone and one direction.",
       "accent": "#4C6848",
-      "section": "Games"
+      "section": "Games",
+      "category": "Chaplain Games"
     },
     {
       "file": "src/hex-cubes.html",
@@ -146,7 +232,8 @@
       "name": "Hex Bead Cubes",
       "tagline": "Tumbling-block cube patterns for a hexagonal pegboard, marked off bead by bead as you build.",
       "accent": "#0E7C7B",
-      "section": "Crafts"
+      "section": "Crafts",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/iso-designer.html",
@@ -155,7 +242,8 @@
       "name": "Iso Bead Designer",
       "tagline": "Stack cubes and read off a bead chart for a 48 × 38 isometric pegboard.",
       "accent": "#A8149A",
-      "section": "Crafts"
+      "section": "Crafts",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/year-planner.html",
@@ -164,7 +252,8 @@
       "name": "RIT Department Year Planner",
       "tagline": "One academic year of recurring tasks, dates and owners for an RIT department, written for roles instead of people.",
       "accent": "#1F4E8C",
-      "section": "Administration"
+      "section": "Administration",
+      "category": "Teaching"
     },
     {
       "file": "src/ipar.html",
@@ -175,25 +264,39 @@
       "section": [
         "Games",
         "Teaching"
+      ],
+      "category": [
+        "Cyber Games",
+        "Teaching"
       ]
     },
     {
       "file": "src/site-shortcuts.html",
       "folder": "site-shortcuts",
       "code": "SITE",
-      "section": "Websites"
+      "section": "Websites",
+      "category": "Reference"
     },
     {
       "file": "src/jam.html",
       "folder": "jam",
       "section": "Music",
-      "shareTarget": {"files": ["audio/*", ".m4a", "application/zip", "text/plain"]}
+      "shareTarget": {
+        "files": [
+          "audio/*",
+          ".m4a",
+          "application/zip",
+          "text/plain"
+        ]
+      },
+      "category": "Everyday"
     },
     {
       "file": "src/shopping-list.html",
       "folder": "shopping-list",
       "code": "SHOP",
-      "section": "Home"
+      "section": "Home",
+      "category": "Everyday"
     },
     {
       "file": "src/turkey.html",
@@ -202,7 +305,8 @@
       "name": "Turkey Gets Away",
       "tagline": "Help a turkey called Turkey run across the forest: jump logs, dodge trees, and lay eggs so the hunters slip.",
       "accent": "#B93C0B",
-      "section": "Games"
+      "section": "Games",
+      "category": "General Games"
     },
     {
       "file": "src/miko.html",
@@ -211,7 +315,8 @@
       "name": "Miko Finds Hazel",
       "tagline": "A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.",
       "accent": "#7A3FB0",
-      "section": "Games"
+      "section": "Games",
+      "category": "General Games"
     },
     {
       "file": "src/pablo.html",
@@ -220,12 +325,14 @@
       "name": "Pablo vs. Oakley",
       "tagline": "Run Pablo through a spike course, put Oakley the dinosaur to sleep with sleepy darts, and free the man he grabbed.",
       "accent": "#3F8A33",
-      "section": "Games"
+      "section": "Games",
+      "category": "General Games"
     },
     {
       "file": "src/fbf.html",
       "folder": "fbf",
-      "section": "Crafts"
+      "section": "Crafts",
+      "category": "Bead & Craft"
     },
     {
       "file": "src/h4ckc0rps-studio.html",
@@ -233,17 +340,20 @@
       "name": "H4ckC0rps Minigame Studio",
       "folder": "h4ckc0rps-studio",
       "section": "Teaching",
-      "tagline": "Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&CK and D3FEND. Everything stays in this browser."
+      "tagline": "Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&CK and D3FEND. Everything stays in this browser.",
+      "category": "Cyber Games"
     },
     {
       "file": "src/path.html",
       "folder": "path",
-      "section": "Games"
+      "section": "Games",
+      "category": "Comics"
     },
     {
       "file": "src/kyf.html",
       "folder": "kyf",
-      "section": "Games"
+      "section": "Games",
+      "category": "General Games"
     },
     {
       "file": "src/five-oclock.html",
@@ -252,7 +362,8 @@
       "name": "Five O'Clock Shadow of the Colossus",
       "tagline": "Climb three giant, grumpy colossi and shave them before five o'clock. An unofficial parody.",
       "accent": "#b8432b",
-      "section": "Games"
+      "section": "Games",
+      "category": "General Games"
     }
   ],
   "readme": [

@@ -7,25 +7,29 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ## Apps
 
-### Websites
+### General Games
 
-- [`milspeak/`](https://david-i-schwartz.github.io/web-mobile-apps/milspeak/): MIL, The Civilian's Guide to Milspeak
-- [`smils/`](https://david-i-schwartz.github.io/web-mobile-apps/smils/): SMILS, SMILS — Searchable Military Speak
-- [`site-shortcuts/`](https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/): SITE, Site Shortcuts
-
-### Games
-
-- [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
-- [`one-way/`](https://david-i-schwartz.github.io/web-mobile-apps/one-way/): ONE, One Way
-- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
 - [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
 - [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
 - [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
-- [`path/`](https://david-i-schwartz.github.io/web-mobile-apps/path/): PATH, Path Comic
 - [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
 - [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
 
-### Crafts
+### Spiritual Games
+
+- [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
+- [`shards/`](https://david-i-schwartz.github.io/web-mobile-apps/shards/): SHARDS, Shards
+
+### Cyber Games
+
+- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
+- [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
+
+### Chaplain Games
+
+- [Chaplain Games](https://david-i-schwartz.github.io/chaplain-games-site/): another site
+
+### Bead & Craft
 
 - [`fig/`](https://david-i-schwartz.github.io/web-mobile-apps/fig/): FIG, Fusebead Image Generator
 - [`big/`](https://david-i-schwartz.github.io/web-mobile-apps/big/): BIG, BLOCK Image Generator
@@ -35,28 +39,35 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`iso-designer/`](https://david-i-schwartz.github.io/web-mobile-apps/iso-designer/): ISO, Iso Bead Designer
 - [`fbf/`](https://david-i-schwartz.github.io/web-mobile-apps/fbf/): FBF, Fusebead Finder
 
-### Music
+### Comics
 
-- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
+- [`path/`](https://david-i-schwartz.github.io/web-mobile-apps/path/): PATH, Path Comic
+
+### Reference
+
+- [`milspeak/`](https://david-i-schwartz.github.io/web-mobile-apps/milspeak/): MIL, The Civilian's Guide to Milspeak
+- [`smils/`](https://david-i-schwartz.github.io/web-mobile-apps/smils/): SMILS, SMILS — Searchable Military Speak
+- [`site-shortcuts/`](https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/): SITE, Site Shortcuts
 
 ### Teaching
 
 - [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
-- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
-- [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
-
-### Administration
-
 - [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
+- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
 
-### Home
+### Everyday
 
+- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
 
-### Tools
+### Make Your Own
 
 - [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): MNFST, Manifest
+
+### Engineering
+
+- [Engineering](https://david-i-schwartz.github.io/engineeringification/): another site
 
 ## How it works
 

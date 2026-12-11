@@ -1,4 +1,4 @@
-"""Checks for the game core (Manifest 1.11, game core 0.4.2), on small games made from specs: the starter game, the three layouts
+"""Checks for the game core (Manifest 1.13, game core 0.5, game controllers added), on small games made from specs: the starter game, the three layouts
 (keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
 the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
 they end a run), and, from 0.3,
@@ -295,6 +295,51 @@ with sync_playwright() as p:
     check(pg.evaluate('__gamecore.paused'), 'P outside a text box still pauses')
     pg.evaluate("(()=>{const b=document.createElement('button');b.className='b';b.id='offB';b.textContent='Off';b.disabled=true;document.getElementById('overlay').appendChild(b)})()")
     check(pg.evaluate("(()=>{const s=getComputedStyle(document.getElementById('offB'));return +s.opacity<1&&s.borderStyle==='dashed'})()"), 'a switched-off button looks switched off')
+    c.close()
+
+    # game core 0.5: game controllers (a pretend standard-mapping pad: navigator.getGamepads is replaced)
+    PADJS = ("window.__pad={id:'Test pad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],"
+             "buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0}))};"
+             "Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.__pad]});"
+             "window.__btn=(i,on)=>{window.__pad.buttons[i]={pressed:on,touched:on,value:on?1:0}};")
+    def padpage(url):
+        c = b.new_context(viewport={'width': 1280, 'height': 900}); c.add_init_script(PADJS)
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(url); pg.wait_for_timeout(300); return c, pg
+    def tap(pg, i):
+        pg.evaluate(f'__btn({i},true)'); pg.wait_for_timeout(120); pg.evaluate(f'__btn({i},false)'); pg.wait_for_timeout(120)
+    c, pg = padpage(PADG)
+    how = pg.inner_text('#panel')
+    check('A game controller works too' in how and 'A is JUMP' in how and 'Start pauses' in how, 'How to Play says how a game controller works')
+    check(pg.evaluate('__gamecore.gamepad.on'), 'a connected controller is noticed')
+    tap(pg, 0)
+    check(pg.evaluate('__gamecore.panel') is None, 'A on the menu presses Play')
+    pg.evaluate('__pad.axes[0]=1'); pg.wait_for_timeout(150)
+    check(pg.evaluate('__gamecore.stick.x') == 1 and pg.evaluate('__gamecore.gamepad.x') == 1, 'the left stick moves like the thumbstick')
+    pg.evaluate('__pad.axes[0]=0.1'); pg.wait_for_timeout(150)
+    check(pg.evaluate('__gamecore.stick.x') == 0, 'a stick near the middle counts as still')
+    pg.evaluate('__btn(15,true)'); pg.wait_for_timeout(150)
+    check(pg.evaluate('__gamecore.stick.x') == 1, 'the D-pad moves too'); pg.evaluate('__btn(15,false)'); pg.wait_for_timeout(150)
+    pg.evaluate('__btn(0,true)'); pg.wait_for_timeout(150)
+    on = pg.evaluate("document.getElementById('bJ').classList.contains('on')")
+    pg.evaluate('__btn(0,false)'); pg.wait_for_timeout(150)
+    log = pg.evaluate('__log')
+    check('b:J:1' in log and 'b:J:0' in log and on, 'A presses and lets go of the first button (JUMP), and it lights up while held')
+    tap(pg, 9)
+    check(pg.evaluate('__gamecore.paused'), 'Start pauses')
+    tap(pg, 9)
+    check(not pg.evaluate('__gamecore.paused'), 'Start again keeps playing')
+    tap(pg, 9); tap(pg, 13)
+    check(pg.evaluate("document.activeElement && document.activeElement.closest('#panel') !== null"), 'on the pause screen the D-pad moves between buttons')
+    tap(pg, 1)
+    check(not pg.evaluate('__gamecore.paused'), 'B on the pause screen is Keep Playing')
+    pg.evaluate("Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[]})"); pg.wait_for_timeout(150)
+    check(not pg.evaluate('__gamecore.gamepad.on') and pg.evaluate('__gamecore.stick.x') == 0, 'unplugged: it lets go of everything')
+    c.close()
+    c, pg = padpage(PADONLY)
+    tap(pg, 0); pg.evaluate('__btn(0,true)'); pg.wait_for_timeout(150); pg.evaluate('__btn(0,false)'); pg.wait_for_timeout(150)
+    check('b:G:1' in pg.evaluate('__log'), 'a game with only a bar of buttons: A is its first bar button')
     c.close()
 
     check(not errs, f'no console errors ({errs[:3]})')
