@@ -15,9 +15,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
 - [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
 
-### Religious Games
+### Spiritual Games
 
 - [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
+- [`shards/`](https://david-i-schwartz.github.io/web-mobile-apps/shards/): SHARDS, Shards
 
 ### Cyber Games
 

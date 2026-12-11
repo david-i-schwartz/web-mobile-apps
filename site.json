@@ -4,9 +4,9 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2",
+    "version": "0.2.1",
     "date": "10 Dec 2026",
-    "changes": "The front page is now a set of tiles: General Games, Religious Games, Cyber Games, Chaplain Games, Bead & Craft and more. Each opens a page of its apps, and Find an App finds any app by name. Every app keeps its own address, so Home Screen icons keep working, and an app's ‹ DIS button goes back to its tile's page."
+    "changes": "The Religious Games tile is now Spiritual Games, for games about faith, practice and the inner life, and its page is now spiritual-games/. Shards, a quiet game about loss and the new selves it weaves, joins Seventh there."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -19,10 +19,10 @@
       "blurb": "Short games that run in a browser, for anyone."
     },
     {
-      "name": "Religious Games",
-      "folder": "religious-games",
+      "name": "Spiritual Games",
+      "folder": "spiritual-games",
       "accent": "#7C5A1E",
-      "blurb": "Games about faith, practice and Jewish life."
+      "blurb": "Games about faith, practice and the inner life."
     },
     {
       "name": "Cyber Games",
@@ -206,7 +206,14 @@
       "tagline": "A short platformer about rest: gather manna for six days, and on the seventh, stop.",
       "accent": "#2C5AA0",
       "section": "Games",
-      "category": "Religious Games"
+      "category": "Spiritual Games"
+    },
+    {
+      "file": "src/shards.html",
+      "folder": "shards",
+      "code": "SHARDS",
+      "section": "Games",
+      "category": "Spiritual Games"
     },
     {
       "file": "src/one-way.html",
