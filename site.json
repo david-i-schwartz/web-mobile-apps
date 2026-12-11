@@ -4,9 +4,9 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.1",
-    "date": "10 Dec 2026",
-    "changes": "The Religious Games tile is now Spiritual Games, for games about faith, practice and the inner life, and its page is now spiritual-games/. Shards, a quiet game about loss and the new selves it weaves, joins Seventh there."
+    "version": "0.2.2",
+    "date": "11 Dec 2026",
+    "changes": "A new Family Games tile, for party and prediction games to play with your family. Know Your Family moves there."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -17,6 +17,12 @@
       "folder": "general-games",
       "accent": "#C2410C",
       "blurb": "Short games that run in a browser, for anyone."
+    },
+    {
+      "name": "Family Games",
+      "folder": "family-games",
+      "accent": "#6D28D9",
+      "blurb": "Party and prediction games to play with your family, together or apart."
     },
     {
       "name": "Spiritual Games",
@@ -353,7 +359,7 @@
       "file": "src/kyf.html",
       "folder": "kyf",
       "section": "Games",
-      "category": "General Games"
+      "category": "Family Games"
     },
     {
       "file": "src/five-oclock.html",
