@@ -286,6 +286,14 @@ input[type=color]{width:44px;height:44px}
 h1 .q{margin:-10px -10px -10px -2px;vertical-align:middle}
 /* 1.8.1: an open ? kept its 44 px tap area filled in, because the older open style resets the background; it is a small circle again */
 .q[aria-expanded="true"]{background-clip:padding-box}
+/* 1.8.2 (as Manifest core 1.7.2): a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.fold{position:relative}
+details.fold>summary{padding-right:38px}
+details.fold>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group.fold>.q.fq{top:4px;right:6px}   /* the group's padding is 14px 16px and its heading sits 10px higher */
+/* 1.8.2: the count list scrolls on its own, so it takes keyboard focus and can be scrolled with the arrow keys */
+#cntList:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header .tip{max-width:62ch;margin:8px 0 4px}
 header .tip ul{margin:0;padding-left:20px}
 #printOut{display:none}
@@ -467,7 +475,7 @@ header .tip ul{margin:0;padding-left:20px}
       <p class="sub" id="keepMsg"></p>
       </details>
       <details class="mini fold step" data-ui="sym">
-      <summary><h3>Symmetry <button type="button" class="q" aria-expanded="false" aria-controls="t-sym" aria-label="Help: symmetry">?</button></h3></summary>
+      <summary><h3>Symmetry</h3></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-sym" aria-label="Help: symmetry">?</button>
       <div class="sub tip" id="t-sym" hidden>
         <ul>
           <li>With symmetry on, every bead you paint, erase, draw, stamp or shade is repeated around the middle of the board.</li>
@@ -591,7 +599,7 @@ header .tip ul{margin:0;padding-left:20px}
       <div class="btns"><button type="button" class="btn" id="edClear">Clear all edits</button></div>
     </details>
     <details class="group fold" data-ui="pattern">
-      <summary><h2>Pattern <button type="button" class="q" aria-expanded="false" aria-controls="t-pat" aria-label="Help: boards and patterns">?</button></h2></summary>
+      <summary><h2>Pattern</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-pat" aria-label="Help: boards and patterns">?</button>
       <div class="sub tip" id="t-pat" hidden>
         <p>A pattern is one bead colour, or no bead, for every peg on a board. The board sets how the pegs are laid out and how each peg is named.</p>
         <ul>
@@ -619,7 +627,7 @@ header .tip ul{margin:0;padding-left:20px}
         <p id="imgMsg" aria-live="polite"></p>
         <div id="imgSteps">
         <details class="mini fold step" data-ui="crop">
-        <summary><h3>1. Crop <button type="button" class="q" aria-expanded="false" aria-controls="t-crop" aria-label="Help: crop">?</button></h3></summary>
+        <summary><h3>1. Crop</h3></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-crop" aria-label="Help: crop">?</button>
         <div class="sub tip" id="t-crop" hidden>
           <ul>
             <li>Drag a corner to resize the box, or drag inside it to move it.</li>
@@ -631,7 +639,7 @@ header .tip ul{margin:0;padding-left:20px}
         <div class="btns"><button type="button" class="btn" id="autoTrim">Auto-trim edges</button><button type="button" class="btn" id="cropReset">Reset crop</button><span id="cropMsg" class="sub" aria-live="polite"></span></div>
         </details>
         <details class="mini fold step" data-ui="size">
-        <summary><h3>2. Size <button type="button" class="q" id="sizeQ" aria-expanded="false" aria-controls="t-size" aria-label="Help: size and boards">?</button></h3></summary>
+        <summary><h3>2. Size</h3></summary><button type="button" class="q fq" id="sizeQ" aria-expanded="false" aria-controls="t-size" aria-label="Help: size and boards">?</button>
         <div id="sqSize">
         <div class="sub tip" id="t-size" hidden>
           <ul>
@@ -691,7 +699,7 @@ header .tip ul{margin:0;padding-left:20px}
         </div>
         </details>
         <details class="mini fold step" data-ui="bg">
-        <summary><h3>3. Background <button type="button" class="q" aria-expanded="false" aria-controls="t-bg" aria-label="Help: background">?</button></h3></summary>
+        <summary><h3>3. Background</h3></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-bg" aria-label="Help: background">?</button>
         <div class="sub tip" id="t-bg" hidden>
           <ul>
             <li><b>Leave background empty</b> empties the colour touching the picture’s edges and anything connected to it. Enclosed areas of that colour, like white lettering, stay.</li>
@@ -732,7 +740,7 @@ header .tip ul{margin:0;padding-left:20px}
         </details>
 
         <details class="mini fold step" data-ui="colours">
-        <summary><h3>5. Colours <button type="button" class="q" aria-expanded="false" aria-controls="t-col" aria-label="Help: colours">?</button></h3></summary>
+        <summary><h3>5. Colours</h3></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-col" aria-label="Help: colours">?</button>
         <div class="sub tip" id="t-col" hidden>
           <h4>How Each Bead Samples the Picture</h4>
           <ul>
@@ -809,7 +817,7 @@ header .tip ul{margin:0;padding-left:20px}
         </div>
         </details>
         <details class="mini fold step" data-ui="dith">
-        <summary><h3>6. Dithering and Matching <button type="button" class="q" aria-expanded="false" aria-controls="t-dith" aria-label="Help: dithering and matching">?</button></h3></summary>
+        <summary><h3>6. Dithering and Matching</h3></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-dith" aria-label="Help: dithering and matching">?</button>
         <div class="sub tip" id="t-dith" hidden>
           <h4>Dithering</h4>
           <ul>
@@ -900,7 +908,7 @@ header .tip ul{margin:0;padding-left:20px}
     </details>
 
     <details class="group fold" data-ui="progress">
-      <summary><h2>Progress <button type="button" class="q" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button></h2></summary>
+      <summary><h2>Progress</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-prog" aria-label="Help: progress">?</button>
       <div class="sub tip" id="t-prog" hidden>
         <ul>
           <li>Tap a colour to show only that colour. Tap it again to show everything.</li>
@@ -995,7 +1003,7 @@ header .tip ul{margin:0;padding-left:20px}
           <button type="button" data-k="pr.count" data-v="board">Per board</button>
           <button type="button" data-k="pr.count" data-v="chunk">Per chunk</button>
         </div>
-        <div id="cntList"></div>
+        <div id="cntList" tabindex="0" role="region" aria-label="Bead counts"></div>
     </details>
 
     <details class="group fold" id="projBox" data-ui="proj">
@@ -1061,9 +1069,10 @@ header .tip ul{margin:0;padding-left:20px}
         </ul>
       </details>
       <details class="mini fold" id="about" data-ui="about">
-        <summary>About This Version <span>1.8.1 · 3 Dec 2026</span></summary>
+        <summary>About This Version <span>1.8.2 · 12 Dec 2026</span></summary>
         <ul class="sub">
-          <li>1.8.1: the text under the title is now behind the ? beside it, so the board starts higher on a phone. An open ? is a small circle again, as it was before 1.8.</li>
+          <li>1.8.2 (12 Dec 2026): each section’s ? button now sits just after its heading instead of inside it, and shows at the end of the heading’s row. A heading is itself a button, so a button inside it was hard for screen readers and keyboards. Tab now goes from a heading to its ?. The bead counts list, which scrolls on its own, can now be reached with Tab and scrolled with the arrow keys.</li>
+          <li>1.8.1 (3 Dec 2026): the text under the title is now behind the ? beside it, so the board starts higher on a phone. An open ? is a small circle again, as it was before 1.8.</li>
           <li>1.8 (3 Dec 2026), sections that fold up. Tap a section’s heading to fold it away, and tap it again to open it. FIG remembers how you left each one.</li>
           <li>Each step in Edit and Pattern folds too, so you can fold away the steps you’ve finished and keep Progress close to the board while you build.</li>
           <li>The palette list in 5. Colours and the Shopping List start folded, with a count in their headings. Learn the Ideas, About This Version and Credits start folded too.</li>
@@ -1820,7 +1829,7 @@ function mergeOnto(top,dst){
 /* ---------- end of the 1.7 helpers ---------- */
 
 /* the edits themselves: one set per board type, kept in this browser, plus the undo history for this visit */
-const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.8.1',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
+const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.8.2',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
 const freshEdits=()=>({square:newEdits(),hexb:newEdits(),iso:newEdits()}),freshHist=()=>({square:{undo:[],redo:[]},hexb:{undo:[],redo:[]},iso:{undo:[],redo:[]}});
 let ED=freshEdits(),HIST=freshHist(),E=ED.square,conv=null,savedClean=false;
 /* 1.5: the first tap of a two-tap tool, the selection, the current stamp, the saved stamps, and whether the tiled view needs redrawing */

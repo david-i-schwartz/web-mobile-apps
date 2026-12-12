@@ -146,6 +146,7 @@ input.zero::-moz-range-track{background:var(--zero)}
 #bgDot{width:26px;height:26px}
 #board .cmp{pointer-events:none}
 #cropCv:focus-visible{outline:3px solid var(--accent);outline-offset:2px}   /* 1.6: the crop picture takes keyboard focus */
+#partsList:focus-visible{outline:3px solid var(--accent);outline-offset:2px}   /* 1.6.3: the parts list scrolls on its own, so it takes keyboard focus */
 #cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
 #adjReset:disabled{opacity:.5;cursor:default}
 .tip{text-align:left}
@@ -586,7 +587,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         <details class="mini" id="partsBox">
           <summary><b>Parts List</b> <span id="partsSum"></span></summary>
           <div class="row"><label for="spares">Spares per lot</label><input type="range" id="spares" min="0" max="20" step="1"><output id="sparesOut"></output></div>
-          <div id="partsList"></div>
+          <div id="partsList" tabindex="0" role="region" aria-label="Parts list"></div>
           <p class="sub">Part and colour numbers are BrickLink’s. A BrickLink wanted list finds sellers for every lot at once: save it here, then upload it on BrickLink.</p>
           <div class="btns"><button type="button" class="btn" id="blSave">Save BrickLink wanted list (XML)</button></div>
           <p class="sub" id="blMsg" aria-live="polite"></p>
@@ -671,8 +672,9 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
         </div>
       </details>
       <details class="mini fold" data-fold="about">
-        <summary><h3>This Version <span class="sub">1.6.2 · 10 Dec 2026</span></h3></summary>
+        <summary><h3>This Version <span class="sub">1.6.3 · 12 Dec 2026</span></h3></summary>
         <ul class="sub">
+          <li>1.6.3 (12 Dec 2026): the parts list, which scrolls on its own, can now be reached with Tab and scrolled with the arrow keys, so it works without a mouse or touch screen.</li>
           <li>1.6.2 (10 Dec 2026): each section’s ? button now sits just after its heading instead of inside it, as in Manifest 1.11.1, and shows at the end of the heading’s row. A heading is itself a button, so a button inside it was hard for screen readers and keyboards. Tab now goes from a heading to its ?. A folded section shows only its heading.</li>
           <li>1.6.1 (10 Dec 2026): clicking, dragging or tapping anywhere on the crop picture, the crop box and the shape included, takes the focus off the last slider or button, so arrow keys can’t change it by mistake; a text box keeps it, so a phone keyboard stays open. While you pick a background colour, the crop picture says the keys don’t move anything, and Escape stops picking. Choosing Crop or Shape under Keep only a shape no longer counts as changed work when you open a project, and opening a project keeps your choice.</li>
           <li>1.6 (9 Dec 2026): the crop box and the Keep only a shape shape can be placed with a keyboard. Tab to the crop picture, then use the arrow keys to move the box (hold Shift for bigger moves), + or − to make it a little bigger or smaller, and Page Up or Page Down for bigger steps. With Keep only a shape on, the switch “Dragging inside the shape and the arrow keys move” says which one the keys move, and is remembered. A message says where it is after each step, and the crop picture shows a focus ring.</li>
@@ -705,7 +707,7 @@ label.btn.pick{display:inline-flex;align-items:center;justify-content:center;min
   </div>
 </main>
 <script>
-/* BIG: BLOCK Image Generator 1.6.2. One file, no server: picture in, brick mosaic out.
+/* BIG: BLOCK Image Generator 1.6.3. One file, no server: picture in, brick mosaic out.
    The picture pipeline (sampling, adjustments, matching, dithering, clean up) comes from FIG, its sister app.
    Order of this script: constants and data, settings, conversion, the mosaic model (styles, heights, parts),
    drawing, the views, interaction, editing, the controls, lists and files, start-up, then the build sheets (app5). */
@@ -718,7 +720,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f3=n=>+n.toFixed(3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
-const VERSION='1.6.2';
+const VERSION='1.6.3';
 const SRC_MAX=600;        /* a loaded picture is shrunk so its longer side is at most this many pixels */
 const ALL_COLOURS=60;     /* top of the Max colours slider, shown as "All" */
 const BAYER_SPREAD=64;    /* ordered-dither strength at 100% */
