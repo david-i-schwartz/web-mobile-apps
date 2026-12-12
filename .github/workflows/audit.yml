@@ -42,10 +42,6 @@ jobs:
         run: python3 tools/tests/house_rules.py .
       - name: Anchors (frozen, owner-approved references; anchors/README.md)
         run: python3 anchors/check.py .
-      - name: TEMP print anchor pictures (removed before merge)
-        if: failure()
-        run: |
-          echo "BEGIN-ANCHORS"; tar czf - anchors/out | base64 -w 60000; echo "END-ANCHORS"
       - name: Keep what the anchor check saw
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
