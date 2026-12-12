@@ -1459,7 +1459,7 @@ GAME.how=()=>'<p>Ask the family a question about something coming up. Everyone p
   +'<li>A mistake can be fixed, but someone other than the person asking has to approve, and the family log shows it.</li></ul>';
 GAME.menuNotes=()=>{const f=loadFam();
   return(invite&&!f?'<p class="muted">You have an invite to '+esc(invite.n)+'. Tap Play to join.</p>':'')
-    +(f?'<p class="muted">This phone is in '+esc(f.name||'a family')+'. Tap Play to see what’s new.</p>':'')
+    +(f?'<p class="muted">Your family on this phone: '+esc(f.name||'unnamed')+'. Tap Play to see new questions and results.</p>':'')
     +(store.ok?'':'<p class="muted">This browser isn’t keeping anything, so it can’t remember your family.</p>')};
 const keeperText=()=>'<p>Each family has a <b>keeper</b>, who chose where the family’s data lives: a Google Sheet in their own account, or one phone only.</p>'
   +'<p><b>In a Google Sheet:</b> the game sends questions, picks, nicknames and profiles to the address the keeper set up (a small script in their Sheet), and nowhere else. '
