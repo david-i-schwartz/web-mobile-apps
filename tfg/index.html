@@ -1460,16 +1460,22 @@ GAME.toMenu=()=>{state='menu';tbl.hidden=true;stat()};
 GAME.onStart=()=>{const i=readInvite(location.hash);if(i){invite=i;try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}stat()};
 GAME.canLeave=()=>!busy;
 GAME.key=()=>false;
-GAME.how=()=>'<p>Ask the family a question about something coming up. Everyone puts grapes on the answer they think will happen, and the odds show as bars. '
-  +'When it closes, the judge says what happened, and the people who called it share all the grapes that were put in.</p>'
+GAME.how=()=>'<p><b>People</b></p><ul>'
+  +'<li><b>Family:</b> everyone playing together, wherever they live. A family has its own questions, grapes and boards.</li>'
+  +'<li><b>Player:</b> anyone in the family. Each player has a nickname and their own grapes.</li>'
+  +'<li><b>Keeper:</b> the player who started the family and chose where its data lives (their Google Sheet, or one phone). They promise not to peek.</li>'
+  +'<li><b>Asker:</b> the player who asks a question.</li>'
+  +'<li><b>Subject:</b> the player a question is about, if any. The question opens only after they say it’s OK, and they can’t judge it.</li>'
+  +'<li><b>Judge:</b> the player who says what really happened, so the grapes can be shared out. Judges take turns, skipping the asker. The judge can close a question early.</li>'
+  +'<li><b>Approver:</b> anyone other than the player who asked for a fix. A fix to a settled question counts only once someone else approves it.</li></ul>'
+  +'<p><b>How It Works</b></p><p>Ask the family a question about something coming up. Everyone puts grapes on the answer they think will happen, and the odds show as bars. '
+  +'When it closes, the judge says what happened, and the players who called it share all the grapes that were put in.</p>'
   +'<ul><li>Questions can be <b>yes</b> or <b>no</b>, or have <b>2</b> to <b>4</b> answers.</li>'
   +'<li>Everyone gets '+ALLOW+' grapes to start and '+ALLOW+' more each Monday. Grapes you don’t use add up: they’re never taken away. Grapes are pretend: they can’t be bought or cashed out.</li>'
-  +'<li>If fewer people picked your answer, you win more. If the pot doesn’t split evenly, everyone’s share rounds up.</li>'
+  +'<li>If fewer players picked your answer, you win more. If the pot doesn’t split evenly, everyone’s share rounds up.</li>'
   +'<li>Nobody called it, or the judge says No Call? Everyone gets their grapes back.</li>'
-  +'<li>The <b>judge</b> is the person who says what really happened, so the grapes can be shared out. Judges take turns, skipping whoever asked. The judge can close a question early.</li>'
-  +'<li>A question about someone opens only after they say it’s OK, and they can’t be its judge.</li>'
   +'<li>Who picked what stays hidden until the question closes.</li>'
-  +'<li>A mistake can be fixed, but someone other than the person asking has to approve, and the family log shows it.</li></ul>';
+  +'<li>Every fix shows in the family log.</li></ul>';
 GAME.menuNotes=()=>{const f=loadFam();
   return(invite&&!f?'<p class="muted">You have an invite to '+esc(invite.n)+'. Tap Play to join.</p>':'')
     +(f?'<p class="muted">Your family on this phone: '+esc(f.name||'unnamed')+'. Tap Play to see new questions and results.</p>':'')
