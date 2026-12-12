@@ -4,9 +4,9 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.2",
-    "date": "11 Dec 2026",
-    "changes": "A new Family Games tile, for party and prediction games to play with your family. Know Your Family moves there."
+    "version": "0.2.3",
+    "date": "12 Dec 2026",
+    "changes": "The Family Grapevine, a family prediction game with pretend grapes, joins Know Your Family under Family Games."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -368,6 +368,12 @@
     {
       "file": "src/kyf.html",
       "folder": "kyf",
+      "section": "Games",
+      "category": "Family Games"
+    },
+    {
+      "file": "src/tfg.html",
+      "folder": "tfg",
       "section": "Games",
       "category": "Family Games"
     },
