@@ -1205,7 +1205,7 @@ function qsTab(){
   const okMe=qs.filter(q=>q.st==='wait'&&q.about===F.me),judge=qs.filter(q=>q.st==='open'&&q.judge===F.me&&now>=q.close),
     fixes=Object.values(S.fixes).filter(f=>!f.ok&&f.by!==F.me);
   const open=qs.filter(q=>q.st==='open'&&now<q.close),closed=qs.filter(q=>(q.st==='open'&&now>=q.close&&q.judge!==F.me)||q.st==='wait'&&q.about!==F.me),done=qs.filter(q=>q.st==='done').slice(0,20);
-  let h='<p class="big-num">'+grapes(bal(me,now))+'</p><p class="note">'+esc(me.name)+', that’s yours to pick with. Everyone gets '+ALLOW+' more each Monday.</p>'+warn();
+  let h='<p class="big-num">'+grapes(bal(me,now))+'</p><p class="note">'+esc(me.name)+', that’s yours to pick with. Everyone gets '+ALLOW+' more each Monday, and unused grapes add up.</p>'+warn();
   if(okMe.length)h+='<h3>About You: OK?</h3><div class="qlist">'+okMe.map(qItem).join('')+'</div>';
   if(judge.length)h+='<h3>You’re the Judge</h3><div class="qlist">'+judge.map(qItem).join('')+'</div>';
   if(fixes.length)h+='<h3>Fixes to Approve</h3><div class="qlist">'+fixes.map(f=>qItem(S.qs[f.q])).join('')+'</div>';
@@ -1456,8 +1456,8 @@ GAME.canLeave=()=>!busy;
 GAME.key=()=>false;
 GAME.how=()=>'<p>Ask the family a question about something coming up. Everyone puts grapes on the answer they think will happen, and the odds show as bars. '
   +'When it closes, the judge says what happened, and the people who called it share all the grapes that were put in.</p>'
-  +'<ul><li>Questions can be <b>yes or no</b>, or have <b>2 to 4 answers</b>.</li>'
-  +'<li>Everyone gets '+ALLOW+' grapes to start and '+ALLOW+' more each Monday. Grapes are pretend: they can’t be bought or cashed out.</li>'
+  +'<ul><li>Questions can be yes or no, or have 2 to 4 answers.</li>'
+  +'<li>Everyone gets '+ALLOW+' grapes to start and '+ALLOW+' more each Monday. Grapes you don’t use add up: they’re never taken away. Grapes are pretend: they can’t be bought or cashed out.</li>'
   +'<li>If fewer people picked your answer, you win more. If the pot doesn’t split evenly, everyone’s share rounds up.</li>'
   +'<li>Nobody called it, or the judge says No Call? Everyone gets their grapes back.</li>'
   +'<li>A question about someone opens only after they say it’s OK.</li>'
