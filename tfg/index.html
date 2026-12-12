@@ -1061,7 +1061,7 @@ function apply(e,ts){
     const kind=e.kind==='mc'?'mc':'yn';let opts=kind==='yn'?['Yes','No']:(Array.isArray(e.opts)?e.opts:[]).map(o=>tidy(o,LIM.opt)).filter(Boolean).slice(0,4);
     if(new Set(opts.map(o=>o.toLowerCase())).size!==opts.length||opts.length<2)return;
     const close=Math.floor(+e.close);if(!(close>ts)||close>ts+366*864e5)return;
-    const judge=P(e.judge)?e.judge:by,about=P(e.about)&&e.about!==by?e.about:'';
+    const about=P(e.about)&&e.about!==by?e.about:'',judge=P(e.judge)&&e.judge!==about?e.judge:by;
     S.qs[e.id]={id:e.id,by,text,kind,opts,close,judge,about,picks:{},pay:{},res:null,st:about?'wait':'open',t:ts,done:0,share:0};S.qo.push(e.id);return}
   const q=S.qs[e.q];if(!q)return;
   if(k==='ok'){if(q.st!=='wait'||by!==q.about)return;q.st=e.v?'open':'no';
@@ -1222,7 +1222,7 @@ function oddsList(q,showWho){
       +'<small>'+grapes(s)+(who.length?': '+esc(who.join(', ')):'')+'</small></li>'}).join('')+'</ul>'}
 function qScreen(q){
   const me=meP(),now=Date.now(),mine=q.picks[F.me],open=q.st==='open'&&now<q.close,b=bal(me,now);
-  let h='<div class="qcard"><small>'+esc(pn(q.by))+' asks'+(q.about?', about '+esc(pn(q.about)):'')+' · judge: '+esc(pn(q.judge))+'</small>'+esc(q.text)+'</div>'+warn();
+  let h='<div class="qcard"><small>'+esc(pn(q.by))+' asks'+(q.about?', about '+esc(pn(q.about)):'')+' · judge (says what happened): '+esc(q.judge===F.me?'you':pn(q.judge))+'</small>'+esc(q.text)+'</div>'+warn();
   h+='<p class="note">'+(q.st==='done'?'Settled '+when(q.done)+'.':'Closes '+when(q.close)+' ('+left(q.close-now)+').')+' Pot: '+grapes(pot(q))+'.</p>';
   if(q.st==='wait'){h+='<p>'+(q.about===F.me?'This question is about you. Is it OK to ask?':'Waiting for '+esc(pn(q.about))+' to say it’s OK to ask.')+'</p>';
     if(q.about===F.me)h+='<div class="row">'+btn(busy?'Sending…':'Yes, It’s OK','okyes','go')+btn('No, Please Don’t','okno')+'</div>'}
@@ -1255,15 +1255,21 @@ function qScreen(q){
     }}
   h+='<div class="row">'+btn('Back to Questions','back','small')+'</div>';
   return card(h)}
+/* judges take turns: the next person after the last question's judge, in the order people joined, skipping the asker and whoever it's about */
+function nextJudge(asker,about){
+  const o=S.order,last=S.qo.length?S.qs[S.qo[S.qo.length-1]].judge:'';let i=o.indexOf(last);
+  for(let k=0;k<o.length;k++){i=(i+1)%o.length;const id=o[i];if(id!==asker&&id!==about)return id}
+  return asker}
 function askTab(){
   const d=draft||{},others=S.order.filter(id=>id!==F.me),tm=new Date(Date.now()+864e5);tm.setMinutes(0,0,0);
   const local=t=>{const z=new Date(t-t.getTimezoneOffset()*6e4);return z.toISOString().slice(0,16)};
-  const kind=d.kind||'yn';
+  const kind=d.kind||'yn',nj=nextJudge(F.me,'');
   return card('<h2>Ask the Family</h2>'+warn()+'<form data-f="ask"><label for="aq">Your question</label><textarea id="aq" maxlength="'+LIM.q+'" rows="3" placeholder="Will Grandma bring the green jello?">'+esc(d.text||'')+'</textarea><p class="left" data-left="aq"></p>'
     +'<div class="seg" role="group" aria-label="Kind of question">'+btn('Yes or No','kind',null,' data-k="yn" aria-pressed="'+(kind==='yn')+'"')+btn('2 to 4 Answers','kind',null,' data-k="mc" aria-pressed="'+(kind==='mc')+'"')+'</div>'
     +(kind==='mc'?[0,1,2,3].map(i=>field('ao'+i,'Answer '+(i+1)+(i>1?' (optional)':''),LIM.opt,(d.opts||[])[i],'')).join(''):'')
     +field('ac','Closes',0,d.close||local(tm),'','datetime-local')
-    +'<label for="aj">Judge (says what happened)</label><select id="aj"><option value="'+F.me+'">Me</option>'+others.map(id=>'<option value="'+id+'"'+(d.judge===id?' selected':'')+'>'+esc(pn(id))+'</option>').join('')+'</select>'
+    +'<label for="aj">Judge</label><p class="note">The judge says what really happened, so the grapes can be shared out. Judges take turns, skipping whoever asks. It’s <b>'+esc(nj===F.me?'your':pn(nj)+'’s')+'</b> turn; change it if they’re away.</p>'
+    +'<select id="aj">'+[nj].concat(S.order.filter(id=>id!==nj)).map(id=>'<option value="'+id+'"'+((d.judge||nj)===id?' selected':'')+'>'+esc(id===F.me?'Me':pn(id))+(id===nj?' (next in turn)':'')+'</option>').join('')+'</select>'
     +'<label for="ab">Is it about someone?</label><select id="ab"><option value="">No one in particular</option>'+others.map(id=>'<option value="'+id+'"'+(d.about===id?' selected':'')+'>'+esc(pn(id))+'</option>').join('')+'</select>'
     +'<p class="note">A question about someone opens only after they say it’s OK.</p>'
     +'<div class="row"><button class="b go" type="submit">'+(busy?'Sending…':'Ask It')+'</button></div></form>')}
@@ -1414,7 +1420,7 @@ tbl.addEventListener('submit',async e=>{
     if(!text){err='Write a question first.';render();return}
     if(opts.length<2||new Set(opts.map(o=>o.toLowerCase())).size!==opts.length){err='Give 2 to 4 different answers.';render();return}
     if(!(close>Date.now()+6e4)){err='Pick a closing time in the future.';render();return}
-    const id=rid(12);if(await post({k:'q',by:F.me,id,text,kind:d.kind,opts,close,judge:d.judge||F.me,about:d.about||''})){draft=null;tab='qs';qid=id;A.tone(392,523,0.1,'triangle',0.16);render();focusFirst();say('Asked.')}return}
+    const id=rid(12);if(await post({k:'q',by:F.me,id,text,kind:d.kind,opts,close,judge:(d.judge&&d.judge!==d.about)?d.judge:nextJudge(F.me,d.about||''),about:d.about||''})){draft=null;tab='qs';qid=id;A.tone(392,523,0.1,'triangle',0.16);render();focusFirst();say('Asked.')}return}
   const q=S&&S.qs[qid];if(!q)return;
   if(f==='pick'){const mine=q.picks[F.me],r=tbl.querySelector('input[name=po]:checked'),o=mine?mine.o:r?+r.value:-1,n=Math.floor(+v('pn'));
     if(o<0){err='Choose an answer first.';render();return}if(!(n>=1)){err='Put in at least 1 grape.';render();return}
@@ -1460,7 +1466,8 @@ GAME.how=()=>'<p>Ask the family a question about something coming up. Everyone p
   +'<li>Everyone gets '+ALLOW+' grapes to start and '+ALLOW+' more each Monday. Grapes you don’t use add up: they’re never taken away. Grapes are pretend: they can’t be bought or cashed out.</li>'
   +'<li>If fewer people picked your answer, you win more. If the pot doesn’t split evenly, everyone’s share rounds up.</li>'
   +'<li>Nobody called it, or the judge says No Call? Everyone gets their grapes back.</li>'
-  +'<li>A question about someone opens only after they say it’s OK.</li>'
+  +'<li>The <b>judge</b> is the person who says what really happened, so the grapes can be shared out. Judges take turns, skipping whoever asked. The judge can close a question early.</li>'
+  +'<li>A question about someone opens only after they say it’s OK, and they can’t be its judge.</li>'
   +'<li>Who picked what stays hidden until the question closes.</li>'
   +'<li>A mistake can be fixed, but someone other than the person asking has to approve, and the family log shows it.</li></ul>';
 GAME.menuNotes=()=>{const f=loadFam();
