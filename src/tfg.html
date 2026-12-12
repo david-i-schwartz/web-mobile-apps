@@ -1262,7 +1262,7 @@ function askTab(){
     +'<div class="seg" role="group" aria-label="Kind of question">'+btn('Yes or No','kind',null,' data-k="yn" aria-pressed="'+(kind==='yn')+'"')+btn('2 to 4 Answers','kind',null,' data-k="mc" aria-pressed="'+(kind==='mc')+'"')+'</div>'
     +(kind==='mc'?[0,1,2,3].map(i=>field('ao'+i,'Answer '+(i+1)+(i>1?' (optional)':''),LIM.opt,(d.opts||[])[i],'')).join(''):'')
     +field('ac','Closes',0,d.close||local(tm),'','datetime-local')
-    +'<label for="aj">Judge</label><p class="note">The judge says what really happened, so the grapes can be shared out. Judges take turns, skipping whoever asks. It’s <b>'+esc(nj===F.me?'your':pn(nj)+'’s')+'</b> turn; change it if they’re away.</p>'
+    +'<label for="aj">Judge</label><p class="note">The judge says what really happened, so the grapes can be shared out. Judges take turns, skipping whoever asks. '+(nj===F.me?'You’re the only one who can judge right now, so it’s you until someone else joins.':'It’s <b>'+esc(pn(nj)+'’s')+'</b> turn; change it if they’re away.')+'</p>'
     +'<select id="aj">'+[nj].concat(S.order.filter(id=>id!==nj)).map(id=>'<option value="'+id+'"'+((d.judge||nj)===id?' selected':'')+'>'+esc(id===F.me?'Me':pn(id))+(id===nj?' (next in turn)':'')+'</option>').join('')+'</select>'
     +'<label for="ab">Is it about someone?</label><select id="ab"><option value="">No one in particular</option>'+others.map(id=>'<option value="'+id+'"'+(d.about===id?' selected':'')+'>'+esc(pn(id))+'</option>').join('')+'</select>'
     +'<p class="note">A question about someone opens only after they say it’s OK.</p>'
@@ -1455,12 +1455,13 @@ GAME.onStart=()=>{const i=readInvite(location.hash);if(i){invite=i;try{history.r
 GAME.canLeave=()=>!busy;
 GAME.key=()=>false;
 GAME.how=()=>'<p><b>People</b></p><ul>'
-  +'<li><b>Family:</b> everyone playing together, wherever they live. A family has its own questions, grapes and boards.</li>'
+  +'<li><b>Family:</b> everyone playing together, each on their own phone, wherever they live. You join a family with its invite link, and it has its own questions, grapes and boards.</li>'
+  +'<li><b>Household:</b> the home a player lives in, chosen in their profile, so households can compete inside one family.</li>'
   +'<li><b>Player:</b> anyone in the family. Each player has a nickname and their own grapes.</li>'
   +'<li><b>Keeper:</b> the player who started the family and chose where its data lives (their Google Sheet, or one phone). They promise not to peek.</li>'
   +'<li><b>Asker:</b> the player who asks a question.</li>'
   +'<li><b>Subject:</b> the player a question is about, if any. The question opens only after they say it’s OK, and they can’t judge it.</li>'
-  +'<li><b>Judge:</b> the player who says what really happened, so the grapes can be shared out. Judges take turns, skipping the asker. The judge can close a question early.</li>'
+  +'<li><b>Judge:</b> the player who says what really happened, so the grapes can be shared out. Judges take turns, skipping the asker. In a family of one, you judge your own questions until someone joins. The judge can close a question early.</li>'
   +'<li><b>Approver:</b> anyone other than the player who asked for a fix. A fix to a settled question counts only once someone else approves it.</li></ul>'
   +'<p><b>How It Works</b></p><p>Ask the family a question about something coming up. Everyone puts grapes on the answer they think will happen, and the odds show as bars. '
   +'When it closes, the judge says what happened, and the players who called it share all the grapes that were put in.</p>'
