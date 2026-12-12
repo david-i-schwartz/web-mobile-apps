@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One simple list on one phone: what's next, what to do, and the links you need, each with one big button.">
+<title>Help Joe App</title>
+<!-- HJA – Help Joe App, version 2.0 (2026-12-12). One simple list kept on one phone: links, dates, places and notes,
+     each with one big button. One HTML file, no network calls. Made by Dave Schwartz with Claude. GPL-3.0. -->
+<style>
+:root{
+  --bg:#F3EFEA;--panel:#FFFFFF;--ink:#1F1A17;--muted:#5C544E;--line:#DCD3C9;--accent:#A3221B;--accent-ink:#FFFFFF;
+  --chip:#ECE5DD;--soft:#FBEAE7;--ok:#1E6B3A;--ok-ink:#FFFFFF;--warn:#FFF4D6;--warn-ink:#5A4300;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15110E;--panel:#211B17;--ink:#F2EBE4;--muted:#B8ACA1;--line:#3B312B;--accent:#FF8A7A;--accent-ink:#2A0B08;
+    --chip:#2E2621;--soft:#3A1E1A;--ok:#7FD69B;--ok-ink:#0C2414;--warn:#3A3115;--warn-ink:#F5DE9A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15110E;--panel:#211B17;--ink:#F2EBE4;--muted:#B8ACA1;--line:#3B312B;--accent:#FF8A7A;--accent-ink:#2A0B08;
+  --chip:#2E2621;--soft:#3A1E1A;--ok:#7FD69B;--ok-ink:#0C2414;--warn:#3A3115;--warn-ink:#F5DE9A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.45;
+  padding:env(safe-area-inset-top,0px) 0 0}
+body.modal-open{overflow:hidden}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header,main{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding-top:14px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  font-weight:900;font-size:17px;letter-spacing:.04em}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:850;letter-spacing:-.01em}
+.sub{font-size:15px;color:var(--muted);margin:2px 0 0}
+.hello{font-size:19px;margin:14px 0 6px}
+.hello b{font-weight:800}
+h2{font-size:20px;line-height:1.25;margin:26px 0 10px;font-weight:800}
+h2 .count{color:var(--muted);font-weight:600}
+.btn,.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  font:inherit;font-size:16px;font-weight:650;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px;text-decoration:none;line-height:1.2;text-align:center}
+.ib{width:48px;height:48px;padding:0;font-size:24px;flex:none}
+.btn.small{font-size:15px;padding:6px 14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+.btn.big{width:100%;min-height:56px;font-size:19px;border-radius:16px}
+.btn.danger{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.got{background:var(--panel);border:2px solid var(--accent);color:var(--accent);font-weight:800}
+.btn[aria-pressed="true"].got{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;position:relative}
+.card.next{border:3px solid var(--accent)}
+.card.fresh{box-shadow:inset 5px 0 0 var(--accent)}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:850;font-size:13px;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;margin:0 0 6px}
+.kicker{font-size:24px;font-weight:850;color:var(--accent);margin:0 0 2px;line-height:1.2}
+.what{font-size:22px;line-height:1.25;margin:0 0 6px;font-weight:800;overflow-wrap:anywhere}
+.line{margin:3px 0;overflow-wrap:anywhere}
+.line b{color:var(--muted);font-weight:700}
+.todo{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.todo b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;border-radius:14px;padding:12px 16px;min-height:64px;margin:12px 0 4px;font-weight:850;font-size:20px;line-height:1.2}
+.go .d{font-weight:500;font-size:14px;margin-top:3px;opacity:.92;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row .btn{flex:1 1 auto}
+.meta{font-size:15px;color:var(--muted);margin:12px 0 0}
+.meta .wait{color:var(--accent);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .got{flex:1 1 140px}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.handy .what{font-size:20px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.banner{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--warn);color:var(--warn-ink);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.banner p{margin:0;flex:1 1 220px}
+.oldwrap{margin-top:22px}
+.card.oldc{opacity:.92}
+.card.oldc .what{font-size:19px}
+details.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin:14px 0}
+details.box summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
+details.box ol,details.box ul{padding-left:22px;margin:6px 0 12px}
+details.box li{margin:6px 0}
+details.box h3{font-size:17px;margin:14px 0 4px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0 12px;max-width:360px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:800}
+.foot{color:var(--muted);font-size:14px;text-align:center;margin:18px 0 0}
+main{padding-bottom:120px}
+.addbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:5}
+.addbar .btn{display:flex;max-width:608px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--panel);width:100%;max-width:600px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0}
+@media (min-width:700px){.sheet{align-items:center}.sheet-in{border-radius:20px;max-height:92%}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:var(--panel);padding:6px 0 8px;z-index:1}
+.sheet-top h2{margin:0}
+label,legend{display:block;font-weight:750;margin:14px 0 4px;font-size:17px}
+.opt{font-weight:500;color:var(--muted)}
+input[type=text],input[type=url],input[type=date],input[type=time],textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block}
+textarea{resize:vertical;min-height:84px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{font-weight:600;font-size:15px;margin-top:2px;color:var(--muted)}
+.hint{font-size:15px;color:var(--muted);margin:6px 0 0}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:16px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+.err{background:var(--soft);color:var(--ink);border-left:5px solid var(--accent);padding:10px 12px;border-radius:10px;margin:10px 0 0}
+details.opts{margin-top:14px}
+details.opts summary{cursor:pointer;color:var(--muted);font-weight:650;min-height:44px;display:flex;align-items:center}
+.save{margin-top:18px}
+.who{display:grid;gap:10px;margin:14px 0}
+.who .btn{min-height:64px;font-size:22px;border-radius:16px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;
+  border-radius:12px;font-size:16px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.backup{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.backup .btn{flex:1 1 160px}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.namebox input{flex:1 1 180px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="HJA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../everyday/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<header id="hdr">
+  <div class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">HJA</span>
+      <div><h1>Help Joe App</h1><p class="sub" id="status">Kept on this phone</p></div>
+    </div>
+  </div>
+  <p class="hello" id="hello"></p>
+  <button class="btn small" id="meBtn" type="button"></button>
+  <div class="banner" id="banner" hidden><p id="bannerText"></p><button class="btn" id="bannerBtn" type="button" hidden></button></div>
+</header>
+
+<main id="main">
+  <section id="secNext" hidden aria-labelledby="hNext"><h2 id="hNext">Next Up</h2><div id="listNext"></div></section>
+  <section id="secTodo" hidden aria-labelledby="hTodo"><h2 id="hTodo">To Do</h2><div id="listTodo"></div></section>
+  <section id="secComing" hidden aria-labelledby="hComing"><h2 id="hComing">Coming Up</h2><div id="listComing"></div></section>
+  <section id="secHandy" hidden aria-labelledby="hHandy"><h2 id="hHandy">Always Handy</h2><div id="listHandy"></div></section>
+  <div class="empty" id="empty" hidden>
+    <p>Nothing here yet. Tap <b>Add Something</b> to put in a link, a date, a place or a note.</p>
+    <p><button class="btn" type="button" id="sample">Show me an example</button></p>
+  </div>
+
+  <div class="oldwrap" id="oldWrap" hidden>
+    <button class="btn" id="oldBtn" type="button" aria-expanded="false" aria-controls="listOld"></button>
+    <div id="listOld" hidden></div>
+  </div>
+
+  <details class="box" id="help">
+    <summary>How It Works</summary>
+    <ol>
+      <li>Set it up <b>for someone</b>: on their phone, put in their name, then add what they need: the next appointment or practice, things to do, links they use all the time.</li>
+      <li><b>Next Up</b> is the next thing with a date. Its big button opens the link.</li>
+      <li>New or changed cards say <b>New</b> or <b>Changed</b> until someone taps <b>Got it</b>.</li>
+      <li><b>Get directions</b> opens the map app. <b>Add to my calendar</b> makes a calendar file with a reminder the day before and 2 hours before.</li>
+      <li><b>Always Handy</b> keeps the links used all the time, like a website, a playlist or a video.</li>
+      <li>Dates that have gone by move to <b>Old Stuff</b> by themselves. To clear something without a date, tap <b>Change or remove</b>, then <b>Done, move to Old Stuff</b>.</li>
+      <li>Add it to the Home Screen so it opens with one tap: on iPhone, Safari's <b>Share</b> button, then <b>Add to Home Screen</b>; on Android, Chrome's <b>⋮</b>, then <b>Add to Home screen</b>.</li>
+    </ol>
+    <p class="hint">Everything stays on this phone. Nothing is sent anywhere. Keep passwords out of it anyway, in case someone else picks up the phone.</p>
+  </details>
+
+  <details class="box" id="about">
+    <summary>About This Version</summary>
+    <h3>Version 2.0 · 12 December 2026</h3>
+    <ul>
+      <li>2.0: One list on one phone, for anyone. Put in whose phone it is; no names are built in. The calendar button makes the calendar file on the phone. Save a backup and open it again.</li>
+      <li>1.1: The shared band list, kept by a Google script.</li>
+      <li>1.0: First version: Next Up, To Do, Coming Up, Always Handy and Old Stuff; Got it; directions; calendar reminders.</li>
+    </ul>
+    <h3>Backup</h3>
+    <p class="hint">Save the whole list as a file, to keep it safe or move it to a new phone.</p>
+    <div class="backup">
+      <button class="btn" type="button" id="exportBtn">Save a backup</button>
+      <button class="btn" type="button" id="importBtn">Open a backup</button>
+      <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden aria-label="Choose a backup file">
+    </div>
+    <p class="hint" id="backupMsg" role="status"></p>
+    <h3>Look</h3>
+    <div class="seg" role="group" aria-label="Light or dark">
+      <button type="button" data-theme-pick="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-pick="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-pick="dark" aria-pressed="false">Dark</button>
+    </div>
+    <h3>Where Things Are Kept</h3>
+    <p id="keptNote" class="hint">Everything is kept in this browser on this phone. Nothing is uploaded. Clearing the browser's data, or using another browser, starts an empty list, so save a backup now and then.</p>
+    <h3>Credits</h3>
+    <p class="hint">Made by Dave Schwartz with Claude. No outside code, fonts or pictures.</p>
+    <h3>Learn the Ideas</h3>
+    <ul>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer">How a web page keeps things on your phone (localStorage)</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5545" target="_blank" rel="noopener noreferrer">iCalendar, the calendar file format (RFC 5545)</a></li>
+    </ul>
+  </details>
+  <p class="foot" id="foot">HJA 2.0</p>
+</main>
+
+<div class="addbar" id="addbar"><button class="btn primary big" id="addBtn" type="button">+ Add Something</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <form class="sheet-in" id="form" novalidate>
+    <div class="sheet-top"><h2 id="sheetTitle">Add Something</h2><button class="btn" type="button" id="cancel">Cancel</button></div>
+    <p class="err" id="formErr" role="alert" hidden></p>
+    <label for="fWhat">What is it?</label>
+    <input type="text" id="fWhat" maxlength="120" autocomplete="off" placeholder="Practice, Doctor visit, New song…">
+    <label for="fTodo">What should you do? <span class="opt">(optional)</span></label>
+    <textarea id="fTodo" maxlength="600" rows="3" placeholder="Listen to it before Thursday. Bring your glasses."></textarea>
+    <label for="fLink">Link <span class="opt">(optional)</span></label>
+    <input type="url" id="fLink" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Paste a link here" aria-describedby="linkHint">
+    <p class="hint" id="linkHint"></p>
+    <fieldset>
+      <legend>When? <span class="opt">(optional)</span></legend>
+      <div class="two">
+        <div><label for="fDate">Day</label><input type="date" id="fDate"></div>
+        <div><label for="fTime">Time</label><input type="time" id="fTime"></div>
+      </div>
+      <div class="row"><button class="btn small" type="button" id="noDate">No date</button></div>
+    </fieldset>
+    <label for="fWhere">Where? <span class="opt">(optional)</span></label>
+    <input type="text" id="fWhere" maxlength="200" autocomplete="off" placeholder="Address or place name">
+    <label class="check" for="fKeep"><input type="checkbox" id="fKeep"><span><b>Keep this handy.</b> It stays under Always Handy, for things like a website or a playlist.</span></label>
+    <details class="opts" id="opts"><summary>Change the button's words</summary>
+      <label for="fLabel">The big button says</label>
+      <input type="text" id="fLabel" maxlength="40" autocomplete="off" placeholder="Open the link">
+    </details>
+    <div class="save"><button class="btn primary big" type="submit" id="save">Save</button></div>
+  </form>
+</div>
+
+<div class="sheet" id="who" role="dialog" aria-modal="true" aria-labelledby="whoTitle" hidden>
+  <form class="sheet-in" id="whoForm" novalidate>
+    <div class="sheet-top"><h2 id="whoTitle">Whose Phone Is This?</h2><button class="btn" type="button" id="whoCancel">Not now</button></div>
+    <p>Put in the name of the person this list is for. The app says hello to them and shows what's new.</p>
+    <label for="fName">Their name</label>
+    <div class="namebox">
+      <input type="text" id="fName" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="First name">
+      <button class="btn primary" type="submit" id="nameSave">Save</button>
+    </div>
+    <p class="hint" id="whoNote" hidden>This browser isn't keeping the app's settings, so it may ask again next time.</p>
+  </form>
+</div>
+
+<p class="toast" id="toast" aria-hidden="true"></p>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+<script>
+(function () {
+  'use strict';
+  var VERSION = '2.0';
+  var LIMITS = { what: 120, todo: 600, link: 2000, label: 40, where: 200 };
+  var MAX_ITEMS = 300;
+
+  /* ---------- Storage (best effort, keys start with hja:) ---------- */
+  var mem = {};
+  var store = (function () {
+    try { var k = 'hja:probe'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); return window.localStorage; }
+    catch (e) { return null; }
+  })();
+  function sget(k) { try { return store ? store.getItem('hja:' + k) : (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null); } catch (e) { return null; } }
+  function sset(k, v) { try { if (store) { store.setItem('hja:' + k, v); return true; } } catch (e) { /* full or blocked */ } mem[k] = v; return false; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { items: [], oldOpen: false, open: {} };
+  function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30); }
+  var me = cleanName(sget('me'));
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return n;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parts(s) { return s.split('-').map(Number); }
+  function dayDiff(a, b) {
+    var x = parts(a), y = parts(b);
+    return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 864e5);
+  }
+  function niceDate(s) {
+    var p = parts(s);
+    var o = { weekday: 'long', month: 'long', day: 'numeric' };
+    if (Math.abs(dayDiff(todayStr(), s)) > 300) o.year = 'numeric';
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', o);
+  }
+  function niceTime(s) { var p = s.split(':').map(Number); return (p[0] % 12 || 12) + ':' + pad(p[1]) + (p[0] < 12 ? ' AM' : ' PM'); }
+  function howSoon(s) {
+    var n = dayDiff(todayStr(), s);
+    if (n === 0) return 'Today';
+    if (n === 1) return 'Tomorrow';
+    if (n === -1) return 'Yesterday';
+    return n > 1 ? 'In ' + n + ' days' : (-n) + ' days ago';
+  }
+  function clock(d) { return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function mapUrl(where) {
+    var q = encodeURIComponent(where);
+    return isIOS() ? 'https://maps.apple.com/?q=' + q : 'https://www.google.com/maps/search/?api=1&query=' + q;
+  }
+  function hostOf(link) { try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+
+  var LABELS = [
+    [/(^|\.)youtube\.com$|^youtu\.be$/, 'Watch on YouTube'],
+    [/(^|\.)bandcamp\.com$/, 'Open Bandcamp'],
+    [/^docs\.google\.com$/, function (u) {
+      return /\/spreadsheets\//.test(u.pathname) ? 'Open the Google Sheet' : /\/presentation\//.test(u.pathname) ? 'Open the slides'
+        : /\/forms\//.test(u.pathname) ? 'Fill in the form' : 'Open the Google Doc';
+    }],
+    [/^forms\.gle$/, 'Fill in the form'],
+    [/^drive\.google\.com$/, 'Open it in Google Drive'],
+    [/^photos\.google\.com$|^photos\.app\.goo\.gl$/, 'See the photos'],
+    [/^maps\.google\.com$|^maps\.app\.goo\.gl$|^maps\.apple\.com$/, 'Open the map'],
+    [/^google\.com$/, function (u) { return /^\/maps/.test(u.pathname) ? 'Open the map' : 'Open the link'; }],
+    [/(^|\.)dropbox\.com$/, 'Open it in Dropbox'],
+    [/(^|\.)spotify\.com$/, 'Listen on Spotify'],
+    [/(^|\.)soundcloud\.com$/, 'Listen on SoundCloud'],
+    [/(^|\.)instagram\.com$/, 'Open Instagram'],
+    [/(^|\.)facebook\.com$|^fb\.me$/, 'Open Facebook'],
+    [/(^|\.)tiktok\.com$/, 'Open TikTok'],
+    [/(^|\.)zoom\.us$/, 'Join the Zoom call'],
+    [/^meet\.google\.com$/, 'Join the video call'],
+    [/^calendar\.google\.com$/, 'Open the calendar'],
+    [/(^|\.)github\.io$/, 'Open the website']
+  ];
+  function autoLabel(link) {
+    var u;
+    try { u = new URL(link); } catch (e) { return 'Open the link'; }
+    var h = u.hostname.replace(/^www\.|^m\./, '');
+    for (var i = 0; i < LABELS.length; i++) {
+      if (LABELS[i][0].test(h)) return typeof LABELS[i][1] === 'function' ? LABELS[i][1](u) : LABELS[i][1];
+    }
+    return 'Open the link';
+  }
+  function fixLink(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) {
+      if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#]|$)/i.test(s)) s = 'https://' + s; else return null;
+    }
+    if (/\s/.test(s)) return null;
+    try { new URL(s); } catch (e) { return null; }
+    return s.slice(0, LIMITS.link);
+  }
+
+
+  /* ---------- Tidy everything read from storage or a backup ---------- */
+  function str(v, max) { return String(v === null || v === undefined ? '' : v).slice(0, max); }
+  function tidy(x) {
+    if (!x || typeof x !== 'object') return null;
+    var it = {
+      id: str(x.id, 64).replace(/[^A-Za-z0-9_-]/g, ''), added: str(x.added, 20), what: str(x.what, LIMITS.what), todo: str(x.todo, LIMITS.todo),
+      link: '', label: str(x.label, LIMITS.label), date: /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : '',
+      time: /^\d{2}:\d{2}$/.test(x.time) ? x.time : '', where: str(x.where, LIMITS.where), keep: !!x.keep, old: !!x.old,
+      // 1.x kept a list of names who had seen a card; 2.0 keeps one yes or no.
+      got: typeof x.got === 'boolean' ? x.got : (Array.isArray(x.gotit) && x.gotit.length > 1),
+      changed: str(x.changed, 20), isChange: !!x.isChange
+    };
+    it.link = fixLink(x.link) || '';
+    if (!it.date) it.time = '';
+    return it.id && it.what ? it : null;
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function stamp() { var d = new Date(); return todayStr() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
+
+  /* ---------- The list on this phone ---------- */
+  function loadList() {
+    var raw = sget('list'), arr = null;
+    try { arr = raw ? JSON.parse(raw) : []; } catch (e) { arr = []; }
+    S.items = (Array.isArray(arr) ? arr : []).map(tidy).filter(Boolean).slice(0, MAX_ITEMS);
+  }
+  function saveList() {
+    if (S.items.length > MAX_ITEMS) trimOld();
+    var ok = sset('list', JSON.stringify(S.items));
+    if (!ok && store) say("This phone is full, so the change may not be kept. Delete some Old Stuff.");
+    render();
+  }
+  function trimOld() {
+    var t = todayStr();
+    var done = S.items.filter(function (i) { return i.old || (i.date && i.date < t && !i.keep); })
+      .sort(function (a, b) { var ka = a.date || a.changed, kb = b.date || b.changed; return ka < kb ? -1 : ka > kb ? 1 : 0; });
+    while (S.items.length > MAX_ITEMS && done.length) { var gone = done.shift(); S.items = S.items.filter(function (i) { return i !== gone; }); }
+  }
+  function find(id) { for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i]; return null; }
+
+  /* ---------- Banner and messages ---------- */
+  function showBanner(text, btnText, onBtn) {
+    $('bannerText').textContent = text;
+    var b = $('bannerBtn');
+    b.hidden = !btnText;
+    b.textContent = btnText || '';
+    b.onclick = onBtn || null;
+    $('banner').hidden = false;
+  }
+  var toastTimer = 0;
+  function say(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    $('live').textContent = '';
+    setTimeout(function () { $('live').textContent = msg; }, 30);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 3200);
+  }
+
+  /* ---------- Saving files (house rule 5) ---------- */
+  function saveFile(name, blob, msgEl) {
+    function done(m) { if (msgEl) msgEl.textContent = m; say(m); }
+    try {
+      if (window.claude && typeof window.claude.use === 'function') {
+        Promise.resolve(window.claude.use('downloads')).then(function (d) {
+          if (d && typeof d.save === 'function') return d.save(name, blob);
+          throw new Error('no downloads');
+        }).then(function () { done('Saved ' + name + '.'); }, function () { plain(); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    plain();
+    function plain() {
+      var url = URL.createObjectURL(blob);
+      var a = el('a', { href: url, download: name, hidden: true });
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+      done('Saved ' + name + '. Look in Downloads or Files.');
+    }
+  }
+
+  /* ---------- Calendar file ---------- */
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function icsFold(line) {
+    var chars = Array.from(line);
+    if (chars.length <= 60) return line;
+    var out = [chars.slice(0, 60).join('')];
+    for (var i = 60; i < chars.length; i += 59) out.push(' ' + chars.slice(i, i + 59).join(''));
+    return out.join('\r\n');
+  }
+  function icsStamp(ms, withTime) {
+    var x = new Date(ms);
+    var s = x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate());
+    return withTime ? s + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00' : s;
+  }
+  function ics(it) {
+    var d = parts(it.date), now = new Date();
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Web & Mobile Apps//HJA ' + VERSION + '//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:' + it.id + '@hja',
+      'DTSTAMP:' + now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z'];
+    var alarms;
+    if (it.time) {
+      var hm = it.time.split(':').map(Number);
+      var start = Date.UTC(d[0], d[1] - 1, d[2], hm[0], hm[1]); // floating local time
+      lines.push('DTSTART:' + icsStamp(start, true), 'DTEND:' + icsStamp(start + 2 * 3600 * 1000, true));
+      alarms = ['-P1D', '-PT2H'];
+    } else {
+      var day = Date.UTC(d[0], d[1] - 1, d[2]);
+      lines.push('DTSTART;VALUE=DATE:' + icsStamp(day, false), 'DTEND;VALUE=DATE:' + icsStamp(day + 864e5, false));
+      alarms = ['-PT15H']; // 9 in the morning the day before
+    }
+    lines.push('SUMMARY:' + icsText(it.what));
+    if (it.where) lines.push('LOCATION:' + icsText(it.where));
+    var desc = [it.todo, it.link].filter(String).join('\n');
+    if (desc) lines.push('DESCRIPTION:' + icsText(desc));
+    if (it.link) lines.push('URL:' + it.link);
+    alarms.forEach(function (a) { lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(it.what), 'TRIGGER:' + a, 'END:VALARM'); });
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function fileName(s) { return (String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'event'); }
+  function addToCalendar(it) {
+    saveFile(fileName(it.what) + '.ics', new Blob([ics(it)], { type: 'text/calendar' }), null);
+  }
+
+  /* ---------- Cards ---------- */
+  function line(label, text) { return el('p', { class: 'line' }, [el('b', { text: label + ': ' }), text]); }
+  function whenText(it, withSoon) {
+    var s = niceDate(it.date) + (it.time ? ' at ' + niceTime(it.time) : '');
+    return withSoon ? s + ' · ' + howSoon(it.date) : s;
+  }
+
+  function card(it, mode) {
+    var fresh = mode !== 'old' && !it.got;
+    var c = el('article', { class: 'card' + (mode === 'next' ? ' next' : '') + (mode === 'handy' ? ' handy' : '') + (mode === 'old' ? ' oldc' : '') + (fresh ? ' fresh' : ''), 'aria-labelledby': 't-' + it.id });
+    if (fresh) c.appendChild(el('span', { class: 'badge', text: it.isChange ? 'Changed' : 'New' }));
+    if (mode === 'next') c.appendChild(el('p', { class: 'kicker', text: howSoon(it.date) + (it.time ? ' at ' + niceTime(it.time) : '') }));
+    c.appendChild(el('h3', { class: 'what', id: 't-' + it.id, text: it.what }));
+    if (it.date) c.appendChild(line('When', whenText(it, mode !== 'next')));
+    if (it.where) c.appendChild(line('Where', it.where));
+    if (it.todo && mode !== 'old') c.appendChild(el('p', { class: 'todo' }, [el('b', { text: 'Do this' }), it.todo]));
+    if (it.link) {
+      var label = it.label || autoLabel(it.link);
+      c.appendChild(el('a', { class: 'go', href: it.link, target: '_blank', rel: 'noopener noreferrer' },
+        [el('span', { text: label + ' ›' }), el('span', { class: 'd', text: hostOf(it.link) })]));
+    }
+    if (mode !== 'old' && (it.where || it.date)) {
+      var row = el('div', { class: 'row' });
+      if (it.where) row.appendChild(el('a', { class: 'btn', href: mapUrl(it.where), target: '_blank', rel: 'noopener noreferrer' }, [el('span', { 'aria-hidden': 'true', text: '📍' }), 'Get directions']));
+      if (it.date) row.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () { addToCalendar(it); } }, [el('span', { 'aria-hidden': 'true', text: '📅' }), 'Add to my calendar']));
+      c.appendChild(row);
+    }
+    c.appendChild(actions(it, mode));
+    return c;
+  }
+
+  function actions(it, mode) {
+    var wrap = el('div');
+    var acts = el('div', { class: 'acts' });
+    if (mode === 'old') {
+      if (it.old) acts.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () { it.old = false; saveList(); say('Brought back.'); } }, ['Bring back']));
+      acts.appendChild(el('button', { class: 'btn', type: 'button', onclick: function (e) { openForm(it, e.currentTarget); } }, ['Change']));
+      acts.appendChild(deleteButton(it));
+      wrap.appendChild(acts);
+      return wrap;
+    }
+    acts.appendChild(el('button', { class: 'btn got', type: 'button', 'aria-pressed': it.got ? 'true' : 'false', 'data-k': 'got:' + it.id,
+      onclick: function () { it.got = !it.got; saveList(); say(it.got ? 'Got it.' : 'Marked as New again.'); } }, [it.got ? '✓ Got it' : '👍 Got it']));
+    var open = !!S.open[it.id];
+    var moreId = 'more-' + it.id;
+    acts.appendChild(el('button', { class: 'btn', type: 'button', 'aria-expanded': open ? 'true' : 'false', 'aria-controls': moreId, 'data-k': 'more:' + it.id,
+      onclick: function () { S.open[it.id] = !S.open[it.id]; render(); } }, ['Change or remove']));
+    wrap.appendChild(acts);
+    var more = el('div', { class: 'more', id: moreId, hidden: !open });
+    more.appendChild(el('button', { class: 'btn', type: 'button', onclick: function (e) { openForm(it, e.currentTarget); } }, ['Change']));
+    more.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () { S.open[it.id] = false; it.old = true; saveList(); say('Moved to Old Stuff.'); } }, ['Done, move to Old Stuff']));
+    wrap.appendChild(more);
+    return wrap;
+  }
+
+  function deleteButton(it) {
+    var armed = false, timer = 0;
+    var b = el('button', { class: 'btn danger', type: 'button' }, ['Delete forever']);
+    b.addEventListener('click', function () {
+      if (!armed) {
+        armed = true;
+        b.textContent = 'Tap again to delete';
+        say('Tap Delete again to remove "' + it.what + '".');
+        timer = setTimeout(function () { armed = false; b.textContent = 'Delete forever'; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      S.items = S.items.filter(function (x) { return x.id !== it.id; });
+      saveList();
+      say('Deleted.');
+    });
+    return b;
+  }
+
+  /* ---------- Sections ---------- */
+  function byWhen(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '') < (b.time || '') ? -1 : (a.time || '') > (b.time || '') ? 1 : 0; }
+
+  function render() {
+    var focusKey = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-k') : null;
+    draw();
+    if (focusKey) { var back = document.querySelector('[data-k="' + focusKey + '"]'); if (back) back.focus(); }
+  }
+
+  function draw() {
+    var t = todayStr();
+    var live = S.items.filter(function (i) { return !i.old; });
+    var handy = live.filter(function (i) { return i.keep; }).sort(function (a, b) { return a.added < b.added ? -1 : a.added > b.added ? 1 : 0; });
+    var rest = live.filter(function (i) { return !i.keep; });
+    var upcoming = rest.filter(function (i) { return i.date && i.date >= t; }).sort(byWhen);
+    var past = rest.filter(function (i) { return i.date && i.date < t; });
+    var todo = rest.filter(function (i) { return !i.date; }).sort(function (a, b) {
+      var s = (a.got ? 1 : 0) - (b.got ? 1 : 0);
+      if (s) return s;
+      var ka = a.changed || a.added, kb = b.changed || b.added;
+      return ka < kb ? 1 : ka > kb ? -1 : 0;
+    });
+    var old = S.items.filter(function (i) { return i.old; }).concat(past).sort(function (a, b) {
+      var ka = a.date || a.changed || a.added, kb = b.date || b.changed || b.added;
+      return ka < kb ? 1 : ka > kb ? -1 : 0;
+    });
+    var showing = upcoming.length + todo.length + handy.length;
+
+    fill('Next', upcoming.slice(0, 1), 'next');
+    fill('Todo', todo, 'todo');
+    fill('Coming', upcoming.slice(1), 'coming');
+    fill('Handy', handy, 'handy');
+    $('empty').hidden = showing > 0;
+    $('sample').hidden = S.items.length > 0;
+
+    $('oldWrap').hidden = !old.length;
+    $('oldBtn').textContent = (S.oldOpen ? 'Hide Old Stuff' : 'Show Old Stuff') + ' (' + old.length + ')';
+    $('oldBtn').setAttribute('aria-expanded', S.oldOpen ? 'true' : 'false');
+    var lo = $('listOld');
+    lo.hidden = !S.oldOpen;
+    lo.textContent = '';
+    if (S.oldOpen) {
+      lo.appendChild(el('p', { class: 'hint', text: 'Things that are done or whose day has gone by.' }));
+      old.slice(0, 40).forEach(function (it) { lo.appendChild(card(it, 'old')); });
+      if (old.length > 40) lo.appendChild(el('p', { class: 'hint', text: 'And ' + (old.length - 40) + ' older ones. Save a backup to see them all.' }));
+    }
+
+    var fresh = live.filter(function (i) { return !i.got; }).length;
+    var hello = $('hello');
+    hello.textContent = '';
+    if (me) hello.appendChild(el('b', { text: 'Hi ' + me + '. ' }));
+    else hello.appendChild(el('b', { text: 'Hi. ' }));
+    hello.appendChild(document.createTextNode(fresh ? (fresh === 1 ? '1 new thing for you. It says New.' : fresh + ' new things for you. They say New.') : (showing ? "You're all caught up." : '')));
+    $('meBtn').textContent = me ? 'Not ' + me + '? Change name' : 'Put in whose phone this is';
+    $('foot').textContent = 'HJA ' + VERSION;
+  }
+
+  function fill(name, list, mode) {
+    var box = $('list' + name);
+    box.textContent = '';
+    list.forEach(function (it) { box.appendChild(card(it, mode)); });
+    $('sec' + name).hidden = !list.length;
+  }
+
+  /* ---------- Add and change ---------- */
+  var editing = null, opener = null;
+
+  function openForm(it, from) {
+    editing = it || null;
+    opener = from || document.activeElement;
+    $('sheetTitle').textContent = it ? 'Change It' : 'Add Something';
+    $('fWhat').value = it ? it.what : '';
+    $('fTodo').value = it ? it.todo : '';
+    $('fLink').value = it ? it.link : '';
+    $('fDate').value = it ? it.date : '';
+    $('fTime').value = it ? it.time : '';
+    $('fWhere').value = it ? it.where : '';
+    $('fKeep').checked = it ? it.keep : false;
+    $('fLabel').value = it ? it.label : '';
+    $('opts').open = !!(it && it.label);
+    $('formErr').hidden = true;
+    $('save').textContent = it ? 'Save changes' : 'Save';
+    linkHint();
+    showSheet('sheet');
+    setTimeout(function () { $('fWhat').focus(); }, 30);
+  }
+
+  function linkHint() {
+    var raw = $('fLink').value.trim();
+    var h = $('linkHint');
+    if (!raw) { h.textContent = 'Paste a link and it becomes a big button.'; $('fLabel').placeholder = 'Open the link'; return; }
+    var l = fixLink(raw);
+    if (l === null) { h.textContent = "That doesn't look like a link yet. It should start with https://"; return; }
+    var auto = autoLabel(l);
+    $('fLabel').placeholder = auto;
+    h.textContent = 'The big button will say "' + ($('fLabel').value.trim() || auto) + '" and open ' + hostOf(l) + '.';
+  }
+
+  function formError(msg, field) {
+    var e = $('formErr');
+    e.textContent = msg;
+    e.hidden = false;
+    if (field) field.focus();
+  }
+
+  function submitForm(ev) {
+    ev.preventDefault();
+    var what = $('fWhat').value.replace(/\s+/g, ' ').trim();
+    var link = fixLink($('fLink').value);
+    var date = $('fDate').value, time = $('fTime').value;
+    if (!what) return formError('Give it a name, like Practice or Doctor visit.', $('fWhat'));
+    if (link === null) return formError("The link doesn't look right. Paste the whole thing, starting with https://", $('fLink'));
+    if (time && !date) return formError('Pick a day for that time, or tap No date.', $('fDate'));
+    var x = tidy({ id: editing ? editing.id : newId(), what: what, todo: $('fTodo').value.trim(), link: link || '', label: $('fLabel').value.trim(),
+      date: date, time: date ? time : '', where: $('fWhere').value.replace(/\s+/g, ' ').trim(), keep: $('fKeep').checked });
+    var t = stamp(), keys = ['what', 'todo', 'link', 'label', 'date', 'time', 'where'];
+    if (editing) {
+      var it = find(editing.id);
+      if (it) {
+        var changed = keys.some(function (k) { return (it[k] || '') !== (x[k] || ''); });
+        keys.forEach(function (k) { it[k] = x[k]; });
+        it.keep = x.keep;
+        if (changed) { it.got = false; it.isChange = true; it.changed = t; }
+        S.open[it.id] = false;
+      }
+    } else {
+      x.added = t; x.changed = t; x.got = false; x.isChange = false; x.old = false;
+      S.items.push(x);
+    }
+    saveList();
+    closeSheet('sheet');
+    say(editing ? 'Saved. It shows as Changed until someone taps Got it.' : 'Saved. It shows as New until someone taps Got it.');
+    editing = null;
+  }
+
+  /* ---------- Whose phone ---------- */
+  function openWho() {
+    $('fName').value = me;
+    $('whoNote').hidden = !!store;
+    opener = document.activeElement;
+    showSheet('who');
+    setTimeout(function () { $('fName').focus(); }, 30);
+  }
+  function saveName(ev) {
+    ev.preventDefault();
+    var n = cleanName($('fName').value);
+    me = n;
+    sset('me', n);
+    closeSheet('who');
+    render();
+    say(n ? 'Hi ' + n + '.' : 'Name taken off.');
+  }
+
+  /* ---------- Backup ---------- */
+  function exportList() {
+    var data = { app: 'HJA', version: VERSION, saved: stamp(), name: me, items: S.items };
+    saveFile('hja-backup-' + todayStr() + '.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), $('backupMsg'));
+  }
+  function importText(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { data = null; }
+    var list = Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : null;
+    if (!list) { $('backupMsg').textContent = "That file isn't a backup from this app."; say("That file isn't a backup from this app."); return; }
+    var added = 0, updated = 0;
+    list.slice(0, MAX_ITEMS).map(tidy).filter(Boolean).forEach(function (x) {
+      var have = find(x.id);
+      if (have) { S.items[S.items.indexOf(have)] = x; updated++; } else { S.items.push(x); added++; }
+    });
+    if (!me && data && typeof data.name === 'string') { me = cleanName(data.name); sset('me', me); }
+    saveList();
+    var m = 'Opened the backup: ' + added + ' added, ' + updated + ' brought up to date.';
+    $('backupMsg').textContent = m;
+    say(m);
+  }
+
+  /* ---------- Example ---------- */
+  function sample() {
+    function inDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    var t = stamp();
+    [
+      { what: 'Practice', todo: 'Bring your guitar and the new lyrics.', date: inDays(2), time: '19:00', where: 'Main Street' },
+      { what: 'Listen to the new song', todo: 'Tap the big button. Listen once before practice.', link: 'https://www.youtube.com/' },
+      { what: 'Favourite website', link: 'https://en.wikipedia.org/', keep: true, got: true }
+    ].forEach(function (o) {
+      var x = tidy(Object.assign({ id: newId() }, o));
+      x.added = t; x.changed = t; x.got = !!o.got;
+      S.items.push(x);
+    });
+    saveList();
+    say('Added three example cards. Change or remove them any time.');
+  }
+
+  /* ---------- Sheets (pop-up panels) ---------- */
+  var openSheetId = '';
+  function showSheet(id) {
+    openSheetId = id;
+    $(id).hidden = false;
+    document.body.classList.add('modal-open');
+    ['hdr', 'main', 'addbar'].forEach(function (k) { $(k).setAttribute('aria-hidden', 'true'); });
+  }
+  function closeSheet(id) {
+    $(id).hidden = true;
+    openSheetId = '';
+    document.body.classList.remove('modal-open');
+    ['hdr', 'main', 'addbar'].forEach(function (k) { $(k).removeAttribute('aria-hidden'); });
+    if (opener && document.body.contains(opener) && opener.focus) opener.focus();
+    else $('addBtn').focus();
+    opener = null;
+  }
+  function trapTab(e) {
+    if (!openSheetId || e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call($(openSheetId).querySelectorAll('button,input,textarea,summary,a[href]'), function (n) { return !n.disabled && n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- Look ---------- */
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    else { document.documentElement.removeAttribute('data-theme'); t = 'auto'; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-pick]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-pick') === t ? 'true' : 'false'); });
+  }
+
+  /* ---------- Wire up ---------- */
+  $('meBtn').addEventListener('click', openWho);
+  $('addBtn').addEventListener('click', function (e) { openForm(null, e.currentTarget); });
+  $('cancel').addEventListener('click', function () { editing = null; closeSheet('sheet'); });
+  $('whoCancel').addEventListener('click', function () { sset('asked', '1'); closeSheet('who'); });
+  $('whoForm').addEventListener('submit', saveName);
+  $('form').addEventListener('submit', submitForm);
+  $('fLink').addEventListener('input', linkHint);
+  $('fLabel').addEventListener('input', linkHint);
+  $('noDate').addEventListener('click', function () { $('fDate').value = ''; $('fTime').value = ''; $('fDate').focus(); });
+  $('sample').addEventListener('click', sample);
+  $('exportBtn').addEventListener('click', exportList);
+  $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+  $('importFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.size > 2e6) { say('That file is too big to be a backup.'); this.value = ''; return; }
+    var r = new FileReader();
+    r.onload = function () { importText(String(r.result || '')); };
+    r.onerror = function () { say("Couldn't read that file."); };
+    r.readAsText(f);
+    this.value = '';
+  });
+  $('oldBtn').addEventListener('click', function () { S.oldOpen = !S.oldOpen; render(); $('oldBtn').focus(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-pick]'), function (b) {
+    b.addEventListener('click', function () { var t = b.getAttribute('data-theme-pick'); sset('theme', t); applyTheme(t); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && openSheetId) {
+      if (openSheetId === 'sheet') editing = null;
+      closeSheet(openSheetId);
+    }
+    trapTab(e);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !openSheetId) render(); });
+
+  applyTheme(sget('theme') || 'auto');
+  loadList();
+  if (!store) showBanner("This browser isn't keeping anything, so the list will be empty next time. On an iPhone, turn off Private Browsing.");
+  render();
+  if (!me && !sget('asked')) openWho();
+})();
+</script>
+<script id="hh-helper">/* Home Screen helper from Manifest 1.13 */
+(function(){
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+homeHint({code:"HJA",name:"Help Joe App",url:"https://david-i-schwartz.github.io/web-mobile-apps/hja/",key:"hja:"});})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
