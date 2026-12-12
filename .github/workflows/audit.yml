@@ -40,6 +40,31 @@ jobs:
         run: python3 tools/tests/phones.py .
       - name: House rules (every app)
         run: python3 tools/tests/house_rules.py .
+      - name: Anchors (frozen, owner-approved references; anchors/README.md)
+        run: python3 anchors/check.py .
+      - name: Keep what the anchor check saw
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anchors-out
+          path: anchors/out/
+          if-no-files-found: ignore
+
+  anchor-guard:
+    name: Anchor guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Anchors and the apps they judge never change together
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash anchors/guard.sh "$BASE" "$HEAD"
 
   manifest-kit:
     name: Manifest kit tests

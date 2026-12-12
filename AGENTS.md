@@ -64,6 +64,10 @@ The built folders must always be exactly what `node tools/cli.js site site.json 
 
 Delete its entry in `site.json`, its `src/` file and its built folder. Then build, check, commit and push.
 
+## Anchors
+
+`anchors/` holds frozen, owner-approved references (pictures and lists of controls) for a few apps, and every push and pull request checks the built site against them (`anchors/README.md`). Read them, but never change them in the same change as an app. If you changed an anchored app on purpose and the anchor check fails, tell the owner and, if they want, prepare a separate pull request that changes only `anchors/`. Only the owner merges it.
+
 ## Don't
 
 - Don't edit built files (`index.html`, `README.md`, the app folders). Change `src/` or `site.json`, then build.
@@ -71,6 +75,7 @@ Delete its entry in `site.json`, its `src/` file and its built folder. Then buil
 - Don't publish an app the owner marks private, confidential or under a non-disclosure agreement, and don't mention it here either. If you aren't sure an app may be public, ask the owner first.
 - Don't add libraries, trackers, analytics or anything that loads from another site.
 - Don't remove `tig` (the reference app the tests use), `tools/` or `LICENSE`.
+- Don't change `anchors/` together with any app, and don't merge a change to `anchors/`.
 
 ## If you can't push to GitHub
 
