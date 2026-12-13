@@ -18,7 +18,7 @@ It needs the full git history and the `gh` CLI signed in (or `--offline` for his
 
 ## What the first run says (Dec 13, 2026)
 
-103 releases of 31 apps since Nov 14. Only 10 show any review on record, and 8 of those are BIG. Everything else went straight to main. So the ledger can't spot drift yet. That isn't a sign that nothing is drifting: there is almost nothing to compare. Reviews done off GitHub only count once they're written into `reviews.csv`.
+117 releases of 31 apps since Nov 14. Only 10 show any review on record, and 8 of those are BIG. Everything else went straight to main. So the ledger can't spot drift yet. That isn't a sign that nothing is drifting: there is almost nothing to compare. Reviews done off GitHub only count once they're written into `reviews.csv`.
 
 ## Known limits
 

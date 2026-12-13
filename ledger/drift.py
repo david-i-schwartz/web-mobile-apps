@@ -47,8 +47,8 @@ def gh(path):
 VERSION_RES = [re.compile(r'\bGEN_VERSION\s*=\s*[\'"]([^\'"]+)[\'"]'), re.compile(r'"version"\s*:\s*"([^"]+)"'), re.compile(r'\bVERSION\s*=\s*[\'"]([^\'"]+)[\'"]'),
                re.compile(r'\bversion\s*:\s*[\'"](\d[^\'"]*)[\'"]')]
 def version_of(sha, path, subject, code):
-    try: text = git('show', f'{sha}:{path}')
-    except subprocess.CalledProcessError: return None
+    if (sha, path) in deleted: return None
+    text = git('show', f'{sha}:{path}')   # fails loudly if the history is incomplete (a shallow clone), never silently
     for rx in VERSION_RES:
         m = rx.search(text)
         if m: return m.group(1), len(text.encode('utf-8'))
@@ -60,14 +60,17 @@ site = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
 codes = {os.path.basename(a['file'])[:-5]: (a.get('code') or '') for a in site['apps'] if a.get('file', '').startswith('src/')}
 
 # Every non-merge commit that changed an app's source, oldest first.
-log = git('log', '--reverse', '--no-merges', '--format=%x1e%H%x1f%aI%x1f%an%x1f%s', '--name-only', '--', 'src/*.html')
-changes = []
+log = git('log', '--reverse', '--no-merges', '--no-renames', '--format=%x1e%H%x1f%aI%x1f%an%x1f%s', '--name-status', '--', 'src/*.html')
+changes, deleted = [], set()
 for chunk in log.split('\x1e')[1:]:
     head, *files = chunk.strip().split('\n')
     sha, date, author, subject = head.split('\x1f')
-    for f in files:
-        f = f.strip()
-        if f.startswith('src/') and f.endswith('.html'): changes.append((sha, date, author, subject, f))
+    for line in files:
+        if '\t' not in line: continue
+        status, f = line.split('\t', 1); f = f.strip()
+        if f.startswith('src/') and f.endswith('.html'):
+            changes.append((sha, date, author, subject, f))
+            if status.startswith('D'): deleted.add((sha, f))
 
 # Reviews that happen off GitHub (blind rounds by ChatGPT, Gemini or a fresh Claude, relayed by hand) are written down in
 # ledger/reviews.csv: one row per reviewer per release, with the model and date, so each reviewer gets a running record.
