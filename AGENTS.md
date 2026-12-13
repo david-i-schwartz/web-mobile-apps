@@ -68,6 +68,8 @@ Delete its entry in `site.json`, its `src/` file and its built folder. Then buil
 
 `anchors/` holds frozen, owner-approved references (pictures and lists of controls) for a few apps, and every push and pull request checks the built site against them (`anchors/README.md`). Read them, but never change them in the same change as an app. If you changed an anchored app on purpose and the anchor check fails, tell the owner and, if they want, prepare a separate pull request that changes only `anchors/`. Only the owner merges it.
 
+`play/` holds recorded playthroughs (for now, a winning run of Turkey Gets Away, Forest 1), which every push and pull request replays with no AI (`play/README.md`). They follow the same rule as anchors: if a game's play changes on purpose and its replay fails, record a new run in a separate pull request that changes only `play/`, and tell the owner.
+
 ## Don't
 
 - Don't edit built files (`index.html`, `README.md`, the app folders). Change `src/` or `site.json`, then build.
@@ -75,7 +77,7 @@ Delete its entry in `site.json`, its `src/` file and its built folder. Then buil
 - Don't publish an app the owner marks private, confidential or under a non-disclosure agreement, and don't mention it here either. If you aren't sure an app may be public, ask the owner first.
 - Don't add libraries, trackers, analytics or anything that loads from another site.
 - Don't remove `tig` (the reference app the tests use), `tools/` or `LICENSE`.
-- Don't change `anchors/` together with any app, and don't merge a change to `anchors/`.
+- Don't change `anchors/` or `play/` together with any app, and don't merge a change to either.
 
 ## If you can't push to GitHub
 

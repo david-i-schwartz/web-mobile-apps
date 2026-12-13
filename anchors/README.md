@@ -27,7 +27,7 @@ It ends with "All checks passed." or lists what changed and exits 1. What the si
 
 ## The guard
 
-The "Anchor guard" job in `.github/workflows/audit.yml` fails any pull request or push that changes approved references (anything in `anchors/` except this README) together with app files (anything outside `anchors/`, `.github/`, `.gitignore` and the instruction files `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `HOUSE-RULES.md`). So an app change can never bring its own new references along. `check.py` counts as a reference, so weakening the judge also needs its own pull request.
+The "Anchor guard" job in `.github/workflows/audit.yml` fails any pull request or push that changes approved references (anything in `anchors/` or `play/` except their READMEs) together with app files (anything outside `anchors/`, `.github/`, `.gitignore` and the instruction files `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `HOUSE-RULES.md`). So an app change can never bring its own new references along. `check.py` counts as a reference, so weakening the judge also needs its own pull request.
 
 ## When an app changes on purpose
 

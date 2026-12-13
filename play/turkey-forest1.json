@@ -1,0 +1,365 @@
+{
+ "_about": "A winning run of Turkey Gets Away, Forest 1, recorded once by Claude playing in a browser (play/explore_turkey.py, attempt 1). CI replays these keys at these game times with no AI (play/replay.py), and checks the outcome below.",
+ "app": "turkey",
+ "size": "phone",
+ "step_ms": 50,
+ "end_t": 42650,
+ "inputs": [
+  [
+   1500,
+   "e"
+  ],
+  [
+   2700,
+   " "
+  ],
+  [
+   2750,
+   "ArrowRight"
+  ],
+  [
+   5350,
+   " "
+  ],
+  [
+   6600,
+   " "
+  ],
+  [
+   6750,
+   "ArrowLeft"
+  ],
+  [
+   8250,
+   "ArrowRight"
+  ],
+  [
+   9750,
+   " "
+  ],
+  [
+   9850,
+   "ArrowLeft"
+  ],
+  [
+   9900,
+   "ArrowLeft"
+  ],
+  [
+   10700,
+   "ArrowRight"
+  ],
+  [
+   11200,
+   "ArrowRight"
+  ],
+  [
+   11550,
+   "e"
+  ],
+  [
+   11750,
+   "ArrowLeft"
+  ],
+  [
+   11900,
+   "ArrowRight"
+  ],
+  [
+   13550,
+   "ArrowLeft"
+  ],
+  [
+   15050,
+   "ArrowRight"
+  ],
+  [
+   15900,
+   "ArrowLeft"
+  ],
+  [
+   16350,
+   "ArrowRight"
+  ],
+  [
+   17200,
+   " "
+  ],
+  [
+   17250,
+   "ArrowLeft"
+  ],
+  [
+   17300,
+   "ArrowLeft"
+  ],
+  [
+   18600,
+   " "
+  ],
+  [
+   20000,
+   " "
+  ],
+  [
+   21350,
+   " "
+  ],
+  [
+   21550,
+   "e"
+  ],
+  [
+   22200,
+   "ArrowRight"
+  ],
+  [
+   24200,
+   "ArrowRight"
+  ],
+  [
+   24250,
+   " "
+  ],
+  [
+   25600,
+   " "
+  ],
+  [
+   26800,
+   "ArrowLeft"
+  ],
+  [
+   26850,
+   "ArrowRight"
+  ],
+  [
+   26900,
+   "ArrowLeft"
+  ],
+  [
+   26950,
+   "ArrowRight"
+  ],
+  [
+   27700,
+   "ArrowLeft"
+  ],
+  [
+   27850,
+   "ArrowRight"
+  ],
+  [
+   28700,
+   "ArrowLeft"
+  ],
+  [
+   28750,
+   " "
+  ],
+  [
+   29650,
+   "ArrowRight"
+  ],
+  [
+   31300,
+   "ArrowLeft"
+  ],
+  [
+   31350,
+   " "
+  ],
+  [
+   31550,
+   "e"
+  ],
+  [
+   32650,
+   " "
+  ],
+  [
+   32700,
+   "ArrowRight"
+  ],
+  [
+   33750,
+   "ArrowLeft"
+  ],
+  [
+   34250,
+   "ArrowLeft"
+  ],
+  [
+   35750,
+   "ArrowRight"
+  ],
+  [
+   37050,
+   " "
+  ],
+  [
+   38000,
+   "ArrowRight"
+  ],
+  [
+   39950,
+   "ArrowLeft"
+  ],
+  [
+   41600,
+   "e"
+  ]
+ ],
+ "expect": {
+  "end": {
+   "state": "won",
+   "level": 1,
+   "lane": 1,
+   "dist": 13262,
+   "gap": 918,
+   "slips": 5,
+   "seeds": 53,
+   "eggs": 0,
+   "obstacles": 0,
+   "hit": 0
+  },
+  "screen": "Turkey got away!",
+  "checkpoints": [
+   [
+    5000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 2,
+     "dist": 1500,
+     "gap": 218,
+     "slips": 1,
+     "seeds": 6,
+     "eggs": 0,
+     "obstacles": 3,
+     "hit": 0
+    }
+   ],
+   [
+    10000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 0,
+     "dist": 3000,
+     "gap": 154,
+     "slips": 1,
+     "seeds": 11,
+     "eggs": 0,
+     "obstacles": 2,
+     "hit": 0
+    }
+   ],
+   [
+    15000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 1,
+     "dist": 4501,
+     "gap": 211,
+     "slips": 2,
+     "seeds": 22,
+     "eggs": 0,
+     "obstacles": 4,
+     "hit": 0
+    }
+   ],
+   [
+    20000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 0,
+     "dist": 5940,
+     "gap": 119,
+     "slips": 2,
+     "seeds": 28,
+     "eggs": 0,
+     "obstacles": 3,
+     "hit": 0
+    }
+   ],
+   [
+    25000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 2,
+     "dist": 7440,
+     "gap": 203,
+     "slips": 3,
+     "seeds": 32,
+     "eggs": 0,
+     "obstacles": 5,
+     "hit": 0
+    }
+   ],
+   [
+    30000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 2,
+     "dist": 8880,
+     "gap": 120,
+     "slips": 3,
+     "seeds": 39,
+     "eggs": 0,
+     "obstacles": 4,
+     "hit": 0
+    }
+   ],
+   [
+    35000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 0,
+     "dist": 10317,
+     "gap": 187,
+     "slips": 4,
+     "seeds": 47,
+     "eggs": 0,
+     "obstacles": 4,
+     "hit": 1
+    }
+   ],
+   [
+    40000,
+    {
+     "state": "run",
+     "level": 1,
+     "lane": 1,
+     "dist": 11817,
+     "gap": 148,
+     "slips": 4,
+     "seeds": 53,
+     "eggs": 0,
+     "obstacles": 2,
+     "hit": 0
+    }
+   ],
+   [
+    45000,
+    {
+     "state": "won",
+     "level": 1,
+     "lane": 1,
+     "dist": 13174,
+     "gap": 762,
+     "slips": 5,
+     "seeds": 53,
+     "eggs": 0,
+     "obstacles": 0,
+     "hit": 0
+    }
+   ]
+  ]
+ }
+}
