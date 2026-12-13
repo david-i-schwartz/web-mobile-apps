@@ -1,12 +1,12 @@
 # Drift ledger summary
 
-117 releases of 31 apps, 2026-11-14 to 2026-12-13. 10 show a review (a pull request, a review round in a commit message, or a row in reviews.csv); 107 were pushed straight to main with no review on record.
+117 releases of 31 apps, 2026-11-14 to 2026-12-13. 11 show a review (a pull request, a review round in a commit message, or a row in reviews.csv); 106 were pushed straight to main with no review on record.
 
 ## Review coverage by app
 
 | App | Releases | Reviewed |
 |---|---|---|
-| generator | 20 | 1 |
+| generator | 20 | 2 |
 | miko | 13 | 0 |
 | big | 11 | 8 |
 | fig | 9 | 1 |

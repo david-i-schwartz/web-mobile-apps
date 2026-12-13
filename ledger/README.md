@@ -8,6 +8,10 @@ One row per app release, so slow drift shows up as a trend instead of a feeling.
 - `drift-summary.md`: review coverage per app, and the releases worth a look (size jumps over 15%, fix-up commits after an unreviewed release, red audits, follow-up fixes), plus the drift pattern once an app has 3 reviewed releases.
 - `reviews.csv`: written by hand (or by a Claude thread) for reviews that happen off GitHub, such as blind rounds by ChatGPT, Gemini, or a fresh Claude relayed through Drive. One row per reviewer per release: `app,version,date,reviewer,model,blind,findings,confirmed,rejected,adjudicated_by,source`. The model column matters because reviewer models change without notice. `confirmed` and `rejected` come from someone who didn't build the release.
 
+## Adjudicating findings
+
+`ADJUDICATION.md` sets the rules for deciding which findings are real. The decider is a session that didn't build or brief the round, and it writes its verdicts down before reading the consolidation. Reports go in `adjudications/`. The first one, `adjudications/manifest-r1.md`, re-judged Manifest round 1 and found that the original consolidation had missed a whole second ChatGPT review.
+
 ## Run it
 
 ```
