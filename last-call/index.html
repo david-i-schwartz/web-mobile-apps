@@ -14,12 +14,12 @@
  "kind": "game",
  "code": "LASTCL",
  "name": "Saints & Winos: Last Call",
- "tagline": "A rough test of the band's arcade brawler, side-on like Miko: Peacemaker as the first level, monsters on the real beats, wine, and a Drunk Meter.",
- "version": "0.2.1",
+ "tagline": "A rough test of the band's arcade maze brawler: Team Winos (Big Tim Stuff, Mighty Ira, and Smokin' Joe) fights through a maze of monsters to rescue the Saints while Peacemaker plays.",
+ "version": "0.3",
  "date": "13 December 2026",
  "accent": "#C4161C",
- "story": "Pick the Saint or the Wino and last the whole song. Monsters come on the beat. Jump, hit, pounce, and grab the words. Song 1 is Peacemaker, the band's real recording.",
- "canvasLabel": "A bar room seen from the side, with a bar counter, a beam, and an amp stack to jump on. Monsters come in from both sides on the beat.",
+ "story": "The goal is world peace. Team Winos is three fighters: you play one, and the other two follow you and help. Each song is a maze. Set the trapped Saints free (each one powers up the whole team), smash the monster nests, eat the food (your health drains away), and get to the stage door before the song ends. Free every Saint in the set and the world is at peace. Song 1 is Peacemaker, the band's real",
+ "canvasLabel": "A maze seen from above. Your fighter is marked with a red arrow, and your two teammates follow. Saints wait in cages, monster nests send out monsters on the beat, and an arrow at the edge points to th",
  "playLabel": "Play",
  "orientation": "both",
  "layout": {
@@ -65,14 +65,8 @@
     "ink": "#ffffff"
    },
    {
-    "id": "J",
-    "label": "JUMP",
-    "bg": "rgba(244,241,234,.95)",
-    "ink": "#111111"
-   },
-   {
     "id": "D",
-    "label": "WINE",
+    "label": "BOOST",
     "bg": "rgba(17,17,17,.92)",
     "ink": "#f4f1ea"
    }
@@ -90,12 +84,13 @@
  },
  "make": null,
  "changes": [
+  "Version 0.3, 13 December 2026. A new shape: a top-down maze brawler in the classic arcade style. The band is now Team Winos, and the Saints are who you rescue: each maze has Saints stuck in cages (St. Gravy, St. Fuzz, St. Encore, and St. Roadie), and each one you free powers up the whole team and follows you to the stage door. You play one fighter and the other two follow and help, and the fighter you play changes with each song (you can swap on the team screen). Big Tim Stuff, on bass, is slow and strong, a drunken master who weaves through trouble without meaning to, with his jug, good food, and drunken kung fu. Mighty Ira, the drummer, is fast, and coffee and cold pills let him zip past monsters. Smokin' Joe sends mind waves that stun, rides a motorcycle, builds Crusher machines that po",
   "Version 0.2.1, 13 December 2026. New on the menu: For the Band, with the kickoff zine (a PDF) to save. It says what the game needs from the band.",
   "Version 0.2, 13 December 2026. Seen from the side now, like Miko Finds Hazel: walk, jump (and jump again in the air), pounce on monsters from above, and climb onto the bar, the beam, and the amps. Song 1 is the band's Peacemaker, built into the game, with monsters on its real beats. No game over: run out of hearts and you nap, then get back up. A Music button turns the recording on or off. Joe talks in a speech bubble.",
   "Version 0.1, 13 December 2026. The first rough test: two placeholder songs (made-up beats), the Saint and the Wino, wine and the Drunk Meter, monsters that come on the beat (the Clank Gang, Brain Static, the Cover-Up, the Lizard Board, and Big Strings as the boss), lyric words to grab, the drum fill bomb, and the solo that makes you safe."
  ],
  "credits": [
-  "Game idea by Dave Schwartz and Saints & Winos (Joe, Tim, and Dave). Built by Claude, an AI from Anthropic, with Dave Schwartz. The look of the side-on room borrows the feel of Dave's Miko Finds Hazel.",
+  "Game idea by Dave Schwartz and Saints & Winos (Joe, Tim, and Dave). Built by Claude, an AI from Anthropic, with Dave Schwartz. The maze style is a tribute to the classic co-op arcade maze games; everything here is new.",
   "Peacemaker is by Saints & Winos, from their 8 May 2026 rehearsal, used with the band's say-so. Every picture is drawn by the game's own code, and every other sound is made in your browser. Nothing you do here is sent anywhere."
  ],
  "license": "GPL-3.0",
@@ -228,7 +223,6 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 :root{--bg:#f4f1ea;--panel:#fffdf7;--ink:#111111;--muted:#555555;--accent:#c4161c;--btn:#111111;--btnInk:#f4f1ea;--line:rgba(17,17,17,.22);--pad:rgba(244,241,234,.95);--padInk:#111111;--padLine:rgba(17,17,17,.5)}
 @media (prefers-color-scheme:dark){:root{--bg:#111111;--panel:#1b1b1b;--ink:#f4f1ea;--muted:#bbbbbb;--accent:#ff4b4f;--btn:#f4f1ea;--btnInk:#111111;--line:rgba(244,241,234,.24);--pad:rgba(27,27,27,.95);--padInk:#f4f1ea;--padLine:rgba(244,241,234,.5)}}
 #bH{background:rgba(196,22,28,.95);color:#ffffff}
-#bJ{background:rgba(244,241,234,.95);color:#111111}
 #bD{background:rgba(17,17,17,.92);color:#f4f1ea}
 /* ==== APP CSS START ==== */
 /* Last Call's own parts: the fighter picker and the merch code box */
@@ -241,6 +235,8 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 .lc-code b{font-size:26px;letter-spacing:.08em}
 .lc-code small{color:var(--muted);font-size:14px}
 #progLbl{color:var(--ink);text-shadow:none}
+.lc-team{margin:10px 0 2px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--accent)}
+.lc-soon{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);margin-bottom:10px}
 /* ==== APP CSS END ==== */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -252,7 +248,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 </head>
 <body>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Saints &amp; Winos: Last Call can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/last-call/">https://david-i-schwartz.github.io/web-mobile-apps/last-call/</a></p></div>
-<canvas id="c" role="img" aria-label="A bar room seen from the side, with a bar counter, a beam, and an amp stack to jump on. Monsters come in from both sides on the beat."></canvas>
+<canvas id="c" role="img" aria-label="A maze seen from above. Your fighter is marked with a red arrow, and your two teammates follow. Saints wait in cages, monster nests send out monsters on the beat, and an arrow at the edge points to th"></canvas>
 
 <div id="hud" class="hide">
   <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
@@ -265,10 +261,9 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 <!-- ==== APP STAGE END ==== -->
 </div>
 
-<div id="touch" class="hide n3" aria-hidden="true">
+<div id="touch" class="hide" aria-hidden="true">
   <div id="joyZone" class="idle"><div id="joyBase" class="joy"></div><div id="joyKnob" class="joy"></div></div>
-  <button id="bD" class="tb tb3" type="button" tabindex="-1" data-b="D"><span>WINE</span></button>
-  <button id="bJ" class="tb tb2" type="button" tabindex="-1" data-b="J"><span>JUMP</span></button>
+  <button id="bD" class="tb tb2" type="button" tabindex="-1" data-b="D"><span>BOOST</span></button>
   <button id="bH" class="tb tb1" type="button" tabindex="-1" data-b="H"><span>HIT</span></button>
 </div>
 <div id="safe"></div>
@@ -284,7 +279,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* LASTCL: Saints & Winos: Last Call 0.2.1. Made with Manifest 1.13 (game core 0.5).
+/* LASTCL: Saints & Winos: Last Call 0.3. Made with Manifest 1.13 (game core 0.5).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -889,73 +884,154 @@ function boot(){
 /* ==== APP CODE START ==== */
 /* Peacemaker's beat times in seconds, measured from the recording (librosa beat tracking) */
 const PEACE_BEATS = [0.673,1.277,1.811,2.322,2.902,3.483,3.994,4.551,5.108,5.619,6.200,6.780,7.291,7.802,8.359,8.940,9.520,10.054,10.588,11.146,11.680,12.190,12.725,13.305,13.769,14.350,14.884,15.418,15.975,16.533,17.067,17.601,18.112,18.692,19.226,19.760,20.248,20.828,21.386,21.920,22.454,23.034,23.591,24.126,24.660,25.194,25.774,26.331,26.865,27.400,27.910,28.468,29.002,29.582,30.140,30.720,31.300,31.881,32.461,33.019,33.599,34.087,34.575,35.132,35.712,36.316,36.873,37.431,37.941,38.499,39.079,39.613,40.194,40.774,41.332,41.889,42.469,43.027,43.584,44.118,44.698,45.279,45.836,46.417,47.020,47.531,48.089,48.669,49.273,49.830,50.387,50.945,51.502,52.059,52.616,53.174,53.708,54.242,54.776,55.310,55.867,56.378,56.959,57.493,58.096,58.677,59.234,59.791,60.325,60.906,61.440,61.974,62.555,63.112,63.646,64.226,64.760,65.318,65.852,66.432,66.990,67.524,68.081,68.615,69.149,69.706,70.240,70.774,71.308,71.866,72.400,72.934,73.468,74.002,74.559,75.117,75.627,76.208,76.742,77.299,77.833,78.367,78.901,79.435,79.970,80.527,81.038,81.572,82.106,82.640,83.174,83.708,84.219,84.753,85.287,85.821,86.378,86.936,87.470,88.004,88.561,89.072,89.583,90.117,90.651,91.162,91.672,92.230,92.764,93.275,93.809,94.366,94.900,95.434,95.968,96.502,97.036,97.570,98.081,98.615,99.126,99.660,100.171,100.682,101.216,101.750,102.261,102.772,103.329,103.840,104.350,104.908,105.442,105.953,106.510,107.067,107.601,108.112,108.669,109.180,109.668,110.132,110.597,111.061,111.595,112.129,112.640,113.174,113.731,114.242,114.753,115.264,115.798,116.355,116.889,117.447,118.004,118.515,119.049,119.560,120.094,120.651,121.185,121.719,122.230,122.764,123.298,123.809,124.343,124.854,125.341,125.829,126.340,126.851,127.361,127.919,128.453,129.010,129.567,130.101,130.659,131.193,131.727,132.261,132.795,133.352,133.909,134.420,134.885,135.372,135.860,136.394,136.928,137.439,137.903,138.391,138.902,139.436,139.970,140.527,141.038,141.572,142.083,142.617,143.174,143.708,144.242,144.776,145.287,145.798,146.309,146.866,147.400,147.911,148.445,148.979,149.490,149.978,150.465,150.999,151.510,152.021,152.555,153.089,153.600,154.157,154.691,155.225,155.759,156.294,156.804,157.315,157.803,158.314,158.801,159.312,159.823,160.357,160.868,161.402,161.913,162.470,163.051,163.561,164.072,164.606,165.117,165.651,166.162,166.673,167.184,167.648,168.159,168.670,169.181,169.715,170.225,170.783,171.294,171.804,172.339,172.849,173.360,173.894,174.405,174.916,175.427,175.938,176.448,176.959,177.447,177.958,178.469,178.979,179.490,179.978,180.489,180.976,181.487,181.975,182.486,182.973,183.484,183.995,184.483,184.970,185.458,185.922,186.410,186.921,187.408,187.896,188.407,188.894,189.382];
-/* LASTCL: Saints & Winos: Last Call, a rough test build of the band's arcade brawler, seen from the side like Miko Finds Hazel.
-   Each level is one song and lasts as long as the song. Monsters come in on the beat. Walk, jump (and jump again in the air),
-   hit, or pounce on a monster from above. Wine gives power and fills the Drunk Meter; too much wobbles the controls, and a full
-   meter means a nap. Lyric words float by to grab, the drum fill is a bomb, and the solo makes you safe. Nobody loses for good:
-   run out of hearts and you nap, then get back up while the song plays on.
-   Song 1 is the band's Peacemaker (the first 3 minutes 10 seconds of the 8 May 2026 rehearsal), built into this file, with its
-   beats measured from the recording. Its drum fill and solo times are best guesses until Dave checks them, and its words are
-   stand-ins until Joe sends the lyrics. Song 2 is a placeholder beat played by the browser, with the boss.
+/* LASTCL: Saints & Winos: Last Call, a rough test build of the band's arcade brawler: a top-down co-op maze crawl.
+   Each level is one song and lasts as long as the song. Team Winos (Big Tim Stuff, Mighty Ira, and Smokin' Joe) crawl a maze
+   together: you play one, and the other two are computer teammates. Who you play changes from song to song. Monster spawners
+   pump out monsters on the beat; your health drains slowly, food fills it back up, and in the song's last stretch the stage
+   door opens. Boosts fill each fighter's meter. Lyric words show up to grab, the drum fill is a bomb, the solo keeps you safe,
+   and Smokin' Joe's smoke break stops everything for 10 seconds. Nobody loses for good: at zero health you nap, then get up.
+   Song 1 is the band's Peacemaker (the first 3:10 of the 8 May 2026 rehearsal), built in, with its beats measured from the
+   recording; its fill and solo times are guesses, its words stand-ins. Song 2 is a placeholder beat with the boss.
+   No network: one player on one device. Every picture is drawn here; every name, maze, and monster is the band's own.
    Hooks set here: start, update, draw, inPlay, layout, key, button, stick, clearInput, how, menuNotes, sections, panel,
-   action, toMenu, onPause, onResume, onMusic, onStart. Every picture is drawn here. */
+   action, toMenu, onPause, onResume, onMusic, onStart. */
 const g = cv.getContext('2d');
 const RED = '#c4161c';
+const T = 40;                                   /* one maze tile, in pixels */
 
 /* ---------- the songs ----------
-   audio: the id of a built-in recording (or none, for a beat the browser plays); beats: the beat times in seconds (or bpm);
-   len: seconds; mobs: which monsters come, and every: how many beats apart; fills: [start, end] (the bomb goes off at each end);
-   solo: [start, end]; words: [time, word]; boss: when Big Strings arrives (or null). */
+   audio: a built-in recording (or none, for a beat played here); beats (or bpm); len in seconds; lead: who you play;
+   seed: which maze; spawners: what kinds; fills: [start, end] (the bomb goes off at each end); solo; words: [time, word];
+   boss: when Big Strings wakes (or null). */
 const SONGS = [
-  { name: 'Peacemaker', audio: 'lc-peacemaker', beats: PEACE_BEATS, len: 189.5,
-    mobs: ['clank', 'lizard', 'static', 'coverup'], every: 2,
+  { name: 'Peacemaker', audio: 'lc-peacemaker', beats: PEACE_BEATS, len: 189.5, lead: 'bassist', seed: 7, cols: 31, rows: 23,
+    spawners: ['junk', 'board', 'junk', 'rumor', 'tower', 'board'], every: 2, saints: ['gravy', 'fuzz', 'roadie'],
     fills: [[53.5, 56.0], [105.5, 108.0]], solo: [72.0, 91.0],
     words: [[12, 'PEACE'], [20, 'MAKER'], [40, 'PEACE'], [46, 'MAKER'], [96, 'PEACE'], [120, 'MAKER'], [150, 'PEACE'], [170, 'LAST CALL']],
     boss: null },
-  { name: 'Song 2 (placeholder, boss)', bpm: 140, len: 75, root: 73.4,
-    mobs: ['coverup', 'clank', 'lizard', 'static'], every: 2,
+  { name: 'Song 2 (placeholder, boss)', bpm: 140, len: 75, root: 73.4, lead: 'ira', seed: 21, cols: 27, rows: 21,
+    spawners: ['rumor', 'junk', 'board', 'tower', 'rumor'], every: 2, saints: ['encore', 'gravy', 'fuzz'],
     fills: [[22, 24], [48, 50]], solo: [34, 44],
     words: [[5, 'WAKE'], [9, 'UP'], [14, 'THEY'], [18, 'LIE'], [27, 'STRINGS'], [31, 'CUT'], [58, 'FREE'], [66, 'LAST CALL']],
-    boss: 50 }
+    boss: 20 }
 ];
-const FIGHTERS = { saint: { speed: 190, wine: 26 }, wino: { speed: 210, wine: 38 } };
-/* the room: the floor, plus a bar counter, a beam, and an amp stack to jump on. x is a fraction of the width; up is how far
-   above the floor in pixels (a jump reaches about 120, a jump and a jump in the air about 200), squeezed on short screens */
-const PLATS = [{ x0: 0.06, x1: 0.36, up: 105 }, { x0: 0.34, x1: 0.66, up: 245 }, { x0: 0.66, x1: 0.94, up: 150 }];
-const GRAV = 1500, JUMP = 600;
+
+/* ---------- Team Winos (the Saints are the ones they rescue). No real brands: the boosts are cartoons. ---------- */
+const CHARS = {
+  bassist: { name: 'Big Tim Stuff', role: 'bass', speed: 120, r: 17, fill: 34, item: 'JUG', meter: 'PLASTER METER', levels: ['SIP', 'TOASTY', 'PLASTERED'],
+    power: 'PLASTERED: DRUNKEN KUNG FU', glug: 'GLUG GLUG!', body: '#5a3b8c', range: 46, cd: 0.55 },
+  ira: { name: 'Mighty Ira', role: 'drums', speed: 205, r: 13, fill: 30, item: 'BUZZ', meter: 'JITTER METER', levels: ['CALM', 'WIRED', 'JITTERY'],
+    power: 'WIRED: HIT TO ZIP', glug: 'SLURP! GULP!', body: '#c4161c', range: 30, cd: 0.16 },
+  joe: { name: 'Smokin’ Joe', role: 'vocals and guitar', speed: 155, r: 15, fill: 28, item: 'FUEL', meter: 'CHARGE METER', levels: ['LOW', 'CHARGED', 'OVERLOAD'],
+    power: 'FUELED UP: MOTORCYCLE AND BIG WAVES', glug: 'VROOM!', body: '#1f6f8b', range: 220, cd: 0.5 }
+};
+const ORDER = ['bassist', 'ira', 'joe'];
+/* ---------- the Saints: stuck in every maze. Team Winos sets them free, and each one powers up the whole team. All made up. ---------- */
+const SAINTS = {
+  gravy: { name: 'St. Gravy', of: 'of the Bottomless Plate', gift: 'EVERYBODY EATS: +200 HEALTH', robe: '#a0522d', line: 'Bless this mess. Have some gravy.' },
+  fuzz: { name: 'St. Fuzz', of: 'of the Blown Speaker', gift: 'FUZZ: TEAM HITS x2 FOR 15 SECONDS', robe: '#c4161c', line: 'Turn it up past where it sounds good.' },
+  encore: { name: 'St. Encore', of: 'of One More Song', gift: 'ENCORE: NOBODY GETS HURT FOR 10 SECONDS', robe: '#d4af37', line: 'You didn’t think we were done, did you?' },
+  roadie: { name: 'St. Roadie', of: 'of Carrying Heavy Things', gift: 'ROADIE: +2 BOOSTS', robe: '#555555', line: 'I got your gear. Go.' }
+};
+const SAYS = {
+  bassist: ['The low note holds the whole room up.', 'A good meal is a song you can eat.', 'Fall down seven times. Spill nothing.',
+    'That monster is just a stranger who skipped lunch.', 'Every song ends. That’s what makes the next one.', 'Sway like the willow. Hit like the amp.',
+    'I meant to do that. Probably.'],
+  ira: ['No click track. On purpose.', 'Faster. No, faster.', 'I can sleep after the encore.'],
+  joe: ['Machines don’t lie. People do.', 'Keep the rubber side down.', 'If it’s stuck, use a bigger wrench.', 'Every engine has a song in it.']
+};
 
 /* ---------- state ---------- */
-let G = { state: 'menu', fighter: 'saint', lvl: 0, t: 0, beatI: 0, eighth: -1, score: 0, setScore: 0,
-  p: null, mobs: [], waves: [], words: [], bottles: [], shots: [], pops: [], flash: 0, shake: 0,
-  wordsGot: 0, bombs: 0, naps: 0, bossDone: false, bossOn: false, nextWord: 0, bottleT: 3, fillsDone: 0, talk: 0, talkMsg: '' };
-const keys = { left: false, right: false, up: false };
-let stickV = { x: 0, y: 0 }, stickUp = false;
+let G = { state: 'menu', lvl: 0, lead: null, t: 0, beatI: 0, eighth: -1, score: 0, setScore: 0, team: [], p: null,
+  mobs: [], spawners: [], waves: [], words: [], items: [], shots: [], pops: [], flash: 0, shake: 0, maze: null,
+  saints: [], saved: 0, trail: [], fuzz: 0, encore: 0, machines: [], joeBuild: 18,
+  wordsGot: 0, bombs: 0, naps: 0, bossDone: false, bossOn: false, nextWord: 0, fillsDone: 0, talk: 0, talkMsg: '', talkWho: '',
+  nextSay: 12, sayI: 0, chill: 0, nextChill: 40, door: false, exited: false };
+const keys = { up: false, down: false, left: false, right: false };
+let stickV = { x: 0, y: 0 };
 let best = +store.get('best') || 0;
 let V = { x: 0, y: 60, w: 0, h: 600 };
+let cam = { x: 0, y: 0 };
 let audio = null, audioOk = false;
 const song = () => SONGS[G.lvl];
-const floorY = () => V.y + V.h - 26;
-const plats = () => { const k = Math.min(1, (V.h - 150) / 320); return PLATS.map(q => ({ x0: V.x + q.x0 * V.w, x1: V.x + q.x1 * V.w, y: floorY() - q.up * k })); };
+const C = () => CHARS[G.p ? G.p.who : 'bassist'];
 const inSolo = () => { const s = song().solo; return G.t >= s[0] && G.t < s[1]; };
 const inFill = () => song().fills.some(f => G.t >= f[0] && G.t < f[1]);
 function beatList(s) { if (!s.list) s.list = s.beats || Array.from({ length: Math.ceil(s.len * s.bpm / 60) }, (_, i) => i * 60 / s.bpm); return s.list; }
-function beatPhase() {   /* 0 right on a beat, 0.5 halfway to the next */
+function beatPhase() {
   if (!G.p) return 0;
   const L = beatList(song()), i = Math.max(0, G.beatI - 1), a = L[i] || 0, b = L[i + 1] || a + 0.5;
   return clamp((G.t - a) / Math.max(0.1, b - a), 0, 1);
 }
-function newPlayer() { return { x: V.x + V.w / 2, y: floorY(), vx: 0, vy: 0, w: 26, h: 38, ground: true, twist: false, hp: 5, inv: 0, face: 1, cd: 0, swing: 0,
-  drunk: 0, power: 0, shield: false, nap: 0, scramble: 0, bottles: 1 }; }
 
-/* ---------- the built-in recording: game time follows the music, so monsters land on the real beats ---------- */
+/* ---------- the maze: carved the same way every time from the song's seed ---------- */
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function makeMaze(s) {
+  const R = rng(s.seed), W0 = s.cols, H0 = s.rows, wall = Array.from({ length: H0 }, () => Array(W0).fill(1));
+  const stack = [[1, 1]]; wall[1][1] = 0;
+  while (stack.length) {   /* carve passages two tiles at a time */
+    const [x, y] = stack[stack.length - 1];
+    const dirs = [[2, 0], [-2, 0], [0, 2], [0, -2]].filter(([dx, dy]) => x + dx > 0 && x + dx < W0 - 1 && y + dy > 0 && y + dy < H0 - 1 && wall[y + dy][x + dx]);
+    if (!dirs.length) { stack.pop(); continue; }
+    const [dx, dy] = dirs[Math.floor(R() * dirs.length)];
+    wall[y + dy / 2][x + dx / 2] = 0; wall[y + dy][x + dx] = 0; stack.push([x + dx, y + dy]);
+  }
+  for (let i = 0; i < W0 * H0 * 0.09; i++) {   /* knock out walls for loops, so it's a crawl, not a puzzle */
+    const x = 1 + Math.floor(R() * (W0 - 2)), y = 1 + Math.floor(R() * (H0 - 2));
+    if (wall[y][x] && ((wall[y][x - 1] === 0 && wall[y][x + 1] === 0) || (wall[y - 1][x] === 0 && wall[y + 1][x] === 0))) wall[y][x] = 0;
+  }
+  const rooms = [];
+  for (let i = 0; i < 4; i++) {   /* a few open rooms */
+    const w = 4 + Math.floor(R() * 3), h = 3 + Math.floor(R() * 3), x = 1 + Math.floor(R() * (W0 - w - 2)), y = 1 + Math.floor(R() * (H0 - h - 2));
+    for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) wall[yy][xx] = 0;
+    rooms.push({ x: x + w / 2, y: y + h / 2 });
+  }
+  for (let yy = 1; yy <= 3; yy++) for (let xx = 1; xx <= 3; xx++) wall[yy][xx] = 0;   /* the start: a little room for the team */
+  const d = bfs(wall, 1, 1, W0, H0), free = [];
+  let far = [1, 1];
+  for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) if (!wall[y][x]) { free.push([x, y, d[y][x]]); if (d[y][x] > d[far[1]][far[0]]) far = [x, y]; }
+  const pick = (minD) => { for (let k = 0; k < 400; k++) { const f = free[Math.floor(R() * free.length)]; if (f[2] >= minD && !(f[0] === far[0] && f[1] === far[1])) return f; } return free[Math.floor(R() * free.length)]; };
+  const spawners = s.spawners.map(kind => { const f = pick(9); return { kind, x: (f[0] + 0.5) * T, y: (f[1] + 0.5) * T, hp: 5, cool: 0 }; });
+  const items = [];
+  for (let i = 0; i < 7; i++) { const f = pick(3); items.push({ kind: 'boost', x: (f[0] + 0.5) * T, y: (f[1] + 0.5) * T }); }
+  for (let i = 0; i < 6; i++) { const f = pick(5); items.push({ kind: 'food', x: (f[0] + 0.5) * T, y: (f[1] + 0.5) * T }); }
+  const taken = items.map(o => [Math.floor(o.x / T), Math.floor(o.y / T)]);
+  const pickFree = (minD) => { for (let k = 0; k < 60; k++) { const f = pick(minD); if (!taken.some(t => Math.abs(t[0] - f[0]) + Math.abs(t[1] - f[1]) < 2)) { taken.push([f[0], f[1]]); return f; } } return pick(minD); };
+  const saints = (s.saints || []).map(kind => { const f = pickFree(7); return { kind, x: (f[0] + 0.5) * T, y: (f[1] + 0.5) * T, free: false }; });
+  const bossRoom = rooms.reduce((a, r) => (d[Math.floor(r.y)] && d[Math.floor(r.y)][Math.floor(r.x)] > (d[Math.floor(a.y)] || [])[Math.floor(a.x)] ? r : a), rooms[0]);
+  return { wall, W: W0, H: H0, door: { x: (far[0] + 0.5) * T, y: (far[1] + 0.5) * T }, spawners, items, saints, bossRoom: { x: bossRoom.x * T, y: bossRoom.y * T } };
+}
+function bfs(wall, sx, sy, W0, H0) {
+  const d = Array.from({ length: H0 }, () => Array(W0).fill(1e9)), q = [[sx, sy]]; d[sy][sx] = 0;
+  for (let i = 0; i < q.length; i++) { const [x, y] = q[i];
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < W0 && ny < H0 && !wall[ny][nx] && d[ny][nx] > d[y][x] + 1) { d[ny][nx] = d[y][x] + 1; q.push([nx, ny]); } } }
+  return d;
+}
+const solid = (x, y) => { const M = G.maze, tx = Math.floor(x / T), ty = Math.floor(y / T); return tx < 0 || ty < 0 || tx >= M.W || ty >= M.H || M.wall[ty][tx] === 1; };
+function moveBody(o, dx, dy) {   /* slide along walls, one axis at a time */
+  const r = o.r * 0.9;
+  if (dx) { const nx = o.x + dx, sx = nx + Math.sign(dx) * r; if (!solid(sx, o.y - r) && !solid(sx, o.y + r)) o.x = nx; else return 1; }
+  if (dy) { const ny = o.y + dy, sy = ny + Math.sign(dy) * r; if (!solid(o.x - r, sy) && !solid(o.x + r, sy)) o.y = ny; else return 2; }
+  return 0;
+}
+/* a map of steps to the player, redone a few times a second: monsters and teammates follow it downhill */
+let flow = null, flowT = 0;
+function stepToward(o) {
+  if (!flow) return null;
+  const tx = Math.floor(o.x / T), ty = Math.floor(o.y / T), M = G.maze; let bestD = (flow[ty] || [])[tx] ?? 1e9, bx = tx, by = ty;
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = tx + dx, ny = ty + dy; if (nx >= 0 && ny >= 0 && nx < M.W && ny < M.H && flow[ny][nx] < bestD) { bestD = flow[ny][nx]; bx = nx; by = ny; } }
+  const gx = (bx + 0.5) * T, gy = (by + 0.5) * T, l = Math.hypot(gx - o.x, gy - o.y) || 1;
+  return { x: (gx - o.x) / l, y: (gy - o.y) / l, d: bestD };
+}
+
+/* ---------- the built-in recording: game time follows the music ---------- */
 function stopAudio() { if (audio) { try { audio.pause(); } catch (e) {} } audio = null; audioOk = false; }
 function startAudio(s) {
-  stopAudio();
-  if (!s.audio) return;
+  stopAudio(); if (!s.audio) return;
   const el = $(s.audio); if (!el) return;
   try {
-    audio = new Audio('data:audio/mpeg;base64,' + el.textContent.trim());
-    audio.muted = !CORE.musicOn;
+    audio = new Audio('data:audio/mpeg;base64,' + el.textContent.trim()); audio.muted = !CORE.musicOn;
     const pr = audio.play(); audioOk = true;
     if (pr && pr.catch) pr.catch(() => { audioOk = false; say('The song could not start here, so the level runs on a silent clock.'); });
   } catch (e) { audio = null; audioOk = false; }
@@ -965,19 +1041,27 @@ GAME.onResume = () => { if (audio && audioOk) { const pr = audio.play(); if (pr 
 GAME.onMusic = on => { if (audio) audio.muted = !on; };
 
 /* ---------- starting, levels, and ends ---------- */
-GAME.start = () => { G.state = 'pick'; showPanel('pick'); };
+function hero(who, x, y, cpu) { const c = CHARS[who]; return { who, cpu, x, y, r: c.r, face: { x: 1, y: 0 }, cd: 0, swing: 0, spin: 0, dash: 0, inv: 0, stun: 0,
+  hp: 600, drunk: 0, power: 0, nap: 0, scramble: 0, boosts: 1, zip: null, bumpT: 0 }; }
+GAME.start = () => { G.lvl = 0; G.setScore = 0; G.setSaved = 0; G.lead = null; G.state = 'team'; showPanel('team'); };
 GAME.inPlay = () => G.state === 'run';
-GAME.toMenu = () => { stopAudio(); G.state = 'menu'; G.mobs = []; G.waves = []; G.words = []; G.bottles = []; G.shots = []; G.pops = []; setProg(0, true); };
-function startLevel(n) {
-  Object.assign(G, { state: 'run', lvl: n, t: 0, beatI: 0, eighth: -1, score: 0, mobs: [], waves: [], words: [], bottles: [], shots: [], pops: [],
-    flash: 0, shake: 0, wordsGot: 0, bombs: 0, naps: 0, bossDone: false, bossOn: false, nextWord: 0, bottleT: 3, fillsDone: 0, talk: 4.5, talkMsg: '' });
-  G.p = newPlayer();
-  $('progLbl').textContent = 'Song ' + (n + 1) + ': ' + song().name;
-  setProg(0, true); showPanel(null); A.init(); startAudio(song());
-  say('Song ' + (n + 1) + ': ' + song().name + '. Go!');
+GAME.toMenu = () => { stopAudio(); G.state = 'menu'; G.p = null; setProg(0, true); };
+function startLevel(n, lead) {
+  const s = SONGS[n]; G.lvl = n; G.maze = makeMaze(s);
+  const lw = lead || s.lead, mates = ORDER.filter(w => w !== lw);
+  G.team = [hero(lw, 2 * T, 2 * T, false), hero(mates[0], 1.4 * T, 2.6 * T, true), hero(mates[1], 2.6 * T, 1.4 * T, true)];
+  G.p = G.team[0];
+  Object.assign(G, { state: 'run', t: 0, beatI: 0, eighth: -1, score: 0, mobs: [], waves: [], words: [], shots: [], pops: [],
+    spawners: G.maze.spawners, items: G.maze.items, flash: 0, shake: 0, wordsGot: 0, bombs: 0, naps: 0, bossDone: false, bossOn: false,
+    nextWord: 0, fillsDone: 0, talk: 4.5, talkMsg: '', talkWho: '', nextSay: 14, sayI: 0, chill: 0, nextChill: 40, door: false, exited: false,
+    saints: G.maze.saints, saved: 0, trail: [], fuzz: 0, encore: 0, machines: [], joeBuild: 18 });
+  flow = null; flowT = 0;
+  $('progLbl').textContent = 'Song ' + (n + 1) + ': ' + s.name;
+  setProg(0, true); showPanel(null); A.init(); startAudio(s);
+  say('Song ' + (n + 1) + ': ' + s.name + '. You are ' + CHARS[lw].name + '. Go!');
 }
 function endLevel() {
-  stopAudio(); G.setScore += G.score;
+  stopAudio(); G.setScore += G.score; G.setSaved = (G.setSaved || 0) + G.saved;
   if (G.lvl + 1 < SONGS.length) { G.state = 'clear'; showPanel('clear'); say('Song cleared!'); }
   else {
     G.state = 'win';
@@ -988,29 +1072,45 @@ function endLevel() {
 }
 
 /* ---------- screens ---------- */
-const scoreLine = () => '<p>Score: <b>' + G.score + '</b>. Words grabbed: <b>' + G.wordsGot + ' of ' + song().words.length + '</b>. Drum fill bombs: <b>' + G.bombs + '</b>.'
-  + (G.naps ? ' Naps: <b>' + G.naps + '</b>.' : '') + '</p>';
+const BIO = {
+  bassist: 'On bass. Slow, strong, and a drunken master who stumbles through life brilliantly without meaning to. His jug brings out the kung fu, and his wobble dodges hits. Good food is his favorite thing.',
+  ira: 'On drums. Fast, with quick little hits. Coffee and cold pills make him wired, and then a hit zips him right through monsters.',
+  joe: 'On vocals and guitar, and good with machines. Mind waves stun monsters in place. Fuel puts him on his motorcycle and has him build a Crusher, a machine that pounds every monster near it flat. Now and then he calls a smoke break, and everything stops for 10 seconds.'
+};
+const scoreLine = () => '<p>Score: <b>' + G.score + '</b>. Saints set free: <b>' + G.saved + ' of ' + G.saints.length + '</b>. Words grabbed: <b>' + G.wordsGot + ' of ' + song().words.length + '</b>. Drum fill bombs: <b>' + G.bombs + '</b>.'
+  + (G.exited ? ' You made the stage door.' : '') + (G.naps ? ' Naps: <b>' + G.naps + '</b>.' : '') + '</p>';
+function teamHtml(n) {
+  const s = SONGS[n], lw = G.lead || s.lead;
+  return '<h2 id="pt">Song ' + (n + 1) + ': ' + esc(s.name) + '</h2>'
+    + '<p class="lc-team">Team Winos</p><p>All three go in together. You play <b>' + esc(CHARS[lw].name) + '</b> this song, and the other two fight beside you.</p>'
+    + '<div class="lc-pick">' + ORDER.map(w => '<button class="b lc-f' + (w === lw ? ' lc-w' : '') + '" data-a="lead-' + w + '" aria-pressed="' + (w === lw) + '"><b>'
+      + esc(CHARS[w].name) + (w === lw ? ': you' : '') + '</b><span>' + esc(BIO[w]) + '</span></button>').join('') + '</div>'
+    + '<div class="row"><button class="b go" data-a="go">Start the Song</button><button class="b" data-a="menu">Menu</button></div>'
+    + '<p class="lc-team">The Saints</p><div class="lc-soon">' + s.saints.length + ' Saints are stuck in this maze: ' + s.saints.map(k => '<b>' + esc(SAINTS[k].name) + '</b>').join(', ').replace(/, ([^,]*)$/, ', and $1')
+    + '. Touch one to set it free. Each Saint gives the whole team a power-up, then tags along to the stage door for a bonus.</div>';
+}
 GAME.panel = name => {
-  if (name === 'pick') return '<h2 id="pt">Pick Your Fighter</h2>'
-    + '<div class="lc-pick"><button class="b lc-f" data-a="saint"><b>The Saint</b><span>Hit throws a halo that comes back. Wine gives a glow shield.</span></button>'
-    + '<button class="b lc-f lc-w" data-a="wino"><b>The Wino</b><span>Hit spins a bottle all around. Wine gives super speed. The Drunk Meter fills faster.</span></button></div>'
-    + '<div class="row"><button class="b" data-a="menu">Back</button></div>';
+  if (name === 'team') return teamHtml(G.lvl);
   if (name === 'clear') return '<h2 id="pt">Song Cleared!</h2>' + scoreLine()
-    + '<p>Next up: <b>' + esc(SONGS[G.lvl + 1].name) + '</b>. Watch out. The boss is in this one.</p>'
+    + '<p>World peace: one step closer. Free every Saint in the set to get there.</p>'
+    + '<p>Next up: <b>' + esc(SONGS[G.lvl + 1].name) + '</b>, with <b>' + esc(CHARS[SONGS[G.lvl + 1].lead].name) + '</b> in the lead. Watch out. The boss is in this one.</p>'
     + '<div class="row"><button class="b go" data-a="next">Next Song</button><button class="b" data-a="menu">Menu</button></div>';
-  if (name === 'win') return '<h2 id="pt">You Beat the Set!</h2>' + scoreLine()
+  if (name === 'win') { const tot = SONGS.reduce((a, q) => a + q.saints.length, 0), pc = Math.round(100 * (G.setSaved || 0) / tot);
+    return '<h2 id="pt">' + (pc >= 100 ? 'World Peace!' : 'You Beat the Set!') + '</h2>'
+    + '<div class="lc-code"><small>World peace meter</small><b>' + pc + '%</b><small>' + (pc >= 100 ? 'Every Saint is free, the monsters are down, and the whole world is at peace. For tonight, anyway. Tell somebody.'
+      : 'You freed ' + (G.setSaved || 0) + ' of ' + tot + ' Saints. Free every Saint in the set to bring world peace.') + '</small></div>' + scoreLine()
     + '<p>Set score: <b>' + G.setScore + '</b>' + (G.bossDone ? '. You cut Big Strings down, too.' : '.') + '</p>'
     + '<div class="lc-code"><small>Your merch code</small><b>SAMPLE-CODE</b><small>A sample only. The real code (about 10% off the bumper sticker) comes when the band picks the prize.</small></div>'
-    + '<div class="row"><button class="b go" data-a="again">Play Again</button><button class="b" data-a="menu">Menu</button></div>';
+    + '<div class="row"><button class="b go" data-a="again">Play Again</button><button class="b" data-a="menu">Menu</button></div>'; }
   return '';
 };
 GAME.action = a => {
-  if (a === 'saint' || a === 'wino') { G.fighter = a; G.setScore = 0; startLevel(0); }
-  else if (a === 'next') startLevel(G.lvl + 1);
-  else if (a === 'again') { G.state = 'pick'; showPanel('pick'); }
+  if (a.startsWith('lead-') && CHARS[a.slice(5)]) { G.lead = a.slice(5); showPanel('team'); }
+  else if (a === 'go') { const l = G.lead; G.lead = null; startLevel(G.lvl, l); }
+  else if (a === 'next') { G.lvl++; G.lead = null; G.state = 'team'; showPanel('team'); }
+  else if (a === 'again') GAME.start();
   else if (a === 'zine') saveZine();
 };
-/* the kickoff zine is built into this file (house rule 1): it is saved the way the house rules save files (rule 5) */
 function saveZine() {
   const msg = $('zineMsg'), name = 'saints-and-winos-last-call-kickoff.pdf';
   try {
@@ -1030,142 +1130,146 @@ function plainSave(blob, name) {
 }
 GAME.menuNotes = () => '<p class="muted">' + (best ? 'Best set score in this browser: <b>' + best + '</b>. ' : '')
   + (store.ok ? '' : 'This browser isn’t saving scores. ') + 'Rough test build. Song 1 is the band’s Peacemaker; Song 2 is a stand-in beat.</p>';
-GAME.how = () => '<ul>'
-  + '<li><b>Walk:</b> arrow keys or A and D, the thumb stick, or a game controller.</li>'
-  + '<li><b>Jump:</b> up arrow, W, or the JUMP button. Jump again in the air to go higher. Land on a monster to pounce on it. Hold the stick down to drop through a ledge.</li>'
-  + '<li><b>Hit:</b> Space or J, or the red HIT button. The Saint throws a halo; the Wino spins a bottle.</li>'
-  + '<li><b>Wine:</b> K, or the WINE button. Walk into bottles to pick them up. Wine makes you hit twice as hard for a while. The Saint gets a shield, the Wino gets speed.</li>'
-  + '<li><b>The Drunk Meter:</b> every drink fills it. Past Wobbly, walking drifts. Full means a nap. It drains by itself.</li>'
-  + '<li><b>Words:</b> jump up and grab the words as they float by.</li>'
-  + '<li><b>Drum fill:</b> when the drums roll, get ready. At the end of the fill, every monster goes boom.</li>'
+GAME.how = () => '<p><b>The goal: world peace.</b> The monsters keep the world at each other’s throats, and the Saints who could fix it are locked up. Team Winos goes in, song by song, to set them free.</p><ul>'
+  + '<li><b>Team Winos:</b> Big Tim Stuff, Mighty Ira, and Smokin’ Joe crawl the maze together. You play one; the other two fight beside you. Who you play changes each song, or pick on the team screen.</li>'
+  + '<li><b>Move:</b> arrow keys or WASD, the thumb stick, or a game controller.</li>'
+  + '<li><b>Hit:</b> Space or J, or the red HIT button. Big Tim swings his bass, Ira drums on whatever’s close, and Joe sends a mind wave that stuns.</li>'
+  + '<li><b>Boost:</b> K, or the BOOST button. Pick boosts up in the maze: a jug for Big Tim, coffee and cold pills for Ira, fuel for Joe. A boost doubles your hits for a while and adds a power: Big Tim’s drunken kung fu hits all around and smashes through monsters, Ira zips through them, and Joe rides his motorcycle right over them.</li>'
+  + '<li><b>Your meter:</b> every boost fills it. Past the line you weave about (for Big Tim, that weaving dodges hits). Full means a nap. It drains by itself.</li>'
+  + '<li><b>Health</b> drains a little every second, and monsters take more. Plates of good food fill it back up. At zero you nap, then get back up.</li>'
+  + '<li><b>Saints</b> are stuck in every maze. Touch one to set it free: the whole team gets its power-up, and it follows you. Every Saint you bring to the stage door is worth 300 more.</li>'
+  + '<li><b>Crusher:</b> when Smokin’ Joe fuels up, he builds a machine that pounds every monster near it flat for 12 seconds. When he’s your teammate he builds one now and then by himself.</li>'
+  + '<li><b>Spawners</b> pump out monsters on the beat. Knock them down.</li>'
+  + '<li><b>Words:</b> grab them when they show up near you.</li>'
+  + '<li><b>Drum fill:</b> at the end of each fill, every monster on screen goes boom.</li>'
   + '<li><b>Solo:</b> while the solo plays, nothing can hurt you.</li>'
-  + '<li><b>No game over.</b> Run out of hearts and you nap for a moment, then get back up. Last the whole song to clear it.</li>'
+  + '<li><b>Smoke break:</b> now and then Smokin’ Joe calls one, and everything stops for 10 seconds. The song keeps going.</li>'
+  + '<li><b>Stage door:</b> it opens near the end of the song. Get there for a big bonus.</li>'
   + '<li><b>Music:</b> the Music button turns the band’s recording on or off.</li></ul>';
 GAME.sections = [
   { id: 'monsters', title: 'The Monsters', html: '<ul>'
-    + '<li><b>The Clank Gang:</b> robots that only hop on the beat. Hit them off the beat for double damage.</li>'
-    + '<li><b>Brain Static:</b> a radio tower on a ledge sends out rings. A ring steals your thoughts (a bottle) and flips left and right for a bit. Knock the tower down.</li>'
-    + '<li><b>The Lizard Board:</b> they look like people in suits until you get close. Watch for the sunglasses. They jump after you.</li>'
-    + '<li><b>The Cover-Up:</b> hit it and smaller ones pop out. Keep going until the tiny one in the middle.</li>'
-    + '<li><b>Big Strings (song 2 boss):</b> a god pulling three puppet gods on strings. Hit each puppet to cut its string. With all three free, hit the god.</li></ul>' },
+    + '<li><b>Junk Piles</b> spit out the <b>Clank Gang</b>, robots that only move on the beat. Hit them off the beat for double damage.</li>'
+    + '<li><b>Board Room doors</b> let out the <b>Lizard Board</b>: people in suits until you get close. Watch for the sunglasses.</li>'
+    + '<li><b>Rumor Mills</b> crank out the <b>Cover-Up</b>. Hit one and smaller ones pop out, until the tiny one in the middle.</li>'
+    + '<li><b>Brain Static</b> towers send out rings that steal your thoughts (a boost) and flip your controls for a bit.</li>'
+    + '<li><b>Big Strings (song 2 boss)</b> waits in a big room, pulling three puppet gods on strings. Hit each puppet to cut its string. With all three free, hit the god.</li></ul>' },
+  { id: 'saints', title: 'The Saints', html: '<p>The Saints are the good guys stuck in the mazes, and Team Winos is the crew that comes to get them. Each one powers up the whole team:</p><ul>'
+    + Object.keys(SAINTS).map(k => '<li><b>' + esc(SAINTS[k].name) + ' ' + esc(SAINTS[k].of) + ':</b> ' + esc(SAINTS[k].gift.toLowerCase()) + '.</li>').join('') + '</ul>' },
   { id: 'zine', title: 'For the Band: the Kickoff Zine', html: '<p>The short zine that says what the game needs from the band: 3 to 5 songs, the lyrics, the MP3s, the set list order, the prize, and monster ideas, with a page to fill in for each song.</p>'
     + '<div class="row"><button class="b" data-a="zine">Get the Kickoff Zine (PDF)</button></div><p class="muted" id="zineMsg"></p>' },
-  { id: 'placeholder', title: 'What’s Real and What’s Not Yet', html: '<p><b>Song 1, Peacemaker,</b> is the band’s real recording: the first 3 minutes and 10 seconds of the 8 May 2026 take. The monsters come on its real beats (about 112 beats a minute, measured from the recording). The drum fill times (ending at 0:56 and 1:48) and the solo (1:12 to 1:31) are best guesses from the sound alone, and the floating words are stand-ins until Joe sends the lyrics.</p>'
-    + '<p><b>Song 2</b> is a made-up beat played by your browser, with the boss.</p>' }
+  { id: 'placeholder', title: 'What’s Real and What’s Not Yet', html: '<p><b>Song 1, Peacemaker,</b> is the band’s real recording: the first 3 minutes and 10 seconds of the 8 May 2026 take. The monsters come on its real beats (about 112 beats a minute, measured from the recording). The drum fill times (ending at 0:56 and 1:48) and the solo (1:12 to 1:31) are best guesses, and the words are stand-ins until Joe sends the lyrics.</p>'
+    + '<p><b>Song 2</b> is a made-up beat played by your browser, with the boss. One player on one device for now; playing together over the internet may come later.</p>' }
 ];
 
 /* ---------- input ---------- */
 GAME.key = (k, down) => {
-  const m = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }[k];
+  const m = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }[k];
   if (m) { keys[m] = down; return true; }
-  if (k === 'ArrowUp' || k === 'w' || k === 'W') { if (down && !keys.up) jump(); keys.up = down; return true; }
-  if (k === 'ArrowDown' || k === 's' || k === 'S') { keys.down = down; return true; }
-  if (down && (k === ' ' || k === 'j' || k === 'J')) { hit(); return true; }
-  if (down && (k === 'k' || k === 'K')) { drink(); return true; }
+  if (down && (k === ' ' || k === 'j' || k === 'J')) { hit(G.p); return true; }
+  if (down && (k === 'k' || k === 'K')) { boost(); return true; }
   return false;
 };
-GAME.button = (id, down) => { if (!down || G.state !== 'run') return; if (id === 'H') hit(); else if (id === 'D') drink(); else if (id === 'J') jump(); };
+GAME.button = (id, down) => { if (!down || G.state !== 'run') return; if (id === 'H') hit(G.p); else if (id === 'D') boost(); };
 GAME.stick = s => { stickV = { x: s.x, y: s.y }; };
-GAME.clearInput = () => { keys.left = keys.right = keys.up = keys.down = false; stickV = { x: 0, y: 0 }; };
-GAME.layout = v => {
-  const old = V; V = { x: v.x, y: v.y, w: v.w, h: v.h };
-  const fit = o => { o.x = V.x + (o.x - old.x) / (old.w || 1) * V.w; o.y = V.y + (o.y - old.y) / (old.h || 1) * V.h; };
-  if (G.p && old.w) { fit(G.p); for (const m of G.mobs) fit(m); for (const b of G.bottles) fit(b); }
-};
+GAME.clearInput = () => { keys.up = keys.down = keys.left = keys.right = false; stickV = { x: 0, y: 0 }; };
+GAME.layout = v => { V = { x: v.x, y: v.y, w: v.w, h: v.h }; };
 GAME.onStart = () => {};
 
-/* ---------- the player's moves ---------- */
-function jump() {
-  const p = G.p; if (!p || G.state !== 'run' || p.nap > 0) return;
-  if (p.ground) { p.vy = -JUMP; p.ground = false; p.twist = false; A.tone(300, 600, 0.12, 'triangle', 0.14); }
-  else if (!p.twist) { p.vy = -JUMP * 0.85; p.twist = true; A.tone(500, 900, 0.12, 'triangle', 0.12); }
-}
-function hit() {
-  const p = G.p; if (!p || G.state !== 'run' || p.nap > 0 || p.cd > 0) return;
-  if (G.fighter === 'saint') {
-    if (G.shots.length) return;
-    G.shots.push({ x: p.x + p.face * 14, y: p.y - p.h * 0.6, vx: p.face * 420, t: 0, back: false, hits: new Set() });
-    p.cd = 0.3; A.tone(880, 1320, 0.12, 'triangle', 0.18);
-  } else {
-    p.swing = 0.28; p.cd = 0.42; A.noise(0.12, 0.25, 1800);
-    for (const m of G.mobs) if (Math.hypot(m.x - p.x, (m.y - m.h / 2) - (p.y - p.h / 2)) < 62 + m.w / 2) damage(m, 1);
+/* ---------- moves ---------- */
+let curSrc = null;
+function hit(p, aim) {
+  if (!p || G.state !== 'run' || p.nap > 0 || p.stun > 0 || p.cd > 0) return;
+  const who = p.who, c = CHARS[who], f = aim || p.face; curSrc = p;
+  if (who === 'bassist') {            /* a big swing in front; plastered, drunken kung fu all around */
+    const kf = p.power > 0; p.swing = 0.3; p.spin = kf ? 0.45 : 0; p.cd = (kf ? 0.4 : c.cd) * (p.cpu ? 1.6 : 1);
+    if (!p.cpu) { A.noise(0.18, 0.35, 700); A.tone(70, 40, 0.25, 'sawtooth', 0.3); }
+    if (kf && !p.cpu) pop(p.x, p.y - 34, ['HI-YAH!', 'WHOA-YAH!', 'HIC-YAH!'][Math.floor(Math.random() * 3)], RED);
+    for (const m of targets()) { const dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy);
+      if (d < c.range + m.r + p.r && (kf || (dx * f.x + dy * f.y) > -4)) damage(m, 2); }
+  } else if (who === 'ira') {         /* quick stick hits close by; wired, a zip right through */
+    if (p.power > 0 && !p.cpu) { p.dash = 0.22; p.inv = Math.max(p.inv, 0.35); p.cd = 0.3; p.zip = new Set(); A.tone(400, 1600, 0.15, 'square', 0.14); pop(p.x, p.y - 30, 'ZIP!', RED); }
+    else { p.swing = 0.12; p.cd = c.cd * (p.cpu ? 2.2 : 1); if (!p.cpu) A.noise(0.04, 0.3, 4000);
+      for (const m of targets()) { const dx = m.x - (p.x + f.x * 16), dy = m.y - (p.y + f.y * 16); if (Math.hypot(dx, dy) < c.range + m.r) damage(m, 0.5); } }
+  } else {                             /* Joe: a mind wave that rolls out and stuns */
+    p.cd = c.cd * (p.cpu ? 1.8 : 1); const big = p.power > 0;
+    G.shots.push({ x: p.x + f.x * 14, y: p.y + f.y * 14, vx: f.x * 300, vy: f.y * 300, t: 0, r: big ? 30 : 15, life: big ? 1.4 : 0.85, hits: new Set() });
+    if (!p.cpu) { A.tone(600, 300, 0.3, 'sine', 0.2); A.tone(900, 450, 0.3, 'sine', 0.1, 0.05); }
   }
+  curSrc = null;
 }
-function drink() {
+function boost() {
   const p = G.p; if (!p || G.state !== 'run' || p.nap > 0) return;
-  if (p.bottles <= 0) { pop(p.x, p.y - 60, 'NO WINE', '#888'); return; }
-  p.bottles--; p.drunk += FIGHTERS[G.fighter].wine; p.power = 8;
-  if (G.fighter === 'saint') p.shield = true;
+  if (p.boosts <= 0) { pop(p.x, p.y - 34, 'NO BOOST', '#888'); return; }
+  p.boosts--; p.drunk += C().fill; p.power = 8;
   A.tone(220, 140, 0.25, 'sine', 0.3); A.tone(330, 200, 0.2, 'sine', 0.15, 0.08);
-  pop(p.x, p.y - 60, 'GLUG!', RED);
-  if (p.drunk >= 100) { p.nap = 2.5; p.drunk = 55; p.power = 0; pop(p.x, p.y - 74, 'ZZZ... FLOOR', '#888'); say('Too much wine. Nap time.'); }
+  pop(p.x, p.y - 34, C().glug, RED); say(C().power + '.');
+  if (p.who === 'joe') build(p);
+  if (p.drunk >= 100) { p.nap = 2.5; p.drunk = 55; p.power = 0; pop(p.x, p.y - 48, 'ZZZ... TOO MUCH', '#888'); say('Too much. Nap time.'); }
 }
-const dmgMult = () => (G.p && G.p.power > 0 ? 2 : 1);
-
-/* ---------- monsters (x is the middle, y is the feet) ---------- */
-function spawn(kind) {
-  const left = Math.random() < 0.5, x = left ? V.x - 20 : V.x + V.w + 20;
-  if (kind === 'static') {
-    if (G.mobs.some(m => m.kind === 'static')) return spawn('clank');
-    const ps = plats(), q = ps[Math.floor(Math.random() * ps.length)];
-    if (G.p && Math.abs((q.x0 + q.x1) / 2 - G.p.x) < 120) return spawn('lizard');
-    G.mobs.push({ kind, x: (q.x0 + q.x1) / 2, y: q.y, w: 30, h: 44, hp: 3 });
-    return;
-  }
-  if (kind === 'clank') G.mobs.push({ kind, x, y: floorY(), vx: 0, vy: 0, w: 32, h: 32, hp: 2 });
-  else if (kind === 'lizard') G.mobs.push({ kind, x, y: floorY(), vx: 0, vy: 0, w: 26, h: 50, hp: 1, shown: false });
-  else if (kind === 'coverup') G.mobs.push({ kind, x, y: floorY(), vx: 0, vy: 0, w: 44, h: 44, hp: 2, size: 3 });
-}
-function pickMob(s) { const k = s.mobs[Math.floor(Math.random() * s.mobs.length)]; return k === 'static' && Math.random() < 0.6 ? s.mobs[0] : k; }
-function spawnBoss() {
-  G.bossOn = true; G.talk = 3; G.talkMsg = 'Big Strings is here. Cut those strings!';
-  const bx = V.x + V.w / 2, by = V.y + 110;
-  G.mobs.push({ kind: 'god', x: bx, y: by, w: 80, h: 40, hp: 6, low: 0 });
-  for (let i = 0; i < 3; i++) G.mobs.push({ kind: 'puppet', x: bx, y: by + 120, w: 26, h: 40, hp: 3, i });
-  pop(bx, by + 60, 'BIG STRINGS!', RED); say('The boss is here: Big Strings.');
-  A.tone(110, 55, 1.2, 'sawtooth', 0.25);
-}
+const targets = () => G.mobs.concat(G.spawners);
 function damage(m, n) {
   if (m.dead) return;
   if (m.kind === 'god' && G.mobs.some(o => o.kind === 'puppet' && !o.dead)) { pop(m.x, m.y + 30, 'CUT THE STRINGS', '#888'); return; }
-  let d = n * dmgMult();
-  if (m.kind === 'clank') { const ph = beatPhase(); if (ph > 0.25 && ph < 0.75) { d *= 2; pop(m.x, m.y - m.h - 14, 'OFF-BEAT x2', RED); } }
+  const src = curSrc || G.p;
+  let d = n * (src && src.power > 0 ? 2 : 1) * (G.fuzz > 0 ? 2 : 1);
+  if (m.kind === 'clank') { const ph = beatPhase(); if (ph > 0.25 && ph < 0.75) { d *= 2; if (src === G.p) pop(m.x, m.y - 24, 'OFF-BEAT x2', RED); } }
   m.hp -= d; m.flash = 0.12;
-  A.tone(180, 90, 0.08, 'square', 0.14);
+  if (src === G.p) A.tone(180, 90, 0.08, 'square', 0.14);
   if (m.hp > 0) return;
   m.dead = true;
-  const pts = { clank: 50, lizard: 75, static: 100, coverup: 40, puppet: 150, god: 1000 }[m.kind] || 50;
-  G.score += pts; pop(m.x, m.y - m.h, '+' + pts, '#111');
-  if (m.kind === 'lizard') pop(m.x, m.y - m.h - 18, 'SSSS!', RED);
+  const pts = { crusher: 0, clank: 50, lizard: 75, coverup: 40, puppet: 150, god: 1000, junk: 200, board: 200, rumor: 200, tower: 250 }[m.kind] || 50;
+  G.score += pts; pop(m.x, m.y - 10, '+' + pts, '#111');
+  if (m.kind === 'lizard') pop(m.x, m.y - 28, 'SSSS!', RED);
   if (m.kind === 'coverup' && m.size > 1) {
-    for (let i = 0; i < 2; i++) { const s = m.w * 0.7; G.mobs.push({ kind: 'coverup', x: m.x + (i ? 14 : -14), y: m.y - 4, vx: i ? 140 : -140, vy: -320, w: s, h: s, hp: m.size === 3 ? 2 : 1, size: m.size - 1 }); }
-    pop(m.x, m.y - m.h - 20, 'DEEPER...', RED);
+    for (let i = 0; i < 2; i++) G.mobs.push({ kind: 'coverup', x: m.x + (i ? 8 : -8), y: m.y + (i ? -6 : 6), r: m.r * 0.72, hp: m.size === 3 ? 2 : 1, size: m.size - 1, speed: 60 + (3 - m.size) * 25 });
+    pop(m.x, m.y - 30, 'DEEPER...', RED);
   }
-  if (m.kind === 'puppet') { pop(m.x, m.y - 50, 'FREE!', RED); A.tone(660, 990, 0.2, 'triangle', 0.2); }
+  if (m.kind === 'puppet') { pop(m.x, m.y - 30, 'FREE!', RED); A.tone(660, 990, 0.2, 'triangle', 0.2); }
   if (m.kind === 'god') { G.bossDone = true; G.flash = 0.6; G.shake = 0.6; say('Big Strings is down!'); A.noise(0.8, 0.5, 600); }
+  if (G.spawners.includes(m)) { A.noise(0.4, 0.4, 400); pop(m.x, m.y - 30, 'KNOCKED DOWN!', RED); }
 }
-function hurtPlayer(src) {
-  const p = G.p;
-  if (p.inv > 0 || p.nap > 0 || inSolo()) return;
-  if (p.shield) { p.shield = false; p.inv = 0.8; pop(p.x, p.y - 60, 'SHIELD!', RED); A.tone(1200, 600, 0.15, 'triangle', 0.2); return; }
-  p.hp--; p.inv = 1.2; G.shake = reduce ? 0 : 0.25;
-  p.vx = (p.x < src.x ? -1 : 1) * 260; p.vy = -300; p.ground = false;
-  A.noise(0.2, 0.4, 500);
-  if (p.hp <= 0) {   /* no game over: a nap, then back up with 3 hearts while the song plays on */
-    p.nap = 2.2; p.hp = 3; p.inv = 3.5; G.naps++; G.score = Math.max(0, G.score - 150);
-    pop(p.x, p.y - 70, 'NAP... -150', '#888'); say('Knocked down. Getting back up.'); G.talk = 3; G.talkMsg = 'Get up! The song’s not over!';
-  } else say(p.hp + (p.hp === 1 ? ' heart' : ' hearts') + ' left.');
+function hurt(p, src, n) {
+  if (p.inv > 0 || p.nap > 0 || inSolo() || G.chill > 0 || G.encore > 0) return;
+  if (p.who === 'joe' && p.power > 0 && p.moving) return;                      /* on the motorcycle, you run them over instead */
+  if (p.who === 'bassist' && p.drunk >= 30 && Math.random() < 0.5) {            /* the drunken master weaves out of the way */
+    p.inv = 0.5; pop(p.x, p.y - 30, ['WHOOPS, MISSED ME', 'SWAY...', 'HEH. CLOSE ONE'][Math.floor(Math.random() * 3)], '#888'); return; }
+  const a = Math.atan2(p.y - src.y, p.x - src.x); moveBody(p, Math.cos(a) * 18, Math.sin(a) * 18);
+  if (p.cpu) { p.inv = 1.5; p.stun = 0.7; return; }                             /* teammates can't be knocked out, just knocked back */
+  p.hp -= n; p.inv = 0.8; G.shake = reduce ? 0 : 0.2; A.noise(0.15, 0.35, 500);
+  if (p.hp <= 0) {
+    p.nap = 2.5; p.hp = 300; p.inv = 4; G.naps++; G.score = Math.max(0, G.score - 150);
+    pop(p.x, p.y - 40, 'NAP... -150', '#888'); say('Knocked down. Getting back up.'); talk(G.team[1].who, 'Get up! The song’s not over!');
+  }
 }
+/* Smokin' Joe's Crusher: a machine that slams down on everything near it */
+function build(j) {
+  G.machines.push({ x: j.x, y: j.y, t: 0, life: 12, next: 0.5, slam: 0 });
+  pop(j.x, j.y - 46, 'CRUSHER BUILT!', RED); A.noise(0.25, 0.25, 2500); A.tone(140, 220, 0.2, 'square', 0.12);
+  if (j.cpu) talk('joe', ['Hold on, I’m building something.', 'Give me a wrench and ten seconds.', 'Every problem looks like a nail to this thing.'][Math.floor(Math.random() * 3)]);
+}
+function freeSaint(st) {
+  const k = SAINTS[st.kind], p = G.p; st.free = true; G.saved++; G.score += 250;
+  if (st.kind === 'gravy') { p.hp = Math.min(999, p.hp + 200); }
+  else if (st.kind === 'fuzz') G.fuzz = 15;
+  else if (st.kind === 'encore') G.encore = 10;
+  else if (st.kind === 'roadie') p.boosts = Math.min(5, p.boosts + 2);
+  pop(st.x, st.y - 50, k.name.toUpperCase() + ' IS FREE!', RED); pop(st.x, st.y - 30, k.gift, RED);
+  G.talkWho = k.name; G.talkMsg = k.line; G.talk = 3.5;
+  say(k.name + ' is free. ' + k.gift.toLowerCase() + '.');
+  [392, 494, 587, 784].forEach((f, i) => A.tone(f, f, 0.18, 'triangle', 0.16, i * 0.08));
+}
+function talk(who, msg) { G.talkWho = CHARS[who].name; G.talkMsg = msg; G.talk = 3.5; }
 function bomb() {
   G.bombs++; G.flash = 0.45; G.shake = reduce ? 0 : 0.5;
   A.noise(0.9, 0.6, 400); A.tone(90, 30, 0.8, 'sine', 0.6);
-  for (const m of G.mobs) { if (m.kind === 'god') continue; damage(m, m.kind === 'puppet' ? 0.5 : 99); }
+  const vw = V.w / 2 + 40, vh = V.h / 2 + 40;
+  for (const m of targets()) { if (m.kind === 'god' || Math.abs(m.x - G.p.x) > vw || Math.abs(m.y - G.p.y) > vh) continue; damage(m, G.spawners.includes(m) ? 1.5 : m.kind === 'puppet' ? 0.5 : 99); }
   G.waves = [];
-  pop(V.x + V.w / 2, V.y + V.h * 0.3, 'DRUM FILL BOMB!', RED); say('Drum fill bomb!');
+  pop(G.p.x, G.p.y - 60, 'DRUM FILL BOMB!', RED); say('Drum fill bomb!');
 }
-function pop(x, y, txt, col) { G.pops.push({ x: clamp(x, V.x + 70, V.x + V.w - 70), y, txt, col, t: 0 }); }
+function pop(x, y, txt, col) { G.pops.push({ x, y, txt, col, t: 0 }); }
 
-/* ---------- the stand-in band for Song 2: kick, snare, hats, bass, a fill, and a solo, all made in the browser ---------- */
+/* ---------- the stand-in band for Song 2 ---------- */
 const SCALE = [0, 3, 5, 7, 10, 12, 15];
 function playBeat(b) {
   const s = song(); if (s.audio) return;
@@ -1182,263 +1286,394 @@ function playEighth(e) {
   if (inSolo()) { const n = SCALE[Math.floor(hash(e) * SCALE.length)] + 24, f = s.root * Math.pow(2, n / 12); A.tone(f, f * 1.01, spb * 0.45, 'square', 0.07); }
 }
 
-/* ---------- moving bodies: gravity, the floor, and the ledges (land on them from above) ---------- */
-function fall(o, dt, ps) {
-  const y0 = o.y;
-  o.vy += GRAV * dt; o.y += o.vy * dt; o.ground = false;
-  if (o.vy >= 0) {
-    if (!o.drop) for (const q of ps) if (o.x > q.x0 - 4 && o.x < q.x1 + 4 && y0 <= q.y + 1 && o.y >= q.y) { o.y = q.y; o.vy = 0; o.ground = true; }
-    if (o.y >= floorY()) { o.y = floorY(); o.vy = 0; o.ground = true; }
+/* ---------- monsters ---------- */
+function spawnFrom(sp) {
+  if (sp.kind === 'tower') return;   /* towers send rings instead */
+  const kind = { junk: 'clank', board: 'lizard', rumor: 'coverup' }[sp.kind];
+  const a = Math.random() * 6.283, x = sp.x + Math.cos(a) * 14, y = sp.y + Math.sin(a) * 14;
+  if (kind === 'clank') G.mobs.push({ kind, x, y, r: 14, hp: 2, hop: 0, speed: 0 });
+  else if (kind === 'lizard') G.mobs.push({ kind, x, y, r: 13, hp: 1, shown: false, speed: 35 });
+  else G.mobs.push({ kind, x, y, r: 18, hp: 2, size: 3, speed: 50 });
+}
+function wakeBoss() {
+  G.bossOn = true; const b = G.maze.bossRoom;
+  G.mobs.push({ kind: 'god', x: b.x, y: b.y, r: 26, hp: 6, low: 0 });
+  for (let i = 0; i < 3; i++) G.mobs.push({ kind: 'puppet', x: b.x, y: b.y, r: 13, hp: 3, i });
+  talk('joe', 'Big Strings woke up in the big room. Find him and cut those strings!'); say('The boss is awake: Big Strings.');
+  A.tone(110, 55, 1.2, 'sawtooth', 0.25);
+}
+
+/* ---------- the computer teammates: stay near you, and fight what's close ---------- */
+function thinkMate(a, dt) {
+  const c = CHARS[a.who], p = G.p;
+  if (a.stun > 0 || a.nap > 0) return { x: 0, y: 0 };
+  let tgt = null, td = 1e9;
+  for (const m of targets()) { if (m.dead || m.kind === 'god' && G.mobs.some(o => o.kind === 'puppet' && !o.dead)) continue; const d = Math.hypot(m.x - a.x, m.y - a.y); if (d < td) { td = d; tgt = m; } }
+  const reach = a.who === 'joe' ? 6 * T : 4.5 * T, fromP = Math.hypot(p.x - a.x, p.y - a.y);
+  if (tgt && td < reach && fromP < 7 * T) {
+    const dx = tgt.x - a.x, dy = tgt.y - a.y, l = td || 1; a.face = { x: dx / l, y: dy / l };
+    if (td < c.range + tgt.r + a.r + (a.who === 'joe' ? 0 : 4)) { if (a.cd <= 0) hit(a, a.face); return a.who === 'joe' && td < 90 ? { x: -dx / l, y: -dy / l } : { x: 0, y: 0 }; }
+    return { x: dx / l, y: dy / l };
   }
+  if (fromP > 2.2 * T) { const st = stepToward(a); if (st) return st; }
+  return { x: 0, y: 0 };
 }
 
 /* ---------- one step ---------- */
 GAME.update = dt => {
   if (G.state !== 'run') { for (const q of G.pops) q.t += dt; return; }
-  const s = song(), p = G.p, ps = plats();
-  /* the clock: follow the recording while it plays, otherwise count frames */
+  const s = song(), p = G.p, M = G.maze;
   if (audio && audioOk && !audio.paused && audio.currentTime > 0) G.t = audio.currentTime; else G.t += dt;
   setProg(G.t / s.len);
+  flowT -= dt; if (flowT <= 0) { flow = bfs(M.wall, Math.floor(p.x / T), Math.floor(p.y / T), M.W, M.H); flowT = 0.25; }
+  /* the beat */
   const L = beatList(s);
   while (G.beatI < L.length && G.t >= L[G.beatI]) {
     const b = G.beatI++; playBeat(b);
-    for (const m of G.mobs) if (m.kind === 'clank' && m.ground) { m.vy = -260; m.vx = (p.x > m.x ? 1 : -1) * 120; }
-    for (const m of G.mobs) if (m.kind === 'static' && !m.dead && b % 4 === 0) G.waves.push({ x: m.x, y: m.y - m.h, r: 10 });
-    const every = Math.max(1, s.every - (G.t > s.len * 0.5 ? 1 : 0));
-    if (b % every === 0 && !inFill() && G.mobs.length < 12 && !(G.bossOn && b % 2) && G.t > 2) spawn(pickMob(s));
+    for (const m of G.mobs) if (m.kind === 'clank') m.hop = 0.2;
+    if (G.chill <= 0 && b % s.every === 0) for (const sp of G.spawners) {
+      if (sp.dead) continue;
+      const d = Math.hypot(sp.x - p.x, sp.y - p.y);
+      if (sp.kind === 'tower') { if (b % 4 === 0 && d < 9 * T) G.waves.push({ x: sp.x, y: sp.y, r: 10 }); continue; }
+      if (d < 10 * T && G.mobs.length < 26 && !inFill() && Math.random() < (G.t > s.len * 0.5 ? 0.6 : 0.4)) spawnFrom(sp);
+    }
   }
   if (!s.audio) { const e = Math.floor(G.t / (30 / s.bpm)); if (e !== G.eighth) { G.eighth = e; playEighth(e); } }
   const f = s.fills[G.fillsDone];
   if (f && G.t >= f[1]) { G.fillsDone++; bomb(); }
-  if (s.boss != null && !G.bossOn && G.t >= s.boss) spawnBoss();
+  if (s.boss != null && !G.bossOn && G.t >= s.boss) wakeBoss();
+  if (!G.door && G.t >= s.len - 25) { G.door = true; talk('ira', 'Stage door’s open! Last call, let’s go!'); say('The stage door is open.'); A.tone(523, 784, 0.4, 'triangle', 0.2); }
+  /* words show up near you */
   while (G.nextWord < s.words.length && G.t >= s.words[G.nextWord][0]) {
-    const left = G.nextWord % 2 === 0, wy = V.y + V.h * (G.nextWord % 3 === 0 ? 0.3 : 0.52);
-    G.words.push({ txt: s.words[G.nextWord][1], x: left ? V.x - 60 : V.x + V.w + 60, y: wy, y0: wy, vx: left ? 75 : -75, t: 0 });
-    say('Word: ' + s.words[G.nextWord][1]); G.nextWord++;
+    let wx = p.x, wy = p.y;
+    for (let k = 0; k < 40; k++) { const tx = Math.floor(p.x / T) + Math.floor(rnd(-4, 5)), ty = Math.floor(p.y / T) + Math.floor(rnd(-3, 4));
+      if (tx > 0 && ty > 0 && tx < M.W && ty < M.H && !M.wall[ty][tx] && Math.hypot(tx - p.x / T, ty - p.y / T) > 2) { wx = (tx + 0.5) * T; wy = (ty + 0.5) * T; break; } }
+    G.words.push({ txt: s.words[G.nextWord][1], x: wx, y: wy, t: 0 }); say('Word: ' + s.words[G.nextWord][1]); G.nextWord++;
   }
-  G.bottleT -= dt;
-  if (G.bottleT <= 0 && G.bottles.length < 3) { const q = Math.random() < 0.7 ? ps[Math.floor(Math.random() * ps.length)] : { x0: V.x + 20, x1: V.x + V.w - 20, y: floorY() };
-    G.bottles.push({ x: rnd(q.x0 + 10, q.x1 - 10), y: q.y }); G.bottleT = rnd(6, 10); }
+  /* sayings, smoke breaks */
   if (G.talk > 0) G.talk -= dt;
-  /* the player */
-  p.inv = Math.max(0, p.inv - dt); p.cd = Math.max(0, p.cd - dt); p.swing = Math.max(0, p.swing - dt);
-  p.power = Math.max(0, p.power - dt); if (p.power === 0) p.shield = false;
-  p.scramble = Math.max(0, p.scramble - dt); p.drunk = Math.max(0, p.drunk - 3.5 * dt);
-  let mx = 0;
-  if (p.nap > 0) p.nap -= dt;
-  else {
-    mx = clamp((keys.right ? 1 : 0) - (keys.left ? 1 : 0) + stickRun(stickV.x), -1, 1);
-    if (p.scramble > 0) mx = -mx;
-    if (p.drunk >= 60) mx += Math.sin(G.t * 2.1) * (0.35 + (p.drunk - 60) / 40 * 0.6);   /* Wobbly: you drift */
-    if (Math.abs(mx) > 0.15) p.face = mx > 0 ? 1 : -1;
-    if (stickV.y < -0.6 && !stickUp) { stickUp = true; jump(); } else if (stickV.y > -0.4) stickUp = false;
+  if (G.t >= G.nextSay && G.talk <= 0) { const w = ORDER[G.sayI % 3]; talk(w, SAYS[w][Math.floor(G.sayI / 3) % SAYS[w].length]); G.sayI++; G.nextSay = G.t + rnd(20, 28); }
+  if (G.t >= G.nextChill && G.chill <= 0 && G.t < s.len - 30) { G.chill = 10; G.nextChill = G.t + rnd(60, 80); talk('joe', 'Smoke break. Everybody chill.'); say('Smoke break. Everything stops for 10 seconds.'); A.tone(220, 180, 0.8, 'sine', 0.15); }
+  if (G.chill > 0) { G.chill -= dt; if (G.chill <= 0) { say('Break’s over.'); pop(p.x, p.y - 40, 'BREAK’S OVER!', RED); } }
+  /* health drains */
+  if (G.chill <= 0 && p.nap <= 0) p.hp -= 1.2 * dt;
+  if (p.hp <= 0) hurt(p, p, 0.01);
+  /* the team */
+  for (const h of G.team) {
+    const c = CHARS[h.who];
+    h.inv = Math.max(0, h.inv - dt); h.cd = Math.max(0, h.cd - dt); h.swing = Math.max(0, h.swing - dt); h.spin = Math.max(0, h.spin - dt);
+    h.stun = Math.max(0, h.stun - dt); h.power = Math.max(0, h.power - dt); h.scramble = Math.max(0, h.scramble - dt); h.drunk = Math.max(0, h.drunk - 3.5 * dt);
+    let mv = { x: 0, y: 0 };
+    if (h.nap > 0) h.nap -= dt;
+    else if (h.cpu) mv = thinkMate(h, dt);
+    else {
+      mv.x = clamp((keys.right ? 1 : 0) - (keys.left ? 1 : 0) + stickRun(stickV.x), -1, 1);
+      mv.y = clamp((keys.down ? 1 : 0) - (keys.up ? 1 : 0) + stickRun(stickV.y), -1, 1);
+      const l = Math.hypot(mv.x, mv.y); if (l > 1) { mv.x /= l; mv.y /= l; }
+      if (h.scramble > 0) { mv.x = -mv.x; mv.y = -mv.y; }
+      if (l > 0.15) h.face = { x: mv.x / Math.max(l, 1e-6), y: mv.y / Math.max(l, 1e-6) };
+      if (h.drunk >= 60 || (h.who === 'bassist' && h.drunk >= 30)) {   /* weaving: everyone drifts; Big Tim weaves on purpose (sort of) */
+        const a = Math.sin(G.t * 2.3) * (h.who === 'bassist' ? 0.7 : 0.5 + (h.drunk - 60) / 40 * 0.9), co = Math.cos(a), sn = Math.sin(a);
+        [mv.x, mv.y] = [mv.x * co - mv.y * sn, mv.x * sn + mv.y * co];
+      }
+    }
+    const sp = c.speed * (h.power > 0 ? (h.who === 'ira' ? 1.35 : h.who === 'joe' ? 1.5 : 1) : 1) * (h.cpu ? 0.95 : 1);
+    let dx = mv.x * sp * dt, dy = mv.y * sp * dt;
+    if (h.dash > 0) { h.dash -= dt; dx = h.face.x * 640 * dt; dy = h.face.y * 640 * dt; }
+    h.moving = Math.hypot(dx, dy) > sp * dt * 0.5;
+    moveBody(h, dx, dy);
+    /* going through monsters: Ira's zip, plastered Big Tim, Joe's motorcycle; and Big Tim's accidental elbows when toasty */
+    const bike = h.who === 'joe' && h.power > 0 && h.moving, plast = h.who === 'bassist' && h.power > 0, elbow = h.who === 'bassist' && h.drunk >= 30 && !plast;
+    if (h.dash > 0 || bike || plast || elbow) for (const m of G.mobs) {
+      if (m.dead || m.kind === 'god' || Math.hypot(m.x - h.x, m.y - h.y) > m.r + h.r + 4) continue;
+      curSrc = h;
+      if (h.dash > 0) { if (!h.zip.has(m)) { h.zip.add(m); damage(m, 1); } }
+      else if (plast) { if (m.kind === 'coverup') m.size = 1; damage(m, 99); pop(m.x, m.y - 20, 'SMASH!', RED); }
+      else if (!m.bumped || m.bumped < G.t) { m.bumped = G.t + 0.6; damage(m, 1); pop(m.x, m.y - 20, bike ? 'VROOM!' : 'OOPS, ELBOW', RED); }
+      curSrc = null;
+    }
   }
-  const sp = FIGHTERS[G.fighter].speed * (G.fighter === 'wino' && p.power > 0 ? 1.6 : 1);
-  p.vx += (mx * sp - p.vx) * Math.min(1, dt * (p.ground ? 14 : 6));
-  p.x = clamp(p.x + p.vx * dt, V.x + p.w / 2, V.x + V.w - p.w / 2);
-  p.drop = stickV.y > 0.7 || !!keys.down;
-  const vyWas = p.vy;
-  fall(p, dt, ps);
-  if (p.ground) p.twist = false;
-  /* pounce: land on a monster from above */
-  if (vyWas > 120) for (const m of G.mobs) {
-    if (m.dead || m.kind === 'god' || m.kind === 'static') continue;
-    if (Math.abs(m.x - p.x) < (m.w + p.w) / 2 - 4 && p.y > m.y - m.h - 6 && p.y < m.y - m.h + 18) { damage(m, 2); p.vy = -460; p.ground = false; p.inv = Math.max(p.inv, 0.25); pop(m.x, m.y - m.h - 20, 'POUNCE!', RED); }
+  /* the Saints: touch to free them; freed ones follow in a line */
+  G.fuzz = Math.max(0, G.fuzz - dt); G.encore = Math.max(0, G.encore - dt);
+  const lt = G.trail[0]; if (!lt || Math.hypot(lt.x - p.x, lt.y - p.y) > 6) { G.trail.unshift({ x: p.x, y: p.y }); if (G.trail.length > 80) G.trail.pop(); }
+  let fi = 0;
+  for (const st of G.saints) {
+    if (!st.free) { if (Math.hypot(st.x - p.x, st.y - p.y) < 30) freeSaint(st); continue; }
+    fi++; const q = G.trail[Math.min(G.trail.length - 1, 5 + fi * 5)]; if (q) { st.x += (q.x - st.x) * Math.min(1, dt * 8); st.y += (q.y - st.y) * Math.min(1, dt * 8); }
   }
-  /* bottles and words */
-  G.bottles = G.bottles.filter(o => { if (Math.abs(o.x - p.x) < 22 && Math.abs(o.y - p.y) < 30 && p.bottles < 3) { p.bottles++; A.tone(500, 700, 0.1, 'triangle', 0.15); pop(o.x, o.y - 30, 'WINE', RED); return false; } return true; });
-  G.words = G.words.filter(w => {
-    w.t += dt; w.x += w.vx * dt; w.y = w.y0 + Math.sin(w.t * 2.4) * 18;
-    if (Math.abs(w.x - p.x) < 18 + w.txt.length * 7 && Math.abs(w.y - (p.y - p.h / 2)) < 36) { G.wordsGot++; G.score += 100; pop(w.x, w.y - 20, w.txt + '! +100', RED); A.tone(660, 880, 0.15, 'square', 0.15); return false; }
-    return w.x > V.x - 140 && w.x < V.x + V.w + 140;
+  /* Joe's machines */
+  const jm = G.team.find(h => h.who === 'joe');
+  if (jm && jm.cpu && G.chill <= 0) { G.joeBuild -= dt;
+    if (G.joeBuild <= 0 && jm.nap <= 0 && G.mobs.filter(m => Math.hypot(m.x - jm.x, m.y - jm.y) < 4 * T).length >= 2) { build(jm); G.joeBuild = rnd(22, 30); } }
+  G.machines = G.machines.filter(mc => {
+    mc.t += dt; mc.slam = Math.max(0, mc.slam - dt); if (G.chill > 0) return true;
+    mc.next -= dt;
+    if (mc.next <= 0) { mc.next = 0.75; mc.slam = 0.25; let any = false; curSrc = jm || G.p;
+      for (const m of targets()) if (!m.dead && Math.hypot(m.x - mc.x, m.y - mc.y) < 80 + m.r) { any = true; damage(m, G.spawners.includes(m) ? 1 : m.kind === 'god' ? 1 : 3); }
+      curSrc = null;
+      if (any) { pop(mc.x, mc.y - 40, ['WHAM!', 'CRUNCH!', 'KA-CHUNK!'][Math.floor(Math.random() * 3)], RED); if (Math.hypot(mc.x - p.x, mc.y - p.y) < V.w) A.noise(0.12, 0.3, 300); } }
+    return mc.t < mc.life;
   });
-  /* the halo flies out and comes back */
+  /* pickups */
+  G.items = G.items.filter(o => {
+    if (Math.hypot(o.x - p.x, o.y - p.y) > 24) return true;
+    if (o.kind === 'food') { const add = p.who === 'bassist' ? 150 : 100; p.hp = Math.min(999, p.hp + add); G.score += 50; pop(p.x, p.y - 40, 'GOOD FOOD! +' + add, RED);
+      A.tone(392, 523, 0.2, 'triangle', 0.18); A.tone(523, 659, 0.2, 'triangle', 0.18, 0.12); if (Math.random() < 0.4) talk('bassist', 'Now that is a meal.'); return false; }
+    if (p.boosts >= 5) return true;
+    p.boosts++; A.tone(500, 700, 0.1, 'triangle', 0.15); pop(o.x, o.y - 20, C().item, RED); return false;
+  });
+  G.words = G.words.filter(w => { w.t += dt;
+    if (Math.hypot(w.x - p.x, w.y - p.y) < 30) { G.wordsGot++; G.score += 100; pop(w.x, w.y - 20, w.txt + '! +100', RED); A.tone(660, 880, 0.15, 'square', 0.15); return false; }
+    return w.t < 9; });
+  if (G.door && !G.exited && Math.hypot(M.door.x - p.x, M.door.y - p.y) < 26) {
+    G.exited = true; const bonus = 1000 + Math.floor(Math.max(0, s.len - G.t)) * 10 + G.saved * 300; G.score += bonus;
+    pop(p.x, p.y - 40, 'STAGE DOOR! +' + bonus, RED); say('You made the stage door' + (G.saved ? ' with ' + G.saved + (G.saved > 1 ? ' Saints' : ' Saint') : '') + '. Bonus ' + bonus + '.'); endLevel(); return;
+  }
+  /* mind waves */
   G.shots = G.shots.filter(h => {
-    h.t += dt;
-    if (!h.back && h.t > 0.36) { h.back = true; h.hits.clear(); }
-    if (h.back) { const a = Math.atan2(p.y - p.h * 0.6 - h.y, p.x - h.x); h.vx = Math.cos(a) * 460; h.y += Math.sin(a) * 460 * dt; }
-    h.x += h.vx * dt;
-    for (const m of G.mobs) if (!m.dead && !h.hits.has(m) && Math.abs(m.x - h.x) < m.w / 2 + 10 && h.y > m.y - m.h - 10 && h.y < m.y + 6) { h.hits.add(m); damage(m, 1); }
-    return !(h.back && Math.hypot(p.x - h.x, p.y - p.h * 0.6 - h.y) < 20) && h.t < 2.2;
+    h.t += dt; h.x += h.vx * dt; h.y += h.vy * dt;
+    if (solid(h.x, h.y)) return false;
+    for (const m of targets()) if (!m.dead && !h.hits.has(m) && Math.hypot(m.x - h.x, m.y - h.y) < m.r + h.r) {
+      h.hits.add(m); if (!G.spawners.includes(m)) { m.stun = h.r > 20 ? 3.5 : 2.2; pop(m.x, m.y - 20, 'STUNNED', '#888'); } damage(m, 0.5); }
+    return h.t < h.life;
   });
   /* monsters */
   for (const m of G.mobs) {
     if (m.dead) continue;
     m.flash = Math.max(0, (m.flash || 0) - dt);
-    const dx = p.x - m.x;
-    if (m.kind === 'clank') { m.x += m.vx * dt; if (m.ground) m.vx *= 0.8; fall(m, dt, ps); }
-    else if (m.kind === 'lizard') {
-      if (!m.shown && Math.abs(dx) < 140 && Math.abs(p.y - m.y) < 80) { m.shown = true; pop(m.x, m.y - 66, 'LIZARD!', RED); A.tone(1400, 300, 0.2, 'sawtooth', 0.12); }
-      m.x += Math.sign(dx) * (m.shown ? 150 : 40) * dt; fall(m, dt, ps);
-      if (m.shown && m.ground && p.y < m.y - 40 && Math.abs(dx) < 90) m.vy = -560;   /* lizards jump after you */
+    if (G.chill > 0) continue;
+    if (m.stun > 0 && m.kind !== 'god' && m.kind !== 'puppet') { m.stun -= dt; continue; }
+    if (m.kind === 'god') {
+      const free = !G.mobs.some(o => o.kind === 'puppet' && !o.dead), b = G.maze.bossRoom;
+      m.x = b.x + Math.sin(G.t * 0.8) * T * 1.2; m.y = b.y + Math.cos(G.t * 0.6) * T * 0.6;
+      if (free && Math.hypot(m.x - p.x, m.y - p.y) < m.r + p.r) hurt(p, m, 30);
+      continue;
     }
-    else if (m.kind === 'coverup') { m.x += (m.vx || 0) * dt + Math.sign(dx) * (45 + (3 - m.size) * 30) * dt; m.vx = (m.vx || 0) * 0.95; fall(m, dt, ps); }
-    else if (m.kind === 'god') {
-      const free = !G.mobs.some(o => o.kind === 'puppet' && !o.dead);
-      m.low = clamp(m.low + (free ? 1 : -1) * dt * 0.6, 0, 1);
-      m.x = V.x + V.w / 2 + Math.sin(G.t * 0.7) * V.w * 0.28; m.y = V.y + 110 + m.low * (floorY() - V.y - 150);
-      if (free && Math.abs(m.x - p.x) < 50 && Math.abs(m.y - (p.y - p.h / 2)) < 40) hurtPlayer(m);
+    if (m.kind === 'puppet') {
+      const god = G.mobs.find(o => o.kind === 'god'); if (!god) continue;
+      const ang = G.t * 1.3 + m.i * 2.094; m.x = god.x + Math.cos(ang) * T * 2.2; m.y = god.y + Math.sin(ang) * T * 1.6;
+      if (Math.hypot(m.x - p.x, m.y - p.y) < m.r + p.r) hurt(p, m, 15);
+      continue;
     }
-    else if (m.kind === 'puppet') {
-      const god = G.mobs.find(o => o.kind === 'god');
-      const ang = G.t * 1.2 + m.i * 2.094;
-      m.x = clamp(god.x + Math.sin(ang) * V.w * 0.3, V.x + 20, V.x + V.w - 20); m.y = Math.min(floorY(), god.y + 110 + (1 + Math.cos(ang)) * V.h * 0.18);
-    }
-    if (m.kind !== 'static' && m.kind !== 'god' && Math.abs(m.x - p.x) < (m.w + p.w) / 2 - 6 && p.y > m.y - m.h + 8 && p.y - p.h < m.y - 4) hurtPlayer(m);
+    const st = stepToward(m); if (!st) continue;
+    let sp = m.speed;
+    if (m.kind === 'clank') { sp = m.hop > 0 ? 200 : 0; m.hop -= dt; }
+    if (m.kind === 'lizard') { const d = Math.hypot(p.x - m.x, p.y - m.y); if (!m.shown && d < 3 * T) { m.shown = true; pop(m.x, m.y - 26, 'LIZARD!', RED); A.tone(1400, 300, 0.2, 'sawtooth', 0.12); } sp = m.shown ? 135 : 35; }
+    if (st.d > 30) sp *= 0.4;   /* far away, they wander slowly */
+    moveBody(m, st.x * sp * dt, st.y * sp * dt);
+    for (const h of G.team) if (Math.hypot(m.x - h.x, m.y - h.y) < m.r + h.r) hurt(h, m, m.kind === 'clank' ? 12 : m.kind === 'lizard' ? 15 : 10);
   }
-  G.mobs = G.mobs.filter(m => !m.dead && m.x > V.x - 80 && m.x < V.x + V.w + 80);
+  G.mobs = G.mobs.filter(m => !m.dead);
+  G.spawners = G.spawners.filter(m => !m.dead);
+  /* Brain Static rings */
   G.waves = G.waves.filter(w => {
-    const was = w.r; w.r += 120 * dt;
-    const d = Math.hypot(p.x - w.x, p.y - p.h / 2 - w.y);
-    if (!w.hit && d > was - 16 && d < w.r + 16 && !inSolo() && p.nap <= 0) {
+    if (G.chill > 0) return true;
+    const was = w.r; w.r += 110 * dt;
+    const d = Math.hypot(p.x - w.x, p.y - w.y);
+    if (!w.hit && d > was - 14 && d < w.r + 14 && !inSolo() && p.nap <= 0) {
       w.hit = true;
-      if (p.bottles > 0) { p.bottles--; pop(p.x, p.y - 74, 'THOUGHT STOLEN', RED); }
-      p.scramble = 3; pop(p.x, p.y - 58, 'BRAIN STATIC!', '#888'); A.noise(0.4, 0.2, 5000); say('Brain Static. Left and right are flipped.');
+      if (p.boosts > 0) { p.boosts--; pop(p.x, p.y - 44, 'THOUGHT STOLEN (A ' + C().item + ')', RED); }
+      p.scramble = 3; pop(p.x, p.y - 28, 'BRAIN STATIC!', '#888'); A.noise(0.4, 0.2, 5000); say('Brain Static. Your controls are flipped.');
     }
-    return w.r < 200;
+    return w.r < 190;
   });
   G.flash = Math.max(0, G.flash - dt); G.shake = Math.max(0, G.shake - dt);
   for (const q of G.pops) q.t += dt; G.pops = G.pops.filter(q => q.t < 1);
   if (G.state === 'run' && (G.t >= s.len || (audio && audio.ended))) endLevel();
 };
 
-/* ---------- drawing: a cosy side-on room in zine black, white, and red ---------- */
+/* ---------- drawing: the maze from above, in zine black, white, and red ---------- */
 const INK = () => (dark ? '#f4f1ea' : '#111');
 const PAPER = () => (dark ? '#111' : '#f4f1ea');
 function txt(t, x, y, size, col, align) { g.font = '900 ' + size + 'px system-ui, sans-serif'; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(t, x, y); }
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-function drawRoom() {
-  const ink = INK(), bw = 56, bh = 28;
-  g.fillStyle = dark ? '#1c1c1c' : '#e6e1d6'; g.fillRect(V.x, V.y, V.w, V.h);
-  g.strokeStyle = dark ? 'rgba(244,241,234,.07)' : 'rgba(17,17,17,.08)'; g.lineWidth = 2;
-  for (let r = 0, y = V.y; y < floorY(); r++, y += bh) for (let x = V.x - (r % 2) * bw / 2; x < V.x + V.w; x += bw) { rr(x + 2, y + 2, bw - 4, bh - 4, 5); g.stroke(); }
-  /* string lights that blink on the beat */
-  const on = reduce ? 1 : 1 - beatPhase(), ly = x => V.y + 12 + Math.sin((x - V.x) / V.w * Math.PI * 3) * 6;
-  g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath();
-  for (let x = V.x; x <= V.x + V.w; x += 8) x === V.x ? g.moveTo(x, ly(x)) : g.lineTo(x, ly(x)); g.stroke();
-  for (let i = 0, x = V.x + 20; x < V.x + V.w; i++, x += 44) { g.fillStyle = i % 2 ? RED : (dark ? '#f4f1ea' : '#fff'); g.globalAlpha = 0.45 + 0.55 * on; g.beginPath(); g.arc(x, ly(x) + 4, 5, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = ink; g.stroke(); }
-  /* the sign */
-  g.save(); g.translate(V.x + V.w * 0.5, Math.min(V.y + V.h * 0.3, plats()[1].y - 60)); g.rotate(-0.04);
-  g.fillStyle = ink; rr(-74, -16, 148, 32, 6); g.fill(); txt('LAST CALL', 0, 1, 18, RED); g.restore();
-  /* ledges: bar counter, beam, amp stack */
-  const [bar, beam, amp] = plats();
-  g.fillStyle = dark ? '#3a2a20' : '#8a5a36'; g.fillRect(bar.x0, bar.y, bar.x1 - bar.x0, floorY() - bar.y);
-  g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(bar.x0, bar.y, bar.x1 - bar.x0, floorY() - bar.y);
-  g.fillStyle = ink; g.fillRect(bar.x0 - 6, bar.y, bar.x1 - bar.x0 + 12, 9);
-  g.fillStyle = ink; g.fillRect(beam.x0, beam.y, beam.x1 - beam.x0, 12);
-  for (let x = beam.x0 + 10; x < beam.x1 - 10; x += 22) { g.fillStyle = RED; g.fillRect(x, beam.y + 3, 10, 6); }
-  g.fillStyle = dark ? '#2a2a2a' : '#222'; g.fillRect(amp.x0, amp.y, amp.x1 - amp.x0, floorY() - amp.y);
-  g.strokeStyle = dark ? '#555' : '#000'; g.lineWidth = 3; g.strokeRect(amp.x0, amp.y, amp.x1 - amp.x0, floorY() - amp.y);
-  const half = (floorY() - amp.y) / 2;
-  for (let k = 0; k < 2; k++) { g.strokeStyle = '#777'; g.lineWidth = 2; g.beginPath(); g.arc((amp.x0 + amp.x1) / 2, amp.y + half * k + half / 2, Math.min(half * 0.38, (amp.x1 - amp.x0) * 0.3) * (1 + (reduce ? 0 : on * 0.08)), 0, 7); g.stroke(); }
-  g.fillStyle = ink; g.fillRect(V.x, floorY(), V.w, V.y + V.h - floorY());
-  for (let x = V.x; x < V.x + V.w; x += 40) { g.fillStyle = RED; g.fillRect(x, floorY() + 8, 20, 4); }
-}
-function drawPlayer(p) {
-  const ink = INK(), paper = PAPER();
-  if (p.inv > 0 && p.nap <= 0 && Math.floor(p.inv * 12) % 2) return;
-  g.save(); g.translate(p.x, p.y);
-  if (p.nap > 0) { g.rotate(-Math.PI / 2 * p.face); g.translate(0, -4); }
-  if (inSolo()) { g.strokeStyle = RED; g.lineWidth = 4; g.beginPath(); g.ellipse(0, -p.h / 2 - 6, p.w + 6 + Math.sin(G.t * 12) * 3, p.h / 2 + 16, 0, 0, 7); g.stroke(); }
-  if (p.shield) { g.strokeStyle = RED; g.globalAlpha = 0.5; g.lineWidth = 3; g.beginPath(); g.ellipse(0, -p.h / 2 - 6, p.w, p.h / 2 + 12, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
-  const sq = p.ground ? 0 : (p.vy < 0 ? -3 : 2);
-  g.lineWidth = 3; g.strokeStyle = ink;
-  const step = p.ground && Math.abs(p.vx) > 20 ? Math.sin(G.t * 16) * 5 : 0;
-  g.beginPath(); g.moveTo(-5, -12); g.lineTo(-6 + step, 0); g.moveTo(5, -12); g.lineTo(6 - step, 0); g.stroke();
-  if (G.fighter === 'saint') {
-    g.fillStyle = dark ? '#ddd' : '#fff'; rr(-12, -30 + sq, 24, 20, 7); g.fill(); g.stroke();
-    g.fillStyle = paper; g.beginPath(); g.arc(0, -38 + sq, 11, 0, 7); g.fill(); g.stroke();
-    g.strokeStyle = RED; g.lineWidth = 3; g.beginPath(); g.ellipse(0, -53 + sq, 10, 3.5, 0, 0, 7); g.stroke();
-  } else {
-    g.fillStyle = ink; rr(-14, -31 + sq, 28, 22, 6); g.fill();
-    g.fillStyle = paper; g.beginPath(); g.arc(0, -39 + sq, 11, 0, 7); g.fill(); g.strokeStyle = ink; g.stroke();
-    g.fillStyle = ink; g.fillRect(-12, -52 + sq, 24, 5); g.fillRect(-7, -58 + sq, 14, 7);
-    g.fillStyle = RED; g.fillRect(p.face * 12, -28 + sq, 6, 13);
+function drawMaze() {
+  const M = G.maze, ink = INK();
+  const x0 = Math.max(0, Math.floor(cam.x / T)), y0 = Math.max(0, Math.floor(cam.y / T)), x1 = Math.min(M.W - 1, Math.ceil((cam.x + V.w) / T)), y1 = Math.min(M.H - 1, Math.ceil((cam.y + V.h) / T));
+  const pulse = reduce ? 0 : Math.max(0, 1 - beatPhase() * 3);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const px = x * T, py = y * T;
+    if (M.wall[y][x]) {
+      g.fillStyle = ink; g.fillRect(px, py, T, T);
+      if (y + 1 < M.H && !M.wall[y + 1][x]) { g.fillStyle = RED; g.fillRect(px, py + T - 6, T, 6); }   /* a red lip on walls that face down */
+    } else {
+      g.fillStyle = (x + y) % 2 ? (dark ? '#1b1b1b' : '#ebe6db') : (dark ? '#222' : '#e2dccf'); g.fillRect(px, py, T, T);
+      if (pulse > 0 && (x + y) % 4 === 0) { g.fillStyle = 'rgba(196,22,28,' + pulse * 0.08 + ')'; g.fillRect(px, py, T, T); }
+    }
   }
-  g.fillStyle = ink; const ex = p.face * 3, ey = G.fighter === 'saint' ? -38 : -39;
-  if (p.nap > 0) { g.fillRect(-6 + ex, ey - 1 + sq, 4, 1.5); g.fillRect(3 + ex, ey - 1 + sq, 4, 1.5); }
-  else { g.beginPath(); g.arc(-4 + ex, ey - 1 + sq, 1.8, 0, 7); g.arc(4 + ex, ey - 1 + sq, 1.8, 0, 7); g.fill(); }
-  if (p.drunk >= 30) { g.fillStyle = RED; g.globalAlpha = 0.5; g.beginPath(); g.arc(-7 + ex, ey + 4 + sq, 3, 0, 7); g.arc(7 + ex, ey + 4 + sq, 3, 0, 7); g.fill(); g.globalAlpha = 1; }
-  if (p.swing > 0) { g.strokeStyle = RED; g.lineWidth = 5; g.globalAlpha = p.swing / 0.28; g.beginPath(); g.arc(0, -p.h / 2, 60, 0, 7); g.stroke(); g.globalAlpha = 1; }
+  /* the stage door */
+  const d = M.door; g.fillStyle = G.door ? RED : '#777'; rr(d.x - 16, d.y - 18, 32, 36, 4); g.fill();
+  g.strokeStyle = ink; g.lineWidth = 3; g.stroke(); txt(G.door ? 'STAGE' : 'SHUT', d.x, d.y - 4, 9, '#fff'); txt('DOOR', d.x, d.y + 7, 9, '#fff');
+}
+function drawSpawner(m) {
+  const ink = INK(), paper = PAPER();
+  g.save(); g.translate(m.x, m.y); g.lineWidth = 3; g.strokeStyle = m.flash > 0 ? RED : ink;
+  if (m.kind === 'junk') { g.fillStyle = '#888'; g.beginPath(); g.moveTo(-17, 14); g.lineTo(-10, -10); g.lineTo(4, -15); g.lineTo(17, 14); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = ink; g.beginPath(); g.arc(-3, 2, 5, 0, 7); g.fill(); g.fillRect(6, -4, 7, 4); }
+  else if (m.kind === 'board') { g.fillStyle = '#3b5d3b'; rr(-15, -18, 30, 34, 3); g.fill(); g.stroke(); g.fillStyle = '#d4af37'; g.beginPath(); g.arc(9, 0, 2.5, 0, 7); g.fill(); txt('BOARD', 0, -10, 7, '#fff'); }
+  else if (m.kind === 'rumor') { g.fillStyle = paper; g.beginPath(); g.arc(0, 0, 16, 0, 7); g.fill(); g.stroke();
+    g.save(); g.rotate(G.t * 2); for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.fillStyle = ink; g.fillRect(-2, -16, 4, 10); } g.restore(); txt('?', 0, 1, 12, RED); }
+  else { g.beginPath(); g.moveTo(-12, 15); g.lineTo(0, -18); g.lineTo(12, 15); g.moveTo(-7, 2); g.lineTo(7, 2); g.stroke(); g.fillStyle = RED; g.beginPath(); g.arc(0, -19, 5, 0, 7); g.fill(); }
+  for (let i = 0; i < m.hp; i++) { g.fillStyle = RED; g.fillRect(-12 + i * 5, 20, 4, 3); }
   g.restore();
-  if (p.nap > 0) txt('Z z z', p.x, p.y - 40 - (2.2 - p.nap) * 8, 14, '#888');
 }
 function drawMob(m) {
   const ink = INK(), paper = PAPER();
   g.save(); g.translate(m.x, m.y); g.lineWidth = 3; g.strokeStyle = m.flash > 0 ? RED : ink;
   if (m.kind === 'clank') {
-    const r = m.w / 2; g.translate(0, -r);
-    g.fillStyle = ink; for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * Math.PI / 4 + m.x / 20); g.fillRect(-3, -r - 5, 6, 7); g.restore(); }
-    g.fillStyle = paper; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = RED; g.fillRect(-9, -5, 6, 5); g.fillRect(3, -5, 6, 5);
-    g.strokeStyle = ink; g.beginPath(); g.moveTo(-7, 6); g.lineTo(7, 6); g.stroke();
+    const r = m.r; g.fillStyle = ink; for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * Math.PI / 4 + m.x / 20); g.fillRect(-3, -r - 5, 6, 7); g.restore(); }
+    g.fillStyle = paper; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = RED; g.fillRect(-8, -5, 6, 5); g.fillRect(2, -5, 6, 5);
   } else if (m.kind === 'lizard') {
-    g.beginPath(); g.moveTo(-5, -14); g.lineTo(-6, 0); g.moveTo(5, -14); g.lineTo(6, 0); g.stroke();
-    g.fillStyle = m.shown ? ink : '#8a8a8a'; rr(-12, -32, 24, 20, 4); g.fill();
-    g.fillStyle = RED; g.beginPath(); g.moveTo(0, -31); g.lineTo(-3, -20); g.lineTo(0, -15); g.lineTo(3, -20); g.fill();
-    g.fillStyle = m.shown ? '#7bbf5a' : paper; g.beginPath(); g.arc(0, -40, 10, 0, 7); g.fill(); g.strokeStyle = ink; g.stroke();
-    g.fillStyle = ink; g.fillRect(-9, -44, 7, 4); g.fillRect(2, -44, 7, 4);
-    if (m.shown) { const s = Math.sign(G.p.x - m.x) || 1; g.strokeStyle = RED; g.beginPath(); g.moveTo(s * 6, -35); g.lineTo(s * (16 + Math.sin(G.t * 20) * 4), -33); g.stroke(); }
-  } else if (m.kind === 'static') {
-    g.beginPath(); g.moveTo(-14, 0); g.lineTo(0, -m.h + 6); g.lineTo(14, 0); g.moveTo(-9, -12); g.lineTo(9, -12); g.moveTo(-5, -26); g.lineTo(5, -26); g.stroke();
-    g.fillStyle = RED; g.beginPath(); g.arc(0, -m.h + 4, 5, 0, 7); g.fill();
+    g.fillStyle = m.shown ? ink : '#8a8a8a'; g.beginPath(); g.ellipse(0, 4, 12, 9, 0, 0, 7); g.fill();
+    g.fillStyle = m.shown ? '#7bbf5a' : paper; g.beginPath(); g.arc(0, -6, 9, 0, 7); g.fill(); g.strokeStyle = ink; g.stroke();
+    g.fillStyle = ink; g.fillRect(-8, -9, 6, 4); g.fillRect(2, -9, 6, 4);
+    if (m.shown) { g.strokeStyle = RED; g.beginPath(); g.moveTo(0, -1); g.lineTo(Math.sin(G.t * 20) * 4, 9); g.stroke(); }
   } else if (m.kind === 'coverup') {
-    const s = m.w; g.fillStyle = m.size === 3 ? ink : m.size === 2 ? RED : paper;
-    rr(-s / 2, -s, s, s, 6); g.fill(); g.stroke();
-    g.strokeStyle = m.size === 3 ? paper : ink; g.strokeRect(-s * 0.28, -s * 0.78, s * 0.56, s * 0.56);
-    txt('?', 0, -s / 2 + 1, s * 0.4, m.size === 1 ? ink : paper);
+    const r = m.r; g.fillStyle = m.size === 3 ? ink : m.size === 2 ? RED : paper; rr(-r, -r, r * 2, r * 2, 5); g.fill(); g.stroke();
+    txt('?', 0, 1, r * 0.9, m.size === 1 ? ink : paper);
   } else if (m.kind === 'god') {
     const free = !G.mobs.some(o => o.kind === 'puppet' && !o.dead);
-    g.fillStyle = paper; g.beginPath(); g.ellipse(0, 0, 44, 16, 0, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = free ? RED : ink; g.beginPath(); g.arc(0, -16, 14, 0, 7); g.fill(); g.stroke();
-    for (let i = 0; i < m.hp; i++) { g.fillStyle = RED; g.fillRect(-27 + i * 9, 22, 7, 5); }
-    if (!free) txt('CUT MY STRINGS? NEVER.', 0, -42, 11, ink);
+    g.fillStyle = paper; g.beginPath(); g.ellipse(0, 0, 40, 16, 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = free ? RED : ink; g.beginPath(); g.arc(0, -14, 13, 0, 7); g.fill(); g.stroke();
+    for (let i = 0; i < m.hp; i++) { g.fillStyle = RED; g.fillRect(-27 + i * 9, 20, 7, 5); }
+    if (!free) txt('CUT MY STRINGS? NEVER.', 0, -38, 11, ink);
   } else if (m.kind === 'puppet') {
-    g.fillStyle = paper; g.beginPath(); g.arc(0, -30, 9, 0, 7); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(0, -21); g.lineTo(0, -8); g.moveTo(-9, -15); g.lineTo(9, -15); g.moveTo(0, -8); g.lineTo(-5, 0); g.moveTo(0, -8); g.lineTo(5, 0); g.stroke();
-    g.strokeStyle = RED; g.beginPath(); g.moveTo(-7, -37); g.lineTo(0, -43); g.lineTo(7, -37); g.stroke();
+    g.fillStyle = paper; g.beginPath(); g.arc(0, -4, 8, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, 4); g.lineTo(0, 13); g.moveTo(-8, 8); g.lineTo(8, 8); g.stroke();
+    g.strokeStyle = RED; g.beginPath(); g.moveTo(-6, -10); g.lineTo(0, -16); g.lineTo(6, -10); g.stroke();
   }
   g.restore();
+  if (m.stun > 0) txt('@ @', m.x, m.y - m.r - 8, 11, CHARS.joe.body);
+}
+function drawHero(h) {
+  const ink = INK(), paper = PAPER(), c = CHARS[h.who], r = h.r;
+  if (h.inv > 0 && h.nap <= 0 && h.dash <= 0 && Math.floor(h.inv * 12) % 2) return;
+  g.save(); g.translate(h.x, h.y);
+  if (inSolo()) { g.strokeStyle = RED; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r + 8 + Math.sin(G.t * 12) * 2, 0, 7); g.stroke(); }
+  if (h.power > 0) { g.strokeStyle = c.body; g.globalAlpha = 0.35 + 0.25 * Math.sin(G.t * 10); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, r + 5, 0, 7); g.stroke(); g.globalAlpha = 1; }
+  if (h.dash > 0) { g.fillStyle = c.body; for (let k = 1; k <= 3; k++) { g.globalAlpha = 0.25 / k; g.beginPath(); g.arc(-h.face.x * k * 14, -h.face.y * k * 14, r, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  if (h.who === 'joe' && h.power > 0) {   /* the motorcycle, seen from above */
+    const a = Math.atan2(h.face.y, h.face.x); g.save(); g.rotate(a); g.fillStyle = '#333'; rr(-26, -7, 52, 14, 6); g.fill(); g.strokeStyle = ink; g.lineWidth = 2; g.stroke();
+    g.fillStyle = ink; g.fillRect(-28, -4, 8, 8); g.fillRect(20, -4, 8, 8); g.strokeStyle = ink; g.beginPath(); g.moveTo(14, -12); g.lineTo(14, 12); g.stroke();
+    g.fillStyle = 'rgba(150,150,150,.5)'; g.beginPath(); g.arc(-34 - (G.t * 40 % 10), 0, 5, 0, 7); g.fill(); g.restore();
+  }
+  if (h.nap > 0) g.rotate(Math.PI / 2);
+  if (h.spin > 0) g.rotate(h.spin * 14);   /* drunken kung fu */
+  else if (h.who === 'bassist' && h.drunk >= 30) g.rotate(Math.sin(G.t * 3) * 0.25);
+  g.lineWidth = 3; g.strokeStyle = ink;
+  g.fillStyle = c.body; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke();   /* shoulders */
+  const fx = h.face.x, fy = h.face.y;
+  if (h.who === 'bassist') { g.save(); g.rotate(Math.atan2(fy, fx) + 2.4); g.fillStyle = '#7a4a2a'; g.beginPath(); g.ellipse(r * 0.8, 0, 7, 9, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = ink; g.fillRect(r * 0.8, -2, 22, 4); g.restore(); }
+  if (h.who === 'ira') { g.strokeStyle = '#c9a26b'; g.lineWidth = 3; const a = h.swing > 0 ? Math.sin(G.t * 60) * 0.7 : 0.4;
+    for (const sg of [-1, 1]) { const ang = Math.atan2(fy, fx) + sg * a; g.beginPath(); g.moveTo(Math.cos(ang) * r * 0.6, Math.sin(ang) * r * 0.6); g.lineTo(Math.cos(ang) * (r + 14), Math.sin(ang) * (r + 14)); g.stroke(); } }
+  if (h.who === 'joe' && !(h.power > 0)) { g.fillStyle = ink; g.beginPath(); g.arc(fx * (r + 5), fy * (r + 5), 4, 0, 7); g.fill(); }
+  g.fillStyle = paper; g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.arc(fx * 3, fy * 3, r * 0.62, 0, 7); g.fill(); g.stroke();   /* head */
+  if (h.who === 'bassist') { g.fillStyle = ink; g.beginPath(); g.arc(-fx * 2, -fy * 2, r * 0.62, Math.atan2(fy, fx) + 1.6, Math.atan2(fy, fx) + 4.7); g.fill(); }
+  if (h.who === 'ira') { g.strokeStyle = RED; g.lineWidth = 3; g.beginPath(); g.arc(fx * 3, fy * 3, r * 0.62, 0, 7); g.stroke(); }
+  if (h.who === 'joe') { g.fillStyle = RED; g.beginPath(); g.arc(fx * 3 - fy * 6, fy * 3 + fx * 6, 2.5, 0, 7); g.fill(); }
+  g.fillStyle = ink; const ex = fx * 7, ey = fy * 7;
+  if (h.nap > 0) { g.fillRect(ex - fy * 3 - 2, ey + fx * 3, 4, 1.5); g.fillRect(ex + fy * 3 - 2, ey - fx * 3, 4, 1.5); }
+  else { g.beginPath(); g.arc(ex - fy * 3, ey + fx * 3, 1.6, 0, 7); g.arc(ex + fy * 3, ey - fx * 3, 1.6, 0, 7); g.fill(); }
+  if (h.swing > 0 && h.who === 'bassist') { g.strokeStyle = RED; g.lineWidth = 5; g.globalAlpha = h.swing / 0.3; g.beginPath();
+    if (h.spin > 0) g.arc(0, 0, r + CHARS.bassist.range * 0.7, 0, 7); else { const a = Math.atan2(fy, fx); g.arc(0, 0, r + 26, a - 1.2, a + 1.2); } g.stroke(); g.globalAlpha = 1; }
+  g.restore();
+  if (h.nap > 0) txt('Z z z', h.x, h.y - 30, 13, '#888');
+  if (!h.cpu) { g.fillStyle = RED; g.beginPath(); g.moveTo(h.x - 6, h.y - r - 16); g.lineTo(h.x + 6, h.y - r - 16); g.lineTo(h.x, h.y - r - 8); g.fill(); }
+  else if (G.state === 'run') txt(c.name.split(' ').slice(-1)[0].replace('’', '').toUpperCase(), h.x, h.y - r - 10, 9, '#888');
+}
+function drawSaint(st) {
+  const ink = INK(), k = SAINTS[st.kind], bob = st.free ? Math.sin(G.t * 8 + st.x) * 2 : 0;
+  g.save(); g.translate(st.x, st.y + bob); g.lineWidth = 2.5; g.strokeStyle = ink;
+  if (!st.free) { g.strokeStyle = '#7a4a2a'; g.lineWidth = 4; rr(-18, -22, 36, 40, 4); g.stroke(); for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(i * 9, -22); g.lineTo(i * 9, 18); g.stroke(); } g.strokeStyle = ink; g.lineWidth = 2.5; }
+  g.fillStyle = k.robe; g.beginPath(); g.moveTo(-9, 12); g.lineTo(0, -6); g.lineTo(9, 12); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#f4f1ea'; g.beginPath(); g.arc(0, -9, 6, 0, 7); g.fill(); g.stroke();
+  g.strokeStyle = '#d4af37'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, -18, 8, 3, 0, 0, 7); g.stroke();   /* the halo */
+  g.restore();
+  if (!st.free) { txt('HELP!', st.x, st.y - 34 + Math.sin(G.t * 5) * 2, 10, RED); txt(k.name.toUpperCase(), st.x, st.y + 26, 9, '#888'); }
+}
+function drawMachine(mc) {
+  const ink = INK(), drop = mc.slam > 0 ? 0 : -14, fade = mc.life - mc.t < 2 ? (Math.floor(mc.t * 8) % 2 ? 0.4 : 1) : 1;
+  g.save(); g.translate(mc.x, mc.y); g.globalAlpha = fade;
+  if (mc.slam > 0) { g.strokeStyle = RED; g.globalAlpha = fade * mc.slam * 3; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 80 * (1 - mc.slam * 2), 0, 7); g.stroke(); g.globalAlpha = fade; }
+  g.strokeStyle = ink; g.lineWidth = 3; g.fillStyle = '#888'; g.fillRect(-20, -20, 40, 40); g.strokeRect(-20, -20, 40, 40);
+  g.save(); g.rotate(mc.t * 3); g.fillStyle = ink; for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.fillRect(-3, -14, 6, 6); } g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill(); g.restore();
+  g.fillStyle = RED; rr(-16, -16 + drop * 0.6, 32, 12, 2); g.fill(); g.stroke();   /* the hammer plate */
+  g.restore(); txt('CRUSHER', mc.x, mc.y + 30, 9, ink);
+}
+function drawItem(o) {
+  const ink = INK(); g.lineWidth = 2; g.strokeStyle = ink;
+  if (o.kind === 'food') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(o.x, o.y + 3, 14, 6, 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#a0522d'; g.beginPath(); g.ellipse(o.x - 3, o.y, 7, 4.5, 0, 0, 7); g.fill(); g.fillStyle = '#4caf50'; g.beginPath(); g.arc(o.x + 6, o.y, 3.5, 0, 7); g.fill(); return; }
+  const w = G.p.who;
+  if (w === 'bassist') { g.fillStyle = '#b5651d'; rr(o.x - 8, o.y - 9, 16, 18, 5); g.fill(); g.stroke(); g.fillStyle = ink; g.fillRect(o.x - 3, o.y - 15, 6, 6); txt('XXX', o.x, o.y, 7, '#fff'); }
+  else if (w === 'ira') { g.fillStyle = '#fff'; rr(o.x - 9, o.y - 8, 13, 16, 2); g.fill(); g.stroke(); g.beginPath(); g.arc(o.x + 5, o.y - 1, 4, -1.4, 1.4); g.stroke(); g.fillStyle = RED; rr(o.x + 5, o.y + 4, 10, 5, 2.5); g.fill(); }
+  else { g.fillStyle = RED; rr(o.x - 8, o.y - 9, 16, 18, 3); g.fill(); g.stroke(); g.fillStyle = ink; g.fillRect(o.x + 2, o.y - 15, 4, 6); txt('F', o.x, o.y, 9, '#fff'); }
 }
 GAME.draw = () => {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const ink = INK(), paper = PAPER();
   g.fillStyle = paper; g.fillRect(0, 0, W, H);
-  if (!G.p || G.state === 'menu' || G.state === 'pick') { if (V.w) drawRoom(); return; }
-  g.save();
-  if (G.shake > 0 && !reduce) g.translate(rnd(-5, 5) * G.shake * 2, rnd(-5, 5) * G.shake * 2);
-  drawRoom();
-  for (const o of G.bottles) { g.fillStyle = RED; rr(o.x - 5, o.y - 17, 10, 17, 3); g.fill(); g.fillRect(o.x - 2, o.y - 23, 4, 7); g.strokeStyle = ink; g.lineWidth = 2; rr(o.x - 5, o.y - 17, 10, 17, 3); g.stroke(); }
-  for (const w of G.waves) { g.strokeStyle = RED; g.globalAlpha = Math.max(0, 1 - w.r / 200); g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.arc(w.x, w.y, w.r, 0, 7); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
-  const god = G.mobs.find(m => m.kind === 'god');
-  if (god) for (const m of G.mobs) if (m.kind === 'puppet') { g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(god.x, god.y); g.lineTo(m.x, m.y - 42); g.stroke(); }
-  for (const m of G.mobs) drawMob(m);
-  for (const h of G.shots) { g.strokeStyle = RED; g.lineWidth = 4; g.beginPath(); g.ellipse(h.x, h.y, 12, 5, G.t * 10, 0, 7); g.stroke(); }
-  drawPlayer(G.p);
-  for (const w of G.words) { g.font = '900 22px system-ui, sans-serif'; const tw = g.measureText(w.txt).width + 18; g.fillStyle = ink; rr(w.x - tw / 2, w.y - 16, tw, 32, 8); g.fill(); txt(w.txt, w.x, w.y + 1, 22, paper); }
-  for (const q of G.pops) { g.globalAlpha = 1 - q.t; txt(q.txt, q.x, q.y - q.t * 30, 15, q.col === '#111' ? ink : q.col); g.globalAlpha = 1; }
-  g.restore();
-  if (G.flash > 0) { g.fillStyle = '#fff'; g.globalAlpha = Math.min(1, G.flash * 1.6) * (reduce ? 0.3 : 0.85); g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
-  /* Joe's speech bubble, the way Miko talks */
-  if (G.talk > 0) {
-    const msg = G.talkMsg || (G.lvl === 0 ? 'This one’s Peacemaker. Grab the words, and wait for Dave’s fill!' : 'Last song. Big Strings is coming. Cut those strings!');
-    g.font = '700 13px system-ui, sans-serif'; const tw = Math.min(V.w - 30, g.measureText(msg).width + 28), bx = V.x + V.w / 2 - tw / 2, by = V.y + V.h * 0.17;
-    g.fillStyle = dark ? '#222' : '#fff'; g.strokeStyle = ink; g.lineWidth = 2; rr(bx, by, tw, 50, 10); g.fill(); g.stroke();
-    txt('Joe', bx + 12, by + 13, 12, RED, 'left'); g.font = '700 13px system-ui, sans-serif'; g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(msg, bx + 12, by + 33, tw - 24);
+  if (!G.p || !G.maze || G.state === 'menu' || G.state === 'team') {
+    g.strokeStyle = dark ? 'rgba(244,241,234,.08)' : 'rgba(17,17,17,.08)'; g.lineWidth = 1;
+    for (let x = 0; x < W; x += T) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y < H; y += T) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    return;
   }
-  /* the top strip: hearts, wine, Drunk Meter, score, and what the song is doing */
-  const p = G.p, x0 = V.x + 10, y0 = V.y + 36;
-  g.fillStyle = dark ? 'rgba(17,17,17,.8)' : 'rgba(244,241,234,.88)'; rr(V.x + 4, y0 - 12, V.w - 8, 50, 8); g.fill();
-  for (let i = 0; i < 5; i++) { g.fillStyle = i < p.hp ? RED : 'rgba(128,128,128,.35)'; g.beginPath(); const hx = x0 + 8 + i * 20; g.arc(hx - 4, y0 + 4, 5, 0, 7); g.arc(hx + 4, y0 + 4, 5, 0, 7); g.moveTo(hx - 9, y0 + 6); g.lineTo(hx, y0 + 16); g.lineTo(hx + 9, y0 + 6); g.fill(); }
-  txt('WINE x' + p.bottles, x0 + 112, y0 + 6, 13, ink, 'left');
-  const mw = Math.min(180, V.w - 210), mx = V.x + V.w - mw - 12;
+  const M = G.maze, p = G.p;
+  cam.x = clamp(p.x - V.w / 2, Math.min(0, M.W * T - V.w), Math.max(0, M.W * T - V.w));
+  cam.y = clamp(p.y - V.h / 2, Math.min(0, M.H * T - V.h), Math.max(0, M.H * T - V.h));
+  g.save(); g.beginPath(); g.rect(V.x, V.y, V.w, V.h); g.clip();
+  g.translate(V.x - cam.x + (G.shake > 0 && !reduce ? rnd(-4, 4) : 0), V.y - cam.y + (G.shake > 0 && !reduce ? rnd(-4, 4) : 0));
+  drawMaze();
+  for (const o of G.items) drawItem(o);
+  for (const w of G.waves) { g.strokeStyle = RED; g.globalAlpha = Math.max(0, 1 - w.r / 190); g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.arc(w.x, w.y, w.r, 0, 7); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  for (const mc of G.machines) drawMachine(mc);
+  for (const st of G.saints) if (!st.free) drawSaint(st);
+  for (const m of G.spawners) drawSpawner(m);
+  const god = G.mobs.find(m => m.kind === 'god');
+  if (god) for (const m of G.mobs) if (m.kind === 'puppet') { g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(god.x, god.y); g.lineTo(m.x, m.y - 14); g.stroke(); }
+  for (const m of G.mobs) drawMob(m);
+  for (const h of G.shots) { g.strokeStyle = CHARS.joe.body; g.lineWidth = 3; g.globalAlpha = Math.max(0.2, 1 - h.t / h.life); const a = Math.atan2(h.vy, h.vx);
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(h.x - Math.cos(a) * k * 8, h.y - Math.sin(a) * k * 8, Math.max(4, h.r - k * 4), a - 1.1, a + 1.1); g.stroke(); } g.globalAlpha = 1; }
+  for (const st of G.saints) if (st.free) drawSaint(st);
+  for (const h of G.team.slice(1)) drawHero(h);
+  drawHero(p);
+  for (const w of G.words) { g.font = '900 18px system-ui, sans-serif'; const tw = g.measureText(w.txt).width + 16, bob = Math.sin(w.t * 3) * 4;
+    g.globalAlpha = w.t > 7 ? Math.max(0.2, 9 - w.t) / 2 : 1; g.fillStyle = ink; rr(w.x - tw / 2, w.y - 14 + bob, tw, 28, 8); g.fill(); txt(w.txt, w.x, w.y + 1 + bob, 18, paper); g.globalAlpha = 1; }
+  if (G.chill > 0) for (let k = 0; k < 7; k++) { const t = (G.t * 0.25 + k / 7) % 1, j = G.team.find(h => h.who === 'joe'), x = j.x + Math.sin(k * 2.3 + G.t) * 20 + k * 4, y = j.y - 20 - t * 110;
+    g.fillStyle = 'rgba(200,200,200,' + (0.6 * (1 - t)) + ')'; g.beginPath(); g.arc(x, y, 8 + t * 18, 0, 7); g.fill(); }
+  for (const q of G.pops) { g.globalAlpha = 1 - q.t; txt(q.txt, q.x, q.y - q.t * 30, 14, q.col === '#111' ? ink : q.col); g.globalAlpha = 1; }
+  g.restore();
+  if (G.chill > 0) { g.fillStyle = dark ? 'rgba(120,140,120,.16)' : 'rgba(150,170,150,.18)'; g.fillRect(V.x, V.y, V.w, V.h); }
+  if (G.flash > 0) { g.fillStyle = '#fff'; g.globalAlpha = Math.min(1, G.flash * 1.6) * (reduce ? 0.3 : 0.85); g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+  /* the open stage door: an arrow at the edge pointing the way */
+  if (G.door && !G.exited) { const dx = M.door.x - p.x, dy = M.door.y - p.y, d = Math.hypot(dx, dy);
+    if (Math.abs(M.door.x - cam.x - V.w / 2) > V.w / 2 - 10 || Math.abs(M.door.y - cam.y - V.h / 2) > V.h / 2 - 10) {
+      const a = Math.atan2(dy, dx), ax = V.x + V.w / 2 + Math.cos(a) * (Math.min(V.w, V.h) / 2 - 40), ay = V.y + V.h / 2 + Math.sin(a) * (Math.min(V.w, V.h) / 2 - 40);
+      g.save(); g.translate(ax, ay); g.rotate(a); g.fillStyle = RED; g.beginPath(); g.moveTo(16, 0); g.lineTo(-10, -11); g.lineTo(-10, 11); g.fill(); g.restore();
+      txt('STAGE DOOR ' + Math.round(d / T) + ' STEPS', ax, ay + 20, 10, RED); } }
+  /* speech bubble */
+  if (G.talk > 0) {
+    const msg = G.talkMsg || (G.lvl === 0 ? 'This one’s Peacemaker. Grab the words, and wait for Ira’s fill!' : 'Last song. Big Strings is in here somewhere.'), who = G.talkMsg ? G.talkWho : 'Smokin’ Joe';
+    g.font = '700 13px system-ui, sans-serif'; const tw = Math.min(V.w - 30, g.measureText(msg).width + 28), bx = V.x + V.w / 2 - tw / 2, by = V.y + 92;
+    g.fillStyle = dark ? '#222' : '#fff'; g.strokeStyle = ink; g.lineWidth = 2; rr(bx, by, tw, 50, 10); g.fill(); g.stroke();
+    txt(who, bx + 12, by + 13, 12, RED, 'left'); g.font = '700 13px system-ui, sans-serif'; g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(msg, bx + 12, by + 33, tw - 24);
+  }
+  /* the top strip: health, boosts, the meter, score, and what the song is doing */
+  const x0 = V.x + 10, y0 = V.y + 20;
+  g.fillStyle = dark ? 'rgba(17,17,17,.82)' : 'rgba(244,241,234,.9)'; rr(V.x + 4, y0 - 12, V.w - 8, 50, 8); g.fill();
+  g.fillStyle = RED; g.beginPath(); g.arc(x0 + 4, y0 + 4, 5, 0, 7); g.arc(x0 + 12, y0 + 4, 5, 0, 7); g.moveTo(x0 - 1, y0 + 6); g.lineTo(x0 + 8, y0 + 16); g.lineTo(x0 + 17, y0 + 6); g.fill();
+  txt(String(Math.max(0, Math.ceil(p.hp))), x0 + 24, y0 + 6, 16, p.hp < 150 ? RED : ink, 'left');
+  txt(C().item + ' x' + p.boosts, x0 + 82, y0 + 6, 13, ink, 'left');
+  const mw = Math.min(170, V.w - 200), mx = V.x + V.w - mw - 12;
   g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(mx, y0 - 3, mw, 16);
   g.fillStyle = p.drunk >= 60 ? ink : RED; g.fillRect(mx, y0 - 3, mw * clamp(p.drunk / 100, 0, 1), 16);
   g.strokeStyle = ink; g.beginPath(); g.moveTo(mx + mw * 0.6, y0 - 6); g.lineTo(mx + mw * 0.6, y0 + 16); g.stroke();
-  txt((mw > 140 ? 'DRUNK METER: ' : '') + (p.drunk >= 60 ? 'WOBBLY' : p.drunk >= 30 ? 'BUZZ' : 'SIP'), mx + mw / 2, y0 + 25, 10, ink);
-  txt('SCORE ' + G.score, x0, y0 + 26, 13, ink, 'left');
-  const tag = p.nap > 0 ? 'NAP TIME' : inSolo() ? 'SOLO! CAN’T GET HURT' : inFill() ? 'DRUM FILL... BOMB COMING' : p.scramble > 0 ? 'BRAIN STATIC: LEFT AND RIGHT FLIPPED' : p.power > 0 ? 'WINE POWER x2' : '';
-  if (tag) { g.font = '900 15px system-ui, sans-serif'; const tw = g.measureText(tag).width + 18; g.fillStyle = RED; rr(V.x + V.w / 2 - tw / 2, y0 + 44, tw, 26, 6); g.fill(); txt(tag, V.x + V.w / 2, y0 + 57, 15, '#fff'); }
+  txt((mw > 140 ? C().meter + ': ' : '') + C().levels[p.drunk >= 60 ? 2 : p.drunk >= 30 ? 1 : 0], mx + mw / 2, y0 + 25, 10, ink);
+  txt((V.w > 420 ? C().name.toUpperCase() + '  ·  ' : '') + 'SAINTS ' + G.saved + '/' + G.saints.length + '  ·  SCORE ' + G.score, x0, y0 + 26, 11, ink, 'left');
+  const tag = G.chill > 0 ? 'SMOKE BREAK: ' + Math.ceil(G.chill) + '...' : p.nap > 0 ? 'NAP TIME' : inSolo() ? 'SOLO! CAN’T GET HURT' : inFill() ? 'DRUM FILL... BOMB COMING'
+    : p.scramble > 0 ? 'BRAIN STATIC: CONTROLS FLIPPED' 
+    : G.encore > 0 ? 'ENCORE: NOBODY GETS HURT ' + Math.ceil(G.encore) : G.fuzz > 0 ? 'FUZZ: TEAM HITS x2 ' + Math.ceil(G.fuzz) : p.power > 0 ? C().power : G.door && !G.exited ? 'STAGE DOOR OPEN' : '';
+  if (tag) { g.font = '900 14px system-ui, sans-serif'; const tw = g.measureText(tag).width + 18; g.fillStyle = RED; rr(V.x + V.w / 2 - tw / 2, y0 + 44, tw, 24, 6); g.fill(); txt(tag, V.x + V.w / 2, y0 + 56, 14, '#fff'); }
 };
 /* ==== APP CODE END ==== */
 
