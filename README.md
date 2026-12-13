@@ -74,6 +74,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [Engineering](https://david-i-schwartz.github.io/engineeringification/): another site
 
+### Websites
+
+- [Websites](https://github.com/david-i-schwartz/academic-site-starter): another site
+
 ## How it works
 
 - `src/` holds the published copy of each app, one HTML file each. `site.json` lists them.
