@@ -1,0 +1,28 @@
+{
+  "name": "LASTCL: Saints & Winos: Last Call",
+  "short_name": "LASTCL",
+  "description": "A rough test of the band's arcade brawler: Peacemaker as the first level, monsters on the beat, wine, and a Drunk Meter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#C4161C",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
