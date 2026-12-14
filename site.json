@@ -1,12 +1,12 @@
 {
   "title": "Web & Mobile Apps",
-  "tagline": "Small apps that run in any browser, on a phone, tablet or computer.",
+  "tagline": "Small apps that run in any browser, on a phone, tablet or computer. Some items show up under more than one category, because they cross over.",
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.3",
-    "date": "12 Dec 2026",
-    "changes": "The Family Grapevine, a family prediction game with pretend grapes, joins Know Your Family under Family Games."
+    "version": "0.2.4",
+    "date": "14 Dec 2026",
+    "changes": "The front page now says that some items show up under more than one category, because they cross over."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -83,6 +83,12 @@
       "link": "https://david-i-schwartz.github.io/engineeringification/",
       "accent": "#B45309",
       "blurb": "Engineering and proposal tools, on the Engineeringification site."
+    },
+    {
+      "name": "Websites",
+      "link": "https://github.com/david-i-schwartz/academic-site-starter",
+      "accent": "#0E6B6B",
+      "blurb": "A starter kit and complete guide for building your own academic website with a CV that builds itself."
     }
   ],
   "sections": [
@@ -271,10 +277,7 @@
         "Games",
         "Teaching"
       ],
-      "category": [
-        "Cyber Games",
-        "Teaching"
-      ]
+      "category": "Cyber Games"
     },
     {
       "file": "src/site-shortcuts.html",
@@ -331,6 +334,16 @@
       "name": "Miko Finds Hazel",
       "tagline": "A cosy castle climb: big Miko the cat swats cracked blocks, eats a lot of snacks, finds pies and rescues his little sister Hazel. It saves itself, and the lives never run out.",
       "accent": "#7A3FB0",
+      "section": "Games",
+      "category": "General Games"
+    },
+    {
+      "file": "src/last-call.html",
+      "folder": "last-call",
+      "code": "LASTCL",
+      "name": "Saints & Winos: Last Call",
+      "tagline": "A rough test of the band's arcade brawler: Peacemaker as the first level, monsters on the beat, wine, and a Drunk Meter.",
+      "accent": "#C4161C",
       "section": "Games",
       "category": "General Games"
     },

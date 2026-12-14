@@ -151,14 +151,30 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
   const share=shareOf(given,info.code);
   if(share)manifest.share_target={action:'./share-target',method:'POST',enctype:'multipart/form-data',params:{files:[{name:'files',accept:share.accept}]}};
   const cache=info.code.toLowerCase()+'-'+hash(page);
-  const swText=`/* ${info.code}'s offline helper: keeps a copy so the Home Screen app opens without a connection, and fetches new versions when online. */
-const CACHE='${cache}',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+  /* 1.13.1: on a very weak signal the app's own page (its start page and the files in FILES) waits at most 3 seconds for the
+     network, then opens from the saved copy while the download finishes in the background for next time. With no saved copy yet
+     it keeps waiting for the network. Everything else (other same-site requests, other sites, POSTs, WebSockets, WebRTC) is
+     handled exactly as before or not touched at all: a service worker never sees WebSocket or WebRTC traffic. */
+  const swText=`/* ${info.code}'s offline helper: keeps a copy so the Home Screen app opens without a connection, and fetches new versions when online.
+   On a very weak signal the app's own page waits at most 3 seconds for the network, then opens from the saved copy (Manifest ${G.GEN_VERSION}).
+   Only the app's own files get the time limit; other requests go to the network as before, and requests to other sites are never touched. */
+const CACHE='${cache}',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'],WAIT=3000;
+const OWN=new Set(FILES.map(f=>new URL(f,self.registration.scope).pathname));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('${info.code.toLowerCase()}-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r})
-    .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
+  let keep=Promise.resolve();
+  const net=fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();keep=caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{})}return r});
+  const saved=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'));
+  if(e.request.mode!=='navigate'&&!OWN.has(new URL(e.request.url).pathname)){e.respondWith(net.catch(saved));return}
+  /* the app's own page: whichever comes first, the network or (after WAIT ms, if there is one) the saved copy; the download goes on to refresh the copy */
+  e.waitUntil(net.then(()=>keep,()=>{}));
+  e.respondWith(new Promise(done=>{
+    let sent=false;const send=r=>{if(!sent){sent=true;clearTimeout(t);done(r||Response.error())}};
+    const t=setTimeout(()=>{saved().then(r=>{if(r)send(r)},()=>{})},WAIT);
+    net.then(send,()=>saved().then(send,()=>send()));
+  }));
 });
 `;
   return{info,ink,files:{'index.html':page,'manifest.webmanifest':JSON.stringify(manifest,null,2),'sw.js':share?swText+shareSw(share):swText},

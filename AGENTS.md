@@ -24,7 +24,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
    {"file": "src/milspeak.html", "folder": "milspeak", "code": "MIL", "name": "Civilian's Guide to Milspeak",
     "tagline": "One plain sentence about what it does.", "accent": "#2E5AAC", "section": "Websites"}
    ```
-   - `category`: which tile the app sits under on the front page (Manifest 1.12). Use one of the names in `"categories"` at the top of `site.json`: General Games, Spiritual Games, Cyber Games, Chaplain Games, Bead & Craft, Comics, Reference, Teaching, Everyday or Make Your Own. A list, such as `["Cyber Games", "Teaching"]`, puts it under both; its ‹ DIS button goes to the first. The build stops if the name isn't in the list. Put the same category in the app's row of the Apps Registry (column Category). If you aren't sure which fits, ask the owner. Apps keep their own folder and address whatever their category.
+   - `category`: which tile the app sits under on the front page (Manifest 1.12). Use one of the names in `"categories"` at the top of `site.json`: General Games, Spiritual Games, Cyber Games, Chaplain Games, Bead & Craft, Comics, Reference, Teaching, Everyday or Make Your Own. A list, such as `["Cyber Games", "Teaching"]`, puts it under both. **One home, extra tags:** the first name is the app's home category, where its ‹ DIS button goes; any names after it are extra tags. The app is listed on every tile it names, so an item that crosses over (a disaster game that is also a chaplain game, say) needs no second copy. Choose the home and the tags when the app is built. A tile that opens another site (`"link"`) can't list apps, so don't make one an app's home. The build stops if the name isn't in the list. Put the same category in the app's row of the Apps Registry (column Category). If you aren't sure which fits, ask the owner. Apps keep their own folder and address whatever their category.
    - `section`: the older grouping, still used for the README's headings when there are no categories. Use one of the names in `"sections"` at the top of `site.json`: Websites, Games, Crafts, Teaching or Administration. To show an app in two sections, give a list, such as `["Games", "Teaching"]`. If you aren't sure which fits, ask the owner. An app without a section still builds, but it lands under More Apps and the build prints a note.
    - `code`: 2 to 6 capital letters or digits. It's drawn as beads on the Home Screen icon.
    - `accent`: the app's main colour. If you leave it out, the build uses the page's `--accent` colour, or teal.
@@ -64,6 +64,12 @@ The built folders must always be exactly what `node tools/cli.js site site.json 
 
 Delete its entry in `site.json`, its `src/` file and its built folder. Then build, check, commit and push.
 
+## Anchors
+
+`anchors/` holds frozen, owner-approved references (pictures and lists of controls) for a few apps, and every push and pull request checks the built site against them (`anchors/README.md`). Read them, but never change them in the same change as an app. If you changed an anchored app on purpose and the anchor check fails, tell the owner and, if they want, prepare a separate pull request that changes only `anchors/`. Only the owner merges it.
+
+`play/` holds recorded playthroughs (for now, a winning run of Turkey Gets Away, Forest 1), which every push and pull request replays with no AI (`play/README.md`). They follow the same rule as anchors: if a game's play changes on purpose and its replay fails, record a new run in a separate pull request that changes only `play/`, and tell the owner.
+
 ## Don't
 
 - Don't edit built files (`index.html`, `README.md`, the app folders). Change `src/` or `site.json`, then build.
@@ -71,6 +77,7 @@ Delete its entry in `site.json`, its `src/` file and its built folder. Then buil
 - Don't publish an app the owner marks private, confidential or under a non-disclosure agreement, and don't mention it here either. If you aren't sure an app may be public, ask the owner first.
 - Don't add libraries, trackers, analytics or anything that loads from another site.
 - Don't remove `tig` (the reference app the tests use), `tools/` or `LICENSE`.
+- Don't change `anchors/` or `play/` together with any app, and don't merge a change to either.
 
 ## If you can't push to GitHub
 

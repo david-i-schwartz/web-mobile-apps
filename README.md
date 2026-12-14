@@ -11,6 +11,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
 - [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
+- [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
 - [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
 - [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
 
@@ -58,7 +59,6 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
 - [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
-- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
 
 ### Everyday
 
@@ -73,6 +73,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### Engineering
 
 - [Engineering](https://david-i-schwartz.github.io/engineeringification/): another site
+
+### Websites
+
+- [Websites](https://github.com/david-i-schwartz/academic-site-starter): another site
 
 ## How it works
 

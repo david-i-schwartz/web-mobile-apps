@@ -1,0 +1,58 @@
+{
+  "_about": "Frozen, owner-approved references for anchor checks (anchors/check.py). Apps are listed by folder. Each state is the app after a list of steps (none = as it opens). Change this file and anything under anchors/ only in a pull request of its own that the owner approves.",
+  "sizes": {
+    "phone": [
+      390,
+      844
+    ],
+    "desktop": [
+      1280,
+      800
+    ]
+  },
+  "tolerance": {
+    "channel": 40,
+    "pixels": 0.002
+  },
+  "apps": {
+    "milspeak": {
+      "states": [
+        {
+          "name": "open"
+        }
+      ]
+    },
+    "hex-cubes": {
+      "states": [
+        {
+          "name": "open"
+        }
+      ]
+    },
+    "turkey": {
+      "states": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "after-play",
+          "steps": [
+            {
+              "click": "Play",
+              "exact": true,
+              "wait": 600
+            },
+            {
+              "press": "ArrowRight",
+              "wait": 300
+            },
+            {
+              "press": "Space",
+              "wait": 600
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
