@@ -68,6 +68,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### Audio & Video
 
 - [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
+- [`shed/`](https://david-i-schwartz.github.io/web-mobile-apps/shed/): SHED, Woodshed
 
 ### Make Your Own
 

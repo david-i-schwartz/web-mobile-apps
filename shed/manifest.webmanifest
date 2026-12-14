@@ -1,0 +1,28 @@
+{
+  "name": "SHED: Woodshed",
+  "short_name": "SHED",
+  "description": "A drum practice player for your own MP3 and WAV files: build timed sets that go slow, medium, fast and back, save named playlists, and let it play song to song. Works offline; your music never leaves this device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#8A4B1F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

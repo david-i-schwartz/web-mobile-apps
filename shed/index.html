@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8A4B1F">
+<meta name="generator" content="Manifest 1.13.1">
+<title>SHED: Woodshed</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%238A4B1F%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESHED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "SHED",
+ "name": "Woodshed",
+ "tagline": "A drum practice player for your own MP3 and WAV files: build timed sets that go slow, medium, fast and back, save named playlists, and let it play song to song. Works offline; your music never leaves this device.",
+ "version": "0.1",
+ "date": "13 Dec 2026",
+ "unit": {
+  "one": "song",
+  "many": "songs"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#8A4B1F",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Practice sets",
+   "links": [
+    {
+     "title": "Practice (learning method)",
+     "url": "https://en.wikipedia.org/wiki/Practice_(learning_method)",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Tempo",
+     "url": "https://en.wikipedia.org/wiki/Tempo",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Rudiments",
+   "links": [
+    {
+     "title": "Drum rudiment",
+     "url": "https://en.wikipedia.org/wiki/Drum_rudiment",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Playlists and players",
+   "links": [
+    {
+     "title": "M3U",
+     "url": "https://en.wikipedia.org/wiki/M3U",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Web Audio API",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+     "source": "MDN"
+    }
+   ]
+  },
+  {
+   "topic": "Taking the drums out",
+   "links": [
+    {
+     "title": "Music source separation",
+     "url": "https://en.wikipedia.org/wiki/Music_Source_Separation",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "StemRoller",
+     "url": "https://github.com/stemrollerapp/stemroller",
+     "source": "GitHub"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first try-out version, on Manifest. Choose your music folder, tag songs Slow, Medium or Fast (or let folder names do it), build a timed set that follows a tempo shape, save named playlists, add a rudiments warm-up with a click, and play it all song to song. A Saints and Winos library keeps the"
+ ],
+ "credits": [
+  "Idea and design: Dave Schwartz. Built by Claude.",
+  "Sets, the player, the click and the rudiments warm-up are SHED's own code. No other app's code is used.",
+  "Rudiment names follow the Percussive Arts Society's list of 40 International Drum Rudiments."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/shed/",
+ "oldCodes": [],
+ "key": "shed:",
+ "oldKeys": [],
+ "ext": ".shed.json",
+ "core": "1.7.3",
+ "generator": "1.13.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.13.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- SHED's accent colours (from the spec) ---- */
+:root{--accent:#8A4B1F;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#B38A6D;--accent-ink:#1D1611}}
+:root[data-theme="dark"]{--accent:#B38A6D;--accent-ink:#1D1611}
+/* ==== APP CSS START ==== */
+.group{position:relative}
+.libStat{margin:8px 0 0;font-size:15px}
+.cnts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.cnt{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--chip)}
+.badge{display:inline-block;min-width:2.2em;text-align:center;font:700 12px/20px system-ui,sans-serif;border-radius:999px;padding:0 6px;border:1px solid var(--line);color:var(--ink);background:var(--chip)}
+.badge.s{background:#D8ECF7;border-color:#9CC8E3;color:#123A52}
+.badge.m{background:#F6EBC9;border-color:#E0C77A;color:#4D3A07}
+.badge.f{background:#F7D5CF;border-color:#E39A8C;color:#5A1A0E}
+.badge.r{background:#E3DDF4;border-color:#B4A6DE;color:#2E2357}
+.badge.g{background:var(--chip)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.s{background:#173447;border-color:#2C5A78;color:#CFE7F6}
+ :root:not([data-theme="light"]) .badge.m{background:#3D3313;border-color:#6B5A22;color:#F3E3B0}
+ :root:not([data-theme="light"]) .badge.f{background:#4A1F17;border-color:#7A3A2C;color:#F6CFC6}
+ :root:not([data-theme="light"]) .badge.r{background:#2C2549;border-color:#4D4380;color:#DCD5F5}}
+.songs{list-style:none;padding:0!important;margin:8px 0 0!important}
+.songs li{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0!important;background:var(--panel)}
+.songs li:focus{outline:3px solid var(--accent);outline-offset:1px}
+.songs li.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.songs li.done{opacity:.6}
+.songs li.gone{opacity:.55}
+.sTop{display:flex;gap:8px;align-items:center;min-width:0}
+.sName{font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1}
+.sLen{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);white-space:nowrap}
+.sPath{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:2px 0 0}
+.sCtl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.sCtl .seg{margin:0;flex:0 1 auto}
+.sCtl .seg button{flex:0 0 auto;min-width:64px;padding:7px 10px}
+.btn.sm{font-size:14px;padding:6px 12px}
+.ib.sm{font-size:17px}
+.skipLab{display:flex;gap:6px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.npTitle{font-size:clamp(20px,5vw,28px);font-weight:800;line-height:1.2;margin:4px 0 2px;overflow-wrap:anywhere}
+.npMeta{color:var(--muted);font-size:15px;margin:0}
+.npBig{font:800 clamp(34px,10vw,56px)/1.1 ui-monospace,Menlo,Consolas,monospace;margin:6px 0;font-variant-numeric:tabular-nums}
+.npCtl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.npCtl .btn{min-height:56px;min-width:56px;font-size:18px}
+.npCtl .btn.primary{min-width:120px}
+.timeRow{display:flex;justify-content:space-between;font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+#npBarWrap{cursor:pointer;padding:6px 0}
+#npBarWrap .bar{height:14px;margin:0}
+.npNext{margin:8px 0 0;font-size:15px}
+.mins .seg button,.seg.wrap button{flex:1 1 auto}
+.seg.wrap{flex-wrap:wrap;border-radius:26px}
+.rudList{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
+.rudList label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.setHead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:10px 0 0}
+.setHead b{font-size:17px}
+.inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.plRow .sTop{flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);margin:6px 0 0}
+.msg:not(:empty){margin-top:8px;font-size:14px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px;background:var(--panel)}
+@media (max-width:520px){.sCtl .seg button{min-width:52px}}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+@media (max-width:520px){.frow{grid-template-columns:minmax(0,1fr)}}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SHED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../audio-video/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so SHED can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/shed/">https://david-i-schwartz.github.io/web-mobile-apps/shed/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">SHED: Woodshed</h1>
+  <p id="appTag">A drum practice player for your own MP3 and WAV files: build timed sets that go slow, medium, fast and back, save named playlists, and let it play song to song. Works offline; your music never leaves this device.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="playBox" data-ui="playSec" open hidden>
+      <summary><h2>Now Playing</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipPlay" aria-label="Help: Now Playing">?</button>
+      <div class="tip" id="tipPlay" hidden>
+        <h4>Playing a Set</h4>
+        <ul><li>SHED plays the set from top to bottom by itself, with the gap you chose between songs.</li>
+          <li>A rudiments block shows the rudiment, counts down and plays a click. Use − and + to change the speed while you play.</li>
+          <li>Tap the bar to jump within a song.</li></ul>
+        <h4>Keys</h4>
+        <ul><li><kbd>Space</kbd> play or pause, <kbd>N</kbd> next, <kbd>P</kbd> previous. Media keys on a keyboard work too.</li></ul>
+      </div>
+      <p class="npMeta" id="npWhere"></p>
+      <p class="npTitle" id="npTitle">Nothing yet</p>
+      <p class="npMeta" id="npSub"></p>
+      <p class="npBig" id="npBig" hidden></p>
+      <div id="npBarWrap" role="slider" tabindex="0" aria-label="Position in this song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"><span id="npFill"></span></div></div>
+      <div class="timeRow"><span id="npAt">0:00</span><span id="npLeft"></span></div>
+      <div class="npCtl">
+        <button type="button" class="btn" id="npPrev" aria-label="Previous">⏮</button>
+        <button type="button" class="btn primary" id="npPlay">Play</button>
+        <button type="button" class="btn" id="npNext" aria-label="Next">⏭</button>
+        <button type="button" class="btn" id="npStop">Stop</button>
+      </div>
+      <div class="npCtl" id="bpmCtl" hidden>
+        <button type="button" class="btn" id="bpmDown" aria-label="Slower">−</button>
+        <span id="bpmNow" aria-live="polite"></span>
+        <button type="button" class="btn" id="bpmUp" aria-label="Faster">+</button>
+      </div>
+      <p class="npNext" id="npNextUp"></p>
+      <div class="row wide"><label for="sVol">Volume</label><input type="range" id="sVol" min="0" max="100" step="1"><output id="sVolOut"></output></div>
+      <div class="row wide"><label for="sClick">Click volume</label><input type="range" id="sClick" min="0" max="100" step="1"><output id="sClickOut"></output></div>
+    </details>
+
+    <details class="group" id="libBox" data-ui="libSec" open>
+      <summary><h2>Your Music</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipLib" aria-label="Help: Your Music">?</button>
+      <div class="tip" id="tipLib" hidden>
+        <h4>What This Does</h4>
+        <p>SHED plays MP3, WAV and other music files that are already on this computer or tablet. Nothing is uploaded, and it works with no internet.</p>
+        <h4>Choosing Your Music</h4>
+        <ul><li><b>On a computer:</b> press <b>Choose music folder</b> and pick the folder that holds your songs (folders inside it are included). The browser may ask whether to “upload” them: it means to this page only, and nothing leaves the computer.</li>
+          <li><b>In Chrome or Edge:</b> after the first time, <b>Open my folder again</b> brings the same folder back with one click.</li>
+          <li><b>On an iPad or phone:</b> press <b>Choose songs</b> and select the songs in Files.</li>
+          <li>Browsers don’t let a page open your files by itself, so choose the folder each time you open SHED. Your tags, playlists and sets are remembered.</li></ul>
+        <h4>Two Libraries</h4>
+        <ul><li><b>My Songs</b> is your own collection. <b>Saints and Winos</b> is for the band’s rough mixes, with its own tags and playlists.</li></ul>
+        <h4>Quick Tagging with Folders</h4>
+        <ul><li>Songs in folders named <b>Slow</b>, <b>Medium</b> or <b>Fast</b> are tagged for you. You can change any tag later.</li></ul>
+      </div>
+      <div class="seg" role="group" aria-label="Library">
+        <button type="button" data-k="shed.lib" data-v="mine">My Songs</button><button type="button" data-k="shed.lib" data-v="sw">Saints and Winos</button>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="reopen" hidden>Open my folder again</button>
+        <label class="btn primary pick" id="pickDirWrap">Choose music folder<input type="file" id="pickDir" webkitdirectory directory multiple aria-label="Choose music folder"></label>
+        <label class="btn pick" id="pickFilesWrap">Choose songs<input type="file" id="pickFiles" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.aif,.aiff,.wma" aria-label="Choose songs"></label>
+      </div>
+      <p class="libStat" id="libStat" aria-live="polite"></p>
+      <div class="cnts" id="libCnts"></div>
+      <div id="readWork" hidden>
+        <p class="sub" id="readMsg" aria-live="polite"></p>
+        <div class="bar" role="progressbar" aria-label="Reading song lengths" aria-valuemin="0" aria-valuemax="100" id="readBar"><span id="readFill"></span></div>
+      </div>
+    </details>
+
+    <details class="group" id="setBox" data-ui="setSec" open>
+      <summary><h2>Build a Set</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipSet" aria-label="Help: Build a Set">?</button>
+      <div class="tip" id="tipSet" hidden>
+        <h4>How a Set Is Made</h4>
+        <ul><li>Choose how long you want to play and a shape. SHED splits the time across the shape and picks songs tagged with each speed, so <b>Slow → Fast → Slow</b> warms you up, works you hard and cools you down.</li>
+          <li>Songs you played in the last three days come up less often. Songs marked <b>Leave out</b> never come up in a made set.</li>
+          <li>Custom shape: type letters, such as <b>S M F F M S</b>. S is Slow, M is Medium, F is Fast, A is any.</li>
+          <li>The rudiments warm-up comes first, with a click. Its minutes count toward the length.</li></ul>
+        <h4>Changing the Set</h4>
+        <ul><li><b>↻</b> swaps a song for another of the same speed. Use the arrows to move songs, ✕ to take one out, and <b>+ Set</b> in Tag Songs to add any song.</li>
+          <li><b>Save as playlist</b> keeps the set under a name. <b>Save M3U</b> makes a playlist file that VLC and other players can open: save it in your music folder (the top one you chose) so they find the songs.</li></ul>
+      </div>
+      <h3>Length</h3>
+      <div class="seg wrap" role="group" aria-label="Length in minutes">
+        <button type="button" data-k="shed.mins" data-v="20">20 min</button><button type="button" data-k="shed.mins" data-v="30">30</button><button type="button" data-k="shed.mins" data-v="45">45</button><button type="button" data-k="shed.mins" data-v="60">60</button><button type="button" data-k="shed.mins" data-v="90">90</button>
+      </div>
+      <h3>Shape</h3>
+      <div class="seg wrap" role="group" aria-label="Shape">
+        <button type="button" data-k="shed.shape" data-v="arc">Slow → Fast → Slow</button><button type="button" data-k="shed.shape" data-v="up">Build Up</button><button type="button" data-k="shed.shape" data-v="fast">All Fast</button><button type="button" data-k="shed.shape" data-v="mix">Mixed</button><button type="button" data-k="shed.shape" data-v="custom">Custom</button>
+      </div>
+      <div class="frow" id="customRow" hidden><label for="sCustom" class="sub">Custom shape (S, M, F or A)</label><input type="text" id="sCustom" maxlength="40" autocomplete="off" spellcheck="false"></div>
+      <h3>Between Songs</h3>
+      <div class="seg wrap" role="group" aria-label="Gap between songs">
+        <button type="button" data-k="shed.gap" data-v="0">No gap</button><button type="button" data-k="shed.gap" data-v="5">5 s</button><button type="button" data-k="shed.gap" data-v="10">10 s</button><button type="button" data-k="shed.gap" data-v="20">20 s</button><button type="button" data-k="shed.gap" data-v="60">1 min</button>
+      </div>
+      <div class="checks"><label><input type="checkbox" data-k="shed.rud.on"> Start with a rudiments warm-up</label></div>
+      <div id="rudOpts" hidden>
+        <div class="seg wrap" role="group" aria-label="Warm-up minutes">
+          <button type="button" data-k="shed.rud.mins" data-v="5">5 min</button><button type="button" data-k="shed.rud.mins" data-v="10">10</button><button type="button" data-k="shed.rud.mins" data-v="15">15</button>
+        </div>
+        <div class="row wide"><label for="sBpm">Click speed</label><input type="range" id="sBpm" min="40" max="220" step="2"><output id="sBpmOut"></output></div>
+        <div class="rudList" id="rudList"></div>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="makeSet">Make a set</button>
+        <button type="button" class="btn" id="clearSet">Clear the set</button>
+      </div>
+      <p class="sub msg" id="setMsg" aria-live="polite"></p>
+      <div id="setView" hidden>
+        <div class="setHead"><b id="setName">Your Set</b><span class="sub" id="setMeta"></span></div>
+        <ul class="songs" id="setList"></ul>
+        <div class="btns"><button type="button" class="btn primary" id="playSet">Play this set</button><button type="button" class="btn" id="m3uSet">Save M3U</button></div>
+        <div class="inline"><input type="text" id="plName" maxlength="60" placeholder="Playlist name" aria-label="Playlist name" autocomplete="off"><button type="button" class="btn" id="savePl">Save as playlist</button></div>
+        <p class="sub msg" id="setMsg2" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="plBox" data-ui="plSec" open>
+      <summary><h2>Playlists</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipPl" aria-label="Help: Playlists">?</button>
+      <div class="tip" id="tipPl" hidden>
+        <ul><li>A playlist is a set you saved under a name. <b>Play</b> plays it now. <b>Open</b> puts it in Build a Set, where you can change it and save it again under the same name.</li>
+          <li>To make one by hand: press <b>Clear the set</b>, add songs with <b>+ Set</b> in Tag Songs, then <b>Save as playlist</b>.</li>
+          <li><b>Shuffle</b> plays a playlist in a new order.</li></ul>
+      </div>
+      <ul class="songs" id="plList"></ul>
+      <p class="sub msg" id="plMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="tagBox" data-ui="tagSec" open>
+      <summary><h2>Tag Songs</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipTag" aria-label="Help: Tag Songs">?</button>
+      <div class="tip" id="tipTag" hidden>
+        <ul><li>Give each song a speed: <b>Slow</b>, <b>Medium</b> or <b>Fast</b>. Made sets use these tags.</li>
+          <li><b>▶</b> plays a bit of the song so you can tell. <b>Leave out</b> keeps a song out of made sets (it can still go in playlists).</li>
+          <li>Keys, after clicking a song: <kbd>1</kbd> Slow, <kbd>2</kbd> Medium, <kbd>3</kbd> Fast, <kbd>0</kbd> no tag, <kbd>Space</kbd> listen, <kbd>↓</kbd> <kbd>↑</kbd> next and previous song, <kbd>A</kbd> add to the set.</li></ul>
+      </div>
+      <div class="seg wrap" role="group" aria-label="Show">
+        <button type="button" data-k="shed.show" data-v="none">Not tagged</button><button type="button" data-k="shed.show" data-v="s">Slow</button><button type="button" data-k="shed.show" data-v="m">Medium</button><button type="button" data-k="shed.show" data-v="f">Fast</button><button type="button" data-k="shed.show" data-v="all">All</button>
+      </div>
+      <input type="text" id="tagFind" placeholder="Find a song" aria-label="Find a song" autocomplete="off">
+      <p class="sub" id="tagCount"></p>
+      <ul class="songs" id="tagList"></ul>
+      <div class="btns"><button type="button" class="btn" id="tagMore" hidden>Show more</button></div>
+    </details>
+
+    <details class="group" id="moveBox" data-ui="moveSec">
+      <summary><h2>Save and Move</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="tipMove" aria-label="Help: Save and Move">?</button>
+      <div class="tip" id="tipMove" hidden>
+        <ul><li>Your tags, playlists and sets are kept in this browser only. To use them on another computer or browser, save them to a file here and open the file there.</li>
+          <li>The file holds song names, folders, tags and playlists, not the music.</li></ul>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="saveTags">Save tags and playlists</button>
+        <label class="btn pick">Open a tags file<input type="file" id="openTags" accept=".json,.shed.json,application/json" aria-label="Open a tags file"></label>
+      </div>
+      <div class="btns"><button type="button" class="btn" id="forgetLib">Forget this library’s tags</button></div>
+      <p class="sub msg" id="moveMsg" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">SHED 0.1, made with Manifest 1.13.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* SHED: Woodshed 0.1. Made with Manifest 1.13.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* SHED's own code: the library (songs, tags, lengths), set making, playlists, the player with its click, and moving tags. */
+const LIBS={mine:'My Songs',sw:'Saints and Winos'};
+const CATS={s:'Slow',m:'Medium',f:'Fast'};
+const RUDS=['Single Stroke Roll','Double Stroke Open Roll','Single Paradiddle','Double Paradiddle','Paradiddle-diddle','Single Stroke Four',
+  'Single Stroke Seven','Five Stroke Roll','Seven Stroke Roll','Nine Stroke Roll','Triple Stroke Roll','Multiple Bounce Roll',
+  'Flam','Flam Accent','Flam Tap','Flamacue','Flam Paradiddle','Drag','Single Ratamacue','Lesson 25'];
+const AUDIO_EXT=/\.(mp3|wav|m4a|aac|ogg|oga|opus|flac|aif|aiff|wma|mp4)$/i;
+const SHAPES={arc:'smfms',up:'smf',fast:'f',mix:'a'};
+addSettings({shed:{lib:'mine',mins:45,shape:'arc',custom:'S M F M S',gap:5,show:'none',vol:90,click:70,
+  rud:{on:false,mins:10,bpm:80,pick:['Single Stroke Roll','Double Stroke Open Roll','Single Paradiddle','Flam Tap']}}},
+  {'shed.lib':['mine','sw'],'shed.shape':['arc','up','fast','mix','custom'],'shed.show':['none','s','m','f','all'],
+   'shed.mins':[20,30,45,60,90],'shed.gap':[0,5,10,20,60],'shed.rud.mins':[5,10,15]},
+  {'shed.vol':[0,100],'shed.click':[0,100],'shed.rud.bpm':[40,220]},
+  (o)=>{const r=o.shed.rud;r.pick=(Array.isArray(r.pick)?r.pick:[]).filter(n=>RUDS.includes(n));
+    o.shed.custom=String(o.shed.custom||'').slice(0,40)});
+
+/* ---------- small helpers ---------- */
+const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const nameOf=p=>String(p).split('/').pop().replace(/\.[^.]+$/,'');
+const folderOf=p=>{const a=String(p).split('/');a.pop();return a.join(' / ')};
+const badge=c=>c==='r'?'<span class="badge r">Rud</span>':c&&CATS[c]?`<span class="badge ${c}">${CATS[c]}</span>`:'<span class="badge g">—</span>';
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- the library: what's remembered (tags, lengths, playlists) and what's here this visit (the files) ---------- */
+const FILES={mine:new Map(),sw:new Map()};   /* key -> File, for this visit only */
+let L=null,libId='mine';
+function tidyLib(o){
+  const out={songs:{},lists:[],set:{name:'',items:[]},root:''};
+  if(!o||typeof o!=='object')return out;
+  if(o.songs&&typeof o.songs==='object')for(const k in o.songs){const s=o.songs[k];if(!s||typeof s!=='object'||typeof s.p!=='string')continue;
+    const key=String(k).toLowerCase().slice(0,600);
+    out.songs[key]={p:s.p.slice(0,600),c:['s','m','f'].includes(s.c)?s.c:'',d:Number.isFinite(+s.d)?Math.max(-1,Math.min(36000,+s.d)):0,x:!!s.x,n:Math.max(0,Math.floor(+s.n||0)),t:Math.max(0,+s.t||0)}}
+  const items=a=>(Array.isArray(a)?a:[]).slice(0,500).map(tidyItem).filter(Boolean);
+  if(Array.isArray(o.lists))for(const l of o.lists.slice(0,200))if(l&&typeof l.name==='string'&&l.name.trim())out.lists.push({name:l.name.trim().slice(0,60),items:items(l.items)});
+  if(o.set&&typeof o.set==='object')out.set={name:String(o.set.name||'').slice(0,60),items:items(o.set.items)};
+  out.root=String(o.root||'').slice(0,200);
+  return out;
+}
+function tidyItem(i){
+  if(!i||typeof i!=='object')return null;
+  if(i.k==='song'&&typeof i.id==='string')return{k:'song',id:i.id.toLowerCase().slice(0,600)};
+  if(i.k==='rud'&&typeof i.name==='string')return{k:'rud',name:i.name.slice(0,60),secs:clamp(Math.round(+i.secs||60),10,3600),bpm:clamp(Math.round(+i.bpm||80),30,260)};
+  return null;
+}
+let saveT=0;
+function saveLib(now){clearTimeout(saveT);const go=()=>store.set(KEY+'lib:'+libId,L);if(now)go();else saveT=setTimeout(go,400)}
+function loadLib(id){if(L)saveLib(true);libId=id;L=tidyLib(store.get(KEY+'lib:'+id))}
+
+/* where a song's speed can come from its folders: Slow, Medium (Med, Mid) or Fast */
+function catFromPath(p){const parts=String(p).toLowerCase().split('/');parts.pop();
+  for(let i=parts.length-1;i>=0;i--){const w=parts[i];if(/\bslow\b/.test(w))return's';if(/\b(medium|med|mid)\b/.test(w))return'm';if(/\bfast\b/.test(w))return'f'}return''}
+
+/* take the chosen files in: list of {file, path} */
+function addFiles(list,root){
+  const map=FILES[libId];map.clear();let n=0,auto=0;
+  for(const {file,path} of list){if(!AUDIO_EXT.test(file.name))continue;const key=path.toLowerCase();map.set(key,file);n++;
+    let s=L.songs[key];if(!s)s=L.songs[key]={p:path,c:'',d:0,x:false,n:0,t:0};else s.p=path;
+    if(!s.c){const c=catFromPath(path);if(c){s.c=c;auto++}}}
+  if(root)L.root=root;
+  saveLib(true);
+  $('setMsg').textContent='';
+  txt('libStat',n?`Found ${plural(n,'song')}${root?' in '+root:''}.`+(auto?` ${plural(auto,'song')} tagged from folder names.`:''):'No music files there. SHED plays MP3, WAV, M4A, OGG and FLAC files.');
+  say(n?`Found ${plural(n,'song')}.`:'No music files found.');
+  drawAll();readLengths();
+}
+const pathIn=f=>{const r=f.webkitRelativePath||'';if(!r)return{path:f.name,root:''};const a=r.split('/');const root=a.shift();return{path:a.join('/')||f.name,root}};
+function pickedFiles(input){
+  const fs=[...input.files];if(!fs.length)return;let root='';
+  const list=fs.map(f=>{const x=pathIn(f);root=root||x.root;return{file:f,path:x.path}});
+  input.value='';addFiles(list,root);
+}
+
+/* Chrome and Edge can keep the folder, so the next visit needs one click (the handle sits in IndexedDB) */
+const HAS_DIR=typeof window.showDirectoryPicker==='function';
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('shed-folders',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function handleGet(id){try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('h').objectStore('h').get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function handlePut(id,h){try{const db=await idb();db.transaction('h','readwrite').objectStore('h').put(h,id)}catch(e){}}
+async function walk(dir,pre,out){const it=dir.entries();for(;;){const r=await it.next();if(r.done||out.length>20000)return;const name=r.value[0],h=r.value[1];
+  if(h.kind==='file'){if(AUDIO_EXT.test(name))out.push({file:await h.getFile(),path:pre+name})}else if(!name.startsWith('.'))await walk(h,pre+name+'/',out)}}
+async function openDir(h){
+  try{if((await h.queryPermission({mode:'read'}))!=='granted'&&(await h.requestPermission({mode:'read'}))!=='granted'){txt('libStat','SHED needs your OK to read that folder.');return}
+    txt('libStat','Reading '+h.name+'…');const out=[];await walk(h,'',out);addFiles(out,h.name)}
+  catch(e){txt('libStat','That folder couldn’t be opened. Choose it again.')}
+}
+async function showReopen(){const b=$('reopen');const h=HAS_DIR?await handleGet(libId):null;b.hidden=!h;if(h)b.textContent='Open '+h.name+' again'}
+
+/* song lengths, read once and remembered */
+let reading=false;
+async function readLengths(){
+  if(reading)return;reading=true;const id=libId,map=FILES[id];
+  const todo=[...map.keys()].filter(k=>L.songs[k]&&!L.songs[k].d);
+  if(todo.length){$('readWork').hidden=false}
+  const a=new Audio();a.preload='metadata';let done=0;
+  for(const k of todo){
+    if(libId!==id)break;
+    const url=URL.createObjectURL(map.get(k));
+    const d=await new Promise(ok=>{let t=0;const fin=v=>{clearTimeout(t);a.onloadedmetadata=a.onerror=null;ok(v)};
+      a.onloadedmetadata=()=>fin(Number.isFinite(a.duration)&&a.duration>0?a.duration:-1);a.onerror=()=>fin(-1);t=setTimeout(()=>fin(0),10000);a.src=url});
+    URL.revokeObjectURL(url);if(libId!==id)break;if(L.songs[k])L.songs[k].d=d>0?Math.round(d*10)/10:d;done++;
+    if(done%10===0||done===todo.length){txt('readMsg',`Reading song lengths: ${done} of ${todo.length}.`);$('readFill').style.width=(100*done/todo.length)+'%';$('readBar').setAttribute('aria-valuenow',String(Math.round(100*done/todo.length)));saveLib()}
+  }
+  a.removeAttribute('src');$('readWork').hidden=true;reading=false;saveLib(true);drawAll();
+}
+
+/* ---------- counts ---------- */
+function here(k){return FILES[libId].has(k)}
+function drawLib(){
+  const keys=Object.keys(L.songs),av=keys.filter(here),c={s:0,m:0,f:0,'':0},bad=av.filter(k=>L.songs[k].d<0).length;
+  for(const k of av)c[L.songs[k].c]++;
+  if(av.length&&!$('libStat').textContent)txt('libStat',`${LIBS[libId]}: ${plural(av.length,'song')} ready${L.root?' from '+L.root:''}.`);
+  else if(!av.length&&!$('libStat').textContent)txt('libStat',keys.length?`${LIBS[libId]}: ${plural(keys.length,'song')} remembered${L.root?' from '+L.root:''}. Choose the folder to play them.`:`${LIBS[libId]}: no songs yet. Choose your music folder to start.`);
+  fillBox('libCnts',av.length?`<span class="cnt">${badge('s')} ${c.s}</span><span class="cnt">${badge('m')} ${c.m}</span><span class="cnt">${badge('f')} ${c.f}</span><span class="cnt">Not tagged ${c['']}</span>`+(bad?`<span class="cnt">Won’t play here ${bad}</span>`:''):'');
+}
+
+/* ---------- Tag Songs ---------- */
+let tagLimit=60,preview=null,previewKey='';
+function tagRows(){
+  const show=st.shed.show,q=$('tagFind').value.trim().toLowerCase();
+  return Object.keys(L.songs).filter(k=>here(k)).filter(k=>{const s=L.songs[k];return(show==='all'||(show==='none'?!s.c:s.c===show))&&(!q||s.p.toLowerCase().includes(q))})
+    .sort((a,b)=>L.songs[a].p.localeCompare(L.songs[b].p,undefined,{numeric:true,sensitivity:'base'}));
+}
+function songRow(k,i){const s=L.songs[k];
+  return`<li tabindex="0" data-k="${esc(k)}" data-i="${i}"><div class="sTop">${badge(s.c)}<span class="sName">${esc(nameOf(s.p))}</span><span class="sLen">${s.d>0?mmss(s.d):s.d<0?'won’t play':'…'}</span></div>`+
+   (folderOf(s.p)?`<div class="sPath">${esc(folderOf(s.p))}</div>`:'')+
+   `<div class="sCtl"><button type="button" class="ib sm" data-a="hear" aria-label="Listen to ${esc(nameOf(s.p))}">${previewKey===k?'■':'▶'}</button>`+
+   `<div class="seg" role="group" aria-label="Speed of ${esc(nameOf(s.p))}">`+['s','m','f'].map(c=>`<button type="button" data-a="tag" data-c="${c}" aria-pressed="${s.c===c}">${CATS[c]}</button>`).join('')+`</div>`+
+   `<label class="skipLab"><input type="checkbox" data-a="skip"${s.x?' checked':''}> Leave out</label>`+
+   `<button type="button" class="btn sm" data-a="add">+ Set</button></div></li>`}
+function drawTags(){
+  const rows=tagRows(),total=Object.keys(L.songs).filter(here).length;
+  txt('tagCount',!total?'Choose your music folder in Your Music to see your songs here.':rows.length?`${plural(rows.length,'song')}${rows.length>tagLimit?', showing the first '+tagLimit:''}.`:st.shed.show==='none'?'Every song has a tag.':'No songs here.');
+  fillBox('tagList',rows.slice(0,tagLimit).map(songRow).join(''));
+  $('tagMore').hidden=rows.length<=tagLimit;
+}
+function setTag(k,c){const s=L.songs[k];if(!s)return;s.c=s.c===c?'':c;saveLib();say(nameOf(s.p)+': '+(s.c?CATS[s.c]:'no tag'));
+  const li=$('tagList').querySelector(`li[data-k="${CSS.escape(k)}"]`);
+  if(li){li.querySelector('.badge').outerHTML=badge(s.c);li.querySelectorAll('[data-a=tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===s.c)))}
+  drawLib();drawSet();}
+function hear(k){
+  if(!preview){preview=new Audio()}
+  if(previewKey===k){preview.pause();previewKey='';drawTagButtons();return}
+  const f=FILES[libId].get(k);if(!f)return;
+  if(player.playing)pausePlay();
+  if(preview.src)URL.revokeObjectURL(preview.src);
+  preview.src=URL.createObjectURL(f);previewKey=k;preview.volume=st.shed.vol/100;
+  preview.onloadedmetadata=()=>{try{if(Number.isFinite(preview.duration))preview.currentTime=preview.duration*0.3}catch(e){}};
+  preview.onended=()=>{previewKey='';drawTagButtons()};
+  preview.play().catch(()=>{previewKey='';drawTagButtons()});drawTagButtons();
+}
+function stopPreview(){if(preview&&previewKey){preview.pause();previewKey='';drawTagButtons()}}
+function drawTagButtons(){$('tagList').querySelectorAll('li').forEach(li=>{const b=li.querySelector('[data-a=hear]');if(b)b.textContent=previewKey===li.dataset.k?'■':'▶'})}
+$('tagList').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]'),li=ev.target.closest('li');if(!b||!li)return;const k=li.dataset.k,a=b.dataset.a;
+  if(a==='tag')setTag(k,b.dataset.c);else if(a==='hear')hear(k);else if(a==='add')addToSet(k);});
+$('tagList').addEventListener('change',ev=>{const c=ev.target.closest('[data-a=skip]'),li=ev.target.closest('li');if(!c||!li)return;const s=L.songs[li.dataset.k];if(s){s.x=c.checked;saveLib()}});
+$('tagList').addEventListener('keydown',ev=>{const li=ev.target.closest('li');if(!li||ev.target!==li)return;const k=li.dataset.k,K=ev.key;
+  const move=d=>{const n=d>0?li.nextElementSibling:li.previousElementSibling;if(n)n.focus()};
+  if(K==='1'||K==='2'||K==='3'){setTag(k,'smf'[+K-1]);ev.preventDefault();if(st.shed.show==='none')move(1)}
+  else if(K==='0'){const s=L.songs[k];if(s&&s.c)setTag(k,s.c);ev.preventDefault()}
+  else if(K===' '){hear(k);ev.preventDefault()}
+  else if(K==='ArrowDown'||K==='j'){move(1);ev.preventDefault()}
+  else if(K==='ArrowUp'||K==='k'){move(-1);ev.preventDefault()}
+  else if(K==='a'||K==='A'){addToSet(k);ev.preventDefault()}});
+$('tagMore').addEventListener('click',()=>{tagLimit+=60;drawTags()});
+$('tagFind').addEventListener('input',()=>{tagLimit=60;drawTags()});
+
+/* ---------- making a set ---------- */
+function shapeOf(){const s=st.shed.shape==='custom'?String(st.shed.custom).toLowerCase().replace(/[^smfa]/g,''):SHAPES[st.shed.shape];return s||'smfms'}
+function rudItems(){const r=st.shed.rud;if(!r.on)return[];const names=r.pick.length?r.pick:['Single Stroke Roll'];
+  const secs=Math.max(20,Math.round(r.mins*60/names.length));return names.map(n=>({k:'rud',name:n,secs,bpm:r.bpm}))}
+function makeSet(){
+  stopPreview();
+  const gap=st.shed.gap,rud=rudItems(),shape=shapeOf(),now=Date.now(),recent=3*864e5;
+  const pool=Object.keys(L.songs).filter(k=>here(k)&&!L.songs[k].x&&L.songs[k].d>0);
+  if(!pool.length){$('setMsg').textContent=Object.keys(L.songs).some(here)?'SHED is still reading song lengths. Try again in a moment.':'Choose your music folder first, in Your Music.';reveal($('setMsg'));return}
+  const tagged=pool.filter(k=>L.songs[k].c);
+  const by={s:[],m:[],f:[],a:tagged.length?tagged:pool};for(const k of tagged)by[L.songs[k].c].push(k);
+  const order=ks=>ks.map(k=>({k,w:Math.random()+(now-L.songs[k].t<recent?1:0)})).sort((a,b)=>a.w-b.w).map(o=>o.k);
+  for(const c in by)by[c]=order(by[c]);
+  const used=new Set(),notes=new Set(),items=rud.slice();
+  let budget=st.shed.mins*60-rud.reduce((t,i)=>t+i.secs+gap,0);
+  const segs=shape.split(''),per=budget/segs.length;let carry=0;
+  const fallback={s:['m','a'],m:['s','f','a'],f:['m','a'],a:[]};
+  segs.forEach((c,si)=>{
+    let left=per+carry,list=by[c].filter(k=>!used.has(k));
+    if(!list.length){for(const f of fallback[c]){list=by[f].filter(k=>!used.has(k));if(list.length){notes.add(`No ${CATS[c]} songs ${by[c].length?'left':'tagged'}, so ${f==='a'?'other':CATS[f]} songs filled in.`);break}}}
+    while(left>45&&list.length){
+      let pick=list.findIndex(k=>L.songs[k].d+gap<=left+60);
+      if(pick<0){if(left<120)break;pick=0}
+      const k=list.splice(pick,1)[0];used.add(k);items.push({k:'song',id:k});left-=L.songs[k].d+gap;
+    }
+    carry=left;
+  });
+  L.set={name:'',items};saveLib();
+  const tot=setTime(items);
+  $('setMsg').textContent=`Made a ${mmss(tot)} set for ${st.shed.mins} minutes. `+[...notes].join(' ');
+  say('Made a set of '+plural(items.filter(i=>i.k==='song').length,'song')+'.');
+  drawSet();reveal($('setView'));
+}
+function itemTime(i){if(i.k==='rud')return i.secs;const s=L.songs[i.id];return s&&s.d>0?s.d:0}
+function setTime(items){return items.reduce((t,i,n)=>t+itemTime(i)+(n?st.shed.gap:0),0)}
+function itemRow(i,n,opts){
+  const o=opts||{};
+  if(i.k==='rud')return`<li data-i="${n}" class="${o.cls||''}"><div class="sTop">${badge('r')}<span class="sName">${esc(i.name)}</span><span class="sLen">${mmss(i.secs)} · ${i.bpm} bpm</span></div>`+
+    (o.ctl?`<div class="sCtl"><button type="button" class="ib sm" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib sm" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib sm" data-a="del" aria-label="Take out ${esc(i.name)}">✕</button></div>`:'')+'</li>';
+  const s=L.songs[i.id],gone=!s||!here(i.id),nm=s?nameOf(s.p):i.id;
+  return`<li data-i="${n}" class="${gone?'gone ':''}${o.cls||''}"><div class="sTop">${badge(s&&s.c)}<span class="sName">${esc(nm)}</span><span class="sLen">${s&&s.d>0?mmss(s.d):gone?'not here':'…'}</span></div>`+
+    (o.ctl?`<div class="sCtl"><button type="button" class="ib sm" data-a="up" aria-label="Move ${esc(nm)} up">↑</button><button type="button" class="ib sm" data-a="down" aria-label="Move ${esc(nm)} down">↓</button>`+
+      (s&&s.c?`<button type="button" class="ib sm" data-a="swap" aria-label="Swap ${esc(nm)} for another ${CATS[s.c]} song">↻</button>`:'')+
+      `<button type="button" class="ib sm" data-a="del" aria-label="Take out ${esc(nm)}">✕</button></div>`:'')+'</li>';
+}
+function drawSet(){
+  const it=L.set.items;$('setView').hidden=!it.length;
+  if(!it.length){fillBox('setList','');return}
+  const songs=it.filter(i=>i.k==='song').length,ruds=it.length-songs,gone=it.filter(i=>i.k==='song'&&!here(i.id)).length;
+  txt('setName',L.set.name||'Your Set');
+  txt('setMeta',`${mmss(setTime(it))} · ${plural(songs,'song')}${ruds?', '+plural(ruds,'rudiment'):''}${gone?' · '+gone+' not in the folder you chose':''}`);
+  fillBox('setList',it.map((i,n)=>itemRow(i,n,{ctl:true})).join(''));
+  if(L.set.name&&!$('plName').value)$('plName').value=L.set.name;
+}
+function addToSet(k){L.set.items.push({k:'song',id:k});saveLib();drawSet();const s=L.songs[k];$('setMsg').textContent='Added '+(s?nameOf(s.p):'')+' to the set.';say($('setMsg').textContent)}
+$('setList').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]'),li=ev.target.closest('li');if(!b||!li)return;const n=+li.dataset.i,it=L.set.items,a=b.dataset.a;
+  if(a==='up'&&n>0)[it[n-1],it[n]]=[it[n],it[n-1]];
+  else if(a==='down'&&n<it.length-1)[it[n+1],it[n]]=[it[n],it[n+1]];
+  else if(a==='del')it.splice(n,1);
+  else if(a==='swap'){const s=L.songs[it[n].id];const inSet=new Set(it.filter(i=>i.k==='song').map(i=>i.id));
+    const c=Object.keys(L.songs).filter(k=>here(k)&&!inSet.has(k)&&!L.songs[k].x&&L.songs[k].d>0&&L.songs[k].c===s.c);
+    if(!c.length){$('setMsg2').textContent='No other '+CATS[s.c]+' songs to swap in.';return}
+    c.sort((x,y)=>Math.abs(L.songs[x].d-s.d)-Math.abs(L.songs[y].d-s.d));const k=shuffle(c.slice(0,5))[0];it[n]={k:'song',id:k};say('Swapped in '+nameOf(L.songs[k].p))}
+  saveLib();drawSet();
+  const again=$('setList').querySelector(`li[data-i="${a==='up'?n-1:a==='down'?n+1:n}"] [data-a="${a}"]`);if(again)again.focus();});
+$('makeSet').addEventListener('click',makeSet);
+twoTap('clearSet','Tap again to clear',()=>{L.set={name:'',items:[]};$('plName').value='';saveLib();drawSet();$('setMsg').textContent='The set is empty. Add songs with + Set in Tag Songs.'});
+$('savePl').addEventListener('click',()=>{const name=$('plName').value.trim().slice(0,60),m=$('setMsg2');
+  if(!name){m.textContent='Type a name for the playlist first.';$('plName').focus();return}
+  if(!L.set.items.length){m.textContent='The set is empty.';return}
+  const i=L.lists.findIndex(l=>l.name.toLowerCase()===name.toLowerCase());const pl={name,items:clone(L.set.items)};
+  if(i>=0)L.lists[i]=pl;else L.lists.push(pl);L.set.name=name;saveLib();drawSet();drawLists();
+  m.textContent=(i>=0?'Updated the playlist ':'Saved the playlist ')+name+'.';say(m.textContent)});
+$('m3uSet').addEventListener('click',()=>saveM3U(L.set.items,L.set.name||'shed-set',$('setMsg2')));
+function saveM3U(items,name,msg){
+  const lines=['#EXTM3U'];let n=0;
+  for(const i of items){if(i.k!=='song')continue;const s=L.songs[i.id];if(!s)continue;lines.push(`#EXTINF:${Math.round(s.d>0?s.d:-1)},${nameOf(s.p)}`,s.p.replace(/\//g,'\\'));n++}
+  if(!n){msg.textContent='There are no songs in it to save.';return}
+  saveFile((slug(name)||'shed-set')+'.m3u',new Blob([lines.join('\r\n')+'\r\n'],{type:'audio/x-mpegurl'}),msg).then(ok=>{if(ok)msg.textContent+=' Put it in '+(L.root||'your music folder')+' so VLC finds the songs. Rudiments aren’t in it.'});
+}
+
+/* ---------- playlists ---------- */
+function drawLists(){
+  const ls=L.lists;
+  fillBox('plList',ls.length?ls.map((l,n)=>{const songs=l.items.filter(i=>i.k==='song').length;
+    return`<li class="plRow" data-i="${n}"><div class="sTop"><span class="sName">${esc(l.name)}</span><span class="sLen">${mmss(setTime(l.items))}</span></div><div class="sPath">${plural(songs,'song')}${songs<l.items.length?', '+plural(l.items.length-songs,'rudiment'):''}</div>`+
+     `<div class="sCtl"><button type="button" class="btn sm primary" data-a="play">Play</button><button type="button" class="btn sm" data-a="shuf">Shuffle</button><button type="button" class="btn sm" data-a="open">Open</button><button type="button" class="btn sm" data-a="m3u">M3U</button><button type="button" class="btn sm" data-a="del">Delete</button></div></li>`}).join('')
+    :'<li class="sub" style="border:0;padding:0">No playlists yet. Make a set and press Save as playlist.</li>');
+}
+let delArm=-1,delT=0;
+$('plList').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]'),li=ev.target.closest('li');if(!b||!li)return;const n=+li.dataset.i,l=L.lists[n],a=b.dataset.a,m=$('plMsg');if(!l)return;
+  if(a==='play')startPlay(l.items,l.name,m);
+  else if(a==='shuf'){const r=l.items.filter(i=>i.k==='rud'),s=shuffle(l.items.filter(i=>i.k==='song'));startPlay(r.concat(s),l.name+' (shuffled)',m)}
+  else if(a==='open'){L.set={name:l.name,items:clone(l.items)};$('plName').value=l.name;saveLib();drawSet();reveal($('setView'));$('setView').scrollIntoView({block:'start'});m.textContent='Opened '+l.name+' in Build a Set.'}
+  else if(a==='m3u')saveM3U(l.items,l.name,m);
+  else if(a==='del'){if(delArm!==n){delArm=n;b.textContent='Tap again to delete';clearTimeout(delT);delT=setTimeout(()=>{delArm=-1;drawLists()},3000);return}
+    clearTimeout(delT);delArm=-1;L.lists.splice(n,1);saveLib();drawLists();m.textContent='Deleted '+l.name+'.';say(m.textContent)}});
+
+/* ---------- the player ---------- */
+const player={q:[],i:-1,name:'',playing:false,audio:new Audio(),url:'',rudLeft:0,rudBpm:80,gapLeft:0,timer:0,last:0,wake:null};
+const au=player.audio;au.preload='auto';
+function startPlay(items,name,msg){
+  stopPreview();
+  const q=items.filter(i=>i.k==='rud'||here(i.id));
+  const missing=items.length-q.length;
+  if(!q.length||(items.some(i=>i.k==='song')&&!q.some(i=>i.k==='song'))){const m=msg||$('setMsg2');m.textContent=Object.keys(L.songs).some(here)?'None of those songs are in the folder you chose.':'Choose your music folder first, in Your Music.';reveal(m);return}
+  stopPlay(true);player.q=q.map(i=>Object.assign({},i));player.name=name||'Your Set';
+  const box=$('playBox');box.hidden=false;reveal(box);box.scrollIntoView({block:'start'});
+  txt('npWhere',player.name+(missing?` · ${missing} not in this folder, left out`:''));
+  go(0);
+}
+function cur(){return player.q[player.i]}
+function go(n){
+  clearInterval(player.timer);player.gapLeft=0;au.pause();
+  if(n<0)n=0;
+  if(n>=player.q.length){finish();return}
+  player.i=n;const it=cur();
+  if(it.k==='song'){const f=FILES[libId].get(it.id);if(player.url)URL.revokeObjectURL(player.url);player.url=URL.createObjectURL(f);au.src=player.url;au.volume=st.shed.vol/100;
+    const s=L.songs[it.id];if(s){s.n++;s.t=Date.now();saveLib()}}
+  else{player.rudLeft=it.secs;player.rudBpm=it.bpm}
+  resume();drawNow();
+}
+function resume(){
+  const it=cur();if(!it)return;player.playing=true;player.last=performance.now();stopPreview();wakeOn();
+  if(player.gapLeft>0){tick();player.timer=setInterval(tick,250)}
+  else if(it.k==='song'){au.play().catch(e=>{if(e&&e.name==='AbortError')return;$('npSub').textContent='This song won’t play in this browser. Skipping it.';setTimeout(()=>{if(cur()===it)next()},1500)})}
+  else{clickStart();player.timer=setInterval(tick,250)}
+  drawNow();
+}
+function pausePlay(){player.playing=false;au.pause();clickStop();clearInterval(player.timer);drawNow()}
+function stopPlay(quiet){pausePlay();au.removeAttribute('src');try{au.load()}catch(e){}if(player.url){URL.revokeObjectURL(player.url);player.url=''}player.i=-1;player.q=quiet?player.q:[];wakeOff();if(!quiet){$('playBox').hidden=true}}
+function finish(){pausePlay();wakeOff();player.i=player.q.length;txt('npTitle','Set done. Nice work.');$('npSub').textContent='';$('npBig').hidden=true;$('bpmCtl').hidden=true;txt('npNextUp','');say('Set done.');$('npPlay').textContent='Play again'}
+function next(){if(player.i<player.q.length-1){go(player.i+1)}else finish()}
+function prev(){if(cur()&&cur().k==='song'&&au.currentTime>5){au.currentTime=0;return}go(player.i-1)}
+/* a gap between items: a short countdown before the next one */
+function afterItem(){
+  clickStop();
+  if(player.i>=player.q.length-1){finish();return}
+  const g=st.shed.gap;if(!g){next();return}
+  player.gapLeft=g;player.last=performance.now();clearInterval(player.timer);player.timer=setInterval(tick,250);drawNow();
+}
+au.addEventListener('ended',afterItem);
+au.addEventListener('timeupdate',()=>drawTime());
+au.addEventListener('error',()=>{if(cur()&&cur().k==='song'&&player.playing){$('npSub').textContent='This song won’t play in this browser. Skipping it.';setTimeout(next,1500)}});
+function tick(){
+  const now=performance.now(),dt=(now-player.last)/1000;player.last=now;
+  if(player.gapLeft>0){player.gapLeft-=dt;if(player.gapLeft<=0){player.gapLeft=0;clearInterval(player.timer);next();return}drawNow();return}
+  const it=cur();if(it&&it.k==='rud'){player.rudLeft-=dt;if(player.rudLeft<=0){player.rudLeft=0;clearInterval(player.timer);afterItem();return}drawTime()}
+}
+function drawNow(){
+  const it=cur(),b=$('npPlay');
+  b.textContent=player.playing?'Pause':'Play';
+  if(!it){return}
+  const n=player.q.length;
+  if(player.gapLeft>0){const nx=player.q[player.i+1];txt('npTitle','Next: '+(nx?(nx.k==='rud'?nx.name:nameOf(L.songs[nx.id].p)):''));$('npSub').textContent='Get ready';$('npBig').hidden=false;txt('npBig',String(Math.ceil(player.gapLeft)));$('bpmCtl').hidden=true}
+  else if(it.k==='rud'){txt('npTitle',it.name);$('npSub').textContent=`Rudiment ${player.i+1} of ${n}`;$('npBig').hidden=false;$('bpmCtl').hidden=false;txt('bpmNow',player.rudBpm+' bpm')}
+  else{const s=L.songs[it.id];txt('npTitle',s?nameOf(s.p):'');$('npSub').innerHTML=`${badge(s&&s.c)} Song ${player.i+1} of ${n}`;$('npBig').hidden=true;$('bpmCtl').hidden=true}
+  const nx=player.q[player.i+1];txt('npNextUp',nx?'Up next: '+(nx.k==='rud'?nx.name:nameOf(L.songs[nx.id].p)):'Last one in the set.');
+  drawTime();media();
+}
+function remainingAfter(){let t=0;for(let j=player.i+1;j<player.q.length;j++)t+=itemTime(player.q[j])+st.shed.gap;return t}
+function drawTime(){
+  const it=cur();if(!it)return;let at=0,len=0;
+  if(it.k==='song'){at=au.currentTime||0;len=Number.isFinite(au.duration)?au.duration:itemTime(it)}else{len=it.secs;at=len-player.rudLeft;if(player.gapLeft<=0)txt('npBig',mmss(player.rudLeft))}
+  const pct=len?Math.min(100,100*at/len):0;$('npFill').style.width=pct+'%';$('npBarWrap').setAttribute('aria-valuenow',String(Math.round(pct)));$('npBarWrap').setAttribute('aria-valuetext',mmss(at)+' of '+mmss(len));
+  txt('npAt',mmss(at)+' / '+mmss(len));txt('npLeft','Set left '+mmss(Math.max(0,len-at)+remainingAfter()+(player.gapLeft||0)));
+}
+function seek(frac){const it=cur();if(!it)return;frac=clamp(frac,0,1);
+  if(it.k==='song'&&Number.isFinite(au.duration))au.currentTime=frac*au.duration;else if(it.k==='rud')player.rudLeft=it.secs*(1-frac);drawTime()}
+$('npBarWrap').addEventListener('click',ev=>{const r=ev.currentTarget.getBoundingClientRect();seek((ev.clientX-r.left)/r.width)});
+$('npBarWrap').addEventListener('keydown',ev=>{const it=cur();if(!it)return;const step=ev.key==='ArrowRight'?10:ev.key==='ArrowLeft'?-10:0;if(!step)return;ev.preventDefault();
+  if(it.k==='song')au.currentTime=clamp(au.currentTime+step,0,au.duration||0);else player.rudLeft=clamp(player.rudLeft-step,0,it.secs);drawTime()});
+$('npPlay').addEventListener('click',()=>{if(player.i>=player.q.length&&player.q.length){go(0);return}if(player.playing)pausePlay();else resume()});
+$('npNext').addEventListener('click',()=>next());
+$('npPrev').addEventListener('click',()=>prev());
+$('npStop').addEventListener('click',()=>stopPlay(false));
+$('playSet').addEventListener('click',()=>startPlay(L.set.items,L.set.name||'Your Set'));
+$('bpmDown').addEventListener('click',()=>{player.rudBpm=Math.max(30,player.rudBpm-4);drawNow()});
+$('bpmUp').addEventListener('click',()=>{player.rudBpm=Math.min(260,player.rudBpm+4);drawNow()});
+document.addEventListener('keydown',ev=>{
+  if(ev.target.closest&&ev.target.closest('input,textarea,select,button,[role=slider],.songs li')||ev.ctrlKey||ev.metaKey||ev.altKey||!player.q.length||$('playBox').hidden)return;
+  if(ev.key===' '){ev.preventDefault();$('npPlay').click()}else if(ev.key==='n'||ev.key==='N')next();else if(ev.key==='p'||ev.key==='P')prev()});
+/* media keys and the lock screen, where the browser has them */
+function media(){try{if(!('mediaSession' in navigator))return;const it=cur();
+  navigator.mediaSession.metadata=new MediaMetadata({title:it?(it.k==='rud'?it.name:nameOf(L.songs[it.id].p)):'SHED',artist:LIBS[libId],album:player.name});
+  navigator.mediaSession.playbackState=player.playing?'playing':'paused'}catch(e){}}
+try{if('mediaSession' in navigator){const ms=navigator.mediaSession;ms.setActionHandler('play',()=>resume());ms.setActionHandler('pause',()=>pausePlay());
+  ms.setActionHandler('nexttrack',()=>next());ms.setActionHandler('previoustrack',()=>prev())}}catch(e){}
+/* keep the screen on while playing, where the browser allows it */
+async function wakeOn(){try{if(navigator.wakeLock&&!player.wake){player.wake=await navigator.wakeLock.request('screen');player.wake.addEventListener('release',()=>{player.wake=null})}}catch(e){}}
+function wakeOff(){try{if(player.wake)player.wake.release()}catch(e){}player.wake=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&player.playing)wakeOn()});
+
+/* the click: Web Audio, scheduled a little ahead so it stays steady */
+let AC=null,clickT=0,nextBeat=0,beat=0;
+function clickStart(){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+  clearInterval(clickT);nextBeat=AC.currentTime+0.1;beat=0;
+  clickT=setInterval(()=>{const it=cur();if(!it||it.k!=='rud'||!player.playing||player.gapLeft>0)return;
+    while(nextBeat<AC.currentTime+0.12){blip(nextBeat,beat%4===0);nextBeat+=60/player.rudBpm;beat++}},25);
+}
+function clickStop(){clearInterval(clickT)}
+function blip(t,acc){const v=st.shed.click/100;if(!v)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1600:1000;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6*v,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.06)}
+
+/* ---------- save and move ---------- */
+$('saveTags').addEventListener('click',()=>{saveLib(true);const libs={};for(const id in LIBS)libs[id]=id===libId?L:tidyLib(store.get(KEY+'lib:'+id));
+  const data={app:'SHED',version:VERSION,saved:new Date().toISOString(),libs};
+  saveFile('shed-tags-'+new Date().toISOString().slice(0,10)+SPEC.ext,new Blob([JSON.stringify(data)],{type:'application/json'}),$('moveMsg'))});
+$('openTags').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';const m=$('moveMsg');if(!f)return;
+  try{if(f.size>20e6)throw 0;const d=JSON.parse(await f.text());if(!d||d.app!=='SHED'||!d.libs)throw 0;let songs=0,lists=0;
+    saveLib(true);
+    for(const id in LIBS){if(!d.libs[id])continue;const inn=tidyLib(d.libs[id]),have=id===libId?L:tidyLib(store.get(KEY+'lib:'+id));
+      for(const k in inn.songs){const a=inn.songs[k],b=have.songs[k];if(!b){have.songs[k]=a;songs++;continue}if(a.c)b.c=a.c;if(a.d>0)b.d=a.d;b.x=a.x;b.n=Math.max(a.n,b.n);b.t=Math.max(a.t,b.t);songs++}
+      for(const l of inn.lists){const i=have.lists.findIndex(x=>x.name.toLowerCase()===l.name.toLowerCase());if(i>=0)have.lists[i]=l;else have.lists.push(l);lists++}
+      if(!have.root)have.root=inn.root;
+      if(id===libId)L=have;else store.set(KEY+'lib:'+id,have)}
+    saveLib(true);drawAll();m.textContent=`Opened ${f.name}: ${plural(songs,'song')} and ${plural(lists,'playlist')}.`}
+  catch(e){m.textContent='That isn’t a SHED tags file.'}
+  say(m.textContent)});
+twoTap('forgetLib','Tap again to forget',()=>{L=tidyLib(null);saveLib(true);FILES[libId].clear();txt('libStat','');drawAll();$('moveMsg').textContent='Forgot the tags, playlists and set in '+LIBS[libId]+'.'});
+
+/* ---------- controls and start-up ---------- */
+$('pickDir').addEventListener('change',ev=>pickedFiles(ev.target));
+$('pickFiles').addEventListener('change',ev=>pickedFiles(ev.target));
+if(HAS_DIR){
+  /* in Chrome and Edge the folder button uses the folder picker, so the folder can be remembered */
+  let native=false;
+  $('pickDirWrap').addEventListener('click',async ev=>{if(native){native=false;return}ev.preventDefault();try{const h=await window.showDirectoryPicker({id:'shed-'+libId,mode:'read'});await handlePut(libId,h);await openDir(h);showReopen()}
+    catch(e){if(e&&e.name!=='AbortError'){native=true;$('pickDir').click()}}},true);
+  $('reopen').addEventListener('click',async()=>{const h=await handleGet(libId);if(h)openDir(h)});
+}
+/* the folder picker isn't on iPhone and iPad, where songs are chosen one by one in Files */
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))$('pickDirWrap').hidden=true;
+const RUD_LIST=$('rudList');
+RUD_LIST.innerHTML=RUDS.map((n,i)=>`<label><input type="checkbox" data-r="${i}"> ${esc(n)}</label>`).join('');
+RUD_LIST.addEventListener('change',ev=>{const c=ev.target.closest('[data-r]');if(!c)return;const n=RUDS[+c.dataset.r],p=st.shed.rud.pick.filter(x=>x!==n);if(c.checked)p.push(n);
+  st.shed.rud.pick=RUDS.filter(x=>p.includes(x));saveSettings()});
+bindSlider('sBpm','shed.rud.bpm',v=>v+' bpm');
+bindSlider('sVol','shed.vol',v=>v+'%');
+bindSlider('sClick','shed.click',v=>v+'%');
+$('sVol').addEventListener('input',()=>{au.volume=+$('sVol').value/100;if(preview)preview.volume=au.volume});
+$('sCustom').addEventListener('change',()=>{st.shed.custom=$('sCustom').value.slice(0,40);saveSettings()});
+watch(k=>k==='shed.lib',()=>{stopPlay(false);stopPreview();loadLib(st.shed.lib);txt('libStat','');tagLimit=60;saveSettings();sync();drawAll();showReopen()});
+watch(k=>k==='shed.show',()=>{tagLimit=60;saveSettings();sync();drawTags()});
+watch(k=>k==='shed.vol',()=>{saveSettings();au.volume=st.shed.vol/100});
+APP.onSync=()=>{$('customRow').hidden=st.shed.shape!=='custom';$('rudOpts').hidden=!st.shed.rud.on;
+  if(document.activeElement!==$('sCustom'))$('sCustom').value=st.shed.custom;
+  RUD_LIST.querySelectorAll('[data-r]').forEach(c=>{c.checked=st.shed.rud.pick.includes(RUDS[+c.dataset.r])})};
+function drawAll(){drawLib();drawTags();drawSet();drawLists()}
+APP.onStart=()=>{loadLib(st.shed.lib);drawAll();showReopen();window.addEventListener('pagehide',()=>saveLib(true))};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
