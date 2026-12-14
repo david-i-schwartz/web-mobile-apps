@@ -62,9 +62,12 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### Everyday
 
-- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
+
+### Audio & Video
+
+- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
 
 ### Make Your Own
 
