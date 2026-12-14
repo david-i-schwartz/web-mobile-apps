@@ -162,10 +162,10 @@
   "1.3: sections fold up. Tap a heading to open or close its section, and TIG remembers how you left each one. Learn the Ideas, On Your Phone, About This Version and Credits start closed. The ? buttons and small buttons are bigger targets for fingers.",
   "1.2: one picture button at a time, and the Compare slider under the grid, with a Views section in the grid help.",
   "1.1: the help by the grid comes in two parts, Tile Placement and Sizing, with a ? beside the zoom buttons too; the Picture help says what the section does; every section heading is in Title Case.",
-  "An example app, made to show what HTML App Generator builds."
+  "An example app, made to show what Manifest builds."
  ],
  "credits": [
-  "TIG is an example made with HTML App Generator, the generator behind FIG and BIG's shared core."
+  "TIG is an example made with Manifest (called HTML App Generator until December 2026), the kit behind FIG and BIG's shared core."
  ],
  "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/tig/",
  "oldCodes": [],
@@ -1858,7 +1858,12 @@ HOOK.sync.push(()=>{const ok=shown();$('pngSave').disabled=!ok;$('listSave').dis
      APP.onSync, APP.onRefresh, APP.onStart        keep your controls in step, after each redraw, once at start-up
      APP.projectOut = () => data, APP.projectIn = data => {}   your own data in project files (tidy what you read)
    Your own settings: addSettings({mine:{on:false}}) here, then <input type="checkbox" data-k="mine.on"> in APP PANELS.
-   Helpers: $, esc, clamp, plural, units, txt, say, store (keys start with KEY), saveFile, csv, watch, rebuild, sync, refresh. */
+   Your own sections fold up like the core's (house rule 10): in APP PANELS write each one as
+     <details class="group" id="mySec" data-ui="mySec" open><summary><h2>Title <button type="button" class="q"
+       aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button></h2></summary> … </details>
+   with its own data-ui name (letters and digits), so the app remembers whether it's open. Leave out "open" for a
+   reference section that should start closed. Before showing something in a section that may be folded, call reveal(el).
+   Helpers: $, esc, clamp, plural, units, txt, say, reveal, store (keys start with KEY), saveFile, csv, watch, rebuild, sync, refresh. */
 /* ==== APP CODE END ==== */
 
 start();
