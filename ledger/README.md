@@ -12,6 +12,10 @@ One row per app release, so slow drift shows up as a trend instead of a feeling.
 
 `ADJUDICATION.md` sets the rules for deciding which findings are real. The decider is a session that didn't build or brief the round, and it writes its verdicts down before reading the consolidation. Reports go in `adjudications/`. The first one, `adjudications/manifest-r1.md`, re-judged Manifest round 1 and found that the original consolidation had missed a whole second ChatGPT review.
 
+## Human play sessions
+
+`PLAYTESTS.md` is the one measure the loop can't optimize: three people play each game for about 15 minutes once per major version, while an observer notes where they get stuck and asks how hard and how fun it was. `playtest-sheet.md` is the printable sheet. `playtests.csv` holds one coded row per player (P1, P2, P3, never names, because this repository is public). The ledger adds `playtests` and `fun` columns, and the summary lists each game's latest major version and whether anyone has played it yet.
+
 ## Run it
 
 ```

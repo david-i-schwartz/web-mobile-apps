@@ -19,6 +19,8 @@ Columns (ledger/drift-ledger.csv):
   followup_fixes  commits within 7 days after the release whose message says fix, bug, revert, restore or broken:
                   a stand-in for bugs that escaped, until escaped bugs are counted by hand
   confirmed, rejected   from ledger/reviews.csv, once someone who didn't build the release adjudicates the findings
+  playtests, fun  human play sessions for this release from ledger/playtests.csv: how many players, and their average
+                  fun score (1 to 5); see ledger/PLAYTESTS.md
 ledger/drift-summary.md lists review coverage per app and warning signs: size jumps over 15%, three or more fix-up
 commits after an unreviewed release, red audits, follow-up fixes, and the drift pattern from the blind-spot review: reviewer findings falling
 while follow-up fixes don't.
@@ -79,6 +81,16 @@ rpath = os.path.join(ROOT, 'ledger', 'reviews.csv')
 if os.path.exists(rpath):
     for rv in csv.DictReader(open(rpath, encoding='utf-8')):
         if (rv.get('app') or '').strip(): REVIEWS[(rv['app'].strip(), rv['version'].strip())].append(rv)
+# Human play sessions (ledger/PLAYTESTS.md): one row per player per release, with no personal details.
+PLAYS = collections.defaultdict(list)
+ppath = os.path.join(ROOT, 'ledger', 'playtests.csv')
+if os.path.exists(ppath):
+    for pt in csv.DictReader(open(ppath, encoding='utf-8')):
+        if (pt.get('app') or '').strip(): PLAYS[(pt['app'].strip(), pt['version'].strip())].append(pt)
+def major(version):
+    # 1.x and 2.x are majors; while a game is at 0.x, each second number counts (0.6, 0.7)
+    parts = version.split('.')
+    return '.'.join(parts[:2]) if parts[0] == '0' else parts[0]
 # Commit messages often name review rounds and finding ids ("second review round (W1-W5)", "(V1)").
 ROUND = re.compile(r'\b(review|repair round|round \d|second round|third round)\b', re.I)
 IDS = re.compile(r'\b([A-Z])(\d+)(?:\s*[-–]\s*\1?(\d+))?\b')
@@ -140,6 +152,10 @@ for sha, date, author, subject, path in changes:
              'prev_size': current[app]['size_bytes'] if app in current else None}
         releases.append(r); current[app] = r
 
+def fun_of(plays):
+    scores = [int(p['fun']) for p in plays if (p.get('fun') or '').strip().isdigit()]
+    return f'{sum(scores) / len(scores):.1f}' if scores else ''
+
 rows = []
 for r in releases:
     shas = [c[0] for c in r['commits']]
@@ -170,7 +186,9 @@ for r in releases:
                  'reviewers': '; '.join(reviewers),
                  'interventions': interventions if not OFFLINE else '', 'audit': audit_of(shas[-1]) if not OFFLINE else '',
                  'followup_fixes': len({c[0] for c in later}),
-                 'confirmed': confirmed or '', 'rejected': rejected or ''})
+                 'confirmed': confirmed or '', 'rejected': rejected or '',
+                 'playtests': len(PLAYS.get((r['app'], r['version']), [])) or '',
+                 'fun': fun_of(PLAYS.get((r['app'], r['version']), []))})
 
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'drift-ledger.csv'), 'w', newline='', encoding='utf-8') as f:
@@ -210,6 +228,17 @@ lines += [f'| {a} | {n} | {per_app_rev[a]} |' for a, n in sorted(per_app.items()
 lines += ['',
          '## Drift pattern (findings falling while fixes don\'t)', '']
 lines += [f'- {d}' for d in drift] or ['- None yet. It needs 3 reviewed releases of one app.']
+# Games (apps built on Manifest's game core) and whether their latest major version has had a human play session.
+games = sorted(a for a in per_app if a != 'generator' and os.path.exists(os.path.join(ROOT, 'src', a + '.html'))
+               and '__gamecore' in open(os.path.join(ROOT, 'src', a + '.html'), encoding='utf-8').read())
+latest = {row['app']: row for row in rows}
+lines += ['', '## Human play sessions (ledger/PLAYTESTS.md)', '',
+          '| Game | Latest version | Players for that major version | Average fun |', '|---|---|---|---|']
+for g in games:
+    if g not in latest: continue
+    m = major(latest[g]['version'])
+    plays = [p for (a, v), ps in PLAYS.items() if a == g and v != '?' and major(v) == m for p in ps]
+    lines.append(f"| {g} | {latest[g]['version']} | {len(plays) or 'none yet'} | {fun_of(plays) or '–'} |")
 lines += ['', '## Releases to look at', '', '| App | Version | Dates | Why |', '|---|---|---|---|']
 for row, why in flags[-40:]:
     dates = row['first_date'] if row['first_date'] == row['last_date'] else f"{row['first_date']} to {row['last_date']}"
