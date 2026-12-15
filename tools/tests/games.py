@@ -1,4 +1,4 @@
-"""Checks for the game core (Manifest 1.13, game core 0.5, game controllers added), on small games made from specs: the starter game, the three layouts
+"""Checks for the game core (Manifest 1.14, game core 0.6: a seeded clock for tests; 0.5 added game controllers), on small games made from specs: the starter game, the three layouts
 (keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
 the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
 they end a run), and, from 0.3,
@@ -36,9 +36,9 @@ GAME.button=(id,d)=>window.__log.push('b:'+id+':'+(d?1:0));GAME.swipe=d=>window.
 GAME.moreButtons=where=>'<button class="b" data-a="extra">Extra '+where+'</button>';GAME.action=(a,b)=>{if(a==='extra')window.__log.push('x')};
 GAME.panel=n=>n==='won'?'<h2 id="pt">You Won</h2><div class="row"><button class="b go" data-a="play">Play Again</button></div>':'';
 """
-def make_parts(name, spec):
+def make_parts(name, spec, code=PARTS_CODE):
     d = TMP / (name + '-parts'); d.mkdir()
-    (d / 'spec.json').write_text(json.dumps(spec)); (d / 'app-code.js').write_text(PARTS_CODE)
+    (d / 'spec.json').write_text(json.dumps(spec)); (d / 'app-code.js').write_text(code)
     out = TMP / (name + '.html')
     subprocess.run(['node', str(KIT / 'build-parts.js'), str(d), str(out)], check=True, capture_output=True)
     return BASE + out.name
@@ -56,6 +56,17 @@ PADG = make_parts('padg', {'kind': 'game', 'code': 'PADG', 'name': 'Pad Game', '
                            'controls': {'stick': True, 'buttons': BTN[:1], 'pad': PAD_ROWS, 'swipe': True}})
 PADONLY = make_parts('padonly', {'kind': 'game', 'code': 'PADO', 'name': 'Pad Only', 'orientation': 'upright',
                                  'controls': {'stick': False, 'buttons': [], 'pad': PAD_ROWS}})
+
+# game core 0.6: a game whose dots wander at random, with GAME.state for the hash, and one with no GAME.state (the canvas is hashed)
+CLOCK_CODE = """const g=cv.getContext('2d');let st='menu',dots=[];
+GAME.start=()=>{st='play';dots=[];for(let i=0;i<20;i++)dots.push({x:rnd(0,300),y:rand()*300,vx:Math.random()*40-20,vy:rnd(-20,20)});showPanel(null)};
+GAME.inPlay=()=>st==='play';GAME.toMenu=()=>{st='menu'};
+GAME.update=dt=>{for(const d of dots){if(rand()<0.05)d.vx=rnd(-30,30);d.x+=d.vx*dt;d.y+=d.vy*dt}};
+GAME.draw=()=>{g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#123';g.fillRect(0,0,W,H);g.fillStyle='#fc0';for(const d of dots)g.fillRect(d.x+50,d.y+80,6,6)};
+GAME.how=()=>'<p>How</p>';
+"""
+CLOCK = make_parts('clock', {'kind': 'game', 'code': 'CLOCK', 'name': 'Clock Game'}, CLOCK_CODE + "GAME.state=()=>({dots});\n")
+CLOCKPX = make_parts('clockpx', {'kind': 'game', 'code': 'CLOCKP', 'name': 'Clock Pixels'}, CLOCK_CODE)
 
 IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 HUB = ("window.HOME_HUB={name:\"Dave's Interesting Stuff\",short:'DIS',url:'about:blank',how:'about:blank',flag:'dis:in'};"
@@ -340,6 +351,42 @@ with sync_playwright() as p:
     c, pg = padpage(PADONLY)
     tap(pg, 0); pg.evaluate('__btn(0,true)'); pg.wait_for_timeout(150); pg.evaluate('__btn(0,false)'); pg.wait_for_timeout(150)
     check('b:G:1' in pg.evaluate('__log'), 'a game with only a bar of buttons: A is its first bar button')
+    c.close()
+
+    # game core 0.6 (Kit request 16): seed, step and hash give the same run every time
+    def seeded_run(url, n, frames=120):
+        c = b.new_context(viewport={'width': 800, 'height': 600}); pg = c.new_page()
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(url); pg.wait_for_timeout(200)
+        pg.evaluate(f'__gamecore.seed({n}); __gamecore.manual = true'); pg.click('[data-a=play]')
+        f0 = pg.evaluate('[__gamecore.frames, __gamecore.time]')
+        r = pg.evaluate(f'__gamecore.step({frames})'); h = pg.evaluate('__gamecore.hash()')
+        r = {'frames': r['frames'] - f0[0], 'time': r['time'] - f0[1], 'total': r['frames']}
+        return c, pg, r, h
+    c1, pg1, r1, h1 = seeded_run(CLOCK, 7)
+    c2, pg2, r2, h2 = seeded_run(CLOCK, 7)
+    c3, pg3, r3, h3 = seeded_run(CLOCK, 8)
+    check(r1['frames'] == 120 and abs(r1['time'] - 2) < 1e-6, f'step(120) runs 120 frames, 2 seconds of game time ({r1})')
+    check(len(h1) == 8 and h1 == h2, f'the same seed and steps give the same state hash ({h1}, {h2})')
+    check(h1 != h3, f'another seed gives another hash ({h1}, {h3})')
+    check(pg1.evaluate('__gamecore.manual'), 'step stops the clock')
+    pg1.wait_for_timeout(300)
+    check(pg1.evaluate('__gamecore.hash()') == h1 and pg1.evaluate('__gamecore.frames') == r1['total'], 'with the clock stopped, nothing moves between steps')
+    pg1.evaluate('__gamecore.pause()'); r = pg1.evaluate('__gamecore.step(30)')
+    check(r['frames'] == r1['total'] and pg1.evaluate('__gamecore.hash()') == h1, 'a paused game does not move when stepped')
+    pg1.evaluate('__gamecore.resume()')
+    m1 = pg1.evaluate('__gamecore.seed(5),[Math.random(),Math.random(),__gamecore.rand()]'); m2 = pg2.evaluate('__gamecore.seed(5),[Math.random(),Math.random(),__gamecore.rand()]')
+    check(m1 == m2, 'seed() makes Math.random repeat too')
+    pg1.evaluate('__gamecore.seed(null)')
+    check(pg1.evaluate('__gamecore.seed(5),Math.random()') == m1[0] and pg1.evaluate('__gamecore.seed(null),Math.random()') != m1[1], 'seed(null) puts the browser\'s own random numbers back')
+    check(pg1.evaluate('__gamecore.seed(5,{math:false}),Math.random()') != m1[0] and pg1.evaluate('__gamecore.seed(5,{math:false}),__gamecore.rand()') == m1[0], 'seed(n, {math:false}) seeds only rand and rnd')
+    for c in (c1, c2, c3): c.close()
+    c1, pg1, r1, h1 = seeded_run(CLOCKPX, 7); c2, pg2, r2, h2 = seeded_run(CLOCKPX, 7); c3, pg3, r3, h3 = seeded_run(CLOCKPX, 9)
+    check(h1 == h2 and h1 != h3, f'without GAME.state the canvas is hashed, and it repeats too ({h1}, {h2}, {h3})')
+    for c in (c1, c2, c3): c.close()
+    c, pg = page(CLOCK, 800, 600, touch=False)
+    pg.click('[data-a=play]'); pg.wait_for_timeout(500)
+    check(pg.evaluate('__gamecore.frames') > 5 and pg.evaluate('__gamecore.time') > 0.1, 'without a test, the game runs on its own clock as before')
     c.close()
 
     check(not errs, f'no console errors ({errs[:3]})')

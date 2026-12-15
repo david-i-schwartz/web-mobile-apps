@@ -1,4 +1,4 @@
-/* ---------- game: the shell every game shares (game core 0.5: game controllers) ----------
+/* ---------- game: the shell every game shares (game core 0.6: a seeded clock for tests) ----------
    Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
    thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
    layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
@@ -6,12 +6,20 @@
    0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
    switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
    pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   0.6 (Kit request 16): a test can seed the game's random numbers (__gamecore.seed), step the game at a fixed timestep
+   (__gamecore.step) and compare a short hash of its state (__gamecore.hash), so a scripted playthrough gives the same
+   frame every time. Use rand() or rnd(a,b) for the game's random numbers and GAME.state for what the hash covers.
    The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
    change it in the kit, so every game gets the change. */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const rnd=(a,b)=>a+Math.random()*(b-a);
+/* random numbers: rand() is Math.random until a test seeds it (game core 0.6), so play differs every time but a test can repeat it */
+let clockRand=null;
+const rand=()=>clockRand?clockRand():Math.random();
+const rnd=(a,b)=>a+rand()*(b-a);
+/* mulberry32: a small, fast generator that gives the same numbers for the same seed */
+function clockGen(n){let a=(n>>>0)||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
 
 /* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
@@ -82,7 +90,9 @@ const GAME={
   swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
   moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
   onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
-  onStart:null      /* () => once, just before the menu first shows */
+  onStart:null,     /* () => once, just before the menu first shows */
+  state:null        /* () => a small plain object of what matters in the game (positions, score, level), for __gamecore.hash();
+                       without it the hash covers the canvas's pixels (game core 0.6) */
 };
 
 /* ---------- the screen: two layouts, and the parts of it kept clear ----------
@@ -402,18 +412,44 @@ function padRelease(){
 addEventListener('gamepaddisconnected',()=>{if(!padRead()){gp.on=false;padRelease()}});
 
 /* ---------- the frame loop ---------- */
-let last=0;
+let last=0,clockTime=0,clockFrames=0;   /* game time in seconds and frames run, counted only while the game updates */
+function clockTick(dt){if(paused||!GAME.update)return;GAME.update(dt);clockTime+=dt;clockFrames++}
 function frame(ts){
   const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
-  if(!manual)padPoll();
-  if(!manual&&!paused&&GAME.update)GAME.update(dt);
-  if(GAME.draw)GAME.draw();
+  if(!manual){padPoll();clockTick(dt);if(GAME.draw)GAME.draw()}   /* with the clock stopped, only step() draws (game core 0.6), so a draw that uses chance can't drift */
   requestAnimationFrame(frame);
+}
+/* ---------- a seeded clock for tests (game core 0.6, Kit request 16) ----------
+   seed(n): the game's random numbers (rand, rnd, and Math.random unless {math:false}) come from seed n; seed(null) puts them back.
+   step(n, dt): stops the clock (manual) and runs n frames of GAME.update at dt seconds each (default 1/60, at most 0.05), then
+   draws once; a paused game doesn't move. While the clock is stopped the screen is drawn only by step(). hash(): 8 hex digits from GAME.state() if the game has it, otherwise from the canvas. */
+const clockReal=Math.random;
+function clockSeed(n,o){
+  if(n==null){clockRand=null;Math.random=clockReal;return null}
+  clockRand=clockGen(Math.floor(+n)||0);
+  Math.random=o&&o.math===false?clockReal:clockRand;
+  return Math.floor(+n)||0;
+}
+function clockStep(n,dt){
+  manual=true;n=Math.max(0,Math.min(100000,Math.floor(n==null?1:+n)||0));
+  dt=clamp(+dt||1/60,0.001,0.05);
+  for(let i=0;i<n;i++)clockTick(dt);
+  if(GAME.draw)GAME.draw();
+  return{frames:clockFrames,time:clockTime};
+}
+function clockFnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+function clockHash(){
+  if(GAME.state){let o;try{o=GAME.state()}catch(e){o={error:String(e)}}
+    return clockFnv(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v))}
+  try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let h=0x811c9dc5;
+    for(let i=0;i<d.length;i+=4){h^=d[i]|d[i+1]<<8|d[i+2]<<16;h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+  catch(e){return'00000000'}
 }
 /* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
 const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
   get ctl(){return ctl},get musicOn(){return musicOn},
   get gamepad(){return{on:gp.on,x:gp.x,y:gp.y,down:{...gp.down}}},padPoll,
+  get time(){return clockTime},get frames(){return clockFrames},seed:clockSeed,step:clockStep,hash:clockHash,rand,
   pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
 window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
 

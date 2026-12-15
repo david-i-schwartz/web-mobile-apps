@@ -3,7 +3,8 @@ Serves a built site (node tools/cli.js site ...) over http and checks each app a
   rule 1  no requests to other sites, while the app loads and while every visible button is pressed
   rule 4  every browser-storage key starts with one of the app's prefixes
   rule 6  nothing wider than a 380 px phone, and touch targets at least 44 x 44 px
-  rule 7  every control and picture has an accessible name, and the page declares its language
+  rule 7  every control and picture has an accessible name, and the page declares its language; no control sits inside a
+          section's heading (<summary>), and every list or box that scrolls can be reached with the keyboard (Kit request 15)
   and no console errors at phone and desktop sizes, in light and dark mode.
 Runs are repeatable: Math.random is replaced by a fixed-seed generator, and buttons are pressed in page order.
 Known problems can be waived in house-rules.json. Each waiver gives a reason and an expiry date, and for counted
@@ -66,7 +67,20 @@ LAYOUT = """() => { const describe = %s; const W = document.documentElement.clie
     if ((el.type === 'checkbox' || el.type === 'radio') && el.closest('label')) r = el.closest('label').getBoundingClientRect();
     if (r.width < 43.5 || r.height < 43.5) small.push(describe(el) + ` is ${Math.round(r.width)} x ${Math.round(r.height)}`);
   }
-  return { over, wide, small, lang: document.documentElement.lang }; }""" % DESCRIBE
+  /* rule 7 (Kit request 15): a button inside a <summary> is a button inside a button, and a box that scrolls with nothing
+     focusable in it can't be scrolled from the keyboard in Safari and Firefox */
+  const FOCUS = 'button, a[href], input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable=""], [contenteditable=true], summary';
+  const inSummary = [];
+  for (const el of document.querySelectorAll('summary')) for (const c of el.querySelectorAll(FOCUS + ', [role=button]')) inSummary.push(describe(c) + ' inside ' + describe(el));
+  const scrollers = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.checkVisibility() || el.tagName === 'CANVAS') continue; const cs = getComputedStyle(el);
+    const y = /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1, x = /(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
+    if (!x && !y) continue;
+    if (el.matches(FOCUS) || el.querySelector(FOCUS)) continue;
+    scrollers.push(describe(el) + ' scrolls but nothing in it takes the keyboard (add tabindex="0" and a label)');
+  }
+  return { over, wide, small, lang: document.documentElement.lang, inSummary, scrollers }; }""" % DESCRIBE
 NAMED_ROLES = {'button', 'checkbox', 'combobox', 'textbox', 'searchbox', 'slider', 'spinbutton', 'radio', 'link',
                'switch', 'menuitem', 'tab', 'listbox', 'image', 'img'}
 
@@ -121,6 +135,8 @@ with sync_playwright() as p:
                 check(f'{folder}/r6-fits-380', [f"page is {lay['over']} px wider than the screen"] + lay['wide'] if lay['over'] > 0 else [], 'nothing wider than a 380 px phone')
                 check(f'{folder}/r6-touch-44', lay['small'], 'touch targets at least 44 x 44 px')
                 check(f'{folder}/r7-names', unnamed_controls(ctx, pg), 'every control and picture has an accessible name')
+                check(f'{folder}/r7-summary', lay['inSummary'], 'no button or link inside a section heading')
+                check(f'{folder}/r7-scroll-keys', lay['scrollers'], 'every box that scrolls can be reached with the keyboard')
                 check(f'{folder}/r7-lang', [] if lay['lang'] else ['<html> has no lang attribute'], 'the page declares its language')
                 pg.screenshot(path=os.path.join(OUT, f'house-{folder}-phone.png'))
                 n0 = len(errs); pressed = press_buttons(pg, folder)
