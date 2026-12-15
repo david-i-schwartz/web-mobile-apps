@@ -60,7 +60,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
 - [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
 
-### Everyday
+### General Apps
 
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
