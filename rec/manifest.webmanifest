@@ -1,0 +1,28 @@
+{
+  "name": "REC: Letter Writer",
+  "short_name": "REC",
+  "description": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, and get a draft in a warm, specific voice to tweak. Everything stays in this browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#B4531F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
