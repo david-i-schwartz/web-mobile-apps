@@ -1,4 +1,4 @@
-"""Checks for the game core (Manifest 1.14, game core 0.6: a seeded clock for tests; 0.5 added game controllers), on small games made from specs: the starter game, the three layouts
+"""Checks for the game core (Manifest 1.15: the keeper add-on; 1.14, game core 0.6: a seeded clock for tests; 0.5 added game controllers), on small games made from specs: the starter game, the three layouts
 (keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
 the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
 they end a run), and, from 0.3,
@@ -67,6 +67,11 @@ GAME.how=()=>'<p>How</p>';
 """
 CLOCK = make_parts('clock', {'kind': 'game', 'code': 'CLOCK', 'name': 'Clock Game'}, CLOCK_CODE + "GAME.state=()=>({dots});\n")
 CLOCKPX = make_parts('clockpx', {'kind': 'game', 'code': 'CLOCKP', 'name': 'Clock Pixels'}, CLOCK_CODE)
+
+# Manifest 1.15: the keeper add-on (core/keeper.js), in a game whose spec has "keeper"
+KEEP_CODE = PARTS_CODE + "window.__K=typeof KEEPER==='undefined'?null:KEEPER;\n"
+KEEPG = make_parts('keepg', {'kind': 'game', 'code': 'KEEPG', 'name': 'Keeper Game', 'keeper': {'app': 'keepg', 'tab': 'Rows'}}, KEEP_CODE)
+NOKEEP = make_parts('nokeep', {'kind': 'game', 'code': 'NOKP', 'name': 'No Keeper'}, KEEP_CODE)
 
 IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 HUB = ("window.HOME_HUB={name:\"Dave's Interesting Stuff\",short:'DIS',url:'about:blank',how:'about:blank',flag:'dis:in'};"
@@ -387,6 +392,46 @@ with sync_playwright() as p:
     c, pg = page(CLOCK, 800, 600, touch=False)
     pg.click('[data-a=play]'); pg.wait_for_timeout(500)
     check(pg.evaluate('__gamecore.frames') > 5 and pg.evaluate('__gamecore.time') > 0.1, 'without a test, the game runs on its own clock as before')
+    c.close()
+
+    # Manifest 1.15: the keeper add-on
+    c, pg = page(NOKEEP, 800, 600, touch=False)
+    check(pg.evaluate('window.__K') is None, 'a game without "keeper" in its spec has no KEEPER')
+    c.close()
+    sheet = []; hits = []
+    def fake_sheet(route):
+        r = route.request; hits.append(r.url)
+        if r.method == 'POST':
+            bd = json.loads(r.post_data); sheet.append([len(sheet) + 1, bd['f'], bd['b'], 1700000000000])
+            body = {'ok': True, 'app': 'keepg', 'seq': len(sheet)}
+        else:
+            from urllib.parse import urlparse, parse_qs
+            q = parse_qs(urlparse(r.url).query); f = q.get('f', [''])[0]; since = float(q.get('since', ['0'])[0])
+            body = {'ok': True, 'app': 'keepg', 'rows': [[x[0], x[2], x[3]] for x in sheet if x[1] == f and x[0] > since]}
+        route.fulfill(status=200, content_type='application/json', body=json.dumps(body))
+    c = b.new_context(viewport={'width': 800, 'height': 600}); c.route('https://script.google.com/**', fake_sheet)
+    pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(KEEPG); pg.wait_for_timeout(300)
+    r = pg.evaluate('''async()=>{const K=__K,id=K.newId(16),key=K.newKey();
+      await K.open({id,key,kind:'local'});await K.put({hi:1});await K.put({hi:2});
+      const got=await K.get(0),raw=await K.rows(0);
+      const link=K.invite('https://example.org/g/',{n:'Fam'}),back=K.readInvite(link);
+      const bad=K.readInvite('https://example.org/g/#j=nope');
+      return{got:got.map(x=>x.data.hi),seq:got.map(x=>x.seq),raw:raw[0][1].includes('hi'),back:back&&back.f===id&&back.k===key&&back.o.n==='Fam',bad,
+        keys:Object.keys(localStorage).filter(k=>k.startsWith('keepg:ev:')).length,
+        script:K.script(),good:K.goodUrl('https://script.google.com/macros/s/AB/exec'),evil:K.goodUrl('https://evil.example/exec')}}''')
+    check(r['got'] == [1, 2] and r['seq'] == [1, 2], f'on one phone: put adds rows and get reads them back in order ({r["got"]})')
+    check(not r['raw'] and r['keys'] == 1, 'rows are locked before they are kept, under the game\'s own storage prefix')
+    check(r['back'] and r['bad'] is None, 'an invite link carries the family id, key and extras, and a broken one is refused')
+    check(r['good'] and not r['evil'], 'only a Google Apps Script web app address is accepted as a store')
+    check("app: 'keepg'" in r['script'] and "getSheetByName('Rows')" in r['script'] and '@OnlyCurrentDoc' in r['script'], 'the keeper script answers to the game\'s name and tab')
+    r = pg.evaluate('''async()=>{const K=__K,u='https://script.google.com/macros/s/TEST/exec';await K.check(u);
+      const id=K.newId(16),key=K.newKey();await K.open({id,key,kind:'sheet',url:u});await K.put({q:'Will it snow?'});
+      K.close();await K.open({id,key,kind:'sheet',url:u});const got=await K.get(0);
+      let wrong='';try{await K.open({id,key:K.newKey(),kind:'sheet',url:u});wrong=(await K.get(0)).length}catch(e){wrong='err'}
+      return{got:got.map(x=>x.data.q),wrong}}''')
+    check(r['got'] == ['Will it snow?'] and all('snow' not in x[2] for x in sheet), f'in a Sheet: rows go to the keeper\'s script, locked, and come back ({r["got"]})')
+    check(r['wrong'] == 0, 'with the wrong family key, nothing unlocks')
+    check(all(h.startswith('https://script.google.com/macros/s/TEST/exec') for h in hits), 'the game contacts only the keeper\'s address')
     c.close()
 
     check(not errs, f'no console errors ({errs[:3]})')
