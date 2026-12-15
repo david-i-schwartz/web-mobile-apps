@@ -38,11 +38,11 @@ For CIG, the Critical Infrastructure Game (inspired by Jack Voltaic), and any la
 
 ### Changes to rules 1 to 18
 
-- **Rule 1.** The game is still one HTML file, with no outside code, fonts or pictures and no build step to run it. It may also use **one network service of its own: a small relay** that passes moves between devices in the same room. Later, its Builder may also fetch map data from OpenStreetMap. Both follow N2. The optional AI helper still works as rule 1 says.
+- **Rule 1.** The game is still one HTML file, with no outside code, fonts or pictures and no build step to run it. It may also use **one network service of its own: a small relay** that passes moves between devices in the same room. Later, its Builder may also fetch map data from OpenStreetMap. Both follow N2. Or, instead of a relay, a **keeper's store** (K1 to K4). The optional AI helper still works as rule 1 says.
 - **Rule 4.** Saved games, packs and settings stay in the browser. While a room is open, moves pass through the relay, which keeps none of them (N4).
 - **Rule 10.** Title Case headings, folding sections and help in labelled parts apply. The grid, Choose image and Compare parts are for picture apps and don't.
 - **Rule 13.** Testing also covers rooms (N10).
-- **Rules 16 and 17.** The game has its own repository and site instead of *Web & Mobile Apps*. Its `README.md` gives the address. Keep that site in step the same way.
+- **Rules 16 and 17.** The game has its own repository and site instead of *Web & Mobile Apps*. Its `README.md` gives the address. Keep that site in step the same way. A game that uses only a keeper's store, with no relay of its own, stays on Web & Mobile Apps.
 
 ### Added rules
 
@@ -56,6 +56,10 @@ For CIG, the Critical Infrastructure Game (inspired by Jack Voltaic), and any la
 - **N8. Real places stay local.** Public packs use made-up places. A pack built from real map data stays on the device that built it unless its owner chooses to share it. It may pass through a room its owner opens, but it never goes on the site or in the repository.
 - **N9. Study data needs approval first.** Play logs stay on the device and are exported by hand. Nothing is collected through the relay. A study uses the game only under an approved IRB protocol.
 - **N10. Test rooms the way they'll be used.** Before a release: bots playing many games, then real phones on campus Wi-Fi and on a phone hotspot, with one player dropping out and rejoining, and once with the relay switched off.
+- **K1. The keeper chooses where data lives.** One player, the keeper, picks the store: one phone only, or a Google Sheet in the keeper's own account, through a small script the game shows them (nothing is fetched to set it up). The game contacts only that one address, and only after every player has seen where it is (N2).
+- **K2. Locked before it leaves.** Everything sent is locked with a family key (AES-GCM) made on the keeper's phone. The key travels only after the # in the invite link, so the store holds gibberish. The game says plainly that the keeper holds the key too, so this is a promise, not a vault, and each player says whether they trust the keeper.
+- **K3. The store only grows, and stays small.** It adds rows and never changes them. A fix is a new row that a second player approves, and it shows in the family's log. The script limits how often and how much each family can write, and keeps no accounts, names or email addresses of its own.
+- **K4. The family decides how long.** Data stays until the keeper deletes the Sheet, which ends the family for everyone. The game says how in its privacy section, and leaving a family on a phone forgets it there. A store Dave runs would need its own rules first.
 
 ## Games
 
