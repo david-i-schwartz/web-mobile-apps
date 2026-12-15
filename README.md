@@ -63,6 +63,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### General Apps
 
 - [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
+- [`rec/`](https://david-i-schwartz.github.io/web-mobile-apps/rec/): REC, Letter Writer
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
 
 ### Audio & Video
