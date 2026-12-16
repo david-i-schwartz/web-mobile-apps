@@ -13,7 +13,7 @@
  "code": "FEAD",
  "name": "Proposal Generator",
  "tagline": "Write a faculty development (FEAD) proposal in the order the form asks, with a separate budget for each trip or activity, then save it as Word or PDF and email your department chair for a letter of support. Everything stays in this browser.",
- "version": "0.1",
+ "version": "0.2",
  "date": "16 Dec 2026",
  "unit": {
   "one": "proposal",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "0.2: a new Suggested Text for Your Chair section. It writes a draft letter of support, or a list of key points, from what you entered (the program, your activities and dates, the total, how it serves the college’s objectives, what you’ll bring back to teaching, scholarship, and service, and the deliverables), so your chair has something to start from. Edit it, copy it with one button, save it as text, or add it to the email to your chair.",
   "0.1: first version. Fill in the proposal section by section (applicant, description, activities with their own learning objectives and budgets, plan of work, deliverables, college objectives, budget notes, supplementary items, and the letter of support), see it laid out as you type, and save it as W"
  ],
  "credits": [
@@ -575,6 +576,38 @@ textarea.prose.mail{height:340px}
       <div class="paper" id="paper" tabindex="0" role="region" aria-label="Proposal preview"></div>
     </details>
 
+    <details class="group" id="chairGroup" data-ui="chairSec" open>
+      <summary><h2 id="h-chair">Suggested Text for Your Chair</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-chair" aria-label="Help: suggested text for your chair">?</button>
+      <div class="sub tip" id="t-chair" hidden>
+        <p>Your chair or director writes the letter of support. A busy chair writes a better letter, faster, with your facts in front of them, so this section drafts text they can start from, using what you entered above.</p>
+        <ul>
+          <li><b>Draft letter</b> is a whole letter in the chair’s voice. <b>Key points</b> is a short list they can work from.</li>
+          <li>Anything in <b>[brackets]</b> is for the chair to fill in, such as what they know of your work. Check the facts before you send it.</li>
+          <li><b>Copy Suggested Text</b> copies it to paste into an email or a document. <b>Add to the email</b> puts it at the end of the email to your chair, below.</li>
+          <li>Once you edit the text, it stops following the proposal; <b>Rebuild From Proposal</b> starts it over.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <span class="lbl" id="l-ckind">What to suggest</span>
+        <div class="seg" role="group" aria-labelledby="l-ckind" id="cKindSeg">
+          <button type="button" data-v="letter" aria-pressed="true">Draft letter</button><button type="button" data-v="points" aria-pressed="false">Key points</button>
+        </div>
+        <span class="lbl" id="l-cmail">Add to the email to your chair</span>
+        <div class="seg" role="group" aria-labelledby="l-cmail" id="cMailSeg">
+          <button type="button" data-v="no" aria-pressed="true">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button>
+        </div>
+        <label for="cBody">Suggested text</label>
+        <textarea id="cBody" class="prose mail" maxlength="12000"></textarea>
+      </div>
+      <p class="warn" id="cEdited" hidden>You’ve edited the suggested text, so it no longer follows the proposal.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="cCopyBtn">Copy Suggested Text</button>
+        <button type="button" class="btn" id="cTxtBtn">Save as Text</button>
+        <button type="button" class="btn" id="cRebuildBtn" hidden>Rebuild From Proposal</button>
+      </div>
+      <p class="sub" id="chairMsg" aria-live="polite"></p>
+    </details>
+
     <details class="group" id="mailGroup" data-ui="mailSec" open>
       <summary><h2 id="h-mail">Email Your Chair</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-mail" aria-label="Help: email your chair">?</button>
       <div class="sub tip" id="t-mail" hidden>
@@ -583,6 +616,7 @@ textarea.prose.mail{height:340px}
           <li><b>Download for Outlook</b> saves an email file (.eml). Double-click it and Outlook (classic Outlook for Windows, or Outlook on a Mac) opens it as a new message, addressed and ready to send, with the proposal attached if you chose to. Other mail apps may open it as a received message instead; then use one of the other buttons.</li>
           <li><b>Open in Email App</b> starts a new message in your usual email app. It can’t attach files, so attach the proposal yourself.</li>
           <li><b>Copy Email Text</b> copies the message to paste into any email, and <b>Copy Subject</b> the subject line.</li>
+          <li>To give your chair a head start on the letter, choose <b>Add to the email</b> under Suggested Text for Your Chair, above.</li>
           <li>Once you edit the message, it stops following the proposal; <b>Rebuild From Proposal</b> starts it over.</li>
         </ul>
       </div>
@@ -1003,7 +1037,7 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
 
 /* ==== APP CODE START ==== */
 /* FEAD's own code: a faculty development proposal in the form's order, its Word, PDF, and text files, and the email to
-   the chair (.eml for Outlook, mailto, or copied text). Kept in this browser under fead:proposals ({v:1, cur, items})
+   the chair (.eml for Outlook, mailto, or copied text), and suggested text the chair can start the letter of support from. Kept in this browser under fead:proposals ({v:1, cur, items})
    and fead:me (details remembered for the next proposal). Nothing is sent anywhere. */
 const PKEY=KEY+'proposals',MEKEY=KEY+'me',MAX_PROPS=100,MAX_ACTS=8,MAX_ROWS=14;
 
@@ -1011,7 +1045,7 @@ const PKEY=KEY+'proposals',MEKEY=KEY+'me',MAX_PROPS=100,MAX_ACTS=8,MAX_ROWS=14;
 const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||300);
 const PF={college:80,program:80,cycle:40,due:80,cap:12,name:120,email:120,dept:160,rank:120,title:200,when:160,desc:8000,
   shared:4000,fdIntro:2000,planIntro:2000,teach:5000,schol:5000,serv:5000,deliv:5000,budNote:3000,budSrc:3000,supp:3000,
-  chair:120,chairRole:120,chairEmail:120,hello:80,signAs:80,letterBy:80,note:2000,mSubj:300,mBody:12000};
+  chair:120,chairRole:120,chairEmail:120,hello:80,signAs:80,letterBy:80,note:2000,mSubj:300,mBody:12000,cBody:12000};
 const AF={kind:12,name:160,place:120,dates:120,url:300,obj:4000,worst:12};
 const RF={item:80,basis:200,amt:12};
 const KINDS=[['attend','Attend'],['present','Present at'],['workshop','Workshop'],['course','Course'],['visit','Site visit'],['other','Other']];
@@ -1023,7 +1057,7 @@ let idN=0;const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-
 const blankRows=()=>['Registration','Airfare','Lodging','Meals and incidentals','Ground transportation'].map(item=>({item,basis:'',amt:''}));
 const blankAct=()=>({id:newId(),kind:'attend',name:'',place:'',dates:'',url:'',obj:'',worst:'',rows:blankRows()});
 function blank(){
-  const P={id:newId(),at:Date.now(),acts:[blankAct()],goals:GOALS.map(n=>({name:n,text:''})),mkind:'ask',attach:'docx',mEdited:false};
+  const P={id:newId(),at:Date.now(),acts:[blankAct()],goals:GOALS.map(n=>({name:n,text:''})),mkind:'ask',attach:'docx',mEdited:false,ckind:'letter',cmail:'no',cEdited:false};
   for(const k in PF)P[k]='';
   for(const k of ME_KEYS)if(ME[k])P[k]=ME[k];
   P.deliv='Final assessment report to the committee.';
@@ -1046,6 +1080,9 @@ function tidyProp(o){
   P.mkind=o.mkind==='sent'?'sent':'ask';
   P.attach=['docx','pdf','both','none'].includes(o.attach)?o.attach:'docx';
   P.mEdited=o.mEdited===true&&!!P.mBody;
+  P.ckind=o.ckind==='points'?'points':'letter';
+  P.cmail=o.cmail==='yes'?'yes':'no';
+  P.cEdited=o.cEdited===true&&!!P.cBody;
   const a=Math.round(Number(o.at));P.at=Number.isFinite(a)&&a>0&&a<8.64e15?a:Date.now();
   return P;
 }
@@ -1390,9 +1427,96 @@ function mailBody(P){
   if(dl.length)bits.push('• What comes out of it: '+dl.map((l,i)=>(i?lc1(l):l).replace(/\.$/,'')).join('; ')+'.');
   return hi+'\n\nI’m applying for '+progName(P)+' funding'+cyc+' to '+actPhrase(P)+', and I’d be grateful for your letter of support. '+
     (due?'The proposal and your letter are both due '+due+'.':'')+(by?' If you could send the letter by '+by+', I can submit everything together.':'')+
-    '\n\nIn brief:\n'+bits.join('\n')+'\n\n'+(att?'The proposal is attached. ':'')+'I’m happy to send a few bullet points you can use, or to talk it over.'+note+
-    '\n\nThank you for considering it.\n\n'+signName(P);
+    '\n\nIn brief:\n'+bits.join('\n')+'\n\n'+(att?'The proposal is attached. ':'')+
+    (P.cmail==='yes'?'To save you time, I’ve put some suggested text for the letter below. Please use, change, or ignore any of it, and I’m happy to talk it over.':'I’m happy to send a few bullet points you can use, or to talk it over.')+note+
+    '\n\nThank you for considering it.\n\n'+signName(P)+(P.cmail==='yes'?'\n\n————————\n\n'+P.cBody.trim():'');
 }
+/* ---------- suggested text for the chair, who writes the letter of support ----------
+   Written in the chair's voice from what the applicant entered. It names the applicant rather than guessing pronouns,
+   and anything only the chair can say is left in [brackets]. */
+function refName(P){   /* how the letter refers to the applicant after the first mention */
+  const n=P.name.trim();if(!n)return slot('Applicant');
+  const base=n.replace(/,.*$/,'').replace(/^(Dr|Prof|Professor)\.?\s+/i,'').trim(),last=base.split(/\s+/).pop();
+  if(/^(Dr|Prof|Professor)\b/i.test(n)||/,\s*(Ph\.?\s?D|Ed\.?\s?D|M\.?D|D\.?\s?Phil|DMA|DFA|Sc\.?D)\b/i.test(n))return(/^prof/i.test(n)?'Professor ':'Dr. ')+last;
+  return base;
+}
+function fullName(P){   /* "Alex Rivera, Ph.D." reads as "Dr. Alex Rivera" in a letter */
+  const n=P.name.trim();if(!n)return slot('Applicant’s name');
+  const base=n.replace(/,.*$/,'').replace(/^(Dr|Prof|Professor)\.?\s+/i,'').trim(),r=refName(P);
+  return /^(Dr\.|Professor)\s/.test(r)?r.replace(/\s\S+$/,'')+' '+base:base;
+}
+/* the applicant wrote "I" and "my"; the chair's text names them instead (no pronouns are guessed) */
+const MODALS=new Set(['will','would','can','could','shall','should','may','might','must','was','did','had','also','already','then','now','often','still','just','first','hope']);
+function third(v){
+  if(MODALS.has(v.toLowerCase()))return v;
+  const irr={am:'is',have:'has',do:'does',go:'goes',be:'is'};if(irr[v])return irr[v];
+  if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';
+  if(/(s|sh|ch|x|z|o)$/.test(v))return v+'es';
+  return v+'s';
+}
+function toThird(t,who){
+  return String(t)
+    .replace(/\bI[’']m\b/g,who+' is').replace(/\bI[’']ve\b/g,who+' has').replace(/\bI[’']ll\b/g,who+' will').replace(/\bI[’']d\b/g,who+' would')
+    .replace(/\bI ([a-z]+)\b/g,(m,v)=>who+' '+third(v)).replace(/\bI\b/g,who)
+    .replace(/\b[Mm]y\b/g,who+'’s').replace(/\b(me|myself)\b/g,who);
+}
+const noDot=s=>String(s).trim().replace(/[.;:]+$/,'');
+const sentence=s=>{s=String(s).trim().replace(/\s+/g,' ');return s&&!/[.!?]$/.test(s)?s+'.':s};
+const planTops=t=>planItems(t).filter(x=>!x.lvl).map(x=>noDot(x.text));
+const planSubs=t=>planItems(t).filter(x=>x.lvl).map(x=>noDot(x.text));
+function delivList(P){return lines(P.deliv).filter(l=>!/final (assessment )?report/i.test(l)).map(noDot)}
+function chairWhere(P){return P.dept.trim()?'the '+P.dept.trim().replace(/^the\s+/i,''):slot('department or school')}
+function totalAsk(P){const T=totals(P);return T.est?(T.worst>T.est?'up to '+money(T.worst):money(T.est)):slot('total')}
+function chairLetter(P){
+  const T=totals(P),who=refName(P),prog=progName(P),cyc=P.cycle.trim()?' for '+P.cycle.trim():'';
+  const committee=(P.program.trim()?[P.college.trim(),P.program.trim()].filter(Boolean).join(' '):'Faculty Development')+' Committee';
+  const role=P.chairRole.trim()||slot('your title'),out=[];
+  out.push('Dear Members of the '+committee+',');
+  out.push('I am writing in strong support of '+fullName(P)+'’s '+prog+' proposal'+cyc+(P.title.trim()?', “'+P.title.trim()+'”':'')+'. As '+role+' of '+chairWhere(P)+', I '+slot('how long and in what ways you have worked with '+who)+'.');
+  let a='The proposal requests '+totalAsk(P)+' so that '+who+' can '+actPhrase(P);
+  if(T.acts.length===1&&T.acts[0].place.trim())a+=' in '+T.acts[0].place.trim();
+  if(T.acts.length===1&&T.acts[0].dates.trim())a+=' ('+T.acts[0].dates.trim()+')';
+  a+='.';
+  if(T.acts.length>1)a+=' Each activity is budgeted separately, so either could be funded on its own.';
+  const objs=T.acts.flatMap(x=>lines(x.obj)).slice(0,2).map(o=>lc1(noDot(toThird(o,who))));
+  if(objs.length)a+=' There, '+who+' will '+list(objs)+'.';
+  out.push(a);
+  const gs=P.goals.filter(g=>g.text.trim());
+  if(gs.length){out.push('This work serves '+chairWhere(P)+' and the college’s priorities. '+gs.slice(0,3).map(g=>sentence(toThird(firstSentence(g.text),who))).join(' '))}
+  else out.push(slot('Why this matters to the department or school now'));
+  const back=[];
+  const th=x=>toThird(x,who),te=planTops(P.teach).map(th),ts=planSubs(P.teach).map(th);
+  if(te.length)back.push(who+' will bring what is learned into '+list(te)+(ts.length?', where the plans are to '+list(ts.slice(0,3).map(lc1))+'.':'.'));
+  const sc=planTops(P.schol).map(th);if(sc.length)back.push('In scholarship, '+who+' plans to '+list(sc.map(lc1))+'.');
+  const sv=planTops(P.serv).map(th);if(sv.length)back.push('In service, '+who+' will '+list(sv.map(lc1))+'.');
+  const dl=delivList(P).map(th);if(dl.length)back.push('The deliverables include '+list(dl.map(lc1))+'.');
+  if(back.length)out.push(back.join(' '));
+  out.push(slot('A sentence or two from your own knowledge of '+who+'’s teaching, scholarship, or service, and why this support matters now'));
+  out.push('I support this proposal '+slot('without reservation')+' and ask the committee to fund it.');
+  out.push('Sincerely,\n\n'+(P.chair.trim()||slot('Your name'))+'\n'+role+(P.dept.trim()?', '+P.dept.trim():''));
+  return out.join('\n\n');
+}
+function chairPoints(P){
+  const T=totals(P),who=refName(P),out=[];
+  out.push('Points for a letter of support for '+fullName(P)+'’s '+progName(P)+' proposal'+(P.cycle.trim()?' ('+P.cycle.trim()+')':'')+':');
+  const b=[];
+  b.push('• Proposal: '+(P.title.trim()?'“'+P.title.trim()+'”':slot('Proposal title'))+(P.when.trim()?', '+P.when.trim():''));
+  if(T.acts.length){b.push('• What it funds:');for(const a of T.acts)b.push('    – '+actLong(a)+(a.dates.trim()?', '+a.dates.trim():'')+': '+money(sub(a)))}
+  b.push('• Total requested: '+totalAsk(P)+(T.acts.length>1?' (each activity budgeted separately)':''));
+  const th=x=>toThird(x,who),semi=a=>a.map((x,i)=>i?lc1(noDot(th(x))):noDot(th(x))).join('; ')+'.';
+  const objs=T.acts.flatMap(x=>lines(x.obj)).slice(0,3);
+  if(objs.length)b.push('• What '+who+' will learn: '+semi(objs));
+  for(const g of P.goals.filter(g=>g.text.trim()))b.push('• '+g.name.trim()+': '+sentence(th(firstSentence(g.text))));
+  const te=planTops(P.teach);if(te.length)b.push('• Courses it improves: '+list(te.map(th))+'.');
+  const sc=planTops(P.schol);if(sc.length)b.push('• Scholarship: '+semi(sc));
+  const sv=planTops(P.serv);if(sv.length)b.push('• Service: '+semi(sv));
+  const dl=delivList(P);if(dl.length)b.push('• Deliverables: '+semi(dl));
+  b.push('• '+slot('What you know of '+who+'’s work, and why this matters to '+chairWhere(P)+' now'));
+  out.push(b.join('\n'));
+  if(P.due.trim()||P.letterBy.trim())out.push('The letter is due '+(P.letterBy.trim()||P.due.trim())+'.');
+  return out.join('\n\n');
+}
+const chairText=P=>P.ckind==='points'?chairPoints(P):chairLetter(P);
 const crlf=s=>s.replace(/\r?\n/g,'\r\n');
 const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
 function encWord(s){   /* a header value: plain if it is ASCII, otherwise RFC 2047 words of at most 45 bytes each */
@@ -1422,7 +1546,7 @@ const propFile=P=>{const who=(P.name.trim().replace(/,.*$/,'').split(/\s+/).pop(
 const F={fCollege:'college',fProgram:'program',fCycle:'cycle',fDue:'due',fCap:'cap',fName:'name',fEmail:'email',fDept:'dept',fRank:'rank',fTitle:'title',fWhen:'when',
   fDesc:'desc',fShared:'shared',fFdIntro:'fdIntro',fPlanIntro:'planIntro',fTeach:'teach',fSchol:'schol',fServ:'serv',fDeliv:'deliv',fBudNote:'budNote',fBudSrc:'budSrc',fSupp:'supp',
   fChair:'chair',fChairRole:'chairRole',fChairEmail:'chairEmail',fHello:'hello',fSignAs:'signAs',fLetterBy:'letterBy',fNote:'note'};
-const SEGS=[['mKindSeg','mkind'],['attachSeg','attach']];
+const SEGS=[['mKindSeg','mkind'],['attachSeg','attach'],['cKindSeg','ckind'],['cMailSeg','cmail']];
 function goalsHtml(P){return P.goals.map((g,i)=>`<div class="two"><div><label for="g${i}Name">Priority ${i+1}</label><input type="text" id="g${i}Name" data-g="${i}" data-f="name" maxlength="120" autocomplete="off" value="${esc(g.name)}"></div><div></div></div>
   <textarea id="g${i}Text" class="prose" data-g="${i}" data-f="text" maxlength="3000" aria-label="How it serves priority ${i+1}">${esc(g.text)}</textarea>`).join('')}
 function actHtml(a,i,n){
@@ -1470,6 +1594,9 @@ function draw(){
   const m=missing(P);
   txt('missHead',m.length?'Still to do ('+m.length+'):':'Everything the form asks for is filled in.');
   fillBox('missList',m.map(x=>'<li>'+esc(x)+'</li>').join(''));
+  if(!P.cEdited)P.cBody=chairText(P);
+  if($('cBody').value!==P.cBody)$('cBody').value=P.cBody;
+  $('cEdited').hidden=!P.cEdited;$('cRebuildBtn').hidden=!P.cEdited;
   if(!P.mEdited){P.mSubj=mailSubject(P);P.mBody=mailBody(P)}
   if($('mSubj').value!==P.mSubj)$('mSubj').value=P.mSubj;
   if($('mBody').value!==P.mBody)$('mBody').value=P.mBody;
@@ -1530,11 +1657,16 @@ function wire(){
     const u='mailto:'+encodeURIComponent(P.chairEmail.trim()).replace(/%40/g,'@')+'?subject='+encodeURIComponent(P.mSubj)+'&body='+encodeURIComponent(crlf(P.mBody));
     if(u.length>1900)txt('mailMsg','The message is long, so some email apps may cut it off. If that happens, use Copy Email Text.');else txt('mailMsg',P.attach!=='none'?'Opening your email app. Attach the proposal file yourself.':'Opening your email app.');
     const a=document.createElement('a');a.href=u;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+  $('cBody').addEventListener('input',()=>{const P=cur();P.cBody=clean($('cBody').value,PF.cBody);P.cEdited=true;P.at=Date.now();save();$('cEdited').hidden=false;$('cRebuildBtn').hidden=false;
+    if(P.cmail==='yes'){clearTimeout(drawT);drawT=setTimeout(draw,300)}});
+  twoTap('cRebuildBtn','Tap again to replace your edits',()=>{cur().cEdited=false;changedAll();draw();say('Suggested text rebuilt from the proposal.')});
+  $('cCopyBtn').addEventListener('click',()=>copyText(cur().cBody,'Suggested text copied. Paste it into an email or a document for your chair.','chairMsg',$('cBody')));
+  $('cTxtBtn').addEventListener('click',()=>{const P=cur();saveFile(propFile(P)+'-for-chair.txt',new Blob([P.cBody.trim()+'\n'],{type:'text/plain'}),$('chairMsg'))});
   $('mCopyBtn').addEventListener('click',()=>copyText(cur().mBody,'Email text copied.','mailMsg',$('mBody')));
   $('mSubjBtn').addEventListener('click',()=>copyText(cur().mSubj,'Subject copied.','mailMsg',$('mSubj')));
   $('savedList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;D.cur=b.dataset.id;save(true);fill();reveal($('youGroup'));$('fTitle').focus();say('Opened '+(cur().title||'proposal')+'.')});
   $('newBtn').addEventListener('click',()=>{const P=blank();const c=cur();for(const k of ['cycle','due','cap'])P[k]=c[k];D.items.unshift(P);D.cur=P.id;save(true);fill();reveal($('youGroup'));$('fTitle').focus();txt('savedMsg','New proposal started. Your other proposals are kept below.')});
-  $('dupBtn').addEventListener('click',()=>{const P=tidyProp(JSON.parse(JSON.stringify(cur())));P.id=newId();P.at=Date.now();P.title=P.title?P.title+' (copy)':'';P.mEdited=false;P.acts.forEach(a=>a.id=newId());
+  $('dupBtn').addEventListener('click',()=>{const P=tidyProp(JSON.parse(JSON.stringify(cur())));P.id=newId();P.at=Date.now();P.title=P.title?P.title+' (copy)':'';P.mEdited=false;P.cEdited=false;P.acts.forEach(a=>a.id=newId());
     D.items.unshift(P);D.cur=P.id;save(true);fill();txt('savedMsg','Copied. Change what’s new for this one.')});
   twoTap('delBtn','Tap again to delete',()=>{D.items=D.items.filter(x=>x.id!==D.cur);if(!D.items.length)D.items.push(blank());D.cur=D.items[0].id;save(true);fill();txt('savedMsg','Proposal deleted.')});
   $('backupBtn').addEventListener('click',()=>saveFile('fead-proposals-'+new Date().toISOString().slice(0,10)+SPEC.ext,new Blob([JSON.stringify({app:'FEAD',v:1,me:ME,cur:D.cur,items:D.items},null,1)],{type:'application/json'}),$('savedMsg')));
