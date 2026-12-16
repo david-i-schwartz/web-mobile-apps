@@ -63,6 +63,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ### RIT Stuff
 
 - [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
+- [`handbook/`](https://david-i-schwartz.github.io/web-mobile-apps/handbook/): HBK, RIT Handbook Builder
 
 ### General Apps
 

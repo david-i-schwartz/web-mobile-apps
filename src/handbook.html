@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B34A00">
+<meta name="generator" content="Manifest 1.15.1">
+<title>HBK: RIT Handbook Builder</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B34A00%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EHBK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "HBK",
+ "name": "RIT Handbook Builder",
+ "tagline": "A department chair answers a few quick questions about who does what, and gets a Getting Started handbook for faculty and staff that fills in RIT's university-wide guide with the department's own people and steps.",
+ "version": "0.1",
+ "date": "16 Dec 2026",
+ "unit": {
+  "one": "answer",
+  "many": "answers"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#B34A00",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "RIT policies",
+   "links": [
+    {
+     "title": "RIT Policies",
+     "url": "https://www.rit.edu/policies/",
+     "source": "RIT"
+    }
+   ]
+  },
+  {
+   "topic": "Faculty onboarding",
+   "links": [
+    {
+     "title": "New Faculty Orientation",
+     "url": "https://www.rit.edu/provost/new-faculty-orientation",
+     "source": "RIT Office of the Provost"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first draft. Set Up asks about the unit, who does what, and local steps; Handbook shows RIT's university-wide guide with those answers filled in; Find searches it; Missing keeps a list of things to add. Answers stay in this browser and can be saved as a file."
+ ],
+ "credits": [
+  "Written for HBK by Dave Schwartz with Claude. RIT-wide topics are summarised from public RIT pages, which are linked; RIT's own pages and policies are always the authority.",
+  "Adapted from Getting Started, the IGM Faculty and Staff Handbook, built over many years by Dave Schwartz and IGM colleagues."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/handbook/",
+ "oldCodes": [],
+ "key": "hbk:",
+ "oldKeys": [],
+ "ext": ".hbk.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- HBK's accent colours (from the spec) ---- */
+:root{--accent:#B34A00;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#CE8959;--accent-ink:#21160E}}
+:root[data-theme="dark"]{--accent:#CE8959;--accent-ink:#21160E}
+/* ==== APP CSS START ==== */
+/* HBK's own styles */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 6px;position:sticky;top:0;z-index:5;background:var(--panel);padding:6px 0}
+.tab{min-height:48px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;font-weight:700;border-radius:12px;cursor:pointer;padding:4px 6px}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.badge{display:inline-block;min-width:1.4em;padding:0 5px;border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;margin-left:2px}
+.unitline{margin:0 0 8px;color:var(--muted);font-size:14px}
+.unitline:empty{display:none}
+.bigin{width:100%;box-sizing:border-box;font-size:18px;min-height:50px;padding:8px 14px;border-radius:12px}
+.results{list-style:none;margin:8px 0 0;padding:0}
+.results li{border-top:1px solid var(--line)}
+.results button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font:inherit;padding:10px 6px;min-height:52px;cursor:pointer;border-radius:10px}
+.results b{color:var(--accent)}
+.results .snip{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px}
+.book{margin-top:8px;line-height:1.5}
+.book h3.part{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.book details.topic{border-top:1px solid var(--line)}
+.book details.topic>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;padding:4px 2px;font-size:17px}
+.book details.topic>div{padding:0 2px 10px}
+.book ul{margin:4px 0;padding-left:22px}
+.book li{margin:4px 0}
+.book a{color:var(--accent);overflow-wrap:anywhere}
+.book .role{font-weight:600}
+.book .int{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px;margin-left:3px;white-space:nowrap}
+.book table{border-collapse:collapse;width:100%;font-size:15px}
+.book th,.book td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.book .lead{margin:6px 0}
+.flash{animation:hbkflash 1.4s ease-out}
+@keyframes hbkflash{from{background:color-mix(in srgb,var(--accent) 25%,transparent)}to{background:transparent}}
+.progress{margin:4px 0 10px}
+.progress .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;border:1px solid var(--line)}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.form{display:grid;gap:10px}
+.field{display:grid;gap:4px}
+.field label,.field .lab{font-weight:600;font-size:15px}
+.field input[type=text],.field input[type=email],.field input[type=url],.field textarea,.field select,#pasteAns{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px}
+#pasteAns{margin-top:8px}
+.role{margin:0}
+fieldset.rolebox,fieldset.stepbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin:0 0 10px}
+fieldset legend{font-weight:700;padding:0 4px;font-size:16px}
+fieldset .ask{margin:0 0 8px;color:var(--muted);font-size:14px}
+fieldset.done{border-color:var(--accent)}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.seg3 button{min-height:44px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;border-radius:10px;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.pub{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.pub input{width:22px;height:22px}
+.addbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.items{list-style:none;margin:10px 0 0;padding:0}
+.items li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0;min-height:48px}
+.items li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.x{flex:none;width:48px;min-height:48px;border:0;background:transparent;color:var(--muted);font-size:24px;cursor:pointer;border-radius:10px}
+@media print{.tabs,.unitline,header,.foot,#pane-find,#pane-setup,#pane-missing,#aboutAll,.btns,#bookSec>summary,.q{display:none!important}#pane-book{display:block!important}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}.progress .bar i{transition:none}}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so HBK can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/handbook/">https://david-i-schwartz.github.io/web-mobile-apps/handbook/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">HBK: RIT Handbook Builder</h1>
+  <p id="appTag">A department chair answers a few quick questions about who does what, and gets a Getting Started handbook for faculty and staff that fills in RIT&#39;s university-wide guide with the department&#39;s own people and steps.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <nav class="tabs" role="tablist" aria-label="Parts of the handbook builder">
+      <button type="button" class="tab" role="tab" id="tab-find" aria-controls="pane-find" aria-selected="true">Find</button>
+      <button type="button" class="tab" role="tab" id="tab-book" aria-controls="pane-book" aria-selected="false">Handbook</button>
+      <button type="button" class="tab" role="tab" id="tab-setup" aria-controls="pane-setup" aria-selected="false">Set Up</button>
+      <button type="button" class="tab" role="tab" id="tab-missing" aria-controls="pane-missing" aria-selected="false">Missing <span id="missCount" class="badge" hidden></span></button>
+    </nav>
+    <p class="unitline" id="unitLine"></p>
+
+    <section class="pane" id="pane-find" role="tabpanel" aria-labelledby="tab-find">
+      <details class="group" id="findSec" data-ui="findSec" open>
+        <summary><h2>Find</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-find" aria-label="Help: find">?</button>
+        <div class="sub tip" id="t-find" hidden><p>Type a word or two, such as <i>jury duty</i>, <i>travel</i> or <i>who orders textbooks</i>. Tap a result to open that part of the handbook. If nothing fits, add it to the Missing list so it can be written up.</p></div>
+        <input type="search" id="findIn" class="bigin" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off">
+        <p class="sub" id="findMsg" aria-live="polite"></p>
+        <ul class="results" id="findOut"></ul>
+        <div class="btns" id="findMissBox" hidden><button type="button" class="btn" id="findMiss">Add “<span id="findMissQ"></span>” to the Missing list</button></div>
+      </details>
+    </section>
+
+    <section class="pane" id="pane-book" role="tabpanel" aria-labelledby="tab-book" hidden>
+      <details class="group" id="bookSec" data-ui="bookSec" open>
+        <summary><h2 id="bookTitle">Handbook</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-book" aria-label="Help: handbook">?</button>
+        <div class="sub tip" id="t-book" hidden><p>RIT’s university-wide guide, with your department’s answers from Set Up filled in. Tap a topic to open it. <b>Download for Word or Google Docs</b> gives you the whole handbook as one file you can edit and share.</p></div>
+        <div class="btns"><button type="button" class="btn" id="openAll">Open All</button><button type="button" class="btn" id="closeAll">Close All</button><button type="button" class="btn primary" id="dlDoc">Download for Word or Google Docs</button></div>
+        <p class="sub" id="bookMsg" aria-live="polite"></p>
+        <div id="book" class="book"></div>
+      </details>
+    </section>
+
+    <section class="pane" id="pane-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
+      <div class="progress" aria-live="polite"><div class="bar"><i id="progBar"></i></div><p id="progMsg"></p></div>
+      <details class="group" id="unitSec" data-ui="unitSec" open>
+        <summary><h2>1. Your Unit <span class="sub">about 1 minute</span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-unit" aria-label="Help: your unit">?</button>
+        <div class="sub tip" id="t-unit" hidden><p>The basics that go on the cover and in Who to Ask. Everything you type stays in this browser until you save an answers file.</p></div>
+        <div class="form" id="unitForm"></div>
+      </details>
+      <details class="group" id="roleSec" data-ui="roleSec" open>
+        <summary><h2>2. Who Does What <span class="sub">about 8 minutes</span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-role" aria-label="Help: who does what">?</button>
+        <div class="sub tip" id="t-role" hidden><p>For each job, pick <b>Our unit</b> and give the person’s name and email, <b>College</b> if your college handles it (give a contact if you have one), or <b>Not here</b>. Skip anything you’re unsure of; the handbook then uses general wording such as “your college’s technical operations group.” Name roles, not favours: when someone changes jobs, you change one answer.</p></div>
+        <div id="roleList"></div>
+      </details>
+      <details class="group" id="stepSec" data-ui="stepSec" open>
+        <summary><h2>3. How We Do Things <span class="sub">about 5 minutes</span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-step" aria-label="Help: how we do things">?</button>
+        <div class="sub tip" id="t-step" hidden><p>Leave a box empty if your unit does what RIT does (shown in grey). Otherwise write a line or two, and add a link if there’s a form or document. Links count as <b>internal</b> unless you tick <b>Public link</b>; internal links are marked in the handbook so it isn’t posted where outsiders can see it.</p></div>
+        <div id="stepList"></div>
+      </details>
+      <details class="group" id="extraSec" data-ui="extraSec">
+        <summary><h2>4. Extras <span class="sub">optional, any time</span></h2></summary>
+        <div id="extraList"></div>
+      </details>
+      <details class="group" id="fileSec" data-ui="fileSec" open>
+        <summary><h2>Save and Share Your Answers</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-file" aria-label="Help: save and share">?</button>
+        <div class="sub tip" id="t-file" hidden><p>Your answers are kept in this browser. <b>Save answers file</b> downloads them as one small file: email it to whoever keeps your handbook, or open it on another device with <b>Open answers file</b>. Next semester, open the file, change what changed, and save it again.</p></div>
+        <div class="btns">
+          <button type="button" class="btn primary" id="saveAns">Save Answers File</button>
+          <button type="button" class="btn" id="openAnsBtn">Open Answers File</button><input type="file" id="openAns" accept=".json,application/json" hidden aria-label="Choose an answers file">
+          <button type="button" class="btn" id="clearAns">Start Over</button>
+        </div>
+        <textarea id="pasteAns" rows="2" placeholder="Or paste an answers file’s text here" aria-label="Paste an answers file"></textarea>
+        <p class="sub" id="fileMsg" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <section class="pane" id="pane-missing" role="tabpanel" aria-labelledby="tab-missing" hidden>
+      <details class="group" id="missSec" data-ui="missSec" open>
+        <summary><h2>Missing</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-miss" aria-label="Help: missing">?</button>
+        <div class="sub tip" id="t-miss" hidden><p>Couldn’t find something, or found something wrong? Note it here. The list stays in this browser; <b>Download list</b> gives you a text file to send to whoever keeps the handbook.</p></div>
+        <form class="addbar" id="missForm" autocomplete="off"><input type="text" id="missIn" class="bigin" maxlength="300" placeholder="What couldn’t you find?" aria-label="What couldn’t you find?"><button type="submit" class="btn primary">Add</button></form>
+        <ul class="items" id="missList"></ul>
+        <p class="sub" id="missEmpty">Nothing noted yet.</p>
+        <div class="btns"><button type="button" class="btn" id="missDl">Download List</button><button type="button" class="btn" id="missClear">Clear List</button></div>
+        <p class="sub" id="missMsg" aria-live="polite"></p>
+      </details>
+    </section>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">HBK 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* HBK: RIT Handbook Builder 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* ---------- who does what: the roles a chair fills in ---------- */
+const ROLES=[
+ {k:'head',name:'Unit head',ask:'Workload, plans of work, course assignments, evaluations, travel approval, adjunct salaries',gen:'your unit head',unitOnly:1},
+ {k:'assoc',name:'Associate head or undergraduate coordinator',ask:'The unit head’s backup; student concerns, transfer credit, co-op, undergraduate independent studies',gen:'your associate head or undergraduate coordinator'},
+ {k:'grad',name:'Graduate program director',ask:'Graduate students, graduate independent studies, graduate assistants and their budget',gen:'your graduate program director'},
+ {k:'office',name:'Office manager',ask:'Office administration, scheduling, TA hours and pay rates, registering independent studies',gen:'your department’s office manager'},
+ {k:'support',name:'Program support or travel contact',ask:'Travel requests and reimbursements, adjunct hiring paperwork, room and event logistics',gen:'your department’s travel and event contact'},
+ {k:'records',name:'Academic records contact',ask:'Incomplete forms, non-major enrollment, grade changes',gen:'your department’s academic records contact'},
+ {k:'advising',name:'Academic advisors',ask:'Student registration, academic actions, late add/drop forms',gen:'your department’s academic advisors',extra:'How students are assigned (for example, by last name)'},
+ {k:'coord',name:'Program coordinators',ask:'Running a particular degree, minor, or certificate',gen:'the program’s coordinator',many:1},
+ {k:'assocdean',name:'College associate dean (Dean’s Designee)',ask:'Academic integrity cases, late add/drop approvals',gen:'your college’s associate dean (the Dean’s Designee for integrity cases)'},
+ {k:'hr',name:'College HR business partner',ask:'Hiring, contracts, leaves, HR questions',gen:'your college’s HR business partner'},
+ {k:'finance',name:'College finance office',ask:'Grant and fund balances, Workday financial reports, budgets, travel and expense rules',gen:'your college’s finance office'},
+ {k:'hiring',name:'Student-hiring contact',ask:'Hiring hourly students and co-ops in Workday',gen:'your college’s student-hiring contact'},
+ {k:'sched',name:'Scheduling and facilities contact',ask:'Room reservations (EMS), classroom furniture, allergy signage',gen:'your college’s scheduling and facilities contact'},
+ {k:'tech',name:'Technical operations',ask:'Computers, labs, tap access, software',gen:'your college’s technical operations group'},
+ {k:'space',name:'Space planning',ask:'Renovations, office moves, space requests',gen:'your college’s space-planning contact'},
+ {k:'mktg',name:'Marketing and communications',ask:'Directory fields you can’t edit, news, event promotion, web page edits',gen:'your college’s marketing and communications team'},
+ {k:'career',name:'Career Services coordinator',ask:'Co-op and job postings for your students',gen:'your department’s Career Services coordinator'},
+ {k:'lib',name:'Subject librarian',ask:'Library research help, course reserves, databases',gen:'your subject librarian'},
+ {k:'tutor',name:'Tutoring center coordinator',ask:'Tutoring for your courses, hiring tutors',gen:'your college’s tutoring coordinator'},
+ {k:'pcard',name:'Purchasing cardholder',ask:'Buying supplies and equipment',gen:'your department’s purchasing cardholder'},
+ {k:'template',name:'myCourses template owner',ask:'The department’s course shell or syllabus template',gen:'your department’s myCourses template owner'}
+];
+const ROLE_BY=new Map(ROLES.map(r=>[r.k,r]));
+
+/* ---------- how we do things: local steps, each with RIT's default ---------- */
+const STEPS=[
+ {k:'docs',name:'Where your process documents live',def:'Ask your department office where its process documents and forms are kept.'},
+ {k:'travel',name:'Travel requests and approvals',def:'Follow RIT’s travel policy; ask {r:support} how your department requests and approves travel.'},
+ {k:'nonmajors',name:'Non-majors who want a seat',def:'Send the student to {r:advising}.'},
+ {k:'lateadd',name:'Late add/drop',def:'Late add/drop goes through {r:advising} and the Dean’s Designee.'},
+ {k:'incomplete',name:'Incompletes',def:'Follow D05.0; check with {r:advising} before giving an I.'},
+ {k:'indep',name:'Independent studies',def:'Ask {r:office} how independent studies are proposed and registered.'},
+ {k:'gradechange',name:'Changing a grade',def:'Grade changes are made in SIS; ask {r:records} if you can’t.'},
+ {k:'cantmake',name:'When you can’t make class',def:'Email your students through myCourses, tell {r:office} and {r:head}, and line up coverage or move the class online if you can.'},
+ {k:'ta',name:'Teaching assistants',def:'Ask {r:office} whether your course has TA hours and how they are tracked.'},
+ {k:'events',name:'Event support',def:'Reserve space in EMS yourself; ask {r:support} about signage, promotion, and funding.'},
+ {k:'ohft',name:'Office hours: full-time faculty',def:'RIT policy doesn’t set a number; ask {r:head}.'},
+ {k:'ohadj',name:'Office hours: adjuncts',def:'See your contract; ask {r:head}.'},
+ {k:'evals',name:'Faculty evaluations',def:'E07.0 sets the annual review; your unit sets the timeline.'},
+ {k:'tp',name:'Tenure and promotion guidelines',def:'E05.0 and E06.0, plus your college’s and department’s guidelines.'},
+ {k:'committees',name:'Committees and sign-up',def:'Ask {r:head} which committees need you.'},
+ {k:'lists',name:'Mailing lists to join',def:'Ask your department office which lists you should be on.'},
+ {k:'office',name:'Office life (printers, kitchens, supplies)',def:''},
+ {k:'cancel',name:'When a class is canceled',def:'Contact {r:head} as soon as possible to discuss options.'}
+];
+const EXTRAS=[
+ {k:'conf',name:'Conferences and venues in your field'},
+ {k:'research',name:'Research areas and groups'},
+ {k:'phd',name:'PhD program and students'},
+ {k:'labs',name:'Lab rules'},
+ {k:'tutoring',name:'Courses with tutoring'},
+ {k:'service',name:'Service opportunities'},
+ {k:'other',name:'Anything else new people should know'}
+];
+
+/* ---------- RIT-wide topics, summarised from public RIT pages (each links its source) ----------
+   Markup: **bold**, [words](https://...), {r:role} for a role from Who Does What, {u:head} for the unit head's title. */
+const TOPICS=[
+{id:'new',g:'start',t:'New to RIT?',b:[
+ 'Sign in at [start.rit.edu](https://start.rit.edu/) and fill in your [Directory information](https://start.rit.edu/DirectoryInfo).',
+ 'Get your directory photo: [Directory Photos](https://www.rit.edu/marketing/directory-photo).',
+ 'Check your [Google Workspace at RIT](https://www.rit.edu/google/) account.',
+ 'Log in to **Workday** (RIT single sign-on) and check your personal information, emergency contacts, direct deposit, and benefits. Workday replaced Oracle and myInfo in January 2026.',
+ 'Parking: [Parking and Transportation Services](https://www.rit.edu/parking/). Safety app: [TigerSafe](https://www.rit.edu/publicsafety/tigersafe).',
+ 'New employees: [New Employee Orientation](https://www.rit.edu/talentdevelopment/new-employee-orientation) and [Onboarding (Human Resources)](https://www.rit.edu/humanresources/new-employee-onboarding). Full-time faculty: [New Faculty Orientation](https://www.rit.edu/newfacultyorientation/). Adjuncts: [Adjunct Faculty (Provost)](https://www.rit.edu/provost/adjunct-faculty).',
+ 'Researchers: set up your profile in [Novelution](https://rit.novelution.com/), take [human subjects training](https://www.rit.edu/hsro/training) if you need it, register in [Research.gov](https://www.research.gov/), and ask Sponsored Research Services which other sponsor portals you need.']},
+{id:'before',g:'start',t:'Before the Semester Starts',b:[
+ 'Full-time faculty contracts begin one week before classes start.',
+ 'Check the [Academic Calendar](https://www.rit.edu/calendar).',
+ 'Once you have your ID card, ask {r:tech} for “tap access” to your building, office, and labs.',
+ 'Report your course materials, even free ones, through the [Campus Store](https://campusstore.rit.edu/home) textbook system: federal law requires it, independent studies included.',
+ 'Post your syllabus in myCourses before classes start, with the breakdown of the final grade ([D05.0](https://www.rit.edu/policies/d050)).',
+ 'Acknowledge every Disability Services Office (DSO) email about your students.',
+ 'Post your office hours and update them at [DirectoryInfo](https://start.rit.edu/DirectoryInfo).',
+ 'Some directory fields (areas of expertise, education, extra roles) can only be changed by {r:mktg} or HR.',
+ 'If the DSO tells you a student has an allergy that needs signage, forward it to {r:sched}.',
+ 'Review [Starfish](https://www.rit.edu/starfish/facultystaff/), the [Faculty/Staff security checklist](https://www.rit.edu/security/facultystaff), and [E04.0 Faculty Employment Policies](https://www.rit.edu/policies/e040).']},
+{id:'emerg',g:'start',t:'Emergencies',b:[
+ '**Public Safety: 585-475-3333, or text 585-205-8333.** Call 911 for life-threatening emergencies.',
+ '[Emergency Information](https://www.rit.edu/emergency-information) and [Reporting an Incident](https://www.rit.edu/reporting-incident).',
+ 'A student in distress: [Tigers Care](https://www.rit.edu/studentlife/tigers-care), the [Red Folder](https://www.rit.edu/news/red-folder-program-aims-identify-help-students-distress), [Counseling and Psychological Services](https://www.rit.edu/counseling/) (585-475-2261), and the [Student Behavior Consultation Team](https://www.rit.edu/student-behavior-consultation-team-sbct).',
+ 'Keep your emergency contacts current in Workday.',
+ 'Employees: the [Employee Assistance Program](https://www.rit.edu/humanresources/employee-assistance-program-eap-summary) is free and confidential.',
+ 'Lab, studio, or shop injury: [Student Lab/Studio/Shop Accidents program](https://www.rit.edu/ehs/student-labstudioshop-accidents-injuries-or-exposures-program).']},
+{id:'integrity',t:'Academic Integrity',b:[
+ 'Policy: [D08.0 Student Academic Integrity Policy](https://www.rit.edu/policies/d080). Help writing your syllabus: [Building Academic Integrity into Your Course (CTL)](https://www.rit.edu/teaching/building-academic-integrity-your-course).',
+ 'Say clearly in your syllabus what is allowed: collaboration, sharing, generative AI, the Internet, and citing sources.',
+ '**Report within 15 business days of discovering it**, through the RIT Academic Integrity Online Reporting system. After that, the case may not proceed.',
+ 'The system emails the student, {r:head}, and the Dean’s Designees of your college and the student’s college. The student has 10 business days to respond.',
+ 'Either side can appeal within 3 business days of the outcome letter. A student who withdraws gets a W, which becomes an F if a course-grade F is upheld.',
+ 'Questions about a case: {r:assocdean}.']},
+{id:'accom',t:'Accommodations and the DSO',b:[
+ 'When the [Disability Services Office](https://www.rit.edu/studentaffairs/disabilityservices) emails you about a student, click the link to acknowledge it. See [Faculty Resources (DSO)](https://www.rit.edu/disabilityservices/faculty-resources).',
+ 'For extra time on online quizzes, myCourses lets you set a time multiplier per student (Classlist, then Edit Accommodations).',
+ 'If you disagree with an accommodation, contact the DSO right away.',
+ 'Employees: [Flexible Work Arrangements](https://www.rit.edu/humanresources/flexible-work-arrangements) and HR’s accommodation process.']},
+{id:'accred',t:'Accreditation',b:[
+ 'Middle States (MSCHE) reaffirmed RIT’s accreditation on June 25, 2026, after a campus visit from March 29 to April 1, 2026. The next comprehensive evaluation is in 2033 to 2034 ([RIT News](https://www.rit.edu/news/middle-states-reaffirms-rits-accreditation)).',
+ '[Accreditation Overview](https://www.rit.edu/academicaffairs/academicprogrammgmnt/accreditation-overview).']},
+{id:'adddrop',t:'Add/Drop and Waitlists',b:[
+ 'Policy: [D03.0 Registration](https://www.rit.edu/policies/d030). Dates: [Academic Calendar](https://www.rit.edu/calendar).',
+ 'If a student asks you to add them, send them to {r:advising}. Don’t sign add/drop forms or promise a seat unless an advisor asks you to: advisors balance students who need the class to graduate.',
+ 'Students taking a full-time co-op should drop their classes before add/drop ends, or they pay for them like any late withdrawal ([Tuition Refund](https://www.rit.edu/sfs/tuition-refundadjustment)).']},
+{id:'adjuncts',t:'Adjuncts',b:[
+ '[Adjunct Faculty (Provost)](https://www.rit.edu/provost/adjunct-faculty), [Adjunct Benefits](https://www.rit.edu/humanresources/adjunct-benefits-information), and [Adjunct Professional Development Grants](https://www.rit.edu/provost/adjunct-professional-development-grants).',
+ 'New adjuncts often need a hand with myCourses and course materials; ask {r:head} who helps.']},
+{id:'advising',t:'Advising',b:[
+ 'Undergraduates: {r:advising}. Graduate students: {r:grad}.',
+ 'Study abroad can count toward an immersion through the Global Experience Immersion; students plan it with their advisor and RIT Education Abroad.']},
+{id:'alcohol',t:'Alcohol',b:[
+ 'Policies: [C15.0 University Events With Alcoholic Beverages](https://www.rit.edu/policies/c150), [C15.2 Faculty/Staff Alcohol and Drug Policy](https://www.rit.edu/policies/c152), and [D18.1 Alcohol, Cannabis, and Other Drugs](https://www.rit.edu/policies/d181).',
+ 'Reimbursement rules: [Policies for Selected Discretionary Expenditures (Controller)](https://www.rit.edu/controller/policies-selected-discretionary-expenditures).']},
+{id:'career',t:'Career Services and Co-op',b:[
+ '[Career Services and Co-op](https://www.rit.edu/careerservices/). Your contact: {r:career}.',
+ '[Post-Graduation Salary and Career Info](https://www.rit.edu/careerservices/students/salary-and-career-info) and [Co-op and Experiential Learning Options](https://www.rit.edu/careerservices/students/co-op-options) by program.',
+ 'Hiring a co-op student yourself: see Student Employment.']},
+{id:'celebrate',t:'Celebrations and Events',b:[
+ '[Brick City Homecoming & Family Weekend](https://www.rit.edu/brickcity/), [Imagine RIT](https://www.rit.edu/imagine/) each spring, and [Commencement](https://www.rit.edu/commencement/).',
+ '[Length of Service Awards (E12.6)](https://www.rit.edu/policies/e126) and [Presidential Awards for Outstanding Staff](https://www.rit.edu/staffcouncil/presidential-awards-outstanding-staff).',
+ 'Campus events: [rit.edu/events](https://www.rit.edu/events).']},
+{id:'clubs',t:'Clubs',b:['[Student Clubs and Organizations](https://www.rit.edu/student-clubs-and-organizations).','If a club asks you for money, ask for its full budget and other funding, and check its standing with the Center for Campus Life.']},
+{id:'commence',t:'Commencement and Regalia',b:[
+ 'RIT expects full-time faculty to attend [Commencement](https://www.rit.edu/commencement/). Tell {r:head} if you have a conflict such as a religious observance or a family graduation.',
+ 'No regalia? Look for the spring email about renting it. Line-up is usually an hour before the ceremony.']},
+{id:'coi',t:'Conflict of Interest and Commitment',b:[
+ 'Every employee discloses outside activities and relationships that could create a conflict, at least once a year and right away when something changes ([C04.0](https://www.rit.edu/academicaffairs/policiesmanual/c040)).',
+ 'Disclosures go in RIT’s Conflict of Interest and Commitment system (powered by Novelution), and your supervisor reviews them. See [Conflict of Interest & Commitment](https://www.rit.edu/compliance/conflict-interest-commitment).']},
+{id:'compliance',t:'Compliance and Ethics',b:['[Compliance & Ethics](https://www.rit.edu/fa/compliance/) runs RIT’s ethics hotline, where you can report concerns anonymously.','[C00.0 Code of Ethical Conduct and Compliance](https://www.rit.edu/policies/).']},
+{id:'computers',t:'Computers and Software',b:['Computers, labs, and software: {r:tech}.','University-wide IT: the [RIT Service Center](https://help.rit.edu/), 585-475-5000. Personal software: [Software for Personal Computers (ITS)](https://www.rit.edu/its/services/personal-computers/software).']},
+{id:'contracts',t:'Contracts and the Academic Year',b:[
+ 'Faculty on 9-month appointments are expected to be available “when university classes are officially in session,” during finals, the week before fall term, and the week after spring term ([E04.0](https://www.rit.edu/policies/e040), III.B).',
+ 'So department meetings shouldn’t be scheduled on days with no classes, including Reading Day.']},
+{id:'counsel',t:'Counseling and Mental Health',b:['Students: [Counseling and Psychological Services](https://www.rit.edu/counseling/) (585-475-2261) and [Wellness](https://www.rit.edu/studentlife/wellness).','Employees: the [Employee Assistance Program](https://www.rit.edu/humanresources/employee-assistance-program-eap-summary).']},
+{id:'data',t:'Data and Assessment',b:['[Enterprise Data & Analytics](https://www.rit.edu/institutionalresearch/) and its dashboards; registrar [data requests](https://www.rit.edu/registrar/data-request).','[Student Learning Outcomes Assessment](https://www.rit.edu/academicaffairs/outcomes/) and [General Education Assessment](https://www.rit.edu/generaleducation/general-education-assessment).']},
+{id:'dining',t:'Dining',b:['[RIT Dining](https://www.rit.edu/fa/diningservices). Faculty and staff can load Tiger Bucks by payroll deduction ([Faculty & Staff](https://www.rit.edu/fa/diningservices/faculty-staff)).','Catering for events: [RIT Catering](https://www.rit.edu/fa/diningservices/catering).']},
+{id:'driving',t:'Driving and Vans',b:['[Driver Certification](https://www.rit.edu/parking/driver-certification) and [RIT Van Rentals](https://www.rit.edu/parking/rit-van-rentals) (Parking and Transportation Services).']},
+{id:'evals',t:'Evaluations',b:[
+ 'Students rate teaching through [SRATE](https://www.rit.edu/provost/faculty-evaluations-student-rating-teaching-success).',
+ 'Faculty: [E07.0 Annual Review of Faculty](https://www.rit.edu/policies/e070). If you don’t submit by the due date, {r:head} writes the review from what is available.',
+ 'Staff: [E27.0 Staff Performance Appraisal](https://www.rit.edu/policies/e270).',
+ 'Sabbatical: [E18.0](https://www.rit.edu/policies/e180).']},
+{id:'export',t:'Export Control and Research Security',b:[
+ 'Taking technology, software, or controlled materials abroad (including on a trip), shipping items abroad, hosting international visitors, or working with a sanctioned country or restricted party can count as an export. Check first: complianceandethics@rit.edu, 585-475-4648 ([Export Control](https://www.rit.edu/compliance/export-control)).',
+ 'Sponsored projects with foreign collaborators: [Foreign Collaborations FAQ (SRS)](https://www.rit.edu/srs/foreign-collaborations-and-international-research-activities-faq).']},
+{id:'ferpa',t:'FERPA and Student Privacy',b:['[Student Privacy (Registrar)](https://www.rit.edu/registrar/student-privacy) and [D15.0 Education Records](https://www.rit.edu/policies/d150).','Don’t discuss a student’s records with parents or others unless the student has given permission.']},
+{id:'files',t:'File Storage',b:['[Backups & Storage (ITS)](https://www.rit.edu/its/backups-storage). Google Drive at RIT gives faculty and staff 250 GB and shared drives 25 GB; more can be requested.','New Microsoft 365 Groups are requested through the RIT Service Center.']},
+{id:'finals',t:'Finals',b:['Every course has a final exam or equivalent during finals week ([D11.0](https://www.rit.edu/policies/d110)).','Watch for your college’s email about exam rooms and times, and meet its deadline.']},
+{id:'grad',t:'Graduate Students and Assistants',b:['[RIT Graduate School Toolkit](https://www.rit.edu/graduateschool/toolkit).','Graduate assistants and their funding: {r:grad}. Graduate research assistants may give at most 20 hours a week to a faculty member’s research.']},
+{id:'grading',t:'Grading',b:[
+ 'Policy: [D05.0 Grades](https://www.rit.edu/policies/d050). Give feedback on submitted work within two weeks of the deadline.',
+ 'Post final grades in SIS ([Faculty SIS Guide](https://www.rit.edu/infocenter/facultystaff)).',
+ 'Incompletes: the student should have passing equity; check with {r:advising} first.']},
+{id:'grants',t:'Grants and Funding',b:[
+ '[Sponsored Research Services](https://www.rit.edu/research/srs/) and its Notice of Intent process; [Grants and Funding (Provost)](https://www.rit.edu/provost/grants-and-funding).',
+ 'Budgets, balances, and Workday reports: {r:finance}. In Workday: Budget vs Actual by Award for grants, Project Statement for internal funds, and Gift Access Balance for gifts.']},
+{id:'hiring',t:'Hiring and HR',b:['Hiring, offers, and onboarding run through Workday. Your HR contact: {r:hr}. [Human Resources](https://www.rit.edu/humanresources/) is in Eastman Hall.','Faculty searches: [Office of Faculty Recruitment](https://www.rit.edu/academicaffairs/facultyrecruitment/).']},
+{id:'ip',t:'Intellectual Property and Copyright',b:['[C03.0 Intellectual Property](https://www.rit.edu/academicaffairs/policiesmanual/c030) and [C03.2 Copyright](https://www.rit.edu/academicaffairs/policiesmanual/c032).','Inventions and commercial ideas: [Intellectual Property and Technology Transfer](https://www.rit.edu/iptt/policies-and-procedures).']},
+{id:'jury',t:'Jury Duty',b:['See HR’s administrative policies. Treat the time like a conference: arrange coverage or move the class online. Many faculty ask to defer to a break, but you don’t have to.']},
+{id:'law',t:'Law Enforcement on Campus',b:['If outside law enforcement (including immigration officers) asks you for records, access, or a person, stay calm, don’t obstruct them, and call Public Safety at 585-475-3333 (text 585-205-8333). Public Safety works with Legal Affairs to check warrants.','Don’t consent to searches of non-public areas or share student records; FERPA still applies.']},
+{id:'loa',t:'Leaves of Absence and Withdrawals',b:['[Leave of Absence and University Withdrawal (Registrar)](https://www.rit.edu/registrar/leave-absence-and-university-withdrawal).','If a student ends a term with all F, W, or I grades, the Registrar may ask you for their last date of academic activity. Answer within 5 business days.']},
+{id:'library',t:'Library',b:['[Course Reserves](https://www.rit.edu/library/course-reserves) (2 hours to 7 days) and [databases](https://library.rit.edu/dbfinder/). The library usually doesn’t buy textbooks.','Your subject librarian: {r:lib}.']},
+{id:'marketing',t:'Marketing and News',b:['News about your work: {r:mktg}, who loop in RIT News.','Submit accomplishments as [RIT Newsmakers](https://www.rit.edu/news/submit-newsmaker); RIT’s [Brand Portal](https://www.rit.edu/brandportal/print-templates) has logos and templates.']},
+{id:'minors',t:'Minors on Campus',b:['Anyone who works with people under 18 follows [C26.0 Protection of Minors](https://www.rit.edu/policies/c260). Contact the [Office of Youth Protection and Compliance](https://www.rit.edu/k12/about-youth-protection) (youth@rit.edu) early.','Report suspected abuse right away: 911 if a child is in danger, otherwise Public Safety.']},
+{id:'mentor',t:'Mentoring',b:['RIT’s [faculty mentoring guidebook](https://www.rit.edu/provost/sites/rit.edu.provost/files/documents/Faculty-Mentoring-Guidebook.pdf). Ask {r:head} who your mentor is.']},
+{id:'offices',t:'Offices, Labs, and Classrooms',b:[
+ 'Repairs, cleaning, furniture, and moves: {r:tech} or {r:sched}. Big projects and space requests: {r:space}.',
+ 'Not allowed in offices: candles, space heaters, daisy-chained extension cords, cooking appliances, and stacks within 2 feet of the ceiling.',
+ 'Keep the windows on and beside office doors clear, so people can see in.',
+ 'Lab safety training is in Workday Learning ([Environmental Health & Safety](https://www.rit.edu/ehs/)).']},
+{id:'online',t:'Online Teaching',b:[
+ '[Online Teaching (CTL)](https://www.rit.edu/teaching/online-teaching). Make materials accessible and ask CTL for help.',
+ 'By the end of week 3, verify each online student’s identity against their SIS photo and record it in SIS (A, I, or F; not a grade) ([Student Identity Verification](https://www.rit.edu/teaching/student-identity-verification-online-courses)).',
+ 'International students can count only a limited number of online courses toward full-time status ([Maintaining Visa Status](https://www.rit.edu/iss/maintaining-visa-status)).']},
+{id:'pcard',t:'Purchasing and P-Cards',b:['Request a procurement card through the RIT Service Center; transactions are reviewed in Workday ([Procurement Card](https://www.rit.edu/controller/procurement-card)).','Your department’s cardholder: {r:pcard}.']},
+{id:'phones',t:'Phones',b:['[RIT Telephone Services](https://www.rit.edu/phoneservices/) has guides for the phone system. Help: the RIT Service Center, 585-475-5000, option 1.']},
+{id:'problems',t:'Problems and Reporting',b:['[Title IX](https://www.rit.edu/compliance/title-ix-reporting), [Compliance & Ethics](https://www.rit.edu/fa/compliance/), the [Ombuds Office](https://www.rit.edu/ombuds) (confidential), and [Public Safety complaints](https://www.rit.edu/publicsafety/).','Students: [Center for Student Conduct](https://www.rit.edu/studentlife/student-conduct).']},
+{id:'research',t:'Research',b:['[Research at RIT](https://www.rit.edu/research), [Research Computing](https://www.rit.edu/researchcomputing/services), and [Vertically Integrated Projects](https://www.rit.edu/verticallyintegratedprojects/).','Keep your ORCID and Google Scholar links in DirectoryInfo.']},
+{id:'rooms',t:'Room Reservations',b:[
+ 'Reserve space in EMS ([reserve.rit.edu](https://reserve.rit.edu/)) at least 2 business days ahead; 10 if you need furniture set up, 14 for catering, and 7 if you need tech help.',
+ '{r:sched} can walk you through it.']},
+{id:'safety',t:'Safety and Security',b:['[Public Safety](https://www.rit.edu/publicsafety/) and the [Annual Security and Fire Safety Report](https://www.rit.edu/publicsafety/).','Phishing examples: [RIT Phish Bowl](https://www.rit.edu/security/rit-phish-bowl). Your unit already has your information in Workday; an email asking for it is a scam.']},
+{id:'sick',t:'Sickness and Time Off',b:[
+ 'Time off and sick time are entered in Workday ([Time Off Benefits](https://www.rit.edu/humanresources/time-off-benefits-summary), [Sick Leave](https://www.rit.edu/humanresources/sick-leave-summary)). Faculty on contracts under 12 months don’t accrue vacation.',
+ 'FMLA and disability claims go to Prudential (877-908-4778, RIT control number 50757) ([FMLA](https://www.rit.edu/humanresources/federal-family-and-medical-leave-act-fmla)).',
+ 'Bereavement: up to 3 working days for a death in your immediate family ([Bereavement Leave](https://www.rit.edu/fa/humanresources/content/bereavement-leave)).']},
+{id:'sis',t:'SIS',b:['SIS holds rosters, grades, and student records; Workday holds employees, pay, and expenses. See [Faculty & Staff (SIS)](https://www.rit.edu/infocenter/facultystaff).']},
+{id:'starfish',t:'Starfish',b:['Raise early alerts in [Starfish](https://www.rit.edu/starfish/facultystaff/) when a student struggles, and answer the Academic Progress Reports a few times each term.']},
+{id:'students',t:'Student Employment',b:[
+ 'The [Student Employment Office](https://www.rit.edu/careerservices/student-employment-office) is part of Career Services. On-campus jobs, co-ops included, are posted and filled in Workday.',
+ 'Students must be registered full-time and finish their I-9 before working; they may work 20 hours a week during classes and up to 40 during breaks ([On-Campus Employment](https://www.rit.edu/careerservices/students/on-campus-employment)).',
+ 'Hourly students record time in Workday, and supervisors approve it. Your hiring contact: {r:hiring}.']},
+{id:'summer',t:'Summer Teaching',b:['Ask {r:head} about summer courses and current pay rates, which differ by college.','Summer and extra-service pay limits: [E04.1](https://www.rit.edu/academicaffairs/policiesmanual/e131).']},
+{id:'tas',t:'Teaching Assistants',b:['Hourly TAs must be full-time students and don’t work on RIT holidays ([Premium Pay Practices](https://www.rit.edu/humanresources/premium-pay-practices)).','Ask {r:office} whether your course has TA hours.']},
+{id:'teaching',t:'Teaching',b:[
+ '[myCourses](https://mycourses.rit.edu/d2l/home) holds your course shells. CTL deletes SIS course data 7 years after a course ends, so export what you want to keep.',
+ 'Classes are expected to run at about half capacity ([Minimum Class Size Guidelines](https://www.rit.edu/provost/sites/rit.edu.provost/files/documents/GuidelinesMinClassSizes.pdf)). If your class is canceled, contact {r:head}.',
+ 'The [Center for Teaching and Learning](https://www.rit.edu/teaching/) offers consultations.']},
+{id:'tenure',t:'Tenure and Promotion',b:['[E05.0 Policies on Tenure](https://www.rit.edu/academicaffairs/policiesmanual/e050) and [E06.0 Faculty Rank and Promotion](https://www.rit.edu/academicaffairs/policiesmanual/e060), plus your college’s and department’s guidelines.','[Faculty Career Development (Provost)](https://www.rit.edu/provost/faculty-career-development).']},
+{id:'titleix',t:'Title IX and Required Reporting',b:[
+ 'Almost every employee is a Responsible Employee: if you learn of sexual harassment, assault, dating or domestic violence, or stalking, tell the Title IX Coordinator (585-475-7158, or the [online form](https://www.rit.edu/compliance/title-ix-reporting)).',
+ 'Confidential resources: Counseling and Psychological Services, the Student Health Center, the Ombuds Office, Spirituality and Religious Life, and NTID Counseling & Advising.',
+ 'Policies: [C27.0](https://www.rit.edu/policies/c270) and [C06.0](https://www.rit.edu/academicaffairs/policiesmanual/c060).']},
+{id:'training',t:'Training',b:['Required training (cybersecurity, Title IX, and more) is in [Workday Learning](https://www.rit.edu/talentdevelopment/workday-learning). Do it before the reminders pile up.','Faculty: [Faculty Career Development](https://www.rit.edu/provost/faculty-career-development).']},
+{id:'travel',t:'Travel',b:[
+ 'Rules: [Travel Policies & Procedures (Controller)](https://www.rit.edu/controller/travel-policies-procedures). Ask {r:support} first.',
+ 'International flights must be booked through an RIT-designated travel agency. Meals are per diem at GSA rates, 75% on the first and last days.',
+ 'RIT is tax-exempt: use the exemption certificate for hotels and cars. Expense reports are filed in Workday.']},
+{id:'governance',t:'University Governance',b:['[Shared Governance](https://www.rit.edu/shared-governance), [Faculty Senate](https://www.rit.edu/facultysenate/), and the [Council of Chairs](https://www.rit.edu/provost/rit-council-chairs).','RIT policy overrides college policy, which overrides department policy.']},
+{id:'winter',t:'Winter and Closings',b:['Closings are announced on the RIT homepage and through [RIT Alert](https://www.rit.edu/emergency-information/rit-alert); add your cell number at start.rit.edu.','[Process for Closing the University](https://www.rit.edu/publicsafety/process-complete-or-partial-closing-university).']},
+{id:'workday',t:'Workday',b:['Workday went live January 2, 2026, for HR, payroll, and finance. Log in with RIT single sign-on or the mobile app.','Help: the Workday Training Dashboard, then the [RIT Service Center](https://help.rit.edu/) (585-475-5000). See [Operation Tiger Cloud](https://www.rit.edu/tigercloud/).']},
+{id:'zoom',t:'Zoom and Captioning',b:['[Audio/Video Conferencing (ITS)](https://rit.zoom.us/). Live interpreting and captioning: [NTID Access Services](https://www.rit.edu/ntid/accessservices).']}
+];
+
+/* ---------- the unit's basics ---------- */
+const UNIT=[
+ {k:'name',name:'Unit name',ph:'School of Interactive Games and Media'},
+ {k:'short',name:'Short name',ph:'IGM'},
+ {k:'college',name:'College',ph:'Golisano College of Computing and Information Sciences'},
+ {k:'headTitle',name:'Unit head’s title',ph:'Director, Chair, or Head'},
+ {k:'where',name:'Office location',ph:'Building and room'},
+ {k:'hours',name:'Office staff hours',ph:'8:30 a.m. to 4:30 p.m., Monday to Friday'},
+ {k:'reply',name:'How fast the office answers email',ph:'Usually the same day'}
+];
+/* QUESTIONS: every question in one list, so the same set can drive this app or a Google Form. */
+const QUESTIONS=[].concat(
+  UNIT.map(q=>({sec:'Your Unit',id:'unit.'+q.k,label:q.name,type:'text'})),
+  ROLES.map(r=>({sec:'Who Does What',id:'roles.'+r.k,label:r.name,help:r.ask,type:'role',extra:r.extra||null})),
+  STEPS.map(s=>({sec:'How We Do Things',id:'steps.'+s.k,label:s.name,help:s.def,type:'step'})),
+  EXTRAS.map(x=>({sec:'Extras',id:'extras.'+x.k,label:x.name,type:'long'})));
+
+/* ---------- answers: kept in this browser, tidied whenever they're read ---------- */
+const AKEY=KEY+'answers',MKEY=KEY+'missing';
+const cut=(v,n)=>typeof v==='string'?v.slice(0,n||2000):'';
+const okUrl=u=>{u=cut(u,600).trim();return /^https?:\/\/[^\s<>"']+$/i.test(u)?u:''};
+function blank(){return {unit:{},roles:{},steps:{},extras:{}}}
+function tidyAnswers(a){
+  const o=blank();if(!a||typeof a!=='object')return o;
+  const u=a.unit||{};for(const q of UNIT)if(u[q.k])o.unit[q.k]=cut(u[q.k],200);
+  const r=a.roles||{};for(const R of ROLES){const x=r[R.k];if(!x||typeof x!=='object')continue;
+    const m=['unit','college','none'].includes(x.mode)?x.mode:'';if(!m)continue;
+    o.roles[R.k]={mode:m,name:cut(x.name,300),email:cut(x.email,200),contact:cut(x.contact,300),extra:cut(x.extra,300)}}
+  const s=a.steps||{};for(const S of STEPS){const x=s[S.k];if(!x||typeof x!=='object')continue;
+    const t=cut(x.text,1500),l=okUrl(x.link);if(t||l)o.steps[S.k]={text:t,link:l,pub:!!x.pub}}
+  const e=a.extras||{};for(const E of EXTRAS){if(e[E.k])o.extras[E.k]=cut(e[E.k],3000)}
+  return o;
+}
+let ANS=tidyAnswers(store.get(AKEY));
+let saveT=0;
+function saveAns(now){clearTimeout(saveT);const go=()=>{store.set(AKEY,ANS);bookDirty=true;progress();unitLine()};now?go():saveT=setTimeout(go,400)}
+
+/* ---------- turning markup into HTML ---------- */
+function linkHtml(url,text,internal){return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`+(internal?'<span class="int">internal</span>':'')}
+function roleHtml(k){
+  const R=ROLE_BY.get(k);if(!R)return '';
+  let gen=R.gen;if(k==='head'&&ANS.unit.headTitle)gen='your '+ANS.unit.headTitle.toLowerCase();
+  const a=ANS.roles[k];let who='';
+  if(a&&a.mode==='unit'&&(a.name||a.email))who=[a.name&&esc(a.name),a.email&&`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`].filter(Boolean).join(', ');
+  else if(a&&a.mode==='college'&&a.contact)who=esc(a.contact);
+  return `<span class="role">${esc(gen)}</span>`+(who?` (${who})`:'');
+}
+function md(s){
+  /* escape first, then put back the few marks the topics use */
+  let h=esc(s);
+  h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  h=h.replace(/\{r:(\w+)\}/g,(m,k)=>roleHtml(k));
+  return h;
+}
+const plain=s=>String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/\{r:(\w+)\}/g,(m,k)=>{const R=ROLE_BY.get(k);return R?R.gen:''});
+const unitName=()=>ANS.unit.name||'';
+const answered=()=>Object.keys(ANS.roles).length+Object.keys(ANS.steps).length+Object.keys(ANS.unit).length;
+
+/* ---------- the handbook: one list of sections, used by the page, Find, and the download ---------- */
+function sections(){
+  const S=[],u=ANS.unit,un=unitName();
+  S.push({id:'about',part:'Start Here',t:'About This Guide',html:'<ul>'+[
+    (un?esc(un)+(u.college?', '+esc(u.college):'')+': ':'')+'Getting Started, a guide for faculty and staff. It combines RIT’s university-wide guide with this unit’s own people and steps.',
+    'This guide is unofficial. RIT’s policies, emails, and official pages are always the authority; when they disagree, the official page wins.',
+    'It names roles, not people, except in Who to Ask. When someone changes jobs, that one table changes.'].map(x=>'<li>'+x+'</li>').join('')+'</ul>'});
+  /* Who to Ask */
+  const rows=ROLES.filter(R=>ANS.roles[R.k]&&ANS.roles[R.k].mode!=='none').map(R=>{const a=ANS.roles[R.k];
+    let who=a.mode==='unit'?[a.name&&esc(a.name),a.email&&`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`].filter(Boolean).join(', '):esc(a.contact||'Your college');
+    if(a.extra)who+='<br>'+esc(a.extra);
+    return `<tr><td>${esc(R.k==='head'&&u.headTitle?u.headTitle:R.name)}</td><td>${esc(R.ask)}</td><td>${who||'&nbsp;'}</td></tr>`});
+  rows.push('<tr><td>RIT Service Center</td><td>Workday, IT, HR, and finance help</td><td><a href="https://help.rit.edu/" target="_blank" rel="noopener noreferrer">help.rit.edu</a>, 585-475-5000</td></tr>');
+  S.push({id:'who',part:'Start Here',t:'Who to Ask',html:`<p class="lead">Ask by role.${rows.length<2?' Fill in Who Does What under Set Up to add your unit’s people.':''}</p><table><thead><tr><th>Role</th><th>Ask about</th><th>Who</th></tr></thead><tbody>${rows.join('')}</tbody></table>`});
+  /* Our unit */
+  const li=[];
+  if(u.where)li.push('Office: '+esc(u.where));
+  if(u.hours)li.push('Office staff hours: '+esc(u.hours));
+  if(u.reply)li.push('Email to the office: '+esc(u.reply));
+  for(const s of STEPS){const a=ANS.steps[s.k];if(!a)continue;
+    li.push('<b>'+esc(s.name)+':</b> '+(a.text?esc(a.text):'')+(a.link?' '+linkHtml(a.link,a.text?'(link)':a.link,!a.pub):''))}
+  if(li.length)S.push({id:'unit',part:'Start Here',t:(u.short||un||'Our Unit')+': How We Do Things',html:'<ul>'+li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});
+  for(const x of EXTRAS){const t=ANS.extras[x.k];if(t)S.push({id:'x-'+x.k,part:'Start Here',t:x.name,html:'<ul>'+t.split(/\n+/).filter(l=>l.trim()).map(l=>'<li>'+esc(l.replace(/^[-*•]\s*/,''))+'</li>').join('')+'</ul>'})}
+  for(const T of TOPICS){const html='<ul>'+T.b.map(b=>'<li>'+md(b)+'</li>').join('')+'</ul>';
+    S.push({id:T.id,part:T.g==='start'?'Start Here':'A to Z',t:T.t,html,text:T.b.map(plain).join(' ')})}
+  /* each topic's text for Find */
+  for(const s of S)if(!s.text){const d=document.createElement('div');d.innerHTML=s.html.replace(/<\/(td|th|li|p)>/g,' $&');s.text=d.textContent.replace(/\s+/g,' ').trim()}
+  return S;
+}
+
+let bookDirty=true,SECS=[];
+function drawBook(){
+  if(!bookDirty&&SECS.length)return;bookDirty=false;
+  SECS=sections();const un=unitName();
+  txt('bookTitle',(un?(ANS.unit.short||un)+' ':'RIT ')+'Getting Started Handbook');
+  const open=new Set([...document.querySelectorAll('#book details.topic[open]')].map(d=>d.id));
+  let h='',part='';
+  for(const s of SECS){if(s.part!==part){part=s.part;h+=`<h3 class="part">${esc(part)}</h3>`}
+    h+=`<details class="topic" id="tp-${s.id}"${open.has('tp-'+s.id)?' open':''}><summary>${esc(s.t)}</summary><div>${s.html}</div></details>`}
+  $('book').innerHTML=h;
+}
+function showTopic(id){
+  pick('book');drawBook();const d=$('tp-'+id);if(!d)return;d.open=true;reveal(d);
+  d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');const sm=d.querySelector('summary');if(sm)sm.focus({preventScroll:true});
+}
+
+/* ---------- tabs ---------- */
+const PANES=['find','book','setup','missing'];
+function pick(p,focus){
+  for(const q of PANES){const on=q===p;$('tab-'+q).setAttribute('aria-selected',String(on));$('tab-'+q).tabIndex=on?0:-1;$('pane-'+q).hidden=!on}
+  if(p==='book')drawBook();
+  if(focus)$('tab-'+p).focus();
+  store.set(KEY+'pane',p);
+}
+PANES.forEach((p,i)=>{const b=$('tab-'+p);b.addEventListener('click',()=>pick(p));
+  b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(PANES[(i+d+PANES.length)%PANES.length],true)}})});
+
+/* ---------- Find ---------- */
+function find(q){
+  q=q.trim().toLowerCase();const out=$('findOut'),msg=$('findMsg');
+  $('findMissBox').hidden=true;
+  if(!q){out.innerHTML='';msg.textContent='';return}
+  drawBook();
+  const words=q.split(/\s+/).filter(w=>w.length>1&&!['the','a','an','to','of','and','or','who','how','do','i','my','what','is'].includes(w));
+  if(!words.length){out.innerHTML='';msg.textContent='';return}
+  const hits=[];
+  for(const s of SECS){const t=s.t.toLowerCase(),b=s.text.toLowerCase();let sc=0;
+    for(const w of words){if(t.includes(w))sc+=5;const n=b.split(w).length-1;sc+=Math.min(n,4)}
+    if(sc)hits.push([sc,s])}
+  hits.sort((a,b)=>b[0]-a[0]);
+  const mark=s=>{let h=esc(s);for(const w of words)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');return h};
+  out.innerHTML=hits.slice(0,25).map(([,s])=>{const b=s.text,i=Math.max(0,b.toLowerCase().indexOf(words.find(w=>b.toLowerCase().includes(w))||'')-60);
+    const sn=(i>0?'…':'')+b.slice(i,i+170)+(b.length>i+170?'…':'');
+    return `<li><button type="button" data-id="${esc(s.id)}"><b>${mark(s.t)}</b><span class="snip">${mark(sn)}</span></button></li>`}).join('');
+  msg.textContent=hits.length?plural(hits.length,'topic matches','topics match'):'Nothing found.';
+  if(!hits.length||hits.length<3){$('findMissQ').textContent=q;$('findMissBox').hidden=false}
+}
+let findT=0;
+$('findIn').addEventListener('input',e=>{clearTimeout(findT);findT=setTimeout(()=>find(e.target.value),150)});
+$('findOut').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)showTopic(b.dataset.id)});
+$('findMiss').addEventListener('click',()=>{addMissing('Couldn’t find: '+$('findIn').value.trim());$('findMissBox').hidden=true;say('Added to the Missing list.')});
+
+/* ---------- Set Up ---------- */
+function field(id,label,val,ph,type){return `<div class="field"><label for="${id}">${esc(label)}</label><input type="${type||'text'}" id="${id}" value="${esc(val||'')}" placeholder="${esc(ph||'')}" maxlength="300"></div>`}
+function drawSetup(){
+  $('unitForm').innerHTML=UNIT.map(q=>field('u-'+q.k,q.name,ANS.unit[q.k],q.ph)).join('');
+  $('roleList').innerHTML=ROLES.map(R=>{const a=ANS.roles[R.k]||{};const m=a.mode||'';
+    const seg=[['unit','Our unit'],['college','College'],['none','Not here']].filter(([v])=>!(R.unitOnly&&v!=='unit')).map(([v,l])=>`<button type="button" data-role="${R.k}" data-mode="${v}" aria-pressed="${m===v}">${l}</button>`).join('');
+    return `<fieldset class="rolebox${m?' done':''}" id="rb-${R.k}"><legend>${esc(R.name)}</legend><p class="ask">${esc(R.ask)}</p>
+      <div class="seg3" role="group" aria-label="${esc(R.name)}: who handles it">${seg}</div>
+      <div class="rb-unit" ${m==='unit'?'':'hidden'}><div class="two">${field('r-'+R.k+'-name',R.many?'Names (and what each runs)':'Name',a.name,R.many?'Pat Lee (BS GDD), Sam Roe (MS)':'')}${field('r-'+R.k+'-email','Email',a.email,'abc1234@rit.edu','email')}</div>
+        ${R.extra?field('r-'+R.k+'-extra',R.extra,a.extra,''):''}</div>
+      <div class="rb-college" ${m==='college'?'':'hidden'}>${field('r-'+R.k+'-contact','College contact (optional)',a.contact,'Name, email, or office')}</div></fieldset>`}).join('');
+  $('stepList').innerHTML=STEPS.map(S=>{const a=ANS.steps[S.k]||{};
+    return `<fieldset class="stepbox${a.text||a.link?' done':''}" id="sb-${S.k}"><legend>${esc(S.name)}</legend>
+      <div class="field"><label for="s-${S.k}-text" class="vh">${esc(S.name)}: how your unit does it</label><textarea id="s-${S.k}-text" rows="2" maxlength="1500" placeholder="${esc(S.def?'Same as RIT: '+plain(S.def):'What new people should know')}">${esc(a.text||'')}</textarea></div>
+      <div class="two"><div class="field"><label for="s-${S.k}-link">Link (optional)</label><input type="url" id="s-${S.k}-link" value="${esc(a.link||'')}" placeholder="https://" maxlength="600"></div>
+      <label class="pub"><input type="checkbox" id="s-${S.k}-pub" ${a.pub?'checked':''}> Public link</label></div></fieldset>`}).join('');
+  $('extraList').innerHTML=EXTRAS.map(X=>`<div class="field"><label for="x-${X.k}">${esc(X.name)}</label><textarea id="x-${X.k}" rows="3" maxlength="3000" placeholder="One item per line">${esc(ANS.extras[X.k]||'')}</textarea></div>`).join('');
+  progress();
+}
+function readRole(k){const g=id=>{const e=$('r-'+k+'-'+id);return e?e.value.trim():''};const a=ANS.roles[k];if(!a)return;
+  a.name=g('name');a.email=g('email');a.contact=g('contact');a.extra=g('extra')}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-role]');if(!b)return;const k=b.dataset.role,m=b.dataset.mode;
+  const a=ANS.roles[k];if(a&&a.mode===m)delete ANS.roles[k];else{ANS.roles[k]=Object.assign(a||{name:'',email:'',contact:'',extra:''},{mode:m});readRole(k)}
+  const box=$('rb-'+k),cur=ANS.roles[k]?ANS.roles[k].mode:'';
+  box.querySelectorAll('button[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===cur)));
+  box.querySelector('.rb-unit').hidden=cur!=='unit';box.querySelector('.rb-college').hidden=cur!=='college';box.classList.toggle('done',!!cur);
+  const f=cur==='unit'?$('r-'+k+'-name'):cur==='college'?$('r-'+k+'-contact'):null;if(f)f.focus();
+  saveAns(true)});
+$('pane-setup').addEventListener('input',e=>{const id=e.target.id||'';let m;
+  if((m=id.match(/^u-(\w+)$/))){const v=e.target.value.trim();if(v)ANS.unit[m[1]]=v.slice(0,200);else delete ANS.unit[m[1]]}
+  else if((m=id.match(/^r-(\w+)-/))){readRole(m[1])}
+  else if((m=id.match(/^s-(\w+)-/))){const k=m[1],t=$('s-'+k+'-text').value.trim().slice(0,1500),l=$('s-'+k+'-link').value.trim(),p=$('s-'+k+'-pub').checked;
+    if(t||l)ANS.steps[k]={text:t,link:okUrl(l),pub:p};else delete ANS.steps[k];$('sb-'+k).classList.toggle('done',!!(t||l))}
+  else if((m=id.match(/^x-(\w+)$/))){const v=e.target.value.trim();if(v)ANS.extras[m[1]]=v.slice(0,3000);else delete ANS.extras[m[1]]}
+  else return;
+  saveAns()});
+function progress(){
+  const r=Object.keys(ANS.roles).length,s=Object.keys(ANS.steps).length,u=Object.keys(ANS.unit).length;
+  const pct=Math.round(100*(Math.min(u,4)/4*0.15+r/ROLES.length*0.6+Math.min(s,8)/8*0.25));
+  $('progBar').style.width=pct+'%';
+  txt('progMsg',`${u} of ${UNIT.length} unit details, ${r} of ${ROLES.length} roles, and ${s} local steps answered. Anything you skip uses RIT’s general wording.`);
+}
+function unitLine(){const u=ANS.unit;txt('unitLine',u.name?'Handbook for '+u.name+(u.college?', '+u.college:''):'')}
+
+/* ---------- answers file ---------- */
+function answersFile(){return JSON.stringify({app:'HBK',kind:'answers',version:1,saved:new Date().toISOString().slice(0,10),answers:ANS},null,1)}
+$('saveAns').addEventListener('click',()=>{const n=slug(ANS.unit.short||ANS.unit.name||'department')+'-handbook-answers'+SPEC.ext;
+  saveFile(n,new Blob([answersFile()],{type:'application/json'}),$('fileMsg'))});
+function loadAnswers(text,from){
+  let d;try{d=JSON.parse(text)}catch(e){txt('fileMsg','That isn’t an answers file (it couldn’t be read).');return}
+  const a=d&&d.answers?d.answers:d;if(!a||typeof a!=='object'||!(a.unit||a.roles||a.steps)){txt('fileMsg','That file has no handbook answers in it.');return}
+  ANS=tidyAnswers(a);saveAns(true);drawSetup();bookDirty=true;txt('fileMsg','Opened '+from+': '+(ANS.unit.name||'answers')+'.');say('Answers opened.');
+}
+$('openAnsBtn').addEventListener('click',()=>$('openAns').click());
+$('openAns').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>500000){txt('fileMsg','That file is too big to be an answers file.');return}
+  const r=new FileReader();r.onload=()=>loadAnswers(String(r.result),f.name);r.readAsText(f);e.target.value=''});
+$('pasteAns').addEventListener('input',e=>{const v=e.target.value.trim();if(v.startsWith('{')&&v.endsWith('}')){loadAnswers(v,'the pasted text');e.target.value=''}});
+twoTap('clearAns','Tap again to clear every answer',()=>{ANS=blank();saveAns(true);drawSetup();txt('fileMsg','All answers cleared.');say('All answers cleared.')});
+
+/* ---------- download the handbook ---------- */
+$('dlDoc').addEventListener('click',()=>{
+  drawBook();const un=unitName(),title=(un?(ANS.unit.short||un)+' ':'RIT ')+'Getting Started: Faculty and Staff Handbook';
+  let body=`<h1>${esc(title)}</h1><p>Made with HBK: RIT Handbook Builder on ${new Date().toISOString().slice(0,10)}.</p>`,part='';
+  for(const s of SECS){if(s.part!==part){part=s.part}body+=`<h2>${esc(s.t)}</h2>${s.html}`}
+  const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px;vertical-align:top}.int{color:#666;font-size:9pt}</style></head><body>${body.replace(/<span class="int">internal<\/span>/g,' <span class="int">(internal)</span>')}</body></html>`;
+  saveFile(slug(ANS.unit.short||un||'rit')+'-getting-started.doc',new Blob(['\ufeff'+doc],{type:'application/msword'}),$('bookMsg'));
+});
+$('openAll').addEventListener('click',()=>{document.querySelectorAll('#book details.topic').forEach(d=>d.open=true)});
+$('closeAll').addEventListener('click',()=>{document.querySelectorAll('#book details.topic').forEach(d=>d.open=false)});
+
+/* ---------- Missing ---------- */
+let MISS=(()=>{const v=store.get(MKEY);return Array.isArray(v)?v.filter(x=>x&&typeof x.t==='string').slice(0,300).map(x=>({t:x.t.slice(0,300),d:cut(x.d,10)})):[]})();
+function drawMissing(){
+  $('missList').innerHTML=MISS.map((m,i)=>`<li><span>${esc(m.t)}${m.d?' <small class="sub">('+esc(m.d)+')</small>':''}</span><button type="button" class="x" data-i="${i}" aria-label="Remove ${esc(m.t)}">×</button></li>`).join('');
+  $('missEmpty').hidden=!!MISS.length;const c=$('missCount');c.hidden=!MISS.length;c.textContent=MISS.length;
+}
+function addMissing(t){t=t.trim().slice(0,300);if(!t)return;MISS.push({t,d:new Date().toISOString().slice(0,10)});store.set(MKEY,MISS);drawMissing()}
+$('missForm').addEventListener('submit',e=>{e.preventDefault();addMissing($('missIn').value);$('missIn').value='';say('Added.')});
+$('missList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;MISS.splice(+b.dataset.i,1);store.set(MKEY,MISS);drawMissing();say('Removed.')});
+$('missDl').addEventListener('click',()=>{if(!MISS.length){txt('missMsg','The list is empty.');return}
+  const t='Missing from the '+(unitName()||'RIT')+' handbook\n\n'+MISS.map(m=>'- '+m.t+(m.d?' ('+m.d+')':'')).join('\n')+'\n';
+  saveFile('handbook-missing.txt',new Blob([t],{type:'text/plain'}),$('missMsg'))});
+twoTap('missClear','Tap again to clear the list',()=>{MISS=[];store.set(MKEY,MISS);drawMissing();txt('missMsg','List cleared.')});
+
+APP.onStart=()=>{drawSetup();drawMissing();unitLine();const p=store.get(KEY+'pane');pick(PANES.includes(p)?p:(answered()?'find':'setup'))};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>
