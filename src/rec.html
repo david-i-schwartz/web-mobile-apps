@@ -13,7 +13,7 @@
  "code": "REC",
  "name": "Letter Writer",
  "tagline": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, get a draft in a warm, specific voice, and save it on your own letterhead as Word or PDF. Everything stays in this browser.",
- "version": "1.1",
+ "version": "1.3",
  "date": "16 Dec 2026",
  "unit": {
   "one": "letter",
@@ -144,6 +144,8 @@
   }
  ],
  "changes": [
+  "1.3: a Saved Letters heading above your saved letters, so the list is easy to find, and plainer wording for where the letter goes in a Word letterhead.",
+  "1.2: examples in empty boxes are now grey and slanted, with a note that they are never saved. Press Tab in an empty box to keep its example as your own text.",
   "1.1: add your own letterhead, Word (.docx) or PDF, and Save as Word or Save as PDF puts the letter on it, all inside this browser. Save as Word now makes a real .docx file, and Save as PDF is new. The examples no longer assume one university.",
   "1.0: first version. Eight kinds of letter, your details kept for the signature, drafts kept in this browser, Shuffle Wording, copy, save as Word or text, print, and a prompt to hand the draft to an AI."
  ],
@@ -383,6 +385,12 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
 #printOut .lh{display:flex;justify-content:space-between;border-bottom:1px solid #999;padding-bottom:8pt;margin-bottom:14pt}
 #printOut .lh .r{text-align:right;font-size:10pt}
 #printOut .memo{margin-bottom:12pt;font-size:11pt}
+
+/* 1.2: examples in empty boxes look like examples, not like real text */
+.frm input::placeholder,.frm textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--ink) 50%,transparent);opacity:1}
+.frm .eg{margin:6px 0 0;font-size:14px}
+.savedH{margin:14px 0 0;padding:0 6px 0 26px;font-size:16px;font-weight:700}
+#lhwModeBox{margin-top:14px}#lhwModeBox .lbl{display:block;font-weight:600;margin-bottom:4px}
 /* ==== APP CSS END ==== */
 </style>
 </head>
@@ -404,10 +412,12 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <ul>
           <li><b>Stories</b> matter most: one concrete thing the person did that stood out.</li>
           <li><b>Strength</b> changes the opening and closing: Strong, Solid, or Limited (you don’t know them well).</li>
+          <li>Grey slanted text in an empty box is an example only. It never goes into the letter. Press <b>Tab</b> in that empty box to copy the example in as your own text, then edit it; press Tab again to move on.</li>
           <li>Nothing you type leaves this browser.</li>
         </ul>
       </div>
       <div class="frm">
+        <p class="sub eg" id="egNote"><i>Grey slanted text</i> in a box is only an example: it is never saved or put in your letter. Like it? Click in the empty box and press <b>Tab</b> to keep it.</p>
         <label for="fKind">Kind of letter</label>
         <select id="fKind"></select>
         <p class="sub" id="kindHint"></p>
@@ -488,10 +498,11 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <button type="button" class="btn" id="lhwDel" hidden>Remove</button>
       </div>
       <div id="lhwModeBox" hidden>
-        <span class="lbl" id="l-lhmode">No {{LETTER}} line in it, so the letter</span>
+        <span class="lbl" id="l-lhmode">Where should the letter go in this template?</span>
         <div class="seg" role="group" aria-labelledby="l-lhmode" id="lhModeSeg">
-          <button type="button" data-m="replace" aria-pressed="true">Replaces its text</button><button type="button" data-m="after" aria-pressed="false">Goes after its text</button>
+          <button type="button" data-m="replace" aria-pressed="true">Replace its body text</button><button type="button" data-m="after" aria-pressed="false">Add below its text</button>
         </div>
+        <p class="sub">“Replace” swaps out the template’s sample wording (like “Dear someone,”) and keeps its banner, logo, and footer. To pick the exact spot instead: open the template in Word, type <b>{{LETTER}}</b> on its own line where the letter should start, save, and choose it here again.</p>
       </div>
       <p class="lbl" id="l-lhp"><b>PDF letterhead:</b> <span id="lhpName">none yet</span></p>
       <div class="btns">
@@ -515,7 +526,8 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <button type="button" class="btn" id="dupBtn">Copy as New</button>
         <button type="button" class="btn" id="delBtn">Delete This Letter</button>
       </div>
-      <ul class="saved" id="savedList" aria-label="Saved letters"></ul>
+      <h3 class="savedH" id="h-savedList">Saved Letters</h3>
+      <ul class="saved" id="savedList" aria-labelledby="h-savedList"></ul>
       <div class="btns">
         <button type="button" class="btn" id="backupBtn">Back Up</button>
         <button type="button" class="btn" id="restoreBtn">Restore</button><input type="file" id="restoreIn" accept=".json,application/json" hidden aria-label="Choose a REC backup file">
@@ -524,7 +536,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     </details>
     <details class="group" id="meGroup" data-ui="meSec">
       <summary><h2 id="h-me">My Details</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-me" aria-label="Help: my details">?</button>
-      <div class="sub tip" id="t-me" hidden><p>Your name and signature block, kept in this browser and added to every letter. The background lines feed the “how they compare” choices.</p></div>
+      <div class="sub tip" id="t-me" hidden><p>Your name and signature block, kept in this browser and added to every letter. The background lines feed the “how they compare” choices.</p><p>Grey slanted text is an example only; press <b>Tab</b> in an empty box to keep it.</p></div>
       <div class="frm">
         <label for="mName">Name for the signature</label><input type="text" id="mName" maxlength="120" autocomplete="name" placeholder="Alex Rivera, Ph.D.">
         <label for="mShort">Short name (for emails)</label><input type="text" id="mShort" maxlength="60" placeholder="Alex Rivera">
@@ -561,10 +573,10 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     </details>
   </div>
 </main>
-<p class="foot">REC 1.1, made with Manifest 1.15. One file, no server: everything stays in this browser.</p>
+<p class="foot">REC 1.3, made with Manifest 1.15. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* REC: Letter Writer 1.1. Made with Manifest 1.15 (core 1.7.3).
+/* REC: Letter Writer 1.3. Made with Manifest 1.15 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1185,7 +1197,7 @@ function printView(L){
 
 APP.onStart=()=>{
   D=tidyData(store.get(LKEY));ME=tidyMe(store.get(MKEY));
-  wire();lhWire();for(const id in M)$(id).value=ME[M[id]];fill();
+  wire();lhWire();egWire();for(const id in M)$(id).value=ME[M[id]];fill();
 };
 
 
@@ -1512,7 +1524,7 @@ async function lhPick(kind,file){
     }else await pdfOnTemplate(u8,'Test',LOPT.top);
     const kept=lhKeep(kind,{name,b64:b64e(u8),at:Date.now(),marker});lhDraw();
     txt('lhMsg',(kind==='pdf'?'PDF':'Word')+' letterhead added: '+name+'. '+(kept?'It’s kept in this browser.':'It’s too big to keep in this browser, so it will be used until you close this page.')
-      +(kind==='docx'&&!marker?' It has no {{LETTER}} line, so choose below where the letter goes.':''));
+      +(kind==='docx'&&!marker?' Choose below where the letter should go in it.':kind==='docx'?' The letter will go where it says {{LETTER}}.':''));
     say((kind==='pdf'?'PDF':'Word')+' letterhead added.');
   }catch(e){txt('lhMsg','Couldn’t use '+name+': '+(e&&e.message||'it couldn’t be read.'));reveal(msg)}
 }
@@ -1538,6 +1550,21 @@ function lhWire(){
   document.querySelectorAll('#lhModeSeg button').forEach(b=>b.addEventListener('click',()=>{LOPT.mode=b.dataset.m;store.set(OKEY,LOPT);lhDraw()}));
   $('lhTop').addEventListener('change',()=>{LOPT=tidyOpt(Object.assign({},LOPT,{top:$('lhTop').value}));store.set(OKEY,LOPT);lhDraw()});
   lhDraw();
+}
+
+/* 1.2: Tab in an empty box keeps its example (the placeholder) as real text; a second Tab moves on as usual */
+function egWire(){
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Tab'||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
+    const t=e.target;if(!t||!t.closest||!t.closest('.frm'))return;
+    const ok=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type==='text');
+    if(!ok||t.value!==''||!t.placeholder||t.readOnly||t.disabled)return;
+    e.preventDefault();
+    t.value=t.placeholder.slice(0,t.maxLength>0?t.maxLength:undefined);
+    t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
+    try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}
+    say('Example kept. Edit it, or press Tab to move on.');
+  });
 }
 /* ==== APP CODE END ==== */
 
