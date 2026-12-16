@@ -13,7 +13,7 @@
  "code": "REC",
  "name": "Letter Writer",
  "tagline": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, get a draft in a warm, specific voice, and save it on your own letterhead as Word or PDF. Everything stays in this browser.",
- "version": "1.4",
+ "version": "1.5",
  "date": "16 Dec 2026",
  "unit": {
   "one": "letter",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "1.5: Saving and Backing Up now sits at the top too, with Save Progress, Back Up, and Restore, so there is no long scroll to My Letters. Boxes offer a suggestion as you type (something from an earlier letter, today’s date, or the example), and Tab or a tap takes it; with no suggestion showing, Tab moves to the next box as usual.",
   "1.4: a Save Progress button under My Letters that saves right away and shows Saved (your work is still saved automatically as you type).",
   "1.3: a Saved Letters heading above your saved letters, so the list is easy to find, and plainer wording for where the letter goes in a Word letterhead.",
   "1.2: examples in empty boxes are now grey and slanted, with a note that they are never saved. Press Tab in an empty box to keep its example as your own text.",
@@ -392,6 +393,15 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
 .frm .eg{margin:6px 0 0;font-size:14px}
 .savedH{margin:14px 0 0;padding:0 6px 0 26px;font-size:16px;font-weight:700}
 #lhwModeBox{margin-top:14px}#lhwModeBox .lbl{display:block;font-weight:600;margin-bottom:4px}
+/* 1.5: saving at the top, and suggestions under a box */
+.savebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+.savebar p{margin:0;font-size:15px;max-width:68ch}
+.savebar .btns{margin-top:8px}
+.acbox{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0 0}
+.acsug{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;text-align:left;border:1px dashed var(--accent);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:6px 12px;border-radius:12px;cursor:pointer}
+.acsug .ackey{flex:none;font-size:12px;font-weight:700;border:1px solid var(--edge);border-radius:6px;padding:1px 6px;color:var(--muted)}
+.acsug .actxt{overflow-wrap:anywhere}
+.acbox .sub{font-size:13px;margin:0}
 /* ==== APP CSS END ==== */
 </style>
 </head>
@@ -406,6 +416,16 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
   <div class="controls solo">
     <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
     <!-- ==== APP PANELS START ==== -->
+    <section class="savebar" id="saveBar" aria-labelledby="h-savebar">
+      <p><b id="h-savebar">Saving and Backing Up.</b> Your letters are kept in this browser as you type. <b>Save Progress</b> saves right now and says so. <b>Back Up</b> puts all your letters in one file; <b>Restore</b> reads that file back, on this or another device. Your saved letters are listed under <b>My Letters</b>, further down.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="topSaveBtn">Save Progress</button>
+        <button type="button" class="btn" id="topBackupBtn">Back Up</button>
+        <button type="button" class="btn" id="topRestoreBtn">Restore</button>
+        <button type="button" class="btn" id="topListBtn">Go to My Letters</button>
+      </div>
+      <p class="sub" id="topMsg"></p>
+    </section>
     <details class="group" id="letterGroup" data-ui="letterSec" open>
       <summary><h2 id="h-letter">The Letter</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-letter" aria-label="Help: the letter">?</button>
       <div class="sub tip" id="t-letter" hidden>
@@ -413,12 +433,13 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <ul>
           <li><b>Stories</b> matter most: one concrete thing the person did that stood out.</li>
           <li><b>Strength</b> changes the opening and closing: Strong, Solid, or Limited (you don’t know them well).</li>
-          <li>Grey slanted text in an empty box is an example only. It never goes into the letter. Press <b>Tab</b> in that empty box to copy the example in as your own text, then edit it; press Tab again to move on.</li>
+          <li>Grey slanted text in an empty box is an example only. It never goes into the letter unless you take it.</li>
+          <li>When you click in a box, a suggestion may show under it: the example, today’s date, or something you typed in an earlier letter (names, programs, institutions, who it’s addressed to, and traits). Press <b>Tab</b>, or tap the suggestion, to use it, then edit it if you like. With no suggestion showing, Tab moves to the next box as usual. <b>Esc</b> hides a suggestion.</li>
           <li>Nothing you type leaves this browser.</li>
         </ul>
       </div>
       <div class="frm">
-        <p class="sub eg" id="egNote"><i>Grey slanted text</i> in a box is only an example: it is never saved or put in your letter. Like it? Click in the empty box and press <b>Tab</b> to keep it.</p>
+        <p class="sub eg" id="egNote"><i>Grey slanted text</i> in a box is only an example: it is never saved or put in your letter. Click in a box and a suggestion may show under it (the example, or something from an earlier letter): press <b>Tab</b> or tap it to use it. No suggestion? Tab just moves on.</p>
         <label for="fKind">Kind of letter</label>
         <select id="fKind"></select>
         <p class="sub" id="kindHint"></p>
@@ -538,7 +559,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     </details>
     <details class="group" id="meGroup" data-ui="meSec">
       <summary><h2 id="h-me">My Details</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-me" aria-label="Help: my details">?</button>
-      <div class="sub tip" id="t-me" hidden><p>Your name and signature block, kept in this browser and added to every letter. The background lines feed the “how they compare” choices.</p><p>Grey slanted text is an example only; press <b>Tab</b> in an empty box to keep it.</p></div>
+      <div class="sub tip" id="t-me" hidden><p>Your name and signature block, kept in this browser and added to every letter. The background lines feed the “how they compare” choices.</p><p>Grey slanted text is an example only. Click in an empty box and press <b>Tab</b>, or tap the suggestion under it, to keep it.</p></div>
       <div class="frm">
         <label for="mName">Name for the signature</label><input type="text" id="mName" maxlength="120" autocomplete="name" placeholder="Alex Rivera, Ph.D.">
         <label for="mShort">Short name (for emails)</label><input type="text" id="mShort" maxlength="60" placeholder="Alex Rivera">
@@ -1199,7 +1220,7 @@ function printView(L){
 
 APP.onStart=()=>{
   D=tidyData(store.get(LKEY));ME=tidyMe(store.get(MKEY));
-  wire();lhWire();egWire();saveWire();for(const id in M)$(id).value=ME[M[id]];fill();
+  wire();lhWire();acWire();saveWire();topWire();for(const id in M)$(id).value=ME[M[id]];fill();
 };
 
 
@@ -1554,19 +1575,94 @@ function lhWire(){
   lhDraw();
 }
 
-/* 1.2: Tab in an empty box keeps its example (the placeholder) as real text; a second Tab moves on as usual */
-function egWire(){
+/* 1.5 (was 1.2's example-only Tab): a suggestion shows under a box (from an earlier letter, today's date, or the
+   example); Tab or a tap takes it. With no suggestion showing, Tab moves on as usual. */
+const AC_MODE={fFull:'pre',fNick:'pre',fTarget:'all',fInst:'all',fTo:'all',fTraits:'terms'};
+function acHist(k){
+  const out=[],seen=new Set();
+  for(const L of D.items.filter(x=>x.id!==D.cur).sort((a,b)=>b.at-a.at)){
+    const v=String(L[k]||'').trim(),lv=v.toLowerCase();if(v&&!seen.has(lv)){seen.add(lv);out.push(v)}
+  }
+  return out;
+}
+function acToday(){try{return new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}catch(e){return ''}}
+function acFind(t){
+  const v=t.value,mode=AC_MODE[t.id],k=F[t.id];
+  try{if(t.selectionStart!==v.length||t.selectionEnd!==v.length)return null}catch(e){}
+  if(v===''){
+    if(mode==='all'){const h=acHist(k);if(h.length)return{s:h[0],why:'From an earlier letter'}}
+    if(t.id==='fDate'){const d=acToday();if(d)return{s:d,why:'Today’s date'}}
+    return t.placeholder?{s:t.placeholder,why:'The example'}:null;
+  }
+  const lv=v.toLowerCase();
+  if(mode==='pre'||mode==='all'){
+    const m=acHist(k).find(h=>h.length>v.length&&h.toLowerCase().startsWith(lv));
+    if(m)return{s:m,why:'From an earlier letter'};
+  }
+  if(mode==='terms'){
+    const parts=v.split(','),last=parts.pop().replace(/^\s+/,''),ll=last.toLowerCase();
+    if(!last)return null;
+    const have=new Set(parts.map(x=>x.trim().toLowerCase()));
+    const all=[];for(const h of acHist('traits'))for(const x of h.split(',')){const y=x.trim();if(y&&!all.some(z=>z.toLowerCase()===y.toLowerCase()))all.push(y)}
+    const m=all.find(x=>x.length>last.length&&x.toLowerCase().startsWith(ll)&&!have.has(x.toLowerCase()));
+    if(m)return{s:v.slice(0,v.length-last.length)+m,why:'A trait from an earlier letter'};
+  }
+  const ph=t.placeholder||'';
+  if(mode!=='terms'&&ph.length>v.length&&ph.toLowerCase().startsWith(lv))return{s:ph,why:'The example'};
+  return null;
+}
+function acWire(){
+  const box=document.createElement('div');box.id='acBox';box.className='acbox';box.hidden=true;
+  box.innerHTML='<button type="button" class="acsug" id="acBtn" tabindex="-1"><span class="ackey" aria-hidden="true">Tab</span><span class="actxt" id="acTxt"></span></button><span class="sub" id="acWhy"></span>';
+  let tgt=null,sug='',quiet=false,hideT=0;
+  const fits=t=>t&&t.closest&&t.closest('.frm')&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type==='text'))&&!t.readOnly&&!t.disabled;
+  const desc=(t,on)=>{const d=(t.getAttribute('aria-describedby')||'').split(/\s+/).filter(x=>x&&x!=='acBox');if(on)d.push('acBox');if(d.length)t.setAttribute('aria-describedby',d.join(' '));else t.removeAttribute('aria-describedby')};
+  function hide(){clearTimeout(hideT);if(tgt)desc(tgt,false);tgt=null;sug='';box.hidden=true}
+  function show(t){
+    const r=acFind(t);const s=r?r.s.slice(0,t.maxLength>0?t.maxLength:undefined):'';
+    if(!r||!s||s===t.value){hide();return}
+    if(tgt&&tgt!==t)desc(tgt,false);
+    tgt=t;sug=s;
+    const tx=$('acTxt')||box.querySelector('#acTxt');tx.textContent='';
+    const typed=s.toLowerCase().startsWith(t.value.toLowerCase())?t.value.length:0;
+    if(typed)tx.appendChild(document.createTextNode(s.slice(0,typed)));
+    const b=document.createElement('b');b.textContent=s.slice(typed);tx.appendChild(b);
+    box.querySelector('#acWhy').textContent=r.why;
+    if(t.nextElementSibling!==box)t.insertAdjacentElement('afterend',box);
+    box.hidden=false;desc(t,true);
+  }
+  function take(){
+    const t=tgt;if(!t)return;const s=sug;hide();
+    quiet=true;t.value=s;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));quiet=false;
+    if(document.activeElement!==t)t.focus();
+    try{t.setSelectionRange(s.length,s.length)}catch(e){}
+    say('Suggestion used. Edit it, or press Tab to move on.');
+  }
+  box.addEventListener('mousedown',e=>e.preventDefault());
+  box.querySelector('#acBtn').addEventListener('click',take);
+  document.addEventListener('focusin',e=>{const t=e.target;if(t===tgt||box.contains(t))return;if(fits(t))show(t);else hide()});
+  document.addEventListener('focusout',e=>{if(e.target!==tgt)return;clearTimeout(hideT);hideT=setTimeout(()=>{const a=document.activeElement;if(a!==tgt&&!box.contains(a))hide()},250)});
+  document.addEventListener('input',e=>{const t=e.target;if(quiet||t!==document.activeElement||!fits(t))return;show(t)});
   document.addEventListener('keydown',e=>{
+    const t=e.target;if(!fits(t))return;
+    if(e.key==='Escape'&&tgt===t&&!box.hidden){hide();return}
     if(e.key!=='Tab'||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
-    const t=e.target;if(!t||!t.closest||!t.closest('.frm'))return;
-    const ok=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type==='text');
-    if(!ok||t.value!==''||!t.placeholder||t.readOnly||t.disabled)return;
-    e.preventDefault();
-    t.value=t.placeholder.slice(0,t.maxLength>0?t.maxLength:undefined);
-    t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
-    try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}
-    say('Example kept. Edit it, or press Tab to move on.');
+    if(tgt!==t||box.hidden)return;
+    const r=acFind(t);if(!r){hide();return}
+    e.preventDefault();take();
   });
+}
+
+/* 1.5: the same saving buttons at the top, so nobody has to scroll to My Letters */
+function topWire(){
+  $('topSaveBtn').addEventListener('click',()=>$('saveBtn').click());
+  $('topBackupBtn').addEventListener('click',()=>$('backupBtn').click());
+  $('topRestoreBtn').addEventListener('click',()=>$('restoreIn').click());
+  $('topListBtn').addEventListener('click',()=>{const g=$('savedGroup');reveal(g);g.open=true;g.scrollIntoView({behavior:'smooth',block:'start'});const sm=g.querySelector('summary');if(sm)sm.focus({preventScroll:true})});
+  const mirror=()=>{$('topMsg').textContent=$('savedMsg').textContent;$('topSaveBtn').textContent=$('saveBtn').textContent};
+  const mo=new MutationObserver(mirror);
+  mo.observe($('savedMsg'),{childList:true,characterData:true,subtree:true});
+  mo.observe($('saveBtn'),{childList:true,characterData:true,subtree:true});
 }
 
 /* 1.4: Save Progress saves now and says so (autosave still runs as you type) */
