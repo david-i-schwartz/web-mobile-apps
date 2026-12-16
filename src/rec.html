@@ -144,7 +144,7 @@
   }
  ],
  "changes": [
-  "1.3: a Saved Letters heading above your saved letters, so the list is easy to find.",
+  "1.3: a Saved Letters heading above your saved letters, so the list is easy to find, and plainer wording for where the letter goes in a Word letterhead.",
   "1.2: examples in empty boxes are now grey and slanted, with a note that they are never saved. Press Tab in an empty box to keep its example as your own text.",
   "1.1: add your own letterhead, Word (.docx) or PDF, and Save as Word or Save as PDF puts the letter on it, all inside this browser. Save as Word now makes a real .docx file, and Save as PDF is new. The examples no longer assume one university.",
   "1.0: first version. Eight kinds of letter, your details kept for the signature, drafts kept in this browser, Shuffle Wording, copy, save as Word or text, print, and a prompt to hand the draft to an AI."
@@ -390,6 +390,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
 .frm input::placeholder,.frm textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--ink) 50%,transparent);opacity:1}
 .frm .eg{margin:6px 0 0;font-size:14px}
 .savedH{margin:14px 0 0;padding:0 6px 0 26px;font-size:16px;font-weight:700}
+#lhwModeBox{margin-top:14px}#lhwModeBox .lbl{display:block;font-weight:600;margin-bottom:4px}
 /* ==== APP CSS END ==== */
 </style>
 </head>
@@ -497,10 +498,11 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <button type="button" class="btn" id="lhwDel" hidden>Remove</button>
       </div>
       <div id="lhwModeBox" hidden>
-        <span class="lbl" id="l-lhmode">No {{LETTER}} line in it, so the letter</span>
+        <span class="lbl" id="l-lhmode">Where should the letter go in this template?</span>
         <div class="seg" role="group" aria-labelledby="l-lhmode" id="lhModeSeg">
-          <button type="button" data-m="replace" aria-pressed="true">Replaces its text</button><button type="button" data-m="after" aria-pressed="false">Goes after its text</button>
+          <button type="button" data-m="replace" aria-pressed="true">Replace its body text</button><button type="button" data-m="after" aria-pressed="false">Add below its text</button>
         </div>
+        <p class="sub">“Replace” swaps out the template’s sample wording (like “Dear someone,”) and keeps its banner, logo, and footer. To pick the exact spot instead: open the template in Word, type <b>{{LETTER}}</b> on its own line where the letter should start, save, and choose it here again.</p>
       </div>
       <p class="lbl" id="l-lhp"><b>PDF letterhead:</b> <span id="lhpName">none yet</span></p>
       <div class="btns">
@@ -1522,7 +1524,7 @@ async function lhPick(kind,file){
     }else await pdfOnTemplate(u8,'Test',LOPT.top);
     const kept=lhKeep(kind,{name,b64:b64e(u8),at:Date.now(),marker});lhDraw();
     txt('lhMsg',(kind==='pdf'?'PDF':'Word')+' letterhead added: '+name+'. '+(kept?'It’s kept in this browser.':'It’s too big to keep in this browser, so it will be used until you close this page.')
-      +(kind==='docx'&&!marker?' It has no {{LETTER}} line, so choose below where the letter goes.':''));
+      +(kind==='docx'&&!marker?' Choose below where the letter should go in it.':kind==='docx'?' The letter will go where it says {{LETTER}}.':''));
     say((kind==='pdf'?'PDF':'Word')+' letterhead added.');
   }catch(e){txt('lhMsg','Couldn’t use '+name+': '+(e&&e.message||'it couldn’t be read.'));reveal(msg)}
 }
