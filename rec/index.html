@@ -12,9 +12,9 @@
 {
  "code": "REC",
  "name": "Letter Writer",
- "tagline": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, and get a draft in a warm, specific voice to tweak. Everything stays in this browser.",
- "version": "1.0",
- "date": "15 Dec 2026",
+ "tagline": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, get a draft in a warm, specific voice, and save it on your own letterhead as Word or PDF. Everything stays in this browser.",
+ "version": "1.1",
+ "date": "16 Dec 2026",
  "unit": {
   "one": "letter",
   "many": "letters"
@@ -126,13 +126,30 @@
      "source": "University of Arizona Commission on the Status of Women"
     }
    ]
+  },
+  {
+   "topic": "How the files are made",
+   "links": [
+    {
+     "title": "Office Open XML (the .docx format), ECMA-376",
+     "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+     "source": "Ecma International"
+    },
+    {
+     "title": "PDF 2.0, ISO 32000-2 (incremental updates, section 7.5.6)",
+     "url": "https://pdfa.org/resource/iso-32000-2/",
+     "source": "PDF Association"
+    }
+   ]
   }
  ],
  "changes": [
+  "1.1: add your own letterhead, Word (.docx) or PDF, and Save as Word or Save as PDF puts the letter on it, all inside this browser. Save as Word now makes a real .docx file, and Save as PDF is new. The examples no longer assume one university.",
   "1.0: first version. Eight kinds of letter, your details kept for the signature, drafts kept in this browser, Shuffle Wording, copy, save as Word or text, print, and a prompt to hand the draft to an AI."
  ],
  "credits": [
-  "Written for REC from the structure and phrasing of David I. Schwartz's own letters. No outside code, fonts or pictures."
+  "Written for REC from the structure and phrasing of David I. Schwartz's own letters. No outside code, fonts or pictures.",
+  "1.1: the Word, zip, and PDF handling (reading a letterhead, adding the letter, and saving the file) is REC's own code, using only what the browser has built in."
  ],
  "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/rec/",
  "oldCodes": [],
@@ -354,6 +371,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
 .saved button{display:block;width:100%;text-align:left;min-height:52px;padding:8px 6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;border-radius:10px}
 .saved button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}
 .saved .sub{display:block;font-weight:400;font-size:14px}
+.frm input[type=number]{width:100%;max-width:9em;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:7px 10px;min-height:44px}
 .btns label.btn{display:inline-flex;align-items:center;justify-content:center}
 @media print{
   body *{visibility:hidden}
@@ -379,7 +397,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
 <header>
   <div class="hub-top" data-hub="back-icon"></div>
   <h1 id="appTitle">REC: Letter Writer</h1>
-  <p id="appTag">Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, and get a draft in a warm, specific voice to tweak. Everything stays in this browser.</p>
+  <p id="appTag">Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, get a draft in a warm, specific voice, and save it on your own letterhead as Word or PDF. Everything stays in this browser.</p>
 </header>
 <main class="wrap solo">
   <div class="controls solo">
@@ -418,7 +436,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
           <button type="button" data-s="strong" aria-pressed="true">Strong</button><button type="button" data-s="solid" aria-pressed="false">Solid</button><button type="button" data-s="limited" aria-pressed="false">Limited</button>
         </div>
         <label for="fKnown" id="l-known">How you know them</label>
-        <textarea id="fKnown" class="prose" maxlength="2000" placeholder="Took my Data Structures and Algorithms 2 course (IGME 309) in fall 2024, then TA’d for me for two semesters."></textarea>
+        <textarea id="fKnown" class="prose" maxlength="2000" placeholder="Took my Data Structures course in fall 2024, then was my teaching assistant for two semesters."></textarea>
         <label for="fStory1" id="l-story1">A story that stood out</label>
         <textarea id="fStory1" class="prose" maxlength="3000" placeholder="When most of the team dropped the class, ran a 4-person project solo, and the result rivaled the other teams’."></textarea>
         <label for="fStory2" id="l-story2">Another story or accomplishment (optional)</label>
@@ -442,6 +460,7 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
       <div class="sub tip" id="t-draft" hidden>
         <p>The draft rebuilds as you change the boxes above. <b>Shuffle Wording</b> picks other phrasings for the opening, the comparison, and the close.</p>
         <p>You can edit the draft here. Once you do, it stops rebuilding so your edits are safe; tap <b>Rebuild From Boxes</b> to start over from the boxes.</p>
+        <p><b>Save as Word</b> and <b>Save as PDF</b> put the letter on your own letterhead if you’ve added one under <b>My Letterhead</b>; otherwise they make a plain page.</p>
         <p><b>Copy Prompt for AI</b> copies everything you typed as a request you can paste into Claude (or another AI) to polish the letter.</p>
       </div>
       <p class="warn" id="editedMsg" hidden>You’ve edited the draft, so it no longer follows the boxes above.</p>
@@ -452,11 +471,44 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
         <button type="button" class="btn" id="rebuildBtn" hidden>Rebuild From Boxes</button>
         <button type="button" class="btn primary" id="copyBtn">Copy Letter</button>
         <button type="button" class="btn" id="wordBtn">Save as Word</button>
+        <button type="button" class="btn" id="pdfBtn">Save as PDF</button>
         <button type="button" class="btn" id="txtBtn">Save as Text</button>
         <button type="button" class="btn" id="printBtn">Print</button>
         <button type="button" class="btn" id="promptBtn">Copy Prompt for AI</button>
       </div>
       <p class="sub" id="draftMsg" aria-live="polite"></p>
+    </details>
+    <details class="group" id="lhGroup" data-ui="lhSec" open>
+      <summary><h2 id="h-lh">My Letterhead</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-lh" aria-label="Help: my letterhead">?</button>
+      <div class="sub tip" id="t-lh" hidden>
+        <p>Add your own letterhead and <b>Save as Word</b> or <b>Save as PDF</b> puts the letter on it. Your letterhead stays in this browser and never leaves it.</p>
+        <ul>
+          <li><b>Word (.docx):</b> type <b>{{LETTER}}</b> on its own line where the letter should go, and save. Without it, the letter replaces the template’s body text (a table, such as a banner, stays), or goes after it if you choose. Headers, footers, logos, and styles are kept. <b>{{TO}}</b>, <b>{{DATE}}</b>, <b>{{FOR}}</b> (their name), and <b>{{TOPIC}}</b> are filled in too.</li>
+          <li><b>PDF:</b> the letter is written on the first page of your PDF, starting the distance from the top you set below, with more plain pages added if it runs long. Protected (encrypted) PDFs can’t be used.</li>
+          <li>Older .doc files can’t be read: open one in Word and save it as .docx.</li>
+        </ul>
+      </div>
+      <p class="lbl" id="l-lhw"><b>Word letterhead:</b> <span id="lhwName">none yet</span></p>
+      <div class="btns">
+        <button type="button" class="btn" id="lhwBtn">Choose Word Letterhead</button><input type="file" id="lhwIn" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden aria-label="Choose a Word letterhead">
+        <button type="button" class="btn" id="lhwDel" hidden>Remove</button>
+      </div>
+      <div id="lhwModeBox" hidden>
+        <span class="lbl" id="l-lhmode">No {{LETTER}} line in it, so the letter</span>
+        <div class="seg" role="group" aria-labelledby="l-lhmode" id="lhModeSeg">
+          <button type="button" data-m="replace" aria-pressed="true">Replaces its text</button><button type="button" data-m="after" aria-pressed="false">Goes after its text</button>
+        </div>
+      </div>
+      <p class="lbl" id="l-lhp"><b>PDF letterhead:</b> <span id="lhpName">none yet</span></p>
+      <div class="btns">
+        <button type="button" class="btn" id="lhpBtn">Choose PDF Letterhead</button><input type="file" id="lhpIn" accept=".pdf,application/pdf" hidden aria-label="Choose a PDF letterhead">
+        <button type="button" class="btn" id="lhpDel" hidden>Remove</button>
+      </div>
+      <div class="frm">
+        <label for="lhTop">On a PDF letterhead, the letter starts this far from the top (inches)</label>
+        <input type="number" id="lhTop" min="0.5" max="8" step="0.25" inputmode="decimal" value="2">
+      </div>
+      <p class="sub" id="lhMsg" aria-live="polite"></p>
     </details>
     <details class="group" id="savedGroup" data-ui="savedSec" open>
       <summary><h2 id="h-saved">My Letters <span class="sub" id="savedCount"></span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-saved" aria-label="Help: my letters">?</button>
@@ -480,16 +532,16 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
       <summary><h2 id="h-me">My Details</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-me" aria-label="Help: my details">?</button>
       <div class="sub tip" id="t-me" hidden><p>Your name and signature block, kept in this browser and added to every letter. The background lines feed the “how they compare” choices.</p></div>
       <div class="frm">
-        <label for="mName">Name for the signature</label><input type="text" id="mName" maxlength="120" autocomplete="name" placeholder="David I. Schwartz, Ph.D.">
-        <label for="mShort">Short name (for emails)</label><input type="text" id="mShort" maxlength="60" placeholder="Dave Schwartz">
+        <label for="mName">Name for the signature</label><input type="text" id="mName" maxlength="120" autocomplete="name" placeholder="Alex Rivera, Ph.D.">
+        <label for="mShort">Short name (for emails)</label><input type="text" id="mShort" maxlength="60" placeholder="Alex Rivera">
         <label for="mSig">Signature lines after your name (one per line)</label>
-        <textarea id="mSig" class="prose short" maxlength="800" placeholder="Professor&#10;School of Interactive Games and Media&#10;Rochester Institute of Technology&#10;Rochester, NY 14623 | 585.475.5521"></textarea>
-        <label for="mFrom">“From” line for memo headers</label><input type="text" id="mFrom" maxlength="200" placeholder="David I. Schwartz, Ph.D., Professor, School of IGM">
-        <label for="mOrg">Letterhead lines (right side, one per line)</label>
-        <textarea id="mOrg" class="prose short" maxlength="400" placeholder="Rochester Institute of Technology&#10;Rochester, NY 14623&#10;585.475.5521&#10;igm.rit.edu"></textarea>
+        <textarea id="mSig" class="prose short" maxlength="800" placeholder="Professor&#10;Department of Computer Science&#10;Example University&#10;City, ST 00000 | 555.555.0100"></textarea>
+        <label for="mFrom">“From” line for memo headers</label><input type="text" id="mFrom" maxlength="200" placeholder="Alex Rivera, Ph.D., Professor of Computer Science">
+        <label for="mOrg">Letterhead lines for Print (right side, one per line)</label>
+        <textarea id="mOrg" class="prose short" maxlength="400" placeholder="Example University&#10;City, ST 00000&#10;555.555.0100&#10;cs.example.edu"></textarea>
         <label for="mYears">Years teaching</label><input type="text" id="mYears" maxlength="10" inputmode="numeric" placeholder="25">
-        <label for="mBack">Your teaching background, as a phrase</label><input type="text" id="mBack" maxlength="200" placeholder="eight years of Cornell University Computer Science and nearly 20 years at RIT">
-        <label for="mSchool">Your school, as a phrase</label><input type="text" id="mSchool" maxlength="200" placeholder="the School of Interactive Games and Media">
+        <label for="mBack">Your teaching background, as a phrase</label><input type="text" id="mBack" maxlength="200" placeholder="ten years at Example University and five at State College">
+        <label for="mSchool">Your school, as a phrase</label><input type="text" id="mSchool" maxlength="200" placeholder="the Department of Computer Science">
         <label for="mSignoff">Sign-off</label><input type="text" id="mSignoff" maxlength="40" placeholder="Sincerely,">
       </div>
     </details>
@@ -515,10 +567,10 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     </details>
   </div>
 </main>
-<p class="foot">REC 1.0, made with Manifest 1.15. One file, no server: everything stays in this browser.</p>
+<p class="foot">REC 1.1, made with Manifest 1.15. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* REC: Letter Writer 1.0. Made with Manifest 1.15 (core 1.7.3).
+/* REC: Letter Writer 1.1. Made with Manifest 1.15 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1096,7 +1148,8 @@ function wire(){
   $('copyBtn').addEventListener('click',()=>copy(cur().draft,'Letter copied.'));
   $('promptBtn').addEventListener('click',()=>copy(prompt(cur()),'Prompt copied. Paste it into Claude or another AI.'));
   $('txtBtn').addEventListener('click',()=>saveFile(fname(cur())+'.txt',new Blob([cur().draft],{type:'text/plain'}),$('draftMsg')));
-  $('wordBtn').addEventListener('click',()=>saveFile(fname(cur())+'.doc',new Blob([wordDoc(cur())],{type:'application/msword'}),$('draftMsg')));
+  $('wordBtn').addEventListener('click',()=>saveWord(cur()));
+  $('pdfBtn').addEventListener('click',()=>savePdf(cur()));
   $('printBtn').addEventListener('click',()=>{printView(cur());window.print()});
   $('savedList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;D.cur=b.dataset.id;save(true);fill();reveal($('letterGroup'));$('fFull').focus();say('Opened '+(cur().full||'letter')+'.')});
   $('newBtn').addEventListener('click',()=>{const L=blank();L.fmt=cur().fmt;D.items.unshift(L);D.cur=L.id;save(true);fill();$('fFull').focus();txt('savedMsg','New letter started. Your other letters are kept below.')});
@@ -1131,12 +1184,6 @@ function letterhead(L){
   if(L.kind==='email'||L.fmt==='email')return '';
   return `<div class="lh"><div><b>${esc(L.full||'')}</b><br>${esc(KINDS[L.kind].topic)}</div><div class="r">${org.map(esc).join('<br>')}</div></div>`;
 }
-function wordDoc(L){
-  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(L.full||'Letter')}</title>
-<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.35}p{margin:0 0 10pt}.lh{border-bottom:1px solid #999;padding-bottom:6pt;margin-bottom:12pt}.r{text-align:right;font-size:9pt}</style></head><body>
-${L.kind==='email'||L.fmt==='email'?'':`<table width="100%" class="lh"><tr><td><b>${esc(L.full||'')}</b><br>${esc(KINDS[L.kind].topic)}</td><td class="r">${(ME.org||'').split('\n').map(s=>esc(s.trim())).filter(Boolean).join('<br>')}</td></tr></table>`}
-${paraHtml(L.draft)}</body></html>`;
-}
 function printView(L){
   let p=$('printOut');if(!p){p=document.createElement('div');p.id='printOut';p.setAttribute('aria-hidden','true');document.body.appendChild(p)}
   p.innerHTML=letterhead(L)+paraHtml(L.draft);
@@ -1144,8 +1191,360 @@ function printView(L){
 
 APP.onStart=()=>{
   D=tidyData(store.get(LKEY));ME=tidyMe(store.get(MKEY));
-  wire();for(const id in M)$(id).value=ME[M[id]];fill();
+  wire();lhWire();for(const id in M)$(id).value=ME[M[id]];fill();
 };
+
+
+/* ---------- 1.1: your own letterhead, real Word (.docx) and PDF files ----------
+   Everything here runs in the browser: a Word letterhead is unzipped, the letter is put into its document, and it is
+   zipped again; a PDF letterhead gets the letter written onto its first page as an incremental update (the original
+   bytes are kept and new objects are added after them), with more pages added as needed. No outside code. */
+const LH_MAX=3e6;
+const bin=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return s};
+const unbin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const b64e=u8=>btoa(bin(u8)),b64d=s=>unbin(atob(s));
+const cat=arr=>{let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o};
+async function inflate(u8,raw){
+  if(typeof DecompressionStream!=='function')throw new Error('This browser can’t unpack compressed files. Try a current Chrome, Edge, Firefox, or Safari.');
+  const rd=new Blob([u8]).stream().pipeThrough(new DecompressionStream(raw?'deflate-raw':'deflate')).getReader(),out=[];
+  try{for(;;){const{done,value}=await rd.read();if(done)break;out.push(value)}}catch(e){if(!out.length)throw e}   /* keep what came before any junk at the end */
+  return cat(out);
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+
+/* ---------- zip: read any .docx, write a stored (uncompressed) one, which Word opens like any other ---------- */
+async function readZip(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('That isn’t a Word (.docx) file.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files=new Map();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)throw new Error('That Word file looks damaged.');
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(ds,ds+csz);
+    files.set(name,{meth,raw});p+=46+nl+xl+cl;
+  }
+  return files;
+}
+const zipGet=async(files,name)=>{const f=files.get(name);if(!f)return null;return f.meth===0?f.raw:f.meth===8?await inflate(f.raw,true):null};
+async function deflate(u8){   /* raw deflate with the browser's own compressor; null where there isn't one */
+  if(typeof CompressionStream!=='function')return null;
+  try{const rd=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw')).getReader(),out=[];for(;;){const{done,value}=await rd.read();if(done)break;out.push(value)}return cat(out)}catch(e){return null}
+}
+async function writeZip(entries){   /* entries: [[name, Uint8Array]]; each is compressed where that makes it smaller */
+  const enc=new TextEncoder(),loc=[],cen=[];let off=0;
+  for(const[name,raw]of entries){
+    const z=raw.length>64?await deflate(raw):null,meth=z&&z.length<raw.length?8:0,data=meth?z:raw;
+    const nb=enc.encode(name),crc=crc32(raw),h=new Uint8Array(30+nb.length),d=new DataView(h.buffer);
+    d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint16(8,meth,true);d.setUint16(10,0,true);d.setUint16(12,0x21,true);
+    d.setUint32(14,crc,true);d.setUint32(18,data.length,true);d.setUint32(22,raw.length,true);d.setUint16(26,nb.length,true);h.set(nb,30);
+    const c=new Uint8Array(46+nb.length),cd=new DataView(c.buffer);
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,meth,true);cd.setUint16(14,0x21,true);
+    cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,raw.length,true);cd.setUint16(28,nb.length,true);cd.setUint32(42,off,true);c.set(nb,46);
+    loc.push(h,data);cen.push(c);off+=h.length+data.length;
+  }
+  const cs=cat(cen),end=new Uint8Array(22),ed=new DataView(end.buffer);
+  ed.setUint32(0,0x06054b50,true);ed.setUint16(8,entries.length,true);ed.setUint16(10,entries.length,true);ed.setUint32(12,cs.length,true);ed.setUint32(16,off,true);
+  return cat([...loc,cs,end]);
+}
+
+/* ---------- Word ---------- */
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const paraBlocks=t=>t.replace(/\r/g,'').split(/\n{2,}/).map(p=>p.replace(/^\n+|\n+$/g,'')).filter(p=>p.length);
+function wPara(p,pPr,rPr){
+  if(p.includes('\n')){   /* a justified block with line breaks stretches its lines, so lines like To/From/Date go flush left */
+    pPr=(pPr||'<w:pPr></w:pPr>').replace(/<w:jc\b[^>]*\/>/g,'');
+    const after=/<w:(textDirection|textAlignment|textboxTightWrap|outlineLvl|divId|cnfStyle|rPr|sectPr|pPrChange)\b/.exec(pPr);
+    const at=after?after.index:pPr.lastIndexOf('</w:pPr>');pPr=at<0?'<w:pPr><w:jc w:val="left"/></w:pPr>':pPr.slice(0,at)+'<w:jc w:val="left"/>'+pPr.slice(at);
+  }
+  return '<w:p>'+(pPr||'')+'<w:r>'+(rPr||'')+p.split('\n').map((l,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+xesc(l)+'</w:t>').join('')+'</w:r></w:p>'}
+async function plainDocx(text){
+  const body=paraBlocks(text).map(p=>wPara(p,'<w:pPr><w:spacing w:after="200"/></w:pPr>','<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr>')).join('');
+  const enc=s=>new TextEncoder().encode(s);
+  return writeZip([
+    ['[Content_Types].xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')],
+    ['_rels/.rels',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')],
+    ['word/document.xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+W+'"><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>')]
+  ]);
+}
+/* the letter goes where the template says {{LETTER}}; with no marker, it replaces the template's body text (tables,
+   such as a letterhead banner, stay) or goes after it, as chosen. Headers, footers, pictures, and styles are untouched. */
+async function docxOnTemplate(tpl,text,mode,fields){
+  const files=await readZip(tpl),docB=await zipGet(files,'word/document.xml');
+  if(!docB)throw new Error('That Word file has no document inside. Save it again from Word as a .docx.');
+  const doc=new DOMParser().parseFromString(new TextDecoder().decode(docB),'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('That Word file couldn’t be read.');
+  const body=doc.getElementsByTagNameNS(W,'body')[0];if(!body)throw new Error('That Word file couldn’t be read.');
+  const ptext=p=>[...p.getElementsByTagNameNS(W,'t')].map(t=>t.textContent).join('');
+  if(fields)for(const t of [...doc.getElementsByTagNameNS(W,'t')])   /* {{TO}}, {{DATE}}, {{FOR}}, {{TOPIC}} anywhere else in the template */
+    t.textContent=t.textContent.replace(/\{\{\s*([A-Z]+)\s*\}\}/gi,(m,k)=>k.toUpperCase()==='LETTER'?m:fields[k.toUpperCase()]!=null?fields[k.toUpperCase()]:m);
+  const paras=[...doc.getElementsByTagNameNS(W,'p')];
+  let mark=paras.find(p=>/\{\{\s*LETTER\s*\}\}/i.test(ptext(p)));
+  const sect=[...body.childNodes].find(n=>n.localName==='sectPr');
+  let pPr='',rPr='';const ser=n=>n?new XMLSerializer().serializeToString(n):'';
+  if(mark){pPr=ser([...mark.childNodes].find(n=>n.localName==='pPr'));const r=mark.getElementsByTagNameNS(W,'r')[0];if(r)rPr=ser([...r.childNodes].find(n=>n.localName==='rPr'))}
+  else if(mode!=='after'){
+    const first=[...body.childNodes].find(n=>n.localName==='p'&&ptext(n).trim());
+    if(first){pPr=ser([...first.childNodes].find(n=>n.localName==='pPr'));const r=first.getElementsByTagNameNS(W,'r')[0];if(r)rPr=ser([...r.childNodes].find(n=>n.localName==='rPr'))}
+    for(const n of [...body.childNodes])if(n.localName==='p'||n.localName==='sdt')body.removeChild(n);
+  }
+  const frag=new DOMParser().parseFromString('<x xmlns:w="'+W+'">'+paraBlocks(text).map(p=>wPara(p,pPr,rPr)).join('')+'</x>','application/xml').documentElement;
+  const nodes=[...frag.childNodes].map(n=>doc.importNode(n,true));
+  if(mark){for(const n of nodes)mark.parentNode.insertBefore(n,mark);mark.parentNode.removeChild(mark)}
+  else for(const n of nodes)body.insertBefore(n,sect||null);
+  const out=new TextEncoder().encode(new XMLSerializer().serializeToString(doc));
+  const entries=[];for(const[name]of files)entries.push([name,name==='word/document.xml'?out:await zipGet(files,name)]);
+  if(entries.some(e=>!e[1]))throw new Error('That Word file uses a kind of compression this app can’t read.');
+  return await writeZip(entries);
+}
+
+/* ---------- PDF: lay the letter out in Helvetica ---------- */
+const WIN={0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x2022:0x95,0x20AC:0x80,0x2122:0x99};
+const winChar=ch=>{const c=ch.codePointAt(0);return c>=32&&c<127||c>=160&&c<256?String.fromCharCode(c):WIN[c]?String.fromCharCode(WIN[c]):'?'};
+const pdfStr=s=>'('+[...s].map(winChar).join('').replace(/[\\()]/g,'\\$&')+')';
+let measCtx=null;
+function measure(s,size){if(!measCtx){measCtx=document.createElement('canvas').getContext('2d')}measCtx.font=size+'px Helvetica, Arial, sans-serif';return measCtx.measureText(s).width}
+function layout(text,o){   /* o: {w, h, top, left, right, bottom, size} in points; returns pages of [[x, y, text]] */
+  const lead=o.size*1.32,maxW=o.w-o.left-o.right,pages=[[]];let y=o.h-o.top-o.size;
+  const line=t=>{if(y<o.bottom){pages.push([]);y=o.h-72-o.size}pages[pages.length-1].push([o.left,y,t]);y-=lead};
+  paraBlocks(text).forEach((p,pi)=>{
+    if(pi)y-=lead*0.6;
+    for(const raw of p.split('\n')){
+      const words=raw.split(/(\s+)/);let cur='';
+      for(const w of words){const t=cur+w;if(cur&&measure(t.trimEnd(),o.size)>maxW&&w.trim()){line(cur.trimEnd());cur=w.trimStart()}else cur=t}
+      line(cur.trimEnd());
+    }
+  });
+  return pages;
+}
+const pageOps=(lines,size,font)=>'q BT /'+font+' '+size+' Tf 0 g '+lines.map(([x,y,t])=>'1 0 0 1 '+x.toFixed(2)+' '+y.toFixed(2)+' Tm '+pdfStr(t)+' Tj').join(' ')+' ET Q';
+const FONT_DICT='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+
+function plainPdf(text,top){
+  const o={w:612,h:792,top:top||72,left:72,right:72,bottom:72,size:11},pages=layout(text,o);
+  const objs=[];const add=s=>{objs.push(s);return objs.length};
+  add('<< /Type /Catalog /Pages 2 0 R >>');add('');add(FONT_DICT);const kids=[];
+  for(const lines of pages){const ops=pageOps(lines,o.size,'F1');const c=add('<< /Length '+ops.length+' >>\nstream\n'+ops+'\nendstream');
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents '+c+' 0 R >>'))}
+  objs[1]='<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+kids.length+' >>';
+  let s='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
+  objs.forEach((b,i)=>{offs.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
+  const x=s.length;s+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('');
+  s+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
+  return unbin(s);
+}
+
+/* ---------- PDF: read a letterhead (just enough of the format to find its first page) ---------- */
+const isWS=c=>c===' '||c==='\n'||c==='\r'||c==='\t'||c==='\f'||c==='\0',isDel=c=>'()<>[]{}/%'.includes(c);
+function pdfParse(S,p){   /* S: the text to read, p: where; returns [value, next position] */
+  const ws=()=>{for(;;){while(p<S.length&&isWS(S[p]))p++;if(S[p]==='%'){while(p<S.length&&S[p]!=='\n'&&S[p]!=='\r')p++}else break}};
+  ws();const c=S[p];
+  if(c==='<'&&S[p+1]==='<'){p+=2;const d={};for(;;){ws();if(p>=S.length)throw new Error('This PDF looks damaged.');if(S[p]==='>'&&S[p+1]==='>'){p+=2;break}const[k,q]=pdfParse(S,p);if(!k||k.t!=='name')throw new Error('This PDF looks damaged.');const[v,r]=pdfParse(S,q);d[k.v]=v;p=r}return[d,p]}
+  if(c==='['){p++;const a=[];for(;;){ws();if(p>=S.length)throw new Error('This PDF looks damaged.');if(S[p]===']'){p++;break}const[v,q]=pdfParse(S,p);a.push(v);p=q}return[a,p]}
+  if(c==='/'){let q=p+1;while(q<S.length&&!isWS(S[q])&&!isDel(S[q]))q++;return[{t:'name',v:S.slice(p+1,q).replace(/#([0-9a-fA-F]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)))},q]}
+  if(c==='('){let q=p+1,depth=1;while(q<S.length&&depth){if(S[q]==='\\')q++;else if(S[q]==='(')depth++;else if(S[q]===')')depth--;q++}return[{t:'raw',v:S.slice(p,q)},q]}
+  if(c==='<'){const q=S.indexOf('>',p);return[{t:'raw',v:S.slice(p,q+1)},q+1]}
+  const m=/^[+-]?(\d+\.?\d*|\.\d+)/.exec(S.slice(p,p+40));
+  if(m){const r=/^(\d+)\s+(\d+)\s+R(?=[\s\/\[\]<>()%]|$)/.exec(S.slice(p,p+40));if(r)return[{t:'ref',n:+r[1],g:+r[2]},p+r[0].length];return[Number(m[0]),p+m[0].length]}
+  let q=p;while(q<S.length&&!isWS(S[q])&&!isDel(S[q]))q++;const w=S.slice(p,q);
+  if(w==='true'||w==='false')return[w==='true',q];if(w==='null')return[null,q];throw new Error('This PDF looks damaged.');
+}
+function pdfSer(v){   /* a value read by pdfParse, written back as PDF text */
+  if(v===null||v===undefined)return 'null';
+  if(typeof v==='number')return Number.isInteger(v)?String(v):String(+v.toFixed(5));
+  if(typeof v==='boolean')return String(v);
+  if(Array.isArray(v))return '['+v.map(pdfSer).join(' ')+']';
+  if(v.t==='name')return '/'+v.v.replace(/[^!-~]|[#()<>\[\]{}\/%]/g,ch=>'#'+ch.charCodeAt(0).toString(16).padStart(2,'0'));
+  if(v.t==='raw')return v.v;
+  if(v.t==='ref')return v.n+' '+v.g+' R';
+  return '<<'+Object.keys(v).map(k=>' '+pdfSer({t:'name',v:k})+' '+pdfSer(v[k])).join('')+' >>';
+}
+const pName=v=>v&&v.t==='name'?v.v:null;
+function pdfReader(u8){
+  const S=bin(u8),X=new Map(),objCache=new Map();let trailer=null,xrefIsStream=false;
+  const head=off=>{const h=/^\s*(\d+)\s+(\d+)\s+obj/.exec(S.slice(off,off+40));if(!h)throw new Error('This PDF looks damaged.');return off+h[0].length};
+  async function streamData(d,p){   /* p: position just after the dictionary */
+    let q=S.indexOf('stream',p)+6;if(S[q]==='\r')q++;if(S[q]==='\n')q++;
+    let len=d.Length;if(len&&len.t==='ref')len=await get(len);
+    let raw=u8.subarray(q,q+len);
+    const f=d.Filter&&(Array.isArray(d.Filter)?d.Filter:[d.Filter]);
+    if(f&&f.length){if(f.length!==1||pName(f[0])!=='FlateDecode')throw new Error('This PDF uses a kind of compression this app can’t read. Try saving it again (for example, Print to PDF).');
+      raw=await inflate(raw,false);let dp=d.DecodeParms;if(Array.isArray(dp))dp=dp[0];if(dp&&dp.Predictor>=10)raw=png(raw,dp.Columns||1,dp.Colors||1)}
+    return raw;
+  }
+  function png(u,cols,colors){const bpp=colors,row=cols*colors,out=new Uint8Array(Math.floor(u.length/(row+1))*row);let prev=new Uint8Array(row);
+    for(let r=0;(r+1)*(row+1)<=u.length;r++){const t=u[r*(row+1)],line=u.subarray(r*(row+1)+1,r*(row+1)+1+row),cur=new Uint8Array(row);
+      for(let i=0;i<row;i++){const a=i>=bpp?cur[i-bpp]:0,b=prev[i],c=i>=bpp?prev[i-bpp]:0;let v=line[i];
+        if(t===1)v+=a;else if(t===2)v+=b;else if(t===3)v+=(a+b)>>1;else if(t===4){const pp=a+b-c,pa=Math.abs(pp-a),pb=Math.abs(pp-b),pc=Math.abs(pp-c);v+=pa<=pb&&pa<=pc?a:pb<=pc?b:c}
+        cur[i]=v&255}
+      out.set(cur,r*row);prev=cur}
+    return out}
+  async function readXref(off,seen){
+    if(seen.has(off))return;seen.add(off);
+    let tr,p=off;while(isWS(S[p]))p++;
+    if(S.startsWith('xref',p)){
+      p+=4;const re=/\s*(\d+)\s+(\d+)[ \t]*[\r\n]+/y;
+      for(;;){while(isWS(S[p]))p++;if(S.startsWith('trailer',p))break;re.lastIndex=p;const m=re.exec(S);if(!m)throw new Error('This PDF’s index is damaged.');let n=+m[1];const cnt=+m[2];p=re.lastIndex;
+        for(let i=0;i<cnt;i++,n++){const e=/^(\d{10}) (\d{5}) ([nf])/.exec(S.slice(p,p+20));if(!e)throw new Error('This PDF’s index is damaged.');
+          if(!X.has(n))X.set(n,e[3]==='n'?{t:1,off:+e[1],g:+e[2]}:{t:0});p+=20;while(p<S.length&&isWS(S[p])&&!/\d|t/.test(S[p]))p++}}
+      [tr]=pdfParse(S,p+7);
+      if(tr.XRefStm)await readXref(tr.XRefStm,seen);
+    }else{
+      const[d,q]=pdfParse(S,head(off));if(pName(d.Type)!=='XRef')throw new Error('This PDF’s index is damaged.');if(seen.size===1)xrefIsStream=true;tr=d;
+      const data=await streamData(d,q),Wd=d.W,idx=d.Index||[0,d.Size];let k2=0;
+      const rd=n=>{let v=0;for(let i=0;i<n;i++)v=v*256+data[k2++];return v};
+      for(let k=0;k<idx.length;k+=2)for(let n=idx[k],i=0;i<idx[k+1];i++,n++){const t=Wd[0]?rd(Wd[0]):1,a=rd(Wd[1]),b=rd(Wd[2]);
+        if(!X.has(n)){if(t===1)X.set(n,{t:1,off:a,g:b});else if(t===2)X.set(n,{t:2,stm:a,i:b});else X.set(n,{t:0})}}
+    }
+    if(!trailer)trailer=tr;
+    if(tr.Prev!=null)await readXref(tr.Prev,seen);
+  }
+  async function get(v){
+    if(!v||v.t!=='ref')return v;
+    if(objCache.has(v.n))return objCache.get(v.n);
+    const e=X.get(v.n);let val=null;
+    if(e&&e.t===1)[val]=pdfParse(S,head(e.off));
+    else if(e&&e.t===2){const se=X.get(e.stm);if(!se||se.t!==1)throw new Error('This PDF looks damaged.');
+      const[d,p]=pdfParse(S,head(se.off));const data=bin(await streamData(d,p)),nums=data.slice(0,d.First).trim().split(/\s+/).map(Number);let at=-1;
+      for(let i=0;i<nums.length;i+=2)if(nums[i]===v.n){at=nums[i+1];break}
+      if(at<0)throw new Error('This PDF looks damaged.');
+      [val]=pdfParse(data,d.First+at)}
+    objCache.set(v.n,val);return val;
+  }
+  async function open(){
+    const sx=S.lastIndexOf('startxref');if(sx<0)throw new Error('That isn’t a PDF file, or it is damaged.');
+    await readXref(parseInt(S.slice(sx+9,sx+40).trim(),10),new Set());
+    if(!trailer||!trailer.Root)throw new Error('This PDF looks damaged.');
+    if(trailer.Encrypt)throw new Error('This PDF is protected (encrypted), so nothing can be added to it. Save an unprotected copy and try again.');
+  }
+  return {S,X,get,open,get trailer(){return trailer},get stream(){return xrefIsStream}};
+}
+
+/* ---------- PDF: write the letter onto page 1 of a letterhead ---------- */
+async function pdfOnTemplate(u8,text,topIn){
+  if(!(u8[0]===0x25&&u8[1]===0x50&&u8[2]===0x44&&u8[3]===0x46)&&bin(u8.subarray(0,1024)).indexOf('%PDF')<0)throw new Error('That isn’t a PDF file.');
+  const R=pdfReader(u8);await R.open();const tr=R.trailer,get=R.get;
+  const root=await get(tr.Root),pagesRef=root.Pages;if(!pagesRef||pagesRef.t!=='ref')throw new Error('This PDF looks damaged.');
+  let node=await get(pagesRef),ref=pagesRef,mb=null,res=null,rot=0,guard=0;
+  while(node&&node.Kids&&pName(node.Type)!=='Page'&&guard++<50){
+    if(node.MediaBox)mb=node.MediaBox;if(node.Resources)res=node.Resources;if(node.Rotate!=null)rot=node.Rotate;
+    const kids=await get(node.Kids);if(!Array.isArray(kids)||!kids.length)throw new Error('This PDF has no pages.');
+    ref=kids[0];node=await get(ref);
+  }
+  if(!node||ref.t!=='ref')throw new Error('This PDF has no pages.');
+  const page=Object.assign({},node);
+  mb=await get(page.MediaBox||mb);if(!Array.isArray(mb))mb=[0,0,612,792];mb=await Promise.all(mb.map(get));
+  const cb=page.CropBox?await Promise.all((await get(page.CropBox)).map(get)):mb;
+  rot=((await get(page.Rotate!=null?page.Rotate:rot))||0)%360;
+  if(rot)throw new Error('This PDF’s first page is turned sideways. Save it upright and try again.');
+  res=Object.assign({},await get(page.Resources||res)||{});
+  const font=Object.assign({},await get(res.Font)||{});
+  let size=0;for(const k of R.X.keys())size=Math.max(size,k+1);size=Math.max(size,tr.Size||0);
+  const objs=[];const add=(body,n)=>{if(n==null)n=size++;objs.push([n,body]);return{t:'ref',n,g:0}};
+  const stream=(s,extra)=>'<< /Length '+s.length+(extra||'')+' >>\nstream\n'+s+'\nendstream';
+  let fn='FRec';while(font[fn])fn+='x';
+  font[fn]=add(FONT_DICT);res.Font=font;
+  const x0=Math.max(mb[0],cb[0]),y0=Math.max(mb[1],cb[1]),w=Math.min(mb[2],cb[2])-x0,h=Math.min(mb[3],cb[3])-y0;
+  const o={w,h,top:Math.max(18,topIn*72),left:72,right:72,bottom:72,size:11},lines=layout(text,o);
+  const shift=ls=>ls.map(([x,y,t])=>[x+x0,y+y0,t]);
+  let cont=await get(page.Contents);cont=cont==null?[]:Array.isArray(cont)?cont:[page.Contents];
+  const q=add(stream('q')),Q=add(stream('Q'));
+  page.Contents=[q,...cont,Q,add(stream(pageOps(shift(lines[0]),o.size,fn)))];
+  page.Resources=res;page.MediaBox=mb;page.Parent=pagesRef;delete page.Rotate;
+  add(pdfSer(page),ref.n);
+  const kids=[ref];
+  for(const ls of lines.slice(1)){
+    const c=add(stream(pageOps(shift(ls),o.size,'F1')));
+    kids.push(add('<< /Type /Page /Parent '+pdfSer(pagesRef)+' /MediaBox '+pdfSer(mb)+' /Resources << /Font << /F1 '+pdfSer(font[fn])+' >> >> /Contents '+pdfSer(c)+' >>'));
+  }
+  const pages=Object.assign({},await get(pagesRef));pages.Kids=kids;pages.Count=kids.length;add(pdfSer(pages),pagesRef.n);
+  /* write the update after the original bytes */
+  let s='\n';const base=u8.length,offs=new Map();
+  for(const[n,b]of objs){offs.set(n,base+s.length);s+=n+' 0 obj\n'+b+'\nendobj\n'}
+  const prev=parseInt(R.S.slice(R.S.lastIndexOf('startxref')+9).trim(),10);
+  const tdict=k=>(tr.Info?' /Info '+pdfSer(tr.Info):'')+(tr.ID?' /ID '+pdfSer(tr.ID):'')+' /Root '+pdfSer(tr.Root)+' /Prev '+prev+k;
+  const groups=nums=>{nums.sort((a,b)=>a-b);const g=[];for(const n of nums){const l=g[g.length-1];if(l&&l[0]+l[1]===n)l[1]++;else g.push([n,1])}return g};
+  if(!R.stream){
+    const xo=base+s.length;s+='xref\n0 1\n0000000000 65535 f \n';   /* object 0 too: some readers expect it */
+    for(const[a,c]of groups([...offs.keys()])){s+=a+' '+c+'\n';for(let n=a;n<a+c;n++)s+=String(offs.get(n)).padStart(10,'0')+' 00000 n \n'}
+    s+='trailer\n<< /Size '+size+tdict('')+' >>\nstartxref\n'+xo+'\n%%EOF\n';
+  }else{
+    const xn=size++,xo=base+s.length;offs.set(xn,xo);
+    const g=groups([0,...offs.keys()]);let data='';
+    for(const[a,c]of g)for(let n=a;n<a+c;n++){if(!n){data+='\0\0\0\0\0\xff\xff';continue}const v=offs.get(n);data+='\x01'+String.fromCharCode(v>>>24&255,v>>>16&255,v>>>8&255,v&255)+'\0\0'}
+    s+=xn+' 0 obj\n'+stream(data,' /Type /XRef /Size '+size+' /W [1 4 2] /Index ['+g.map(x=>x.join(' ')).join(' ')+']'+tdict(''))+'\nendobj\nstartxref\n'+xo+'\n%%EOF\n';
+  }
+  return cat([u8,unbin(s)]);
+}
+
+/* ---------- letterheads kept in this browser ---------- */
+const LHK={docx:KEY+'lh-docx',pdf:KEY+'lh-pdf'},OKEY=KEY+'lh-opt';
+const LH={docx:null,pdf:null};let LOPT={mode:'replace',top:2};
+const tidyLh=v=>v&&typeof v==='object'&&typeof v.b64==='string'&&v.b64.length<LH_MAX*1.4?{name:String(v.name||'letterhead').slice(0,120),b64:v.b64,at:+v.at||0,marker:!!v.marker}:null;
+const tidyOpt=v=>{v=v&&typeof v==='object'?v:{};const t=parseFloat(v.top);return{mode:v.mode==='after'?'after':'replace',top:isFinite(t)?clamp(t,0.5,8):2}};
+function lhDraw(){
+  txt('lhwName',LH.docx?LH.docx.name:'none yet (Save as Word makes a plain document)');
+  txt('lhpName',LH.pdf?LH.pdf.name:'none yet (Save as PDF makes a plain page)');
+  $('lhwDel').hidden=!LH.docx;$('lhpDel').hidden=!LH.pdf;
+  $('lhwModeBox').hidden=!LH.docx||LH.docx.marker;
+  document.querySelectorAll('#lhModeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===LOPT.mode)));
+  $('lhTop').value=String(LOPT.top);
+}
+function lhKeep(kind,v){
+  LH[kind]=v;
+  if(!v){store.del(LHK[kind]);return true}
+  if(store.set(LHK[kind],v))return true;
+  store.del(LHK[kind]);return false;   /* too big for this browser's storage: use it until the page closes */
+}
+const lhFields=L=>({TO:L.to.trim()||KINDS[L.kind].to||L.inst.trim()||'',DATE:L.date.trim(),FOR:L.full.trim(),TOPIC:KINDS[L.kind].topic||''});
+async function lhPick(kind,file){
+  const msg=$('lhMsg');
+  if(!file)return;
+  if(file.size>LH_MAX){txt('lhMsg','That file is '+(file.size/1e6).toFixed(1)+' MB; letterheads can be up to 3 MB. Try a smaller copy (for example, with compressed pictures).');return}
+  const name=file.name||(kind==='pdf'?'letterhead.pdf':'letterhead.docx');
+  if(kind==='docx'&&/\.doc$/i.test(name)){txt('lhMsg','That’s an older .doc file. Open it in Word, save it as .docx, and choose that.');return}
+  txt('lhMsg','Reading '+name+'…');
+  try{
+    const u8=new Uint8Array(await file.arrayBuffer());let marker=false;
+    if(kind==='docx'){
+      const files=await readZip(u8),d=await zipGet(files,'word/document.xml');
+      if(!d)throw new Error('That isn’t a Word (.docx) file.');
+      const t=new DOMParser().parseFromString(new TextDecoder().decode(d),'application/xml');
+      marker=/\{\{\s*LETTER\s*\}\}/i.test([...t.getElementsByTagNameNS(W,'p')].map(p=>[...p.getElementsByTagNameNS(W,'t')].map(x=>x.textContent).join('')).join('\n'));
+      await docxOnTemplate(u8,'Test',LOPT.mode,{});   /* check it now rather than when saving */
+    }else await pdfOnTemplate(u8,'Test',LOPT.top);
+    const kept=lhKeep(kind,{name,b64:b64e(u8),at:Date.now(),marker});lhDraw();
+    txt('lhMsg',(kind==='pdf'?'PDF':'Word')+' letterhead added: '+name+'. '+(kept?'It’s kept in this browser.':'It’s too big to keep in this browser, so it will be used until you close this page.')
+      +(kind==='docx'&&!marker?' It has no {{LETTER}} line, so choose below where the letter goes.':''));
+    say((kind==='pdf'?'PDF':'Word')+' letterhead added.');
+  }catch(e){txt('lhMsg','Couldn’t use '+name+': '+(e&&e.message||'it couldn’t be read.'));reveal(msg)}
+}
+async function saveWord(L){
+  const m=$('draftMsg');
+  try{const blob=LH.docx?await docxOnTemplate(b64d(LH.docx.b64),L.draft,LOPT.mode,lhFields(L)):await plainDocx(L.draft);
+    await saveFile(fname(L)+'.docx',new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),m)}
+  catch(e){txt('draftMsg','Couldn’t make the Word file: '+(e&&e.message||'unknown problem.'))}
+}
+async function savePdf(L){
+  const m=$('draftMsg');
+  try{const blob=LH.pdf?await pdfOnTemplate(b64d(LH.pdf.b64),L.draft,LOPT.top):plainPdf(L.draft,72);
+    await saveFile(fname(L)+'.pdf',new Blob([blob],{type:'application/pdf'}),m)}
+  catch(e){txt('draftMsg','Couldn’t make the PDF: '+(e&&e.message||'unknown problem.'))}
+}
+function lhWire(){
+  LH.docx=tidyLh(store.get(LHK.docx));LH.pdf=tidyLh(store.get(LHK.pdf));LOPT=tidyOpt(store.get(OKEY));
+  for(const k of ['docx','pdf']){const s=k==='pdf'?'p':'w';
+    $('lh'+s+'Btn').addEventListener('click',()=>$('lh'+s+'In').click());
+    $('lh'+s+'In').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';lhPick(k,f)});
+    twoTap('lh'+s+'Del','Tap again to remove',()=>{lhKeep(k,null);lhDraw();txt('lhMsg',(k==='pdf'?'PDF':'Word')+' letterhead removed.')});
+  }
+  document.querySelectorAll('#lhModeSeg button').forEach(b=>b.addEventListener('click',()=>{LOPT.mode=b.dataset.m;store.set(OKEY,LOPT);lhDraw()}));
+  $('lhTop').addEventListener('change',()=>{LOPT=tidyOpt(Object.assign({},LOPT,{top:$('lhTop').value}));store.set(OKEY,LOPT);lhDraw()});
+  lhDraw();
+}
 /* ==== APP CODE END ==== */
 
 start();
