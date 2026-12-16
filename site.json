@@ -4,9 +4,9 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.5",
+    "version": "0.2.6",
     "date": "16 Dec 2026",
-    "changes": "A new RIT Stuff category holds software, apps, products, documents, and other items associated with RIT productivity. The RIT Department Year Planner now lives there and still shows under Teaching."
+    "changes": "The RIT CV Entry Guide joins RIT Stuff: step by step, with a desktop AI helper, it puts a CV into RIT Faculty Scholarship and ORCID and updates the RIT Directory page."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -436,6 +436,13 @@
       "accent": "#b8432b",
       "section": "Games",
       "category": "General Games"
+    },
+    {
+      "file": "src/rit-cv-guide.html",
+      "folder": "rit-cv-guide",
+      "code": "RCV",
+      "section": "Administration",
+      "category": "RIT Stuff"
     }
   ],
   "readme": [
