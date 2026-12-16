@@ -1,0 +1,28 @@
+{
+  "name": "FEAD: Proposal Generator",
+  "short_name": "FEAD",
+  "description": "Write a faculty development (FEAD) proposal in the order the form asks, with a separate budget for each trip or activity, then save it as Word or PDF and email your department chair for a letter of support. Everything stays in this browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#2F6B4F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

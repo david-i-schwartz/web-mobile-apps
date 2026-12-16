@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F6B4F">
+<meta name="generator" content="Manifest 1.15.1">
+<title>FEAD: Proposal Generator</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232F6B4F%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EFEAD%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "FEAD",
+ "name": "Proposal Generator",
+ "tagline": "Write a faculty development (FEAD) proposal in the order the form asks, with a separate budget for each trip or activity, then save it as Word or PDF and email your department chair for a letter of support. Everything stays in this browser.",
+ "version": "0.1",
+ "date": "16 Dec 2026",
+ "unit": {
+  "one": "proposal",
+  "many": "proposals"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#2F6B4F",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Budgeting travel",
+   "links": [
+    {
+     "title": "Per diem rates (lodging, meals, and incidentals)",
+     "url": "https://www.gsa.gov/travel/plan-book/per-diem-rates",
+     "source": "U.S. General Services Administration"
+    }
+   ]
+  },
+  {
+   "topic": "How the files are made",
+   "links": [
+    {
+     "title": "Office Open XML (the .docx format), ECMA-376",
+     "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+     "source": "Ecma International"
+    },
+    {
+     "title": "PDF 2.0, ISO 32000-2",
+     "url": "https://pdfa.org/resource/iso-32000-2/",
+     "source": "PDF Association"
+    },
+    {
+     "title": "Internet Message Format, RFC 5322 (the .eml file)",
+     "url": "https://www.rfc-editor.org/rfc/rfc5322",
+     "source": "RFC Editor"
+    },
+    {
+     "title": "MIME, RFC 2045 (attachments and base64)",
+     "url": "https://www.rfc-editor.org/rfc/rfc2045",
+     "source": "RFC Editor"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first version. Fill in the proposal section by section (applicant, description, activities with their own learning objectives and budgets, plan of work, deliverables, college objectives, budget notes, supplementary items, and the letter of support), see it laid out as you type, and save it as W"
+ ],
+ "credits": [
+  "Written for FEAD by David I. Schwartz with Claude. The Word, PDF, and email files are FEAD's own code, using only what the browser has built in (the Word and zip code comes from REC: Letter Writer). No outside code, fonts or pictures."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/fead/",
+ "oldCodes": [],
+ "key": "fead:",
+ "oldKeys": [],
+ "ext": ".fead.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- FEAD's accent colours (from the spec) ---- */
+:root{--accent:#2F6B4F;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#789F8D;--accent-ink:#131917}}
+:root[data-theme="dark"]{--accent:#789F8D;--accent-ink:#131917}
+/* ==== APP CSS START ==== */
+/* FEAD's own styles: a long form in sections, activity cards with budget rows, a paper preview, and the saved list. */
+.controls.solo{max-width:820px}
+.frm{display:grid;gap:4px}
+.frm label,.frm .lbl{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.frm .seg{margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.frm input[type=text],.frm input[type=email],.frm select{width:100%}
+textarea.prose{font-family:inherit;font-size:16px;line-height:1.45;height:110px;margin-top:2px;width:100%}
+textarea.prose.tall{height:180px}
+textarea.prose.mail{height:340px}
+.frm input::placeholder,.frm textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--ink) 50%,transparent);opacity:1}
+.savebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+.savebar p{margin:0;font-size:15px;max-width:68ch}
+.savebar .btns{margin-top:8px}
+.act{border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin:14px 0;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.act h3{margin:8px 0 0;font-size:17px}
+.brow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 7.5em 44px;gap:6px;align-items:end;margin-top:6px}
+.brow label{margin-top:0;font-size:13px;font-weight:600}
+.brow input{width:100%;min-height:44px}
+.brow .x{min-width:44px;min-height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+@media (max-width:520px){.brow{grid-template-columns:minmax(0,1fr) 7.5em 44px}.brow .basis{grid-column:1/-1;grid-row:2}}
+.money{font-variant-numeric:tabular-nums}
+.tot{font-weight:700;margin:8px 0 0}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:28px 30px;font:15px/1.5 Calibri,Carlito,'Segoe UI',Arial,sans-serif;max-height:620px;overflow:auto;margin-top:8px}
+.paper h1{font-size:22px;margin:0 0 10px;color:#111}
+.paper h2{font-size:18px;margin:18px 0 6px;color:#1d3b2e;border-bottom:1px solid #ccd;padding-bottom:2px}
+.paper h3{font-size:16px;margin:12px 0 4px;color:#111}
+.paper p{margin:0 0 8px}
+.paper ul,.paper ol{margin:0 0 8px;padding-left:24px}
+.paper li.l1{margin-left:22px;list-style:circle}
+.paper table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:14px}
+.paper th,.paper td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
+.paper th{background:#e8eef0}
+.paper td.n,.paper th.n{text-align:right;white-space:nowrap}
+.paper tr.b td{font-weight:700}
+.miss{margin:6px 0 0;padding-left:22px}
+.miss li{margin:2px 0}
+.saved{list-style:none;margin:8px 0;padding:0}
+.saved li{border-top:1px solid var(--line)}
+.saved li:first-child{border-top:0}
+.saved button{display:block;width:100%;text-align:left;min-height:52px;padding:8px 6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;border-radius:10px}
+.saved button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}
+.saved .sub{display:block;font-weight:400;font-size:14px}
+.savedH{margin:14px 0 0;padding:0 6px;font-size:16px;font-weight:700}
+@media print{
+  body *{visibility:hidden}
+  #paper,#paper *{visibility:visible}
+  #paper{position:absolute;left:0;top:0;width:100%;max-height:none;overflow:visible;border:0;padding:0}
+}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="FEAD">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../rit-stuff/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so FEAD can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/fead/">https://david-i-schwartz.github.io/web-mobile-apps/fead/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">FEAD: Proposal Generator</h1>
+  <p id="appTag">Write a faculty development (FEAD) proposal in the order the form asks, with a separate budget for each trip or activity, then save it as Word or PDF and email your department chair for a letter of support. Everything stays in this browser.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <section class="savebar" id="saveBar" aria-labelledby="h-savebar">
+      <p><b id="h-savebar">Saving and Backing Up.</b> Your proposals are kept in this browser as you type. <b>Save Progress</b> saves right now and says so. <b>Back Up</b> puts all your proposals in one file; <b>Restore</b> reads it back, on this or another device. New here? <b>Load Example</b> opens a made-up proposal to show how each part reads.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="topSaveBtn">Save Progress</button>
+        <button type="button" class="btn" id="topBackupBtn">Back Up</button>
+        <button type="button" class="btn" id="topRestoreBtn">Restore</button>
+        <button type="button" class="btn" id="exampleBtn">Load Example</button>
+        <button type="button" class="btn" id="topListBtn">Go to My Proposals</button>
+      </div>
+      <p class="sub" id="topMsg" aria-live="polite"></p>
+    </section>
+
+    <details class="group" id="formGroup" data-ui="formSec" open>
+      <summary><h2 id="h-form">The Call</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-form" aria-label="Help: the call">?</button>
+      <div class="sub tip" id="t-form" hidden>
+        <p>What the call for proposals says: who runs it, which year, and when it is due. These go in the title of the proposal and in the email to your chair.</p>
+        <p>FEAD is your college’s faculty development fund. If your college calls it something else, type that name instead.</p>
+      </div>
+      <div class="frm">
+        <div class="two">
+          <div><label for="fCollege">College or unit</label><input type="text" id="fCollege" maxlength="80" autocomplete="off" placeholder="GCCIS"></div>
+          <div><label for="fProgram">Program name</label><input type="text" id="fProgram" maxlength="80" autocomplete="off" placeholder="FEAD"></div>
+        </div>
+        <div class="two">
+          <div><label for="fCycle">Funding year</label><input type="text" id="fCycle" maxlength="40" autocomplete="off" placeholder="2027–2028"></div>
+          <div><label for="fDue">Due (date and time)</label><input type="text" id="fDue" maxlength="80" autocomplete="off" placeholder="Monday, March 15, 2027, 4:30 PM"></div>
+        </div>
+        <label for="fCap">Most the program will fund, in dollars (optional)</label>
+        <input type="text" id="fCap" maxlength="12" inputmode="decimal" autocomplete="off" placeholder="6000">
+      </div>
+    </details>
+
+    <details class="group" id="youGroup" data-ui="youSec" open>
+      <summary><h2 id="h-you">Applicant and Proposal</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-you" aria-label="Help: applicant and proposal">?</button>
+      <div class="sub tip" id="t-you" hidden>
+        <p>The first table on the form. Your name, email, department, and rank are remembered for your next proposal.</p>
+        <p>The total budget is added up for you from the activities below.</p>
+      </div>
+      <div class="frm">
+        <div class="two">
+          <div><label for="fName">Applicant’s name</label><input type="text" id="fName" maxlength="120" autocomplete="name" placeholder="Alex Rivera, Ph.D."></div>
+          <div><label for="fEmail">Email address</label><input type="text" inputmode="email" id="fEmail" maxlength="120" autocomplete="email" placeholder="arivera@example.edu"></div>
+        </div>
+        <label for="fDept">Primary department or school</label>
+        <input type="text" id="fDept" maxlength="160" autocomplete="off" placeholder="School of Interactive Games and Media">
+        <label for="fRank">Rank</label>
+        <input type="text" id="fRank" maxlength="120" autocomplete="off" placeholder="Tenured or Tenure Track (Associate Professor)">
+        <label for="fTitle">Proposal title</label>
+        <input type="text" id="fTitle" maxlength="200" autocomplete="off" placeholder="Professional Development in Game Accessibility">
+        <label for="fWhen">Expected start and completion</label>
+        <input type="text" id="fWhen" maxlength="160" autocomplete="off" placeholder="June 2027 – May 2028 (travel in October 2027)">
+        <p class="tot" id="totLine"></p>
+      </div>
+    </details>
+
+    <details class="group" id="descGroup" data-ui="descSec" open>
+      <summary><h2 id="h-desc">Description</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-desc" aria-label="Help: description">?</button>
+      <div class="sub tip" id="t-desc" hidden>
+        <p>What you will do and why it matters, in two to four short paragraphs. Leave a blank line between paragraphs. A table of your activities and their dates is added after it for you.</p>
+        <p>Strong descriptions say what is missing now, what the activity adds, and what it builds on that is already under way.</p>
+      </div>
+      <div class="frm">
+        <label for="fDesc">Description</label>
+        <textarea id="fDesc" class="prose tall" maxlength="8000" placeholder="I request support to attend the Game Accessibility Conference 2027, where designers, researchers, and players with disabilities share what works.&#10;&#10;Our program teaches accessibility in one week of one course. This activity lets me build it into three more."></textarea>
+      </div>
+    </details>
+
+    <details class="group" id="actGroup" data-ui="actSec" open>
+      <summary><h2 id="h-act">Activities and Budgets <span class="sub" id="actCount"></span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-act" aria-label="Help: activities and budgets">?</button>
+      <div class="sub tip" id="t-act" hidden>
+        <p>One card for each conference, workshop, course, or visit. Each one gets its own learning objectives and its own budget, so the committee can fund one and not the other.</p>
+        <ul>
+          <li><b>Learning objectives:</b> one per line. They go under Faculty Development, grouped by activity.</li>
+          <li><b>Budget:</b> one row per cost. Amounts are in dollars; the subtotal adds up as you type. <b>Basis</b> says how you got the number (for example, “4 nights at $210, including taxes”).</li>
+          <li><b>Worst case</b> is optional: what it could cost if prices rise. It sets the maximum you ask for.</li>
+        </ul>
+      </div>
+      <div id="actList"></div>
+      <div class="btns"><button type="button" class="btn" id="addActBtn">Add an Activity</button></div>
+      <div class="frm">
+        <label for="fShared">Learning objectives for all activities, one per line (optional)</label>
+        <textarea id="fShared" class="prose" maxlength="4000" placeholder="Meet people who could visit my classes as guest speakers."></textarea>
+        <label for="fFdIntro">Opening line for Faculty Development (optional)</label>
+        <textarea id="fFdIntro" class="prose" maxlength="2000" placeholder="My learning objectives are grouped by activity."></textarea>
+      </div>
+    </details>
+
+    <details class="group" id="planGroup" data-ui="planSec" open>
+      <summary><h2 id="h-plan">Plan of Work and Deliverables</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-plan" aria-label="Help: plan of work and deliverables">?</button>
+      <div class="sub tip" id="t-plan" hidden>
+        <p>How the activity fits your Plan of Work for the year, under teaching, scholarship, and service. One item per line. Start a line with a dash (-) to put it under the line above it.</p>
+        <p>Deliverables are what you will hand in or make afterward. Most programs ask for a final report, so it is suggested first.</p>
+      </div>
+      <div class="frm">
+        <label for="fPlanIntro">Opening line (optional)</label>
+        <textarea id="fPlanIntro" class="prose" maxlength="2000" placeholder="My Plan of Work for next year centers on accessible game design. These activities support the following goals."></textarea>
+        <label for="fTeach">Teaching and curriculum development</label>
+        <textarea id="fTeach" class="prose" maxlength="5000" placeholder="Game Design II&#10;- Add a two-week unit on accessible controls and settings."></textarea>
+        <label for="fSchol">Scholarship and creative work</label>
+        <textarea id="fSchol" class="prose" maxlength="5000" placeholder="Start a paper on accessibility settings in student games."></textarea>
+        <label for="fServ">Service and outreach</label>
+        <textarea id="fServ" class="prose" maxlength="5000" placeholder="Share what I learn at a department lunch talk."></textarea>
+        <label for="fDeliv">Deliverables, one per line</label>
+        <textarea id="fDeliv" class="prose" maxlength="5000" placeholder="Final assessment report to the committee."></textarea>
+      </div>
+    </details>
+
+    <details class="group" id="goalGroup" data-ui="goalSec" open>
+      <summary><h2 id="h-goal">College Objectives</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-goal" aria-label="Help: college objectives">?</button>
+      <div class="sub tip" id="t-goal" hidden>
+        <p>How the activity serves the program’s priorities. Fill in the ones that fit and leave the rest empty; empty ones are left out. Rename a priority if your college words it differently.</p>
+      </div>
+      <div class="frm" id="goalBox"></div>
+    </details>
+
+    <details class="group" id="budGroup" data-ui="budSec" open>
+      <summary><h2 id="h-bud">Budget Notes, Supplementary, and Letter of Support</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-bud" aria-label="Help: budget notes, supplementary, and letter of support">?</button>
+      <div class="sub tip" id="t-bud" hidden>
+        <p><b>Budget notes</b> open the Budget Details section; a summary table of every activity follows them. <b>Sources</b> go under the tables.</p>
+        <p><b>Supplementary</b> items: one per line, written as <i>Name | link</i>. The link is optional.</p>
+        <p>Your chair’s name and email go in the Letter of Support section of the proposal and in the email below.</p>
+      </div>
+      <div class="frm">
+        <label for="fBudNote">Budget notes</label>
+        <textarea id="fBudNote" class="prose" maxlength="3000" placeholder="Each activity is budgeted separately, so either can be funded on its own."></textarea>
+        <label for="fBudSrc">Where the numbers come from (optional)</label>
+        <textarea id="fBudSrc" class="prose" maxlength="3000" placeholder="Registration is from the 2026 price list. Lodging and meals use GSA per diem rates."></textarea>
+        <label for="fSupp">Supplementary items, one per line (Name | link)</label>
+        <textarea id="fSupp" class="prose" maxlength="3000" placeholder="Course poster | https://example.edu/poster.pdf"></textarea>
+        <div class="two">
+          <div><label for="fChair">Chair or director’s full name</label><input type="text" id="fChair" maxlength="120" autocomplete="off" placeholder="Dr. Jordan Lee"></div>
+          <div><label for="fChairRole">Their title</label><input type="text" id="fChairRole" maxlength="120" autocomplete="off" placeholder="School Director"></div>
+        </div>
+        <label for="fChairEmail">Their email</label>
+        <input type="text" inputmode="email" id="fChairEmail" maxlength="120" autocomplete="off" placeholder="jlee@example.edu">
+      </div>
+    </details>
+
+    <details class="group" id="outGroup" data-ui="outSec" open>
+      <summary><h2 id="h-out">The Proposal</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-out" aria-label="Help: the proposal">?</button>
+      <div class="sub tip" id="t-out" hidden>
+        <p>This is the proposal as it will be saved, in the form’s order. It updates as you type. Boxes left empty show a <b>[bracketed]</b> reminder or are left out.</p>
+        <p><b>Save as Word</b> makes a .docx you can open in Word or Google Docs and paste into the official form. <b>Save as PDF</b> makes a PDF. <b>Copy Prompt for AI</b> copies the whole proposal with a request to tighten it, ready to paste into Claude or another AI.</p>
+      </div>
+      <p class="sub" id="missHead"></p>
+      <ul class="miss sub" id="missList"></ul>
+      <div class="btns">
+        <button type="button" class="btn primary" id="wordBtn">Save as Word</button>
+        <button type="button" class="btn" id="pdfBtn">Save as PDF</button>
+        <button type="button" class="btn" id="txtBtn">Save as Text</button>
+        <button type="button" class="btn" id="copyBtn">Copy Proposal Text</button>
+        <button type="button" class="btn" id="printBtn">Print</button>
+        <button type="button" class="btn" id="promptBtn">Copy Prompt for AI</button>
+      </div>
+      <p class="sub" id="outMsg" aria-live="polite"></p>
+      <div class="paper" id="paper" tabindex="0" role="region" aria-label="Proposal preview"></div>
+    </details>
+
+    <details class="group" id="mailGroup" data-ui="mailSec" open>
+      <summary><h2 id="h-mail">Email Your Chair</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-mail" aria-label="Help: email your chair">?</button>
+      <div class="sub tip" id="t-mail" hidden>
+        <p>Writes the email to your department chair or school director from the proposal: what you are applying for, the total, the deadline, and the ask.</p>
+        <ul>
+          <li><b>Download for Outlook</b> saves an email file (.eml). Double-click it and Outlook (classic Outlook for Windows, or Outlook on a Mac) opens it as a new message, addressed and ready to send, with the proposal attached if you chose to. Other mail apps may open it as a received message instead; then use one of the other buttons.</li>
+          <li><b>Open in Email App</b> starts a new message in your usual email app. It can’t attach files, so attach the proposal yourself.</li>
+          <li><b>Copy Email Text</b> copies the message to paste into any email, and <b>Copy Subject</b> the subject line.</li>
+          <li>Once you edit the message, it stops following the proposal; <b>Rebuild From Proposal</b> starts it over.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <span class="lbl" id="l-mkind">What is the email for?</span>
+        <div class="seg" role="group" aria-labelledby="l-mkind" id="mKindSeg">
+          <button type="button" data-v="ask" aria-pressed="true">Ask for a letter of support</button><button type="button" data-v="sent" aria-pressed="false">Say it’s submitted</button>
+        </div>
+        <div class="two">
+          <div><label for="fHello">Greeting name</label><input type="text" id="fHello" maxlength="80" autocomplete="off" placeholder="Jordan"></div>
+          <div><label for="fSignAs">Sign as</label><input type="text" id="fSignAs" maxlength="80" autocomplete="off" placeholder="Alex"></div>
+        </div>
+        <label for="fLetterBy">Letter needed by (optional; leave empty to use the due date)</label>
+        <input type="text" id="fLetterBy" maxlength="80" autocomplete="off" placeholder="Friday, March 12">
+        <label for="fNote">Anything to add (optional)</label>
+        <textarea id="fNote" class="prose" maxlength="2000" placeholder="I’m glad to send a few bullet points you can use."></textarea>
+        <span class="lbl" id="l-attach">Attach to the Outlook email</span>
+        <div class="seg" role="group" aria-labelledby="l-attach" id="attachSeg">
+          <button type="button" data-v="docx" aria-pressed="true">Word</button><button type="button" data-v="pdf" aria-pressed="false">PDF</button><button type="button" data-v="both" aria-pressed="false">Both</button><button type="button" data-v="none" aria-pressed="false">Nothing</button>
+        </div>
+        <label for="mTo">To</label>
+        <input type="text" id="mTo" readonly aria-describedby="mToHint">
+        <p class="sub" id="mToHint">From the chair’s name and email above.</p>
+        <label for="mSubj">Subject</label>
+        <input type="text" id="mSubj" maxlength="300" autocomplete="off">
+        <label for="mBody">Message</label>
+        <textarea id="mBody" class="prose mail" maxlength="12000"></textarea>
+      </div>
+      <p class="warn" id="mEdited" hidden>You’ve edited the message, so it no longer follows the proposal.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="emlBtn">Download for Outlook</button>
+        <button type="button" class="btn" id="mailtoBtn">Open in Email App</button>
+        <button type="button" class="btn" id="mCopyBtn">Copy Email Text</button>
+        <button type="button" class="btn" id="mSubjBtn">Copy Subject</button>
+        <button type="button" class="btn" id="mRebuildBtn" hidden>Rebuild From Proposal</button>
+      </div>
+      <p class="sub" id="mailMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="savedGroup" data-ui="savedSec" open>
+      <summary><h2 id="h-saved">My Proposals <span class="sub" id="savedCount"></span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-saved" aria-label="Help: my proposals">?</button>
+      <div class="sub tip" id="t-saved" hidden>
+        <p>Your proposals are kept in this browser as you work. Tap one to open it. <b>Start a New Proposal</b> keeps the current one and opens a blank one with your name, department, and chair filled in. <b>Copy as New</b> starts from the current one, handy for next year’s proposal.</p>
+        <p><b>Back Up</b> saves all your proposals to one file; <b>Restore</b> reads it back (on this or another device).</p>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="saveBtn">Save Progress</button>
+        <button type="button" class="btn" id="newBtn">Start a New Proposal</button>
+        <button type="button" class="btn" id="dupBtn">Copy as New</button>
+        <button type="button" class="btn" id="delBtn">Delete This Proposal</button>
+      </div>
+      <h3 class="savedH" id="h-savedList">Saved Proposals</h3>
+      <ul class="saved" id="savedList" aria-labelledby="h-savedList"></ul>
+      <div class="btns">
+        <button type="button" class="btn" id="backupBtn">Back Up</button>
+        <button type="button" class="btn" id="restoreBtn">Restore</button><input type="file" id="restoreIn" accept=".json,application/json" hidden aria-label="Choose a FEAD backup file">
+      </div>
+      <p class="sub" id="savedMsg" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">FEAD 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* FEAD: Proposal Generator 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* FEAD's own code: a faculty development proposal in the form's order, its Word, PDF, and text files, and the email to
+   the chair (.eml for Outlook, mailto, or copied text). Kept in this browser under fead:proposals ({v:1, cur, items})
+   and fead:me (details remembered for the next proposal). Nothing is sent anywhere. */
+const PKEY=KEY+'proposals',MEKEY=KEY+'me',MAX_PROPS=100,MAX_ACTS=8,MAX_ROWS=14;
+
+/* ---------- what each part may hold (house rule 8: everything read back is tidied) ---------- */
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||300);
+const PF={college:80,program:80,cycle:40,due:80,cap:12,name:120,email:120,dept:160,rank:120,title:200,when:160,desc:8000,
+  shared:4000,fdIntro:2000,planIntro:2000,teach:5000,schol:5000,serv:5000,deliv:5000,budNote:3000,budSrc:3000,supp:3000,
+  chair:120,chairRole:120,chairEmail:120,hello:80,signAs:80,letterBy:80,note:2000,mSubj:300,mBody:12000};
+const AF={kind:12,name:160,place:120,dates:120,url:300,obj:4000,worst:12};
+const RF={item:80,basis:200,amt:12};
+const KINDS=[['attend','Attend'],['present','Present at'],['workshop','Workshop'],['course','Course'],['visit','Site visit'],['other','Other']];
+const KIND_LABEL=Object.fromEntries(KINDS);
+const KIND_VERB={attend:'attend',present:'present at',workshop:'take part in',course:'take',visit:'visit',other:'take part in'};
+const GOALS=['Student success','Academic excellence','Research, scholarship, creative work, and innovation','Faculty success'];
+const ME_KEYS=['name','email','dept','rank','college','program','chair','chairRole','chairEmail','hello','signAs'];
+let idN=0;const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-12);
+const blankRows=()=>['Registration','Airfare','Lodging','Meals and incidentals','Ground transportation'].map(item=>({item,basis:'',amt:''}));
+const blankAct=()=>({id:newId(),kind:'attend',name:'',place:'',dates:'',url:'',obj:'',worst:'',rows:blankRows()});
+function blank(){
+  const P={id:newId(),at:Date.now(),acts:[blankAct()],goals:GOALS.map(n=>({name:n,text:''})),mkind:'ask',attach:'docx',mEdited:false};
+  for(const k in PF)P[k]='';
+  for(const k of ME_KEYS)if(ME[k])P[k]=ME[k];
+  P.deliv='Final assessment report to the committee.';
+  return P;
+}
+function tidyAct(o){
+  const a=blankAct();if(!o||typeof o!=='object')return a;
+  for(const k in AF)if(o[k]!=null)a[k]=clean(o[k],AF[k]);
+  if(!KIND_LABEL[a.kind])a.kind='attend';
+  if(typeof o.id==='string'&&/^[a-z0-9]{1,16}$/.test(o.id))a.id=o.id;
+  if(Array.isArray(o.rows)){a.rows=o.rows.slice(0,MAX_ROWS).map(r=>{const x={item:'',basis:'',amt:''};if(r&&typeof r==='object')for(const k in RF)if(r[k]!=null)x[k]=clean(r[k],RF[k]);return x})}
+  return a;
+}
+function tidyProp(o){
+  const P=blank();if(!o||typeof o!=='object')return P;
+  for(const k in PF)if(o[k]!=null)P[k]=clean(o[k],PF[k]);
+  if(typeof o.id==='string'&&/^[a-z0-9]{1,16}$/.test(o.id))P.id=o.id;
+  if(Array.isArray(o.acts))P.acts=o.acts.slice(0,MAX_ACTS).map(tidyAct);
+  if(Array.isArray(o.goals))P.goals=GOALS.map((n,i)=>{const g=o.goals[i];return{name:g&&g.name!=null?clean(g.name,120)||n:n,text:g&&g.text!=null?clean(g.text,3000):''}});
+  P.mkind=o.mkind==='sent'?'sent':'ask';
+  P.attach=['docx','pdf','both','none'].includes(o.attach)?o.attach:'docx';
+  P.mEdited=o.mEdited===true&&!!P.mBody;
+  const a=Math.round(Number(o.at));P.at=Number.isFinite(a)&&a>0&&a<8.64e15?a:Date.now();
+  return P;
+}
+function tidyMe(o){const m={};for(const k of ME_KEYS)m[k]=o&&typeof o==='object'&&o[k]!=null?clean(o[k],PF[k]):'';return m}
+let ME=tidyMe(null),D={cur:'',items:[]};
+function tidyData(o){
+  const out={cur:'',items:[]},ids=new Set();
+  for(const it of o&&Array.isArray(o.items)?o.items.slice(0,MAX_PROPS):[]){const P=tidyProp(it);while(ids.has(P.id))P.id=newId();ids.add(P.id);out.items.push(P)}
+  if(!out.items.length)out.items.push(blank());
+  out.cur=o&&typeof o.cur==='string'&&ids.has(o.cur)?o.cur:out.items[0].id;
+  return out;
+}
+const cur=()=>D.items.find(x=>x.id===D.cur)||D.items[0];
+let saveT=0;
+function save(now){clearTimeout(saveT);const go=()=>store.set(PKEY,{v:1,cur:D.cur,items:D.items});if(now)return go();saveT=setTimeout(go,300);return true}
+
+/* ---------- money ---------- */
+const num=s=>{const v=parseFloat(String(s||'').replace(/[$,\s]/g,''));return Number.isFinite(v)&&v>=0?v:0};
+const money=v=>'$'+(Math.round(v*100)%100?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString('en-US'));
+const sub=a=>a.rows.reduce((s,r)=>s+num(r.amt),0);
+const worst=a=>Math.max(num(a.worst),sub(a));
+function totals(P){const acts=P.acts.filter(a=>a.name.trim()||sub(a));const est=acts.reduce((s,a)=>s+sub(a),0),w=acts.reduce((s,a)=>s+worst(a),0);return{acts,est,worst:w}}
+function totalText(P){
+  const T=totals(P);if(!T.est)return '';
+  const parts=T.acts.length>1?': '+T.acts.map(a=>actShort(a)+' '+money(sub(a))).join('; '):'';
+  return T.worst>T.est?'Maximum '+money(T.worst)+' (estimated '+money(T.est)+parts+')':money(T.est)+(parts?' ('+parts.slice(2)+')':'');
+}
+
+/* ---------- small writing helpers ---------- */
+const slot=t=>'['+t+']';
+const v=(P,k,fb)=>P[k].trim()||slot(fb);
+const lines=t=>String(t||'').replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean);
+const paras=t=>String(t||'').replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.trim().replace(/\s*\n\s*/g,' ')).filter(Boolean);
+function list(a){a=a.filter(Boolean);if(a.length<3)return a.join(' and ');return a.slice(0,-1).join(', ')+', and '+a[a.length-1]}
+const actShort=a=>a.name.trim()||'[Activity]';
+const actLong=a=>actShort(a)+(a.place.trim()?', '+a.place.trim():'');
+const progName=P=>[P.college.trim(),P.program.trim()].filter(Boolean).join(' ')||'faculty development';
+const docTitle=P=>[P.cycle.trim(),progName(P),'Proposal'].filter(Boolean).join(' ');
+const firstSentence=t=>{const s=String(t||'').trim().replace(/\s+/g,' ');const m=s.match(/^.+?[.!?](?=\s|$)/);return m?m[0]:s};
+const lc1=s=>s&&!/^[A-Z]{2}|^I\b/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+/* plan lines: a line starting with a dash goes under the line above it */
+const planItems=t=>lines(t).map(l=>/^[-–•*]\s*/.test(l)?{lvl:1,text:l.replace(/^[-–•*]\s*/,'')}:{lvl:0,text:l});
+const R=(t,b)=>[String(t),!!b];
+
+/* ---------- the proposal as blocks: one model, drawn as a preview, Word, PDF, and text ----------
+   {t:'h1'|'h2'|'h3', text}  {t:'p', runs:[[text,bold]]}  {t:'li', runs, lvl, num}  {t:'table', head, rows, w, n (numeric columns), b (bold row numbers)} */
+function blocks(P){
+  const B=[],T=totals(P),add=b=>B.push(b);
+  add({t:'h1',text:docTitle(P)});
+  add({t:'h2',text:'Applicant and Proposal'});
+  add({t:'table',head:['Field','Answer'],w:[.36,.64],rows:[
+    ['Applicant’s Name',v(P,'name','Your name')],['E-Mail Address',v(P,'email','Your email')],
+    ['Primary Department or School',v(P,'dept','Department or school')],['Rank',v(P,'rank','Rank')],
+    ['Proposal Title',v(P,'title','Proposal title')],['Expected Date of Start and Completion',v(P,'when','Start and completion')],
+    ['Total Budget Requested',totalText(P)||slot('Add budget amounts below')]]});
+  add({t:'h2',text:'Description'});
+  const ds=paras(P.desc);if(!ds.length)add({t:'p',runs:[R(slot('Description'))]});
+  for(const p of ds)add({t:'p',runs:[R(p)]});
+  if(T.acts.length)add({t:'table',head:['Activity','Dates'],w:[.66,.34],rows:T.acts.map(a=>[(a.kind==='other'?'':KIND_LABEL[a.kind]+': ')+actLong(a)+(a.url.trim()?'\n'+a.url.trim():''),a.dates.trim()||slot('Dates')])});
+  add({t:'h2',text:'Faculty Development'});
+  if(P.fdIntro.trim())for(const p of paras(P.fdIntro))add({t:'p',runs:[R(p)]});
+  let anyObj=false;
+  for(const a of T.acts){const o=lines(a.obj);if(!o.length)continue;anyObj=true;
+    add({t:'li',lvl:0,runs:[R(actLong(a),true)]});for(const l of o)add({t:'li',lvl:1,runs:[R(l)]})}
+  const sh=lines(P.shared);
+  if(sh.length){anyObj=true;add({t:'li',lvl:0,runs:[R(T.acts.length>1?'At all activities':'Other objectives',true)]});for(const l of sh)add({t:'li',lvl:1,runs:[R(l)]})}
+  if(!anyObj)add({t:'p',runs:[R(slot('Learning objectives for each activity'))]});
+  add({t:'h2',text:'Plan of Work'});
+  if(P.planIntro.trim())for(const p of paras(P.planIntro))add({t:'p',runs:[R(p)]});
+  let anyPlan=false;
+  for(const[k,h]of[['teach','Teaching and Curriculum Development'],['schol','Scholarship and Creative Work'],['serv','Service and Outreach']]){
+    const it=planItems(P[k]);if(!it.length)continue;anyPlan=true;add({t:'h3',text:h});
+    for(const x of it)add({t:'li',lvl:x.lvl,runs:[R(x.text,false)]});
+  }
+  if(!anyPlan)add({t:'p',runs:[R(slot('How this fits your Plan of Work'))]});
+  add({t:'h2',text:'Deliverables'});
+  const dl=lines(P.deliv);if(!dl.length)add({t:'p',runs:[R(slot('Deliverables'))]});
+  dl.forEach((l,i)=>add({t:'li',lvl:0,num:i+1,runs:[R(l)]}));
+  add({t:'h2',text:(P.college.trim()||'College')+' Objectives'});
+  const gs=P.goals.filter(g=>g.text.trim());if(!gs.length)add({t:'p',runs:[R(slot('How this serves the program’s priorities'))]});
+  for(const g of gs)add({t:'li',lvl:0,runs:[R(g.name.trim()+':',true),R(' '+g.text.trim().replace(/\s*\n\s*/g,' '))]});
+  add({t:'h2',text:'Budget Details'});
+  for(const p of paras(P.budNote))add({t:'p',runs:[R(p)]});
+  if(!T.acts.length)add({t:'p',runs:[R(slot('Add an activity and its costs'))]});
+  for(const a of T.acts){
+    add({t:'h3',text:actLong(a)+(a.dates.trim()?(/[()]/.test(a.dates)?', '+a.dates.trim():' ('+a.dates.trim()+')'):'')});
+    const rows=a.rows.filter(r=>r.item.trim()||r.basis.trim()||r.amt.trim()).map(r=>[r.item.trim()||slot('Item'),r.basis.trim(),r.amt.trim()?money(num(r.amt)):slot('Amount')]);
+    rows.push(['Subtotal','',money(sub(a))]);
+    add({t:'table',head:['Item','Basis','Estimate'],w:[.26,.56,.18],n:[2],b:[rows.length-1],rows});
+  }
+  if(T.acts.length>1||T.worst>T.est){
+    const hasW=T.worst>T.est,rows=T.acts.map(a=>hasW?[actShort(a),money(sub(a)),money(worst(a))]:[actShort(a),money(sub(a))]);
+    rows.push(hasW?['Total requested',money(T.est),money(T.worst)]:['Total requested',money(T.est)]);
+    add({t:'table',head:hasW?['','Estimate','Worst case']:['','Estimate'],w:hasW?[.52,.24,.24]:[.7,.3],n:hasW?[1,2]:[1],b:[rows.length-1],rows});
+  }
+  for(const p of paras(P.budSrc))add({t:'p',runs:[R(p)]});
+  const sp=lines(P.supp);
+  if(sp.length){add({t:'h2',text:'Supplementary'});for(const l of sp){const[n,...u]=l.split('|');const url=u.join('|').trim();add({t:'li',lvl:0,runs:[R(n.trim()||url),R(url&&n.trim()?' ('+url+')':'')]})}}
+  add({t:'h2',text:'Letter of Support'});
+  const who=[P.chair.trim()||slot('Chair or director’s name'),P.chairRole.trim()].filter(Boolean).join(', ');
+  add({t:'p',runs:[R(who+(P.chairEmail.trim()?' ('+P.chairEmail.trim()+')':' '+slot('email')))]});
+  return B;
+}
+
+/* ---------- what still needs filling in ---------- */
+function missing(P){
+  const m=[],T=totals(P);
+  for(const[k,n]of[['name','your name'],['email','your email'],['dept','your department'],['rank','your rank'],['title','the proposal title'],['when','start and completion dates'],['desc','the description'],['due','the due date']])if(!P[k].trim())m.push('Add '+n+'.');
+  if(!T.acts.length)m.push('Add at least one activity.');
+  for(const a of T.acts){if(!a.dates.trim())m.push('Add dates for '+actShort(a)+'.');if(!lines(a.obj).length)m.push('Add learning objectives for '+actShort(a)+'.');if(!sub(a))m.push('Add costs for '+actShort(a)+'.');
+    if(a.rows.some(r=>r.item.trim()&&!r.amt.trim()))m.push('Some costs for '+actShort(a)+' have no amount.')}
+  if(!P.teach.trim()&&!P.schol.trim()&&!P.serv.trim())m.push('Add at least one Plan of Work item.');
+  if(!P.goals.some(g=>g.text.trim()))m.push('Explain how it serves at least one college objective.');
+  if(!P.chair.trim()||!P.chairEmail.trim())m.push('Add your chair’s name and email.');
+  const cap=num(P.cap);if(cap&&T.worst>cap)m.push('The most you ask for ('+money(T.worst)+') is over the program’s limit of '+money(cap)+'.');
+  return m;
+}
+
+/* ---------- preview ---------- */
+const runsHtml=r=>r.map(([t,b])=>b?'<b>'+esc(t)+'</b>':esc(t)).join('');
+function toHtml(B){
+  let h='',inList=null;
+  const close=()=>{if(inList){h+=inList==='ol'?'</ol>':'</ul>';inList=null}};
+  for(const b of B){
+    if(b.t==='li'){const want=b.num?'ol':'ul';if(inList!==want){close();h+='<'+want+'>';inList=want}h+='<li'+(b.lvl?' class="l1"':'')+'>'+runsHtml(b.runs)+'</li>';continue}
+    close();
+    if(b.t==='h1'||b.t==='h2'||b.t==='h3')h+='<'+b.t+'>'+esc(b.text)+'</'+b.t+'>';
+    else if(b.t==='p')h+='<p>'+runsHtml(b.runs)+'</p>';
+    else if(b.t==='table'){const n=new Set(b.n||[]),bold=new Set(b.b||[]);
+      h+='<table><thead><tr>'+b.head.map((c,i)=>'<th'+(n.has(i)?' class="n"':'')+' scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+
+        b.rows.map((r,ri)=>'<tr'+(bold.has(ri)?' class="b"':'')+'>'+r.map((c,i)=>'<td'+(n.has(i)?' class="n"':'')+'>'+esc(c).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+  }
+  close();return h;
+}
+
+/* ---------- plain text ---------- */
+function toText(B){
+  const out=[];let last='';
+  for(const b of B){
+    if(b.t==='h1'){out.push(b.text.toUpperCase(),'');}
+    else if(b.t==='h2'){if(last==='li')out.push('');out.push(b.text.toUpperCase(),'');}
+    else if(b.t==='h3'){if(last==='li')out.push('');out.push(b.text,'');}
+    else if(b.t==='p'){if(last==='li')out.push('');out.push(b.runs.map(r=>r[0]).join(''),'');}
+    else if(b.t==='li')out.push((b.lvl?'    – ':b.num?b.num+'. ':'• ')+b.runs.map(r=>r[0]).join(''));
+    else if(b.t==='table'){if(last==='li')out.push('');
+      if(b.head[0]==='Field')for(const r of b.rows)out.push(r[0]+': '+r[1]);
+      else{if(b.head.some(Boolean))out.push(b.head.filter(Boolean).join(' | '));for(const r of b.rows)out.push(r.map(c=>c.replace(/\n/g,' ')).filter(Boolean).join(' | '))}
+      out.push('')}
+    last=b.t;
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+
+/* ---------- files: bytes, zip (from REC), and the browser's own compressor ---------- */
+const bin=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return s};
+const unbin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const b64e=u8=>btoa(bin(u8));
+const utf8=s=>new TextEncoder().encode(s);
+const cat=arr=>{let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function deflate(u8){
+  if(typeof CompressionStream!=='function')return null;
+  try{const rd=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw')).getReader(),out=[];for(;;){const{done,value}=await rd.read();if(done)break;out.push(value)}return cat(out)}catch(e){return null}
+}
+async function writeZip(entries){
+  const loc=[],cen=[];let off=0;
+  for(const[name,raw]of entries){
+    const z=raw.length>64?await deflate(raw):null,meth=z&&z.length<raw.length?8:0,data=meth?z:raw;
+    const nb=utf8(name),crc=crc32(raw),h=new Uint8Array(30+nb.length),d=new DataView(h.buffer);
+    d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint16(8,meth,true);d.setUint16(10,0,true);d.setUint16(12,0x21,true);
+    d.setUint32(14,crc,true);d.setUint32(18,data.length,true);d.setUint32(22,raw.length,true);d.setUint16(26,nb.length,true);h.set(nb,30);
+    const c=new Uint8Array(46+nb.length),cd=new DataView(c.buffer);
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,meth,true);cd.setUint16(14,0x21,true);
+    cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,raw.length,true);cd.setUint16(28,nb.length,true);cd.setUint32(42,off,true);c.set(nb,46);
+    loc.push(h,data);cen.push(c);off+=h.length+data.length;
+  }
+  const cs=cat(cen),end=new Uint8Array(22),ed=new DataView(end.buffer);
+  ed.setUint32(0,0x06054b50,true);ed.setUint16(8,entries.length,true);ed.setUint16(10,entries.length,true);ed.setUint32(12,cs.length,true);ed.setUint32(16,off,true);
+  return cat([...loc,cs,end]);
+}
+
+/* ---------- Word (.docx): styles for the headings, so Word's navigation pane lists the sections ---------- */
+const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const wRun=(t,b)=>'<w:r>'+(b?'<w:rPr><w:b/></w:rPr>':'')+String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+xesc(l)+'</w:t>').join('')+'</w:r>';
+function wTable(b){
+  const total=9360,n=new Set(b.n||[]),bold=new Set(b.b||[]),ws=b.w.map(f=>Math.round(f*total));
+  const cell=(t,i,hd,bd)=>'<w:tc><w:tcPr><w:tcW w:w="'+ws[i]+'" w:type="dxa"/>'+(hd?'<w:shd w:val="clear" w:color="auto" w:fill="E8EEF0"/>':'')+'</w:tcPr>'+
+    String(t).split('\n').map(l=>'<w:p><w:pPr><w:spacing w:before="40" w:after="40"/>'+(n.has(i)?'<w:jc w:val="right"/>':'')+'</w:pPr>'+wRun(l,hd||bd)+'</w:p>').join('')+'</w:tc>';
+  return '<w:tbl><w:tblPr><w:tblW w:w="'+total+'" w:type="dxa"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>'<w:'+s+' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('')+
+    '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+ws.map(x=>'<w:gridCol w:w="'+x+'"/>').join('')+'</w:tblGrid>'+
+    '<w:tr><w:trPr><w:tblHeader/></w:trPr>'+b.head.map((c,i)=>cell(c,i,true,false)).join('')+'</w:tr>'+
+    b.rows.map((r,ri)=>'<w:tr><w:trPr><w:cantSplit/></w:trPr>'+r.map((c,i)=>cell(c,i,false,bold.has(ri))).join('')+'</w:tr>').join('')+'</w:tbl><w:p><w:pPr><w:spacing w:after="80"/></w:pPr></w:p>';
+}
+function docXml(B){
+  const body=B.map(b=>{
+    if(b.t==='h1')return '<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='h2')return '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='h3')return '<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='p')return '<w:p>'+b.runs.map(r=>wRun(r[0],r[1])).join('')+'</w:p>';
+    if(b.t==='li'){const left=b.lvl?1080:360;
+      return '<w:p><w:pPr><w:spacing w:after="60"/><w:ind w:left="'+left+'" w:hanging="360"/></w:pPr>'+wRun(b.lvl?'–':b.num?b.num+'.':'•')+'<w:r><w:tab/></w:r>'+b.runs.map(r=>wRun(r[0],r[1])).join('')+'</w:p>'}
+    if(b.t==='table')return wTable(b);
+    return '';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+W_NS+'"><w:body>'+body+
+    '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+}
+const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="'+W_NS+'">'+
+  '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+  '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="200"/></w:pPr><w:rPr><w:b/><w:sz w:val="34"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="CCCCDD"/></w:pBdr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="1D3B2E"/><w:sz w:val="28"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>'+
+  '</w:styles>';
+async function makeDocx(P){
+  const enc=utf8;
+  return writeZip([
+    ['[Content_Types].xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>')],
+    ['_rels/.rels',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>')],
+    ['docProps/core.xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+xesc(P.title.trim()||docTitle(P))+'</dc:title><dc:creator>'+xesc(P.name.trim())+'</dc:creator></cp:coreProperties>')],
+    ['word/_rels/document.xml.rels',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')],
+    ['word/styles.xml',enc(STYLES)],
+    ['word/document.xml',enc(docXml(blocks(P)))]
+  ]);
+}
+
+/* ---------- PDF: Helvetica and Helvetica-Bold (built into every PDF reader), US Letter, page numbers ---------- */
+const WIN={0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x2022:0x95,0x20AC:0x80,0x2122:0x99};
+const winChar=ch=>{const c=ch.codePointAt(0);return c>=32&&c<127||c>=160&&c<256?String.fromCharCode(c):WIN[c]?String.fromCharCode(WIN[c]):'?'};
+const pdfStr=s=>'('+[...s].map(winChar).join('').replace(/[\\()]/g,'\\$&')+')';
+let measCtx=null;
+function measure(s,size,bold){if(!measCtx)measCtx=document.createElement('canvas').getContext('2d');measCtx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, "Liberation Sans", sans-serif';return measCtx.measureText(s).width}
+/* runs [[text,bold]] → lines of segments [{t,b,x}] no wider than maxW */
+function wrapRuns(runs,size,maxW){
+  const out=[];let line=[],x=0;
+  const push=()=>{while(line.length&&!line[line.length-1].t.trim())line.pop();out.push(line);line=[];x=0};
+  for(const[text,b]of runs)for(const part of String(text).split(/(\n)/)){
+    if(part==='\n'){push();continue}
+    for(const w of part.split(/(\s+)/)){if(!w)continue;
+      const sp=/^\s+$/.test(w);if(sp&&!line.length)continue;
+      const tw=measure(sp?' ':w,size,b);
+      if(!sp&&x+tw>maxW&&line.length)push();
+      if(!sp&&tw>maxW){let piece='';for(const ch of w){if(measure(piece+ch,size,b)>maxW&&piece){line.push({t:piece,b,x});push();piece=''}piece+=ch}line.push({t:piece,b,x});x+=measure(piece,size,b);continue}
+      line.push({t:sp?' ':w,b,x});x+=tw;
+    }
+  }
+  if(line.length||!out.length)push();
+  return out;
+}
+function makePdf(P){
+  const B=blocks(P),PW=612,PH=792,M=72,CW=PW-2*M,pages=[];let ops,y;
+  const newPage=()=>{ops=[];pages.push(ops);y=PH-M};
+  const ensure=h=>{if(y-h<M+14)newPage()};
+  const text=(segs,x0,yy,size)=>{for(const s of segs)if(s.t)ops.push('BT /'+(s.b?'F2':'F1')+' '+size+' Tf 1 0 0 1 '+(x0+s.x).toFixed(2)+' '+yy.toFixed(2)+' Tm '+pdfStr(s.t)+' Tj ET')};
+  newPage();
+  const body=10.5,lead=body*1.38;
+  let prev='';
+  for(const b of B){
+    if(b.t==='h1'||b.t==='h2'||b.t==='h3'){
+      const size=b.t==='h1'?17:b.t==='h2'?13.5:11.5,ls=wrapRuns([[b.text,true]],size,CW),gap=b.t==='h1'?0:b.t==='h2'?14:9;
+      ensure(gap+ls.length*size*1.3+lead*2);y-=gap;
+      for(const l of ls){y-=size;text(l,M,y,size);y-=size*.3}
+      if(b.t==='h2'){ops.push('0.75 0.75 0.8 RG 0.6 w '+M+' '+(y+1).toFixed(2)+' m '+(M+CW)+' '+(y+1).toFixed(2)+' l S 0 0 0 RG');}
+      y-=b.t==='h1'?10:5;prev=b.t;continue;
+    }
+    if(b.t==='p'||b.t==='li'){
+      const ind=b.t==='li'?(b.lvl?40:18):0,ls=wrapRuns(b.runs,body,CW-ind);
+      if(b.t==='p'&&prev==='li')y-=4;
+      if(b.t==='li'&&!b.lvl&&b.runs.length===1&&b.runs[0][1])ensure(lead*2.2);   /* a bold group label stays with its first item */
+      for(let i=0;i<ls.length;i++){ensure(lead);y-=body;
+        if(i===0&&b.t==='li')text([{t:b.lvl?'–':b.num?b.num+'.':'•',b:false,x:0}],M+ind-(b.num?16:12),y,body);
+        text(ls[i],M+ind,y,body);y-=lead-body}
+      y-=b.t==='p'?6:2;prev=b.t;continue;
+    }
+    if(b.t==='table'){
+      const size=9.5,ld=size*1.3,pad=4,ws=b.w.map(f=>f*CW),n=new Set(b.n||[]),bold=new Set(b.b||[]);
+      const rowOut=(cells,hd,bd)=>{
+        const wr=cells.map((c,i)=>wrapRuns([[c,hd||bd]],size,ws[i]-2*pad));
+        const h=Math.max(...wr.map(l=>l.length))*ld+2*pad;
+        if(y-h<M+14){newPage();if(!hd)rowOut(b.head,true,false)}
+        let x=M;
+        if(hd)ops.push('0.91 0.93 0.94 rg '+M+' '+(y-h).toFixed(2)+' '+CW.toFixed(2)+' '+h.toFixed(2)+' re f 0 g');
+        ops.push('0.6 0.6 0.6 RG 0.5 w');
+        wr.forEach((ls,i)=>{ops.push(x.toFixed(2)+' '+(y-h).toFixed(2)+' '+ws[i].toFixed(2)+' '+h.toFixed(2)+' re S');
+          let yy=y-pad;for(const l of ls){yy-=size;const lw=l.length?l[l.length-1].x+measure(l[l.length-1].t,size,l[l.length-1].b):0;
+            text(l,n.has(i)?x+ws[i]-pad-lw:x+pad,yy,size);yy-=ld-size}
+          x+=ws[i]});
+        ops.push('0 0 0 RG');y-=h;
+      };
+      y-=2;rowOut(b.head,true,false);b.rows.forEach((r,ri)=>rowOut(r,false,bold.has(ri)));y-=10;prev='table';continue;
+    }
+  }
+  const N=pages.length,foot=P.name.trim()?P.name.trim()+' · ':'';
+  pages.forEach((o,i)=>{const t=foot+'Page '+(i+1)+' of '+N,w=measure(t,8.5,false);o.push('0.35 g BT /F1 8.5 Tf 1 0 0 1 '+(PW/2-w/2).toFixed(2)+' 40 Tm '+pdfStr(t)+' Tj ET 0 g')});
+  const objs=[],add=s=>{objs.push(s);return objs.length};
+  add('<< /Type /Catalog /Pages 2 0 R >>');add('');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  add('<< /Title '+pdfStr(P.title.trim()||docTitle(P))+(P.name.trim()?' /Author '+pdfStr(P.name.trim()):'')+' /Producer (FEAD: Proposal Generator) >>');
+  const kids=[];
+  for(const o of pages){const s=o.join('\n');const c=add('<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream');
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+c+' 0 R >>'))}
+  objs[1]='<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+kids.length+' >>';
+  let s='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
+  objs.forEach((o,i)=>{offs.push(s.length);s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+  const x=s.length;s+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('');
+  s+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info 5 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
+  return unbin(s);
+}
+
+/* ---------- the email to the chair ---------- */
+function helloName(P){
+  if(P.hello.trim())return P.hello.trim();
+  const c=P.chair.trim().replace(/,.*$/,'');if(!c)return slot('Name');
+  const m=c.match(/^(Dr|Prof|Professor)\.?\s+(.+)$/i);if(m)return(/^prof/i.test(m[1])?'Professor':'Dr.')+' '+m[2].split(/\s+/).pop();
+  return c.split(/\s+/)[0];
+}
+const signName=P=>P.signAs.trim()||(P.name.trim()?P.name.trim().replace(/,.*$/,'').replace(/^(Dr|Prof)\.?\s+/i,'').split(/\s+/)[0]:slot('Your name'));
+function actPhrase(P){const T=totals(P);if(!T.acts.length)return slot('what the funding is for');
+  return list(T.acts.map(a=>KIND_VERB[a.kind]+' '+actShort(a)))}
+function mailSubject(P){
+  const prog=P.program.trim()||'faculty development';
+  if(P.mkind==='sent')return prog+' proposal submitted'+(P.title.trim()?': '+P.title.trim():'');
+  return 'Request for a letter of support: '+prog+' proposal'+(P.due.trim()?' (due '+P.due.trim().replace(/,?\s*\d{1,2}(:\d\d)?\s*[AP]\.?M\.?.*$/i,'')+')':'');
+}
+function mailBody(P){
+  const T=totals(P),tot=totalText(P),att=P.attach!=='none',hi='Dear '+helloName(P)+',';
+  const goal=P.goals.find(g=>g.text.trim()),note=P.note.trim()?'\n\n'+P.note.trim():'';
+  const cyc=P.cycle.trim()?' for '+P.cycle.trim():'';
+  if(P.mkind==='sent')
+    return hi+'\n\nI’ve submitted my '+progName(P)+' proposal'+cyc+(P.title.trim()?', “'+P.title.trim()+'”,':'')+' to '+actPhrase(P)+'.'+(totals(P).est?' The total requested is '+(totals(P).worst>totals(P).est?'up to '+money(totals(P).worst):money(totals(P).est))+'.':'')+
+      (att?' A copy is attached for your records.':'')+note+'\n\nThank you for your support.\n\n'+signName(P);
+  const by=P.letterBy.trim(),due=P.due.trim();
+  const bits=['• Proposal: '+(P.title.trim()||slot('Proposal title'))];
+  if(T.acts.length>1){bits.push('• Activities, each budgeted separately so either can be funded on its own:');for(const a of T.acts)bits.push('    – '+actLong(a)+(a.dates.trim()?', '+a.dates.trim():'')+': '+money(sub(a)))}
+  else if(T.acts.length)bits.push('• Activity: '+actLong(T.acts[0])+(T.acts[0].dates.trim()?', '+T.acts[0].dates.trim():''));
+  const Tt=totals(P);bits.push('• Total requested: '+(Tt.est?(Tt.worst>Tt.est?'up to '+money(Tt.worst)+' (estimated '+money(Tt.est)+')':money(Tt.est)):slot('total')));
+  if(goal)bits.push('• Why it matters: '+firstSentence(goal.text));
+  const dl=lines(P.deliv).filter(l=>!/final (assessment )?report/i.test(l)).slice(0,2);
+  if(dl.length)bits.push('• What comes out of it: '+dl.map((l,i)=>(i?lc1(l):l).replace(/\.$/,'')).join('; ')+'.');
+  return hi+'\n\nI’m applying for '+progName(P)+' funding'+cyc+' to '+actPhrase(P)+', and I’d be grateful for your letter of support. '+
+    (due?'The proposal and your letter are both due '+due+'.':'')+(by?' If you could send the letter by '+by+', I can submit everything together.':'')+
+    '\n\nIn brief:\n'+bits.join('\n')+'\n\n'+(att?'The proposal is attached. ':'')+'I’m happy to send a few bullet points you can use, or to talk it over.'+note+
+    '\n\nThank you for considering it.\n\n'+signName(P);
+}
+const crlf=s=>s.replace(/\r?\n/g,'\r\n');
+const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+function encWord(s){   /* a header value: plain if it is ASCII, otherwise RFC 2047 words of at most 45 bytes each */
+  if(/^[\x20-\x7e]*$/.test(s))return s;
+  const words=[];let chunk='';
+  for(const ch of s){if(utf8(chunk+ch).length>45){words.push(chunk);chunk=''}chunk+=ch}
+  if(chunk)words.push(chunk);
+  return words.map(w=>'=?UTF-8?B?'+b64e(utf8(w))+'?=').join('\r\n ');
+}
+const addr=(name,email)=>{email=email.trim();if(!email)return '';name=name.trim().replace(/["\\]/g,'');return name?(/^[\x20-\x7e]*$/.test(name)?'"'+name+'"':encWord(name))+' <'+email+'>':email};
+const fnameSafe=s=>s.replace(/[^\w.\- ]+/g,'').slice(0,80)||'proposal';
+async function makeEml(P){
+  const subj=P.mSubj,body=P.mBody,bd='----=_FEAD_'+Date.now().toString(36);
+  const head=['X-Unsent: 1','To: '+addr(P.chair,P.chairEmail),'Subject: '+encWord(subj),'MIME-Version: 1.0','X-Mailer: FEAD Proposal Generator'];
+  const text='Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(b64e(utf8(crlf(body))));
+  const atts=[];
+  if(P.attach==='docx'||P.attach==='both')atts.push([propFile(P)+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',await makeDocx(P)]);
+  if(P.attach==='pdf'||P.attach==='both')atts.push([propFile(P)+'.pdf','application/pdf',makePdf(P)]);
+  if(!atts.length)return crlf(head.join('\n'))+'\r\n'+text;
+  let s=crlf(head.join('\n'))+'\r\nContent-Type: multipart/mixed; boundary="'+bd+'"\r\n\r\nThis is a multi-part message in MIME format.\r\n\r\n--'+bd+'\r\n'+text;
+  for(const[n,type,bytes]of atts){const fn=fnameSafe(n);s+='\r\n--'+bd+'\r\nContent-Type: '+type+'; name="'+fn+'"\r\nContent-Disposition: attachment; filename="'+fn+'"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(b64e(bytes))}
+  return s+'\r\n--'+bd+'--\r\n';
+}
+const propFile=P=>{const who=(P.name.trim().replace(/,.*$/,'').split(/\s+/).pop()||'');return slug([P.program.trim()||'proposal',P.cycle.trim().replace(/[–—]/g,'-'),who].filter(Boolean).join(' '))||'proposal'};
+
+/* ---------- the form ---------- */
+const F={fCollege:'college',fProgram:'program',fCycle:'cycle',fDue:'due',fCap:'cap',fName:'name',fEmail:'email',fDept:'dept',fRank:'rank',fTitle:'title',fWhen:'when',
+  fDesc:'desc',fShared:'shared',fFdIntro:'fdIntro',fPlanIntro:'planIntro',fTeach:'teach',fSchol:'schol',fServ:'serv',fDeliv:'deliv',fBudNote:'budNote',fBudSrc:'budSrc',fSupp:'supp',
+  fChair:'chair',fChairRole:'chairRole',fChairEmail:'chairEmail',fHello:'hello',fSignAs:'signAs',fLetterBy:'letterBy',fNote:'note'};
+const SEGS=[['mKindSeg','mkind'],['attachSeg','attach']];
+function goalsHtml(P){return P.goals.map((g,i)=>`<div class="two"><div><label for="g${i}Name">Priority ${i+1}</label><input type="text" id="g${i}Name" data-g="${i}" data-f="name" maxlength="120" autocomplete="off" value="${esc(g.name)}"></div><div></div></div>
+  <textarea id="g${i}Text" class="prose" data-g="${i}" data-f="text" maxlength="3000" aria-label="How it serves priority ${i+1}">${esc(g.text)}</textarea>`).join('')}
+function actHtml(a,i,n){
+  const kinds=KINDS.map(([k,l])=>`<option value="${k}"${a.kind===k?' selected':''}>${esc(l)}</option>`).join('');
+  const rows=a.rows.map((r,j)=>`<div class="brow" role="group" aria-label="Cost ${j+1}">
+      <div><label for="a${i}r${j}i">Item</label><input type="text" id="a${i}r${j}i" data-a="${i}" data-r="${j}" data-f="item" maxlength="80" value="${esc(r.item)}" autocomplete="off"></div>
+      <div class="basis"><label for="a${i}r${j}b">Basis</label><input type="text" id="a${i}r${j}b" data-a="${i}" data-r="${j}" data-f="basis" maxlength="200" value="${esc(r.basis)}" autocomplete="off"></div>
+      <div><label for="a${i}r${j}a">Amount ($)</label><input type="text" id="a${i}r${j}a" class="money" data-a="${i}" data-r="${j}" data-f="amt" maxlength="12" inputmode="decimal" value="${esc(r.amt)}" autocomplete="off"></div>
+      <button type="button" class="x" data-a="${i}" data-del="${j}" aria-label="Remove cost ${j+1}${r.item?': '+esc(r.item):''}">×</button></div>`).join('');
+  return `<div class="act frm" id="act${i}" role="group" aria-labelledby="act${i}h"><h3 id="act${i}h">Activity ${i+1}${a.name.trim()?': '+esc(a.name.trim()):''}</h3>
+    <div class="two"><div><label for="a${i}kind">Kind</label><select id="a${i}kind" data-a="${i}" data-f="kind">${kinds}</select></div>
+      <div><label for="a${i}dates">Dates</label><input type="text" id="a${i}dates" data-a="${i}" data-f="dates" maxlength="120" value="${esc(a.dates)}" autocomplete="off" placeholder="October 12–15, 2027"></div></div>
+    <div class="two"><div><label for="a${i}name">Name</label><input type="text" id="a${i}name" data-a="${i}" data-f="name" maxlength="160" value="${esc(a.name)}" autocomplete="off" placeholder="Game Accessibility Conference 2027"></div>
+      <div><label for="a${i}place">Place</label><input type="text" id="a${i}place" data-a="${i}" data-f="place" maxlength="120" value="${esc(a.place)}" autocomplete="off" placeholder="Seattle, Washington"></div></div>
+    <label for="a${i}url">Web page (optional)</label><input type="text" id="a${i}url" data-a="${i}" data-f="url" maxlength="300" value="${esc(a.url)}" autocomplete="off" inputmode="url" placeholder="https://example.org/conference">
+    <label for="a${i}obj">Learning objectives, one per line</label><textarea id="a${i}obj" class="prose" data-a="${i}" data-f="obj" maxlength="4000" placeholder="Learn how studios test their games with disabled players.">${esc(a.obj)}</textarea>
+    <span class="lbl" id="a${i}budL">Budget</span>
+    <div role="group" aria-labelledby="a${i}budL">${rows}</div>
+    <div class="btns"><button type="button" class="btn" data-addrow="${i}"${a.rows.length>=MAX_ROWS?' disabled':''}>Add a Cost</button></div>
+    <p class="tot" id="a${i}sub" aria-live="polite"></p>
+    <label for="a${i}worst">Worst case, in dollars (optional)</label><input type="text" id="a${i}worst" class="money" data-a="${i}" data-f="worst" maxlength="12" inputmode="decimal" value="${esc(a.worst)}" autocomplete="off" placeholder="2500" style="max-width:12em">
+    <div class="btns">${i>0?`<button type="button" class="btn" data-up="${i}">Move Up</button>`:''}<button type="button" class="btn" id="a${i}del" data-delact="${i}">Remove This Activity</button></div></div>`;
+}
+function drawActs(){
+  const P=cur();$('actList').innerHTML=P.acts.map((a,i)=>actHtml(a,i,P.acts.length)).join('');
+  P.acts.forEach((a,i)=>twoTap('a'+i+'del','Tap again to remove',()=>{P.acts.splice(i,1);changedAll();drawActs();say('Activity removed.')}));
+  $('addActBtn').disabled=P.acts.length>=MAX_ACTS;subs();
+}
+function subs(){const P=cur();P.acts.forEach((a,i)=>{const e=$('a'+i+'sub');if(e)e.textContent='Subtotal: '+money(sub(a))+(num(a.worst)>sub(a)?' · worst case '+money(num(a.worst)):'')});
+  txt('actCount','('+plural(P.acts.length,'activity','activities')+')');
+  const t=totalText(P);txt('totLine',t?'Total budget requested: '+t:'Total budget requested: add costs under Activities and Budgets.')}
+function fill(){
+  const P=cur();
+  for(const id in F)$(id).value=P[F[id]];
+  for(const[seg,k]of SEGS)document.querySelectorAll('#'+seg+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===P[k])));
+  $('goalBox').innerHTML=goalsHtml(P);
+  drawActs();draw();
+}
+let drawT=0;
+function draw(){
+  const P=cur();
+  $('fHello').placeholder=helloName(Object.assign({},P,{hello:''}));
+  $('fSignAs').placeholder=signName(Object.assign({},P,{signAs:''}));
+  const B=blocks(P);fillBox('paper',toHtml(B));
+  const m=missing(P);
+  txt('missHead',m.length?'Still to do ('+m.length+'):':'Everything the form asks for is filled in.');
+  fillBox('missList',m.map(x=>'<li>'+esc(x)+'</li>').join(''));
+  if(!P.mEdited){P.mSubj=mailSubject(P);P.mBody=mailBody(P)}
+  if($('mSubj').value!==P.mSubj)$('mSubj').value=P.mSubj;
+  if($('mBody').value!==P.mBody)$('mBody').value=P.mBody;
+  $('mTo').value=addr(P.chair,P.chairEmail)||'Add the chair’s email above';
+  $('mEdited').hidden=!P.mEdited;$('mRebuildBtn').hidden=!P.mEdited;
+  subs();listSaved();
+}
+function changedAll(){const P=cur();P.at=Date.now();save();clearTimeout(drawT);drawT=setTimeout(draw,120)}
+function listSaved(){
+  const items=D.items.slice().sort((a,b)=>b.at-a.at);
+  fillBox('savedList',items.map(P=>`<li><button type="button" data-id="${esc(P.id)}" aria-current="${P.id===D.cur}">${esc(P.title.trim()||'Untitled proposal')}<span class="sub">${esc([P.cycle.trim(),progName(P)].filter(Boolean).join(' '))}${totals(P).est?' · '+esc(money(totals(P).est)):''} · ${esc(new Date(P.at).toLocaleDateString())}</span></button></li>`).join(''));
+  txt('savedCount','('+units(D.items.length)+')');
+  document.querySelectorAll('#savedList button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===D.cur)));
+}
+function remember(k,val){if(ME_KEYS.includes(k)&&ME[k]!==val){ME[k]=val;store.set(MEKEY,ME)}}
+
+async function copyText(t,ok,msgId,sel){
+  try{await navigator.clipboard.writeText(t);txt(msgId,ok);say(ok)}
+  catch(e){if(sel){reveal(sel);sel.focus();if(sel.select)sel.select()}txt(msgId,'Your browser blocked copying. '+(sel?'The text is selected: use your phone or computer’s Copy.':'Use Save as Text instead.'))}
+}
+function aiPrompt(P){
+  return 'Please tighten this faculty development (FEAD) proposal. Keep every fact and number, keep the section order and headings, and keep each section within what the form asks for. Don’t invent anything: mark anything missing as [CHECK: …]. Then list any weak spots a review committee might raise.\n\n'+toText(blocks(P));
+}
+
+function wire(){
+  for(const id in F){const e=$(id),k=F[id];e.addEventListener('input',()=>{const P=cur();P[k]=clean(e.value,PF[k]);remember(k,P[k]);changedAll()})}
+  for(const[seg,k]of SEGS)document.querySelectorAll('#'+seg+' button').forEach(b=>b.addEventListener('click',()=>{cur()[k]=b.dataset.v;
+    document.querySelectorAll('#'+seg+' button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));changedAll()}));
+  $('goalBox').addEventListener('input',e=>{const t=e.target;if(!t.dataset.g)return;const g=cur().goals[+t.dataset.g];if(!g)return;
+    g[t.dataset.f]=clean(t.value,t.dataset.f==='name'?120:3000);if(t.dataset.f==='name'){const ta=$('g'+t.dataset.g+'Text');if(ta)ta.setAttribute('aria-label','How it serves '+(t.value||'priority '+(+t.dataset.g+1)))}changedAll()});
+  const AL=$('actList');
+  const onAct=e=>{const t=e.target,i=t.dataset.a;if(i==null||!t.dataset.f)return;const a=cur().acts[+i];if(!a)return;
+    if(t.dataset.r!=null){const r=a.rows[+t.dataset.r];if(!r)return;r[t.dataset.f]=clean(t.value,RF[t.dataset.f])}
+    else{a[t.dataset.f]=clean(t.value,AF[t.dataset.f]);if(t.dataset.f==='name')txt('act'+i+'h','Activity '+(+i+1)+(a.name.trim()?': '+a.name.trim():''))}
+    subs();changedAll()};
+  AL.addEventListener('input',onAct);AL.addEventListener('change',e=>{if(e.target.tagName==='SELECT')onAct(e)});
+  AL.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const P=cur();
+    if(t.dataset.addrow!=null){const a=P.acts[+t.dataset.addrow];if(a&&a.rows.length<MAX_ROWS){a.rows.push({item:'',basis:'',amt:''});changedAll();drawActs();const f=$('a'+t.dataset.addrow+'r'+(a.rows.length-1)+'i');if(f)f.focus();say('Cost row added.')}}
+    else if(t.dataset.del!=null){const a=P.acts[+t.dataset.a];if(a){a.rows.splice(+t.dataset.del,1);changedAll();drawActs();const nb=$('act'+t.dataset.a).querySelector('[data-addrow]');if(nb)nb.focus();say('Cost removed.')}}
+    else if(t.dataset.up!=null){const i=+t.dataset.up;[P.acts[i-1],P.acts[i]]=[P.acts[i],P.acts[i-1]];changedAll();drawActs();const nb=$('a'+(i-1)+'name');if(nb)nb.focus();say('Activity moved up.')}
+  });
+  $('addActBtn').addEventListener('click',()=>{const P=cur();if(P.acts.length>=MAX_ACTS)return;P.acts.push(blankAct());changedAll();drawActs();$('a'+(P.acts.length-1)+'name').focus();say('Activity added.')});
+  $('mSubj').addEventListener('input',()=>{const P=cur();P.mSubj=clean($('mSubj').value,PF.mSubj);P.mEdited=true;changedAll()});
+  $('mBody').addEventListener('input',()=>{const P=cur();P.mBody=clean($('mBody').value,PF.mBody);P.mEdited=true;P.at=Date.now();save();$('mEdited').hidden=false;$('mRebuildBtn').hidden=false});
+  twoTap('mRebuildBtn','Tap again to replace your edits',()=>{cur().mEdited=false;changedAll();draw();say('Message rebuilt from the proposal.')});
+  $('wordBtn').addEventListener('click',async()=>{const P=cur();try{await saveFile(propFile(P)+'.docx',new Blob([await makeDocx(P)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),$('outMsg'))}catch(e){txt('outMsg','Couldn’t make the Word file: '+(e&&e.message||'unknown problem.'))}});
+  $('pdfBtn').addEventListener('click',async()=>{const P=cur();try{await saveFile(propFile(P)+'.pdf',new Blob([makePdf(P)],{type:'application/pdf'}),$('outMsg'))}catch(e){txt('outMsg','Couldn’t make the PDF: '+(e&&e.message||'unknown problem.'))}});
+  $('txtBtn').addEventListener('click',()=>{const P=cur();saveFile(propFile(P)+'.txt',new Blob([toText(blocks(P))],{type:'text/plain'}),$('outMsg'))});
+  $('copyBtn').addEventListener('click',()=>copyText(toText(blocks(cur())),'Proposal copied.','outMsg',null));
+  $('promptBtn').addEventListener('click',()=>copyText(aiPrompt(cur()),'Prompt copied. Paste it into Claude or another AI.','outMsg',null));
+  $('printBtn').addEventListener('click',()=>{reveal($('paper'));window.print()});
+  $('emlBtn').addEventListener('click',async()=>{const P=cur();
+    if(!P.chairEmail.trim()){txt('mailMsg','Add the chair’s email first, under Budget Notes, Supplementary, and Letter of Support.');reveal($('fChairEmail')).focus();return}
+    try{const s=await makeEml(P);const ok=await saveFile(propFile(P)+'-email.eml',new Blob([s],{type:'message/rfc822'}),$('mailMsg'));
+      if(ok)txt('mailMsg',$('mailMsg').textContent+' Double-click it to open it in Outlook as a new message.')}
+    catch(e){txt('mailMsg','Couldn’t make the email file: '+(e&&e.message||'unknown problem.'))}});
+  $('mailtoBtn').addEventListener('click',()=>{const P=cur();
+    const u='mailto:'+encodeURIComponent(P.chairEmail.trim()).replace(/%40/g,'@')+'?subject='+encodeURIComponent(P.mSubj)+'&body='+encodeURIComponent(crlf(P.mBody));
+    if(u.length>1900)txt('mailMsg','The message is long, so some email apps may cut it off. If that happens, use Copy Email Text.');else txt('mailMsg',P.attach!=='none'?'Opening your email app. Attach the proposal file yourself.':'Opening your email app.');
+    const a=document.createElement('a');a.href=u;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+  $('mCopyBtn').addEventListener('click',()=>copyText(cur().mBody,'Email text copied.','mailMsg',$('mBody')));
+  $('mSubjBtn').addEventListener('click',()=>copyText(cur().mSubj,'Subject copied.','mailMsg',$('mSubj')));
+  $('savedList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;D.cur=b.dataset.id;save(true);fill();reveal($('youGroup'));$('fTitle').focus();say('Opened '+(cur().title||'proposal')+'.')});
+  $('newBtn').addEventListener('click',()=>{const P=blank();const c=cur();for(const k of ['cycle','due','cap'])P[k]=c[k];D.items.unshift(P);D.cur=P.id;save(true);fill();reveal($('youGroup'));$('fTitle').focus();txt('savedMsg','New proposal started. Your other proposals are kept below.')});
+  $('dupBtn').addEventListener('click',()=>{const P=tidyProp(JSON.parse(JSON.stringify(cur())));P.id=newId();P.at=Date.now();P.title=P.title?P.title+' (copy)':'';P.mEdited=false;P.acts.forEach(a=>a.id=newId());
+    D.items.unshift(P);D.cur=P.id;save(true);fill();txt('savedMsg','Copied. Change what’s new for this one.')});
+  twoTap('delBtn','Tap again to delete',()=>{D.items=D.items.filter(x=>x.id!==D.cur);if(!D.items.length)D.items.push(blank());D.cur=D.items[0].id;save(true);fill();txt('savedMsg','Proposal deleted.')});
+  $('backupBtn').addEventListener('click',()=>saveFile('fead-proposals-'+new Date().toISOString().slice(0,10)+SPEC.ext,new Blob([JSON.stringify({app:'FEAD',v:1,me:ME,cur:D.cur,items:D.items},null,1)],{type:'application/json'}),$('savedMsg')));
+  $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
+  $('restoreIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;reveal($('savedMsg'));
+    if(f.size>20e6){txt('savedMsg','That file is too big to be a FEAD backup.');return}
+    let o=null;try{o=JSON.parse(await f.text())}catch(x){}
+    if(!o||!Array.isArray(o.items)){txt('savedMsg','That file isn’t a FEAD backup.');return}
+    const got=tidyData(o).items,have=new Set(D.items.map(x=>x.id));let n=0;
+    for(const P of got)if(!have.has(P.id)){D.items.push(P);n++}
+    if(o.me&&!Object.values(ME).some(Boolean)){ME=tidyMe(o.me);store.set(MEKEY,ME)}
+    D.items=D.items.slice(0,MAX_PROPS);save(true);listSaved();txt('savedMsg','Restored '+units(n)+' (proposals you already had were left as they are).')});
+  /* the saving buttons at the top */
+  $('topSaveBtn').addEventListener('click',()=>$('saveBtn').click());
+  $('topBackupBtn').addEventListener('click',()=>$('backupBtn').click());
+  $('topRestoreBtn').addEventListener('click',()=>$('restoreIn').click());
+  $('topListBtn').addEventListener('click',()=>{const g=$('savedGroup');reveal(g);g.open=true;g.scrollIntoView({behavior:'smooth',block:'start'});const sm=g.querySelector('summary');if(sm)sm.focus({preventScroll:true})});
+  $('exampleBtn').addEventListener('click',()=>{const P=tidyProp(EXAMPLE());P.id=newId();P.at=Date.now();D.items.unshift(P);D.cur=P.id;save(true);fill();
+    txt('topMsg','Example loaded as a new proposal. It’s made up: change anything, or delete it under My Proposals.');say('Example loaded.')});
+  const b=$('saveBtn');let bt=0;
+  b.addEventListener('click',()=>{cur().at=Date.now();const ok=save(true)&&store.set(MEKEY,ME);clearTimeout(bt);
+    if(ok){const tm=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});b.textContent='Saved ✓';txt('savedMsg','Saved at '+tm+'. Your proposals are kept in this browser.');say('Saved.')}
+    else{b.textContent='Not Saved';txt('savedMsg','This browser isn’t keeping your work (it may be private browsing or full). Use Back Up to save a file.');say('Not saved. Use Back Up.')}
+    listSaved();bt=setTimeout(()=>{b.textContent='Save Progress'},2500)});
+  const mirror=()=>{$('topMsg').textContent=$('savedMsg').textContent;$('topSaveBtn').textContent=$('saveBtn').textContent};
+  const mo=new MutationObserver(mirror);mo.observe($('savedMsg'),{childList:true,characterData:true,subtree:true});mo.observe($('saveBtn'),{childList:true,characterData:true,subtree:true});
+}
+
+/* ---------- a made-up example, so the parts read clearly (no real person, school, or event) ---------- */
+function EXAMPLE(){return{
+  college:'GCCIS',program:'FEAD',cycle:'2027–2028',due:'Monday, March 15, 2027, 4:30 PM',cap:'6000',
+  name:'Alex Rivera, Ph.D.',email:'arivera@example.edu',dept:'School of Interactive Games and Media',rank:'Tenured or Tenure Track (Associate Professor)',
+  title:'Professional Development in Accessible Game Design',when:'June 2027 – May 2028 (travel in October 2027 and February 2028)',
+  desc:'I request support to attend two events on accessible game design: the Example Accessibility Summit 2027 in Seattle and the Example Playtest Workshop 2028 in Austin. Each activity stands on its own and is budgeted separately below.\n\nOur program teaches accessibility in one week of one course, yet studios now expect new hires to design for players with disabilities from the start. These events bring together the designers, researchers, and players who set that practice.\n\nThis proposal builds on work already under way: a new accessibility unit in Game Design II and a student playtesting group that I advise.',
+  acts:[
+    {kind:'attend',name:'Example Accessibility Summit 2027',place:'Seattle, Washington',dates:'October 12–14, 2027',url:'https://example.org/summit',
+     obj:'Learn how studios plan accessibility features from the first prototype.\nStudy controller remapping, captions, and difficulty options that players rate highly.\nMap the roles studios hire for in accessibility and user research.',worst:'2500',
+     rows:[{item:'Registration',basis:'Full conference, early academic rate',amt:'450'},{item:'Airfare',basis:'Round trip, economy',amt:'500'},{item:'Lodging',basis:'3 nights at about $230 a night, including taxes',amt:'690'},{item:'Meals and incidentals',basis:'GSA M&IE, 2 full days and 2 travel days at 75%',amt:'270'},{item:'Ground transportation',basis:'Airport transfers',amt:'80'}]},
+    {kind:'workshop',name:'Example Playtest Workshop 2028',place:'Austin, Texas',dates:'February 2028 (dates not yet announced)',url:'',
+     obj:'Practice running playtests with disabled players, with consent and care.\nCollect methods I can teach in a two-week unit.',worst:'',
+     rows:[{item:'Registration',basis:'Two-day workshop',amt:'300'},{item:'Airfare',basis:'Round trip, economy',amt:'420'},{item:'Lodging',basis:'2 nights at about $190 a night',amt:'380'},{item:'Meals and incidentals',basis:'GSA M&IE, 1 full day and 2 travel days at 75%',amt:'180'}]}],
+  shared:'Meet people who could visit my classes as guest speakers or playtest partners.',
+  fdIntro:'My learning objectives are grouped by activity.',
+  planIntro:'My Plan of Work for next year centers on accessible game design. These activities support the following goals.',
+  teach:'Game Design II\n- Grow the accessibility week into a two-week unit with a playtest.\n- Add guest speakers from studios met at both events.\nStudio course\n- Require an accessibility review before each milestone.',
+  schol:'Start a paper on how student teams choose accessibility features.',
+  serv:'Advise the student playtesting group as it adds accessibility playtests.\nShare what I learn at a department lunch talk.',
+  deliv:'Final assessment report to the committee.\nRevised Game Design II syllabus with a two-week accessibility unit.\nA list of studio contacts willing to speak or host playtests.\nA lunch talk for faculty and advisors.',
+  goals:[{name:'Student success',text:'Studios expect graduates to design for players with disabilities. This activity brings current practice and contacts into two required courses.'},
+    {name:'Academic excellence',text:'Few programs teach accessibility past a single lecture; this makes it a graded, practiced skill.'},
+    {name:'Research, scholarship, creative work, and innovation',text:'It supports a planned paper on how student teams choose accessibility features.'},
+    {name:'Faculty success',text:'It develops a new area of teaching for me, not routine travel within an established field.'}],
+  budNote:'Each activity is budgeted separately, so either can be funded on its own. Because travel prices change, the worst-case figure for the summit is higher than the estimate.',
+  budSrc:'Registration is from each event’s published 2026 prices. Lodging and meals use GSA per diem rates.',
+  supp:'Game Design II syllabus | https://example.edu/gd2\nStudent playtesting group | https://example.edu/playtest',
+  chair:'Dr. Jordan Lee',chairRole:'School Director',chairEmail:'jlee@example.edu',hello:'',signAs:'Alex',letterBy:'Friday, March 12',note:'',mkind:'ask',attach:'docx'}}
+
+APP.onStart=()=>{
+  ME=tidyMe(store.get(MEKEY));D=tidyData(store.get(PKEY));
+  wire();fill();
+  if(!store.get(PKEY)&&!store.set(PKEY,{v:1,cur:D.cur,items:D.items}))txt('topMsg','This browser isn’t keeping your work (it may be private browsing). Use Back Up to save a file before you leave.');
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

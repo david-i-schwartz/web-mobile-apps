@@ -65,6 +65,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
 - [`handbook/`](https://david-i-schwartz.github.io/web-mobile-apps/handbook/): HBK, RIT Handbook Builder
 - [`rit-cv-guide/`](https://david-i-schwartz.github.io/web-mobile-apps/rit-cv-guide/): RCV, RIT CV Entry Guide
+- [`fead/`](https://david-i-schwartz.github.io/web-mobile-apps/fead/): FEAD, Proposal Generator
 
 ### General Apps
 
