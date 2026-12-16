@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B4531F">
-<meta name="generator" content="Manifest 1.15">
+<meta name="generator" content="Manifest 1.15.1">
 <title>REC: Letter Writer</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B4531F%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EREC%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -13,7 +13,7 @@
  "code": "REC",
  "name": "Letter Writer",
  "tagline": "Draft recommendation and reference letters fast: pick the kind of letter, fill in what you know, get a draft in a warm, specific voice, and save it on your own letterhead as Word or PDF. Everything stays in this browser.",
- "version": "1.3",
+ "version": "1.4",
  "date": "16 Dec 2026",
  "unit": {
   "one": "letter",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "1.4: a Save Progress button under My Letters that saves right away and shows Saved (your work is still saved automatically as you type).",
   "1.3: a Saved Letters heading above your saved letters, so the list is easy to find, and plainer wording for where the letter goes in a Word letterhead.",
   "1.2: examples in empty boxes are now grey and slanted, with a note that they are never saved. Press Tab in an empty box to keep its example as your own text.",
   "1.1: add your own letterhead, Word (.docx) or PDF, and Save as Word or Save as PDF puts the letter on it, all inside this browser. Save as Word now makes a real .docx file, and Save as PDF is new. The examples no longer assume one university.",
@@ -159,11 +160,11 @@
  "oldKeys": [],
  "ext": ".rec.json",
  "core": "1.7.3",
- "generator": "1.15"
+ "generator": "1.15.1"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.15 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -518,11 +519,12 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     <details class="group" id="savedGroup" data-ui="savedSec" open>
       <summary><h2 id="h-saved">My Letters <span class="sub" id="savedCount"></span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-saved" aria-label="Help: my letters">?</button>
       <div class="sub tip" id="t-saved" hidden>
-        <p>Your letters are kept in this browser as you work. Tap one to open it. <b>Start a New Letter</b> keeps the current one and opens a blank one; <b>Copy as New</b> starts from the current one, handy when the same person needs letters for several programs.</p>
+        <p>Your letters are kept in this browser as you work. <b>Save Progress</b> saves right now and tells you it worked. Tap one to open it. <b>Start a New Letter</b> keeps the current one and opens a blank one; <b>Copy as New</b> starts from the current one, handy when the same person needs letters for several programs.</p>
         <p><b>Back Up</b> saves all your letters to one file; <b>Restore</b> reads it back (on this or another device).</p>
       </div>
       <div class="btns">
-        <button type="button" class="btn primary" id="newBtn">Start a New Letter</button>
+        <button type="button" class="btn primary" id="saveBtn">Save Progress</button>
+        <button type="button" class="btn" id="newBtn">Start a New Letter</button>
         <button type="button" class="btn" id="dupBtn">Copy as New</button>
         <button type="button" class="btn" id="delBtn">Delete This Letter</button>
       </div>
@@ -573,10 +575,10 @@ textarea.letter{height:440px;font-family:Georgia,'Times New Roman',serif;font-si
     </details>
   </div>
 </main>
-<p class="foot">REC 1.3, made with Manifest 1.15. One file, no server: everything stays in this browser.</p>
+<p class="foot">REC 1.4, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* REC: Letter Writer 1.3. Made with Manifest 1.15 (core 1.7.3).
+/* REC: Letter Writer 1.4. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1197,7 +1199,7 @@ function printView(L){
 
 APP.onStart=()=>{
   D=tidyData(store.get(LKEY));ME=tidyMe(store.get(MKEY));
-  wire();lhWire();egWire();for(const id in M)$(id).value=ME[M[id]];fill();
+  wire();lhWire();egWire();saveWire();for(const id in M)$(id).value=ME[M[id]];fill();
 };
 
 
@@ -1564,6 +1566,21 @@ function egWire(){
     t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
     try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}
     say('Example kept. Edit it, or press Tab to move on.');
+  });
+}
+
+/* 1.4: Save Progress saves now and says so (autosave still runs as you type) */
+function saveWire(){
+  const b=$('saveBtn');let t=0;
+  b.addEventListener('click',()=>{
+    const L=cur();L.at=Date.now();
+    const ok=store.set(LKEY,{v:1,cur:D.cur,items:D.items})&&store.set(MKEY,ME);
+    clearTimeout(t);
+    if(ok){const tm=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+      b.textContent='Saved ✓';txt('savedMsg','Saved at '+tm+'. Your letters are kept in this browser.');say('Saved.')}
+    else{b.textContent='Not Saved';txt('savedMsg','This browser isn’t keeping your work (it may be private browsing or full). Use Back Up to save a file.');say('Not saved. Use Back Up.')}
+    listSaved();
+    t=setTimeout(()=>{b.textContent='Save Progress'},2500);
   });
 }
 /* ==== APP CODE END ==== */
