@@ -66,6 +66,11 @@ print('== links on the front page' + (' and the category pages' if HUBS else '')
 for page in ['index.html', 'install/index.html'] + [h + '/index.html' for h in HUBS]:
     if os.path.isfile(os.path.join(SITE, page)): check_front_links(page)
 FOLDERS = [a.get('folder') or a.get('code', '').lower() for a in json.load(open(CFG))['apps']] if os.path.exists(CFG) else ['fig', 'big', 'tig', 'generator']
+# 1.15.1: every app page names a tab icon, so browsers don't ask the site for a missing /favicon.ico
+print('== a tab icon on every app page')
+for f in FOLDERS:
+    pg = os.path.join(SITE, f, 'index.html')
+    if os.path.isfile(pg): check(re.search(r'<link\b[^>]*\brel\s*=\s*["\']?(?:shortcut\s+)?icon\b', open(pg, encoding='utf-8').read(), re.I) is not None, f + ': the page names a tab icon')
 OTHERS = [f for f in FOLDERS if f != 'tig' and 'id="hh-helper"' in open(os.path.join(SITE, f, 'index.html'), encoding='utf-8').read()]
 UA = {
   'iphone': 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1',
