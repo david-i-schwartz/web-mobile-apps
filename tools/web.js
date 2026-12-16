@@ -142,8 +142,11 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
   /* a site with a launcher (DIS) tells each app where it is, so the Home Screen helper can offer it and lead back to it */
   const hub=given&&given.hub?`<script>window.HOME_HUB=${JSON.stringify(given.hub).replace(/</g,'\\u003c')};</script>\n`:'';
   const sw=`<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>\n`;
+  /* 1.15.1: an app with no tab icon of its own (FIG, BIG and other apps the generator didn't make) gets its Home Screen icon as the tab icon,
+     so browsers don't ask the site for a missing /favicon.ico */
+  const tab=/<link\b[^>]*\brel\s*=\s*["']?(?:shortcut\s+)?icon\b/i.test(html)?'':'<link rel="icon" href="icon-192.png" sizes="192x192">\n';
   let page=html;
-  page=page.includes('</head>')?page.replace('</head>',head+hub+'</head>'):head+hub+page;
+  page=page.includes('</head>')?page.replace('</head>',head+tab+hub+'</head>'):head+tab+hub+page;
   const at=page.lastIndexOf('</body>');page=at<0?page+helper+sw:page.slice(0,at)+helper+sw+page.slice(at);
   const manifest={name:`${info.code}: ${info.name}`,short_name:info.code,description:info.tagline||undefined,start_url:'./',scope:'./',display:'standalone',
     background_color:'#F3F5F8',theme_color:info.accent,icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'},
