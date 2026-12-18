@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7490">
+<meta name="generator" content="Manifest 1.15.1">
+<title>CHORES: Chores</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E7490%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ECHOR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "CHORES",
+ "name": "Chores",
+ "tagline": "Errands sorted by place: put each chore under a store or a website, then plan a short trip that opens in Google Maps. Your list stays on this device.",
+ "version": "0.1",
+ "date": "18 Dec 2026",
+ "unit": {
+  "one": "chore",
+  "many": "chores"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#0E7490",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Planning the order of stops",
+   "links": [
+    {
+     "title": "Travelling salesman problem",
+     "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Nearest neighbour algorithm",
+     "url": "https://en.wikipedia.org/wiki/Nearest_neighbour_algorithm",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "2-opt",
+     "url": "https://en.wikipedia.org/wiki/2-opt",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Distance on a round Earth",
+   "links": [
+    {
+     "title": "Haversine formula",
+     "url": "https://en.wikipedia.org/wiki/Haversine_formula",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Opening a route in Google Maps",
+   "links": [
+    {
+     "title": "Maps URLs: Directions",
+     "url": "https://developers.google.com/maps/documentation/urls/get-started#directions-action",
+     "source": "Google"
+    }
+   ]
+  },
+  {
+   "topic": "Finding where you are",
+   "links": [
+    {
+     "title": "Geolocation API",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API",
+     "source": "MDN"
+    },
+    {
+     "title": "Geographic coordinate system",
+     "url": "https://en.wikipedia.org/wiki/Geographic_coordinate_system",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Keeping your list on the phone",
+   "links": [
+    {
+     "title": "Web Storage API",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+     "source": "MDN"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1, 18 Dec 2026: the first version, made with Manifest 1.15.1.",
+  "Each chore sits under a place: around town (an address and a map spot) or online (a website you can open).",
+  "Plan a Trip puts the stops in a short order from Home or from where you are, and opens the route in Google Maps, in legs of up to nine stops.",
+  "A map spot comes from pasted coordinates, a long Google Maps link, or I’m Here. Chores itself contacts nothing.",
+  "Copy Open Chores puts every open chore, by place, on the clipboard. Save Backup and Open Backup keep a copy in a file."
+ ],
+ "credits": [
+  "Written for CHORES by Dave Schwartz with Claude. No outside code, fonts or pictures.",
+  "Routes open in Google Maps through its public Maps URLs; Chores itself contacts nothing.",
+  "The offline helper and Home Screen icons come from the Web & Mobile Apps site builder (Manifest)."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/chores/",
+ "oldCodes": [],
+ "key": "chores:",
+ "oldKeys": [],
+ "ext": ".chores.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- CHORES's accent colours (from the spec) ---- */
+:root{--accent:#0E7490;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#62A5B7;--accent-ink:#101A1D}}
+:root[data-theme="dark"]{--accent:#62A5B7;--accent-ink:#101A1D}
+/* ==== APP CSS START ==== */
+/* CHORES's own styles: big rows for one hand, places as cards. */
+.controls.solo{max-width:640px}
+.addbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%) auto;gap:8px;align-items:center;margin-top:6px}
+@media (max-width:460px){.addbar{grid-template-columns:minmax(0,1fr) auto}.addbar select{grid-column:1/-1;grid-row:2}}
+#addIn{font-size:18px;min-height:52px;padding:8px 14px;border-radius:12px}
+.addbar select,.pform input[type=text],.spotrow input{min-height:48px;font-size:17px}
+.btn.big{min-height:52px;font-size:17px;padding:0 22px;font-weight:700}
+.status{display:flex;align-items:center;gap:10px;min-height:48px;margin:2px 0 4px;font-size:15px;color:var(--muted)}
+.status span{flex:1;min-width:0}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:4px 10px 6px;margin:12px 0}
+.pcard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:8px 4px 2px}
+.pcard .meta{font-size:14px;color:var(--muted);margin:0 4px 4px;overflow-wrap:anywhere}
+.pcard .meta a{display:inline-flex;align-items:center;min-height:44px}
+.kind{font-size:13px;font-weight:600;color:var(--muted)}
+.group .items{list-style:none;margin:0;padding:0}
+.items li{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.items li:first-child{border-top:0}
+.item{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 4px;cursor:pointer;font-size:18px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.item input[type=checkbox]{width:28px;height:28px;flex:none;margin:0}
+.item .t{overflow-wrap:anywhere}
+.items li.done .t{text-decoration:line-through;color:var(--muted)}
+.x{flex:none;width:52px;min-height:54px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:10px}
+.x:active{background:var(--chip)}
+#emptyMsg,#placeEmpty,#stopEmpty{padding:10px 4px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.plist li:first-child{border-top:0}
+.plist .pi{flex:1;min-width:0}
+.plist .pi b{display:block;overflow-wrap:anywhere}
+.plist .pi span{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.plist .btn{flex:none;min-height:44px}
+.pform{border-top:2px solid var(--line);margin-top:12px;padding-top:4px}
+.pform input[type=text]{width:100%;box-sizing:border-box}
+.fl{display:block;font-weight:600;margin:12px 0 4px}
+.pform .seg{margin-top:12px}
+.spotrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.spotrow input{width:100%;box-sizing:border-box}
+.spotrow .btn{min-height:48px}
+.stops{border:0;margin:8px 0 0;padding:0}
+.stops legend{font-weight:700;padding:0;margin-bottom:4px}
+.stops label{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px}
+.stops label span{color:var(--muted);font-size:14px}
+.stops input{width:26px;height:26px;flex:none}
+#tripOut ol{margin:6px 0 10px;padding-left:28px}
+#tripOut li{margin:6px 0;line-height:1.35}
+#tripOut li small{display:block;color:var(--muted);font-size:14px}
+.leg{border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;margin:12px 0}
+.leg h3{margin:8px 0 2px}
+a.btn.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;font-weight:700}
+#copyBox{width:100%;box-sizing:border-box;margin-top:8px;font-size:15px}
+#openLbl{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="CHORES">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../general-apps/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so CHORES can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/chores/">https://david-i-schwartz.github.io/web-mobile-apps/chores/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">CHORES: Chores</h1>
+  <p id="appTag">Errands sorted by place: put each chore under a store or a website, then plan a short trip that opens in Google Maps. Your list stays on this device.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="choresGroup" data-ui="choresSec" open>
+      <summary><h2>My Chores</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-chores" aria-label="Help: my chores">?</button>
+      <div class="sub tip" id="t-chores" hidden>
+        <p>Errands, sorted by where you do them. Everything stays on this device: nothing is uploaded, and it works with no signal.</p>
+        <ul>
+          <li>Type a chore, pick the place it belongs to, and tap <b>Add</b>. Add several at once with commas: <i>stamps, mail the package</i>.</li>
+          <li>No place for it yet? Pick <b>New place…</b>, fill in the place under <b>Places</b>, and the chore lands there when you save it.</li>
+          <li>Tap a chore to check it off. Tap it again to put it back. <b>×</b> takes it off, and <b>Undo</b> takes back the last change.</li>
+          <li><b>Around Town</b> and <b>Online</b> show just those places. An online place has a link to its website.</li>
+        </ul>
+      </div>
+      <form class="addbar" id="addForm" autocomplete="off">
+        <input type="text" id="addIn" placeholder="Add a chore" aria-label="Chore to add" maxlength="300" enterkeyhint="enter" autocapitalize="sentences">
+        <select id="addPlace" aria-label="Place for the chore"></select>
+        <button type="submit" class="btn primary big" id="addBtn">Add</button>
+      </form>
+      <p class="status" id="status"><span id="listMsg"></span><button type="button" class="btn" id="undoBtn" hidden>Undo</button></p>
+      <div class="seg" role="group" aria-label="Which places to show">
+        <button type="button" data-k="chores.show" data-v="all">All</button>
+        <button type="button" data-k="chores.show" data-v="town">Around Town</button>
+        <button type="button" data-k="chores.show" data-v="web">Online</button>
+      </div>
+      <div id="byPlace"></div>
+      <p class="sub" id="emptyMsg">No chores yet. Add a place under Places, then type a chore above.</p>
+      <div class="btns" id="clearBox" hidden><button type="button" class="btn" id="clearBtn">Clear checked chores</button></div>
+    </details>
+    <details class="group" id="tripGroup" data-ui="tripSec" open>
+      <summary><h2>Plan a Trip</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-trip" aria-label="Help: plan a trip">?</button>
+      <div class="sub tip" id="t-trip" hidden>
+        <p>Chores puts the stops that have open chores in a short order and opens the route in Google Maps, which gives the turns and traffic.</p>
+        <ul>
+          <li>Choose where you start: <b>Home</b>, or <b>Where I Am</b> (your phone finds the spot; Chores doesn’t send it anywhere).</li>
+          <li>Untick any stop you’ll skip this time, then tap <b>Plan Trip</b>.</li>
+          <li>The order is worked out from straight-line distances, so it’s short but not always the very shortest by road.</li>
+          <li>Google Maps takes up to nine stops in one route, so a longer trip comes in legs. Open Leg 1, and when you finish it, come back for Leg 2.</li>
+          <li>On a phone, the link opens the Google Maps app. In a phone’s web browser, Google may show only the first few stops, so use the app.</li>
+          <li>A place with an address but no map spot still goes in the route, at the end. Give it a map spot under Places to put it in order.</li>
+        </ul>
+      </div>
+      <div class="seg" role="group" aria-label="Start from">
+        <button type="button" data-k="chores.start" data-v="home">Start from Home</button>
+        <button type="button" data-k="chores.start" data-v="here">Start Where I Am</button>
+      </div>
+      <div class="checks"><label><input type="checkbox" data-k="chores.back"> End back at Home</label></div>
+      <details class="mini" id="homeSpotBox" data-ui="homeSpot">
+        <summary><h3>Home <span class="sub" id="homeShort"></span></h3></summary>
+        <p class="sub" id="homeMsg"></p>
+        <div class="spotrow">
+          <input type="text" id="homeIn" placeholder="Paste coordinates or a Google Maps link" aria-label="Home map spot">
+          <button type="button" class="btn" id="homeSet">Set Home</button>
+        </div>
+        <div class="btns"><button type="button" class="btn" id="homeHere">I’m Home Now</button><button type="button" class="btn" id="homeClear" hidden>Forget Home</button></div>
+      </details>
+      <fieldset class="stops"><legend>Stops</legend><div id="stopList"></div></fieldset>
+      <p class="sub" id="stopEmpty">Stops show up here when a place around town has open chores.</p>
+      <div class="btns"><button type="button" class="btn primary big" id="planBtn">Plan Trip</button></div>
+      <p class="sub" id="tripMsg" aria-live="polite"></p>
+      <div id="tripOut"></div>
+    </details>
+    <details class="group" id="placeGroup" data-ui="placeSec" open>
+      <summary><h2>Places</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-place" aria-label="Help: places">?</button>
+      <div class="sub tip" id="t-place" hidden>
+        <p>Each chore sits under a place. A place is <b>around town</b> (a store, the post office, the bank) or <b>online</b> (a website).</p>
+        <ul>
+          <li>A place around town needs a <b>map spot</b> to go in order on a trip. Give it one of three ways:</li>
+          <li><b>I’m Here</b>: tap it while you’re standing at the place.</li>
+          <li><b>Coordinates</b>: in Google Maps, touch and hold the spot until a pin drops, then copy the numbers at the top (like <i>43.0845, -77.6749</i>) and paste them.</li>
+          <li><b>A long Google Maps link</b>: open the place in Google Maps in a web browser and copy the whole address from the address bar. Short links (maps.app.goo.gl) can’t be read without going online, so Chores asks for the long one.</li>
+          <li>The address is optional, for you and for Google Maps. Chores never looks it up.</li>
+        </ul>
+      </div>
+      <ul class="plist" id="placeList" aria-label="Places"></ul>
+      <p class="sub" id="placeEmpty">No places yet. Add one below.</p>
+      <div class="pform" id="placeForm">
+        <h3 id="formHead">Add a Place</h3>
+        <label class="fl" for="pName">Name</label>
+        <input type="text" id="pName" maxlength="80" placeholder="Like Wegmans, or Post office" autocapitalize="words">
+        <div class="seg" role="group" aria-label="Kind of place">
+          <button type="button" id="kTown" aria-pressed="true">Around Town</button>
+          <button type="button" id="kWeb" aria-pressed="false">Online</button>
+        </div>
+        <div id="townFields">
+          <label class="fl" for="pAddr">Address (optional)</label>
+          <input type="text" id="pAddr" maxlength="200" placeholder="Street and town">
+          <label class="fl" for="pSpot">Map spot</label>
+          <div class="spotrow">
+            <input type="text" id="pSpot" placeholder="Paste coordinates or a Google Maps link" aria-describedby="spotMsg">
+            <button type="button" class="btn" id="pHere">I’m Here</button>
+          </div>
+          <p class="sub" id="spotMsg" aria-live="polite"></p>
+        </div>
+        <div id="webFields" hidden>
+          <label class="fl" for="pUrl">Website</label>
+          <input type="text" id="pUrl" maxlength="300" placeholder="Like amazon.com" inputmode="url" autocapitalize="off" spellcheck="false">
+        </div>
+        <p class="warn" id="formMsg" hidden></p>
+        <div class="btns">
+          <button type="button" class="btn primary" id="pSave">Save Place</button>
+          <button type="button" class="btn" id="pCancel" hidden>Cancel</button>
+          <button type="button" class="btn" id="pDel" hidden>Delete Place</button>
+        </div>
+      </div>
+    </details>
+    <details class="group" id="optGroup" data-ui="optSec">
+      <summary><h2>Options</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-opt" aria-label="Help: options">?</button>
+      <div class="sub tip" id="t-opt" hidden>
+        <p><b>Copy Open Chores</b> puts every open chore, by place, on the clipboard, to paste into a note, a message or a to-do list.</p>
+        <p><b>Save Backup</b> keeps everything (places, chores and Home) in a file. <b>Open Backup</b> reads one back, on this device or another, and replaces what’s here (Undo takes it back).</p>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="copyBtn">Copy Open Chores</button>
+        <button type="button" class="btn" id="saveBtn">Save Backup</button>
+        <label class="btn" id="openLbl">Open Backup<input type="file" id="openIn" accept=".json,application/json" class="sr"></label>
+      </div>
+      <p class="sub" id="optMsg" aria-live="polite"></p>
+      <textarea id="copyBox" rows="6" readonly aria-label="Open chores as text" hidden></textarea>
+      <div class="seg" role="group" aria-label="Distances in">
+        <button type="button" data-k="chores.unit" data-v="mi">Miles</button>
+        <button type="button" data-k="chores.unit" data-v="km">Kilometres</button>
+      </div>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">CHORES 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* CHORES: Chores 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* CHORES's own code: places, chores, Plan a Trip, map spots, Copy Open Chores and backups.
+   Everything is kept in this browser under chores:data (and the core's chores:settings). Chores contacts nothing:
+   the only way out is a Google Maps link the person taps, and the phone's own location when they tap I'm Here.
+   Stored as {v:1, home:{lat,lng}|null, places:[{id, name, kind:'town'|'web', addr, lat, lng, url}],
+   chores:[{id, p (a place id), t, done, at, doneAt}]}. */
+addSettings({chores:{show:'all',start:'home',back:true,unit:'mi',last:''}},
+  {'chores.show':['all','town','web'],'chores.start':['home','here'],'chores.unit':['mi','km']});
+const DKEY=KEY+'data',MAX_PLACES=200,MAX_CHORES=1000,TEXT_MAX=120,UNDO_MAX=30,LEG=9;
+const clean=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n||TEXT_MAX).trim();
+const norm=s=>clean(s).toLocaleLowerCase();
+const when=v=>{const n=Math.round(Number(v));return Number.isFinite(n)&&n>0&&n<8.64e15?n:0};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let idN=0;
+const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-12);
+const okLat=v=>typeof v==='number'&&Number.isFinite(v)&&v>=-90&&v<=90;
+const okLng=v=>typeof v==='number'&&Number.isFinite(v)&&v>=-180&&v<=180;
+const r6=v=>Math.round(v*1e6)/1e6;
+const spotText=(lat,lng)=>lat.toFixed(5)+', '+lng.toFixed(5);
+const hasSpot=p=>p&&okLat(p.lat)&&okLng(p.lng);
+
+/* a website: only http and https, https added when it's left off */
+function tidyUrl(s){s=clean(s,300);if(!s)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s.replace(/^\/+/,'');
+  try{const u=new URL(s);if(u.protocol!=='https:'&&u.protocol!=='http:')return'';if(!/\./.test(u.hostname))return'';return u.href}catch(e){return''}}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+
+/* ---------- map spots: pasted coordinates or a long Google Maps link, read here and nowhere else ---------- */
+function parseSpot(raw){
+  let s=String(raw||'').trim();if(!s)return{err:'empty'};
+  if(/(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)/i.test(s))return{err:'short'};
+  try{s=decodeURIComponent(s.replace(/\+/g,' '))}catch(e){}
+  let name='';const pm=s.match(/\/maps\/place\/([^/@?]+)/);if(pm&&!/^-?\d/.test(pm[1]))name=clean(pm[1],80);
+  const N='(-?\\d{1,3}(?:\\.\\d+)?)';
+  const tries=[new RegExp('!3d'+N+'!4d'+N),new RegExp('[?&](?:q|query|ll|sll|destination|daddr|center)=(?:loc:)?\\s*'+N+'\\s*,\\s*'+N),
+    new RegExp('@'+N+','+N),new RegExp('/place/'+N+',\\s*'+N),new RegExp('geo:'+N+','+N),new RegExp('^\\(?\\s*'+N+'\\s*[,;\\s]\\s*'+N+'\\s*\\)?$')];
+  let lat=NaN,lng=NaN;
+  for(const re of tries){const m=s.match(re);if(m){lat=+m[1];lng=+m[2];break}}
+  if(!Number.isFinite(lat)){   /* 43°05'02.0"N 77°40'30.0"W, or 43.08° N, 77.67° W */
+    const d=s.match(/(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*(?:([\d.]+)\s*["″”]?)?\s*([NS])[\s,]+(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*(?:([\d.]+)\s*["″”]?)?\s*([EW])/i);
+    if(d){lat=(+d[1]+ +d[2]/60+(+d[3]||0)/3600)*(/s/i.test(d[4])?-1:1);lng=(+d[5]+ +d[6]/60+(+d[7]||0)/3600)*(/w/i.test(d[8])?-1:1)}
+    else{const h=s.match(/([\d.]+)\s*°?\s*([NS])[\s,]+([\d.]+)\s*°?\s*([EW])/i);if(h){lat=+h[1]*(/s/i.test(h[2])?-1:1);lng=+h[3]*(/w/i.test(h[4])?-1:1)}}
+  }
+  if(!okLat(lat)||!okLng(lng))return{err:/google\.|maps/i.test(s)?'link':'bad'};
+  if(lat===0&&lng===0)return{err:'bad'};
+  return{lat:r6(lat),lng:r6(lng),name};
+}
+const SPOT_ERR={empty:'Paste coordinates or a Google Maps link first, or tap I’m Here.',
+  short:'That’s a short link, which Chores can’t read without going online. Open it in Google Maps in a web browser and copy the long address from the address bar, or touch and hold the spot and copy its numbers.',
+  link:'That link has no map spot in it. In Google Maps, touch and hold the place until a pin drops, then copy the numbers at the top.',
+  bad:'Those don’t look like map coordinates. They look like 43.0845, -77.6749.'};
+
+/* the phone's own location, for I'm Here and Start Where I Am. Nothing is sent anywhere by Chores. */
+function locate(msgEl,done){
+  if(!navigator.geolocation){msgEl.textContent='This browser can’t find where you are. Paste the spot instead.';return}
+  msgEl.textContent='Finding where you are…';
+  navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;done(r6(c.latitude),r6(c.longitude),Math.round(c.accuracy||0))},
+    e=>{msgEl.textContent=e&&e.code===1?'Location is off for this page. Allow location for this site in your browser’s settings, or paste the spot instead.'
+      :e&&e.code===3?'Finding where you are took too long. Step outside or try again, or paste the spot instead.'
+      :'Couldn’t find where you are just now. Try again, or paste the spot instead.';say(msgEl.textContent)},
+    {enableHighAccuracy:true,timeout:20000,maximumAge:30000});
+}
+const within=a=>a?' (to within about '+(a<1000?a+' m':(a/1000).toFixed(1)+' km')+')':'';
+
+/* ---------- data: read and tidied, whatever is in storage or a backup file (house rule 8) ---------- */
+let D={home:null,places:[],chores:[]};
+function tidyData(o){
+  const out={home:null,places:[],chores:[]};
+  if(!o||typeof o!=='object')return out;
+  if(o.home&&okLat(o.home.lat)&&okLng(o.home.lng))out.home={lat:r6(o.home.lat),lng:r6(o.home.lng)};
+  const ids=new Set(),names=new Set();
+  for(const p of Array.isArray(o.places)?o.places.slice(0,MAX_PLACES):[]){
+    if(!p||typeof p!=='object')continue;
+    const name=clean(p.name,80);if(!name||names.has(norm(name)))continue;names.add(norm(name));
+    let id=typeof p.id==='string'&&/^[a-z0-9]{1,16}$/.test(p.id)?p.id:newId();while(ids.has(id))id=newId();ids.add(id);
+    const kind=p.kind==='web'?'web':'town',q={id,name,kind,addr:'',lat:null,lng:null,url:''};
+    if(kind==='town'){q.addr=clean(p.addr,200);if(okLat(p.lat)&&okLng(p.lng)){q.lat=r6(p.lat);q.lng=r6(p.lng)}}
+    else q.url=tidyUrl(p.url);
+    out.places.push(q);
+  }
+  const cids=new Set(),seen=new Set();
+  for(const c of Array.isArray(o.chores)?o.chores.slice(0,MAX_CHORES):[]){
+    if(!c||typeof c!=='object'||!ids.has(c.p))continue;
+    const t=clean(c.t);if(!t)continue;
+    const k=c.p+'|'+norm(t);if(seen.has(k))continue;seen.add(k);
+    let id=typeof c.id==='string'&&/^[a-z0-9]{1,16}$/.test(c.id)?c.id:newId();while(cids.has(id))id=newId();cids.add(id);
+    const done=c.done===true;
+    out.chores.push({id,p:c.p,t,done,at:when(c.at),doneAt:done?when(c.doneAt):0});
+  }
+  return out;
+}
+const dataOut=()=>({v:1,home:D.home,places:D.places,chores:D.chores});
+const save=()=>store.set(DKEY,dataOut());
+const placeById=id=>D.places.find(p=>p.id===id);
+const choresAt=(id,open)=>D.chores.filter(c=>c.p===id&&(open==null||c.done!==open));
+const sortedPlaces=()=>D.places.slice().sort((a,b)=>(a.kind===b.kind?0:a.kind==='town'?-1:1)||a.name.localeCompare(b.name,undefined,{sensitivity:'base',numeric:true}));
+
+/* ---------- every change: keep a copy for Undo, change, save, redraw, say what happened ---------- */
+const undoStack=[];
+function act(fn){
+  const before=JSON.stringify(dataOut());
+  const r=fn();if(!r)return;
+  if(r.changed){undoStack.push({data:before,msg:r.msg});if(undoStack.length>UNDO_MAX)undoStack.shift();save()}
+  render();status(r.msg);
+}
+function status(msg){txt('listMsg',msg);$('status').hidden=!msg&&!undoStack.length;reveal($('listMsg'));say(msg)}
+function undo(){
+  const u=undoStack.pop();if(!u)return;
+  try{D=tidyData(JSON.parse(u.data))}catch(e){return}
+  closeForm();save();render();status('Undone: '+u.msg.charAt(0).toLowerCase()+u.msg.slice(1));
+}
+
+/* ---------- chores ---------- */
+let pending='';   /* chores typed before their place existed: added when the new place is saved */
+function addChores(raw,pid){
+  const parts=String(raw||'').split(/[,;\n]+/).map(s=>clean(s.replace(/^\s*(?:[-*•▪◦]|\[\s?\]|☐|\d+[.)])\s*/,''))).filter(p=>/[\p{L}\p{N}]/u.test(p));
+  if(!parts.length){status('Type a chore to add first.');return false}
+  const p=placeById(pid);if(!p){status('Pick a place for the chore first.');return false}
+  act(()=>{
+    let added=0,back=0,already=0,full=0;
+    for(const t of parts){
+      const c=D.chores.find(x=>x.p===pid&&norm(x.t)===norm(t));
+      if(c&&!c.done){already++;continue}
+      if(c){c.done=false;c.doneAt=0;c.at=Date.now();back++;continue}
+      if(D.chores.length>=MAX_CHORES){full++;continue}
+      D.chores.push({id:newId(),p:pid,t,done:false,at:Date.now(),doneAt:0});added++;
+    }
+    const bits=[];
+    if(added)bits.push((added===1&&parts.length===1?'Added '+parts[0]:'Added '+plural(added,'chore'))+' at '+p.name+'.');
+    if(back)bits.push('Put '+plural(back,'chore')+' back on the list.');
+    if(already)bits.push(already===1&&parts.length===1?cap(parts[0])+' is already on the list at '+p.name+'.':plural(already,'chore')+(already===1?' was':' were')+' already on the list.');
+    if(full)bits.push('The list is full ('+MAX_CHORES+' chores).');
+    return{changed:added+back>0,msg:bits.join(' ')};
+  });
+  st.chores.last=pid;saveSettings();
+  return true;
+}
+function toggle(id,done){act(()=>{const c=D.chores.find(x=>x.id===id);if(!c||c.done===done)return null;
+  c.done=done;c.doneAt=done?Date.now():0;const p=placeById(c.p);
+  return{changed:true,msg:done?'Checked off '+c.t+(p?' at '+p.name:'')+'.':'Put '+c.t+' back on the list.'}})}
+function removeChore(id){act(()=>{const c=D.chores.find(x=>x.id===id);if(!c)return null;D.chores=D.chores.filter(x=>x!==c);
+  return{changed:true,msg:'Took '+c.t+' off the list.'}})}
+function clearDone(){act(()=>{const n=D.chores.filter(c=>c.done).length;if(!n)return null;D.chores=D.chores.filter(c=>!c.done);
+  return{changed:true,msg:'Cleared '+plural(n,'checked chore')+'.'}})}
+
+/* ---------- places: one form, for a new place or a change ---------- */
+let form={id:null,kind:'town'};
+function setKind(k){form.kind=k;$('kTown').setAttribute('aria-pressed',String(k==='town'));$('kWeb').setAttribute('aria-pressed',String(k==='web'));
+  $('townFields').hidden=k!=='town';$('webFields').hidden=k!=='web'}
+function formMsg(t){const m=$('formMsg');m.textContent=t;m.hidden=!t;if(t){reveal(m);say(t)}}
+function openForm(id){
+  const p=id?placeById(id):null;form={id:p?p.id:null,kind:p?p.kind:'town'};
+  $('pName').value=p?p.name:'';$('pAddr').value=p?p.addr:'';$('pUrl').value=p?p.url:'';
+  $('pSpot').value=p&&hasSpot(p)?spotText(p.lat,p.lng):'';txt('spotMsg',p&&!hasSpot(p)&&p.kind==='town'?'No map spot yet.':'');
+  txt('formHead',p?'Change '+p.name:'Add a Place');$('pCancel').hidden=!p&&!pending;$('pDel').hidden=!p;resetDel();
+  setKind(form.kind);formMsg('');
+  reveal($('placeForm')).scrollIntoView({block:'start',behavior:'smooth'});$('pName').focus({preventScroll:true});
+}
+function closeForm(){form={id:null,kind:'town'};pending='';['pName','pAddr','pUrl','pSpot'].forEach(i=>{$(i).value=''});
+  txt('spotMsg','');txt('formHead','Add a Place');$('pCancel').hidden=true;$('pDel').hidden=true;resetDel();setKind('town');formMsg('')}
+function savePlace(){
+  const name=clean($('pName').value,80);if(!name){formMsg('Give the place a name first.');$('pName').focus();return}
+  const twin=D.places.find(p=>norm(p.name)===norm(name)&&p.id!==form.id);if(twin){formMsg('There’s already a place called '+twin.name+'. Choose another name.');return}
+  let lat=null,lng=null,url='',addr='';
+  if(form.kind==='town'){addr=clean($('pAddr').value,200);const s=$('pSpot').value.trim();
+    if(s){const r=parseSpot(s);if(r.err){formMsg(SPOT_ERR[r.err]);$('pSpot').focus();return}lat=r.lat;lng=r.lng}}
+  else{const u=$('pUrl').value.trim();if(u){url=tidyUrl(u);if(!url){formMsg('That doesn’t look like a website. Try something like amazon.com.');$('pUrl').focus();return}}}
+  const wasNew=!form.id,carry=pending;let pid=form.id;
+  act(()=>{
+    if(wasNew){if(D.places.length>=MAX_PLACES)return{changed:false,msg:'There are '+MAX_PLACES+' places already.'};
+      pid=newId();D.places.push({id:pid,name,kind:form.kind,addr,lat,lng,url})}
+    else{const p=placeById(pid);if(!p)return null;Object.assign(p,{name,kind:form.kind,addr,lat,lng,url})}
+    return{changed:true,msg:(wasNew?'Added ':'Saved ')+name+'.'+(form.kind==='town'&&lat==null?' It has no map spot yet, so a trip puts it at the end.':'')};
+  });
+  closeForm();
+  if(carry&&placeById(pid)){addChores(carry,pid);$('addIn').value='';sync()}
+}
+let delArmed=0;
+function resetDel(){if(delArmed){clearTimeout(delArmed);delArmed=0}txt('pDel','Delete Place')}
+function deletePlace(){
+  const p=placeById(form.id);if(!p)return;const n=choresAt(p.id).length;
+  if(!delArmed){$('pDel').textContent=n?'Tap again: deletes '+plural(n,'chore')+' too':'Tap again to delete';delArmed=setTimeout(resetDel,3000);return}
+  resetDel();
+  act(()=>{D.places=D.places.filter(x=>x!==p);D.chores=D.chores.filter(c=>c.p!==p.id);skip.delete(p.id);
+    return{changed:true,msg:'Deleted '+p.name+(n?' and its '+plural(n,'chore'):'')+'.'}});
+  closeForm();
+}
+
+/* ---------- Plan a Trip ---------- */
+const skip=new Set();   /* stops unticked for this trip */
+function km(a,b){const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;
+  const h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
+/* a short order: nearest stop next, then 2-opt swaps until nothing gets shorter. start and end are fixed when given. */
+function order(pts,start,end){
+  const n=pts.length;if(n<2)return pts.slice();
+  const len=seq=>{let s=0,prev=start;for(const p of seq){if(prev)s+=km(prev,p);prev=p}if(end&&prev)s+=km(prev,end);return s};
+  const greedy=first=>{const left=pts.slice(),seq=[];let cur=first;
+    while(left.length){let bi=0,bd=Infinity;left.forEach((p,i)=>{const d=km(cur,p);if(d<bd){bd=d;bi=i}});cur=left.splice(bi,1)[0];seq.push(cur)}return seq};
+  let best;
+  if(start)best=greedy(start);
+  else{best=null;let bl=Infinity;for(const p of pts){const left=pts.filter(q=>q!==p),seq=[p];let cur=p;
+    while(left.length){let bi=0,bd=Infinity;left.forEach((q,i)=>{const d=km(cur,q);if(d<bd){bd=d;bi=i}});cur=left.splice(bi,1)[0];seq.push(cur)}
+    const l=len(seq);if(l<bl){bl=l;best=seq}}}
+  let bl=len(best),better=true,rounds=0;
+  while(better&&rounds++<200){better=false;
+    for(let i=0;i<n-1;i++)for(let k=i+1;k<n;k++){const s=best.slice(0,i).concat(best.slice(i,k+1).reverse(),best.slice(k+1)),l=len(s);
+      if(l<bl-1e-9){best=s;bl=l;better=true}}}
+  return best;
+}
+const dist=k=>st.chores.unit==='km'?(k<10?k.toFixed(1):Math.round(k))+' km':((k*0.621371)<10?(k*0.621371).toFixed(1):Math.round(k*0.621371))+' miles';
+const where=p=>hasSpot(p)?p.lat+','+p.lng:[p.name,p.addr].filter(Boolean).join(', ');
+function mapsUrl(origin,stops,dest){
+  const q=new URLSearchParams({api:'1'});if(origin)q.set('origin',origin);q.set('destination',dest);
+  if(stops.length)q.set('waypoints',stops.join('|'));q.set('travelmode','driving');
+  return'https://www.google.com/maps/dir/?'+q.toString();
+}
+function tripStops(){return sortedPlaces().filter(p=>p.kind==='town'&&choresAt(p.id,true).length)}
+function plan(){
+  const msg=$('tripMsg');$('tripOut').innerHTML='';
+  const stops=tripStops().filter(p=>!skip.has(p.id)&&(hasSpot(p)||p.addr));
+  const left=tripStops().filter(p=>!skip.has(p.id)&&!hasSpot(p)&&!p.addr);
+  if(!stops.length){msg.textContent=left.length?'Those stops need an address or a map spot first (under Places).':'Tick at least one stop first.';say(msg.textContent);return}
+  const home=D.home,back=st.chores.back&&!!home;
+  if(st.chores.start==='home'){
+    if(!home){msg.textContent='Set Home first (under Home, just above), or start Where I Am.';reveal($('homeSpotBox')).open=true;say(msg.textContent);return}
+    show(stops,left,home,'Home',back);
+  }else locate(msg,(lat,lng,acc)=>show(stops,left,{lat,lng},'where you are'+within(acc),back));
+}
+function show(stops,left,start,startName,back){
+  const withSpot=stops.filter(hasSpot),noSpot=stops.filter(p=>!hasSpot(p));
+  const seq=order(withSpot,start,back?D.home:null).concat(noSpot);
+  let total=0,prev=start;for(const p of seq){if(!hasSpot(p))break;total+=km(prev,p);prev=p}if(back&&!noSpot.length)total+=km(prev,D.home);
+  const legs=[];for(let i=0;i<seq.length;i+=LEG)legs.push(seq.slice(i,i+LEG));
+  const homeAt=D.home?D.home.lat+','+D.home.lng:'';
+  let html='',n=0;
+  legs.forEach((leg,li)=>{
+    const last=li===legs.length-1,origin=li===0?(st.chores.start==='home'?homeAt:''):where(legs[li-1][legs[li-1].length-1]);
+    const url=last&&back?mapsUrl(origin,leg.map(where),homeAt):mapsUrl(origin,leg.slice(0,-1).map(where),where(leg[leg.length-1]));
+    html+=`<div class="leg"><h3>${legs.length>1?'Leg '+(li+1)+' of '+legs.length:'Your Route'}</h3><ol start="${n+1}">`+leg.map(p=>{n++;
+      const cs=choresAt(p.id,true).map(c=>c.t).join(', ');
+      return`<li><b>${esc(p.name)}</b>${p.addr?' · '+esc(p.addr):''}<small>${esc(cs)}${hasSpot(p)?'':' · no map spot, so it’s put at the end'}</small></li>`}).join('')+
+      `</ol>${last&&back?'<p class="sub">Then back Home.</p>':''}<a class="btn primary go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open ${legs.length>1?'Leg '+(li+1):'Route'} in Google Maps</a></div>`;
+  });
+  if(left.length)html+=`<p class="sub">Left out, with no address or map spot: ${esc(left.map(p=>p.name).join(', '))}.</p>`;
+  $('tripOut').innerHTML=html;
+  const m=plural(seq.length,'stop')+' from '+startName+(withSpot.length?', about '+dist(total)+' as the crow flies':'')+(legs.length>1?', in '+legs.length+' legs of up to '+LEG+' stops':'')+'.';
+  txt('tripMsg',m);say('Trip planned: '+m);reveal($('tripOut'));
+}
+
+/* ---------- Copy Open Chores and backups ---------- */
+function openText(){
+  const day=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  const out=['Open chores, '+day];
+  for(const p of sortedPlaces()){const cs=choresAt(p.id,true);if(!cs.length)continue;
+    out.push('',p.name+(p.kind==='web'?' (online'+(p.url?', '+host(p.url):'')+')':p.addr?' ('+p.addr+')':''));for(const c of cs)out.push('- '+c.t)}
+  return out.length>1?out.join('\n'):'';
+}
+async function copyOpen(){
+  const t=openText(),m=$('optMsg'),box=$('copyBox');
+  if(!t){m.textContent='There are no open chores to copy.';say(m.textContent);return}
+  box.value=t;box.hidden=false;let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+  if(!ok){try{box.focus();box.select();ok=document.execCommand('copy')}catch(e){}}
+  m.textContent=ok?'Copied '+plural(D.chores.filter(c=>!c.done).length,'open chore')+'. Paste them wherever you like.':'Couldn’t reach the clipboard here. Select the text below and copy it.';say(m.textContent);
+}
+function saveBackup(){const d=new Date(),ymd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  saveFile('chores-'+ymd+SPEC.ext,new Blob([JSON.stringify({app:SPEC.code,version:SPEC.version,saved:d.toISOString(),data:dataOut()},null,1)],{type:'application/json'}),$('optMsg'))}
+function openBackup(file){
+  const m=$('optMsg');if(!file)return;
+  if(file.size>2e6){m.textContent='That file is too big to be a Chores backup.';say(m.textContent);return}
+  const r=new FileReader();
+  r.onload=()=>{let o=null;try{o=JSON.parse(String(r.result))}catch(e){}
+    const d=o&&typeof o==='object'?(o.data&&typeof o.data==='object'?o.data:o):null;
+    if(!d||!Array.isArray(d.places)){m.textContent='That isn’t a Chores backup.';say(m.textContent);return}
+    const t=tidyData(d);closeForm();skip.clear();
+    act(()=>{D=t;return{changed:true,msg:'Opened the backup: '+plural(t.places.length,'place')+' and '+plural(t.chores.length,'chore')+'.'}});
+    m.textContent=$('listMsg').textContent};
+  r.onerror=()=>{m.textContent='Couldn’t read that file.';say(m.textContent)};
+  r.readAsText(file);
+}
+
+/* ---------- drawing ---------- */
+function fillPlaces(){
+  const sel=$('addPlace'),keep=sel.value,ps=sortedPlaces();
+  const opts=ps.map(p=>`<option value="${p.id}">${esc(p.name)}${p.kind==='web'?' (online)':''}</option>`).join('')+'<option value="new">New place…</option>';
+  fillBox('addPlace',opts);
+  const want=placeById(keep)?keep:placeById(st.chores.last)?st.chores.last:ps.length?ps[0].id:'new';if(sel.value!==want)sel.value=want;
+}
+function render(){
+  fillPlaces();
+  const show=st.chores.show,ps=sortedPlaces().filter(p=>show==='all'||p.kind===show);
+  let html='';
+  for(const p of ps){const cs=choresAt(p.id);if(!cs.length)continue;
+    const open=cs.filter(c=>!c.done),done=cs.filter(c=>c.done);
+    const meta=p.kind==='web'?(p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(host(p.url))} ↗</a>`:'No website yet')
+      :esc(p.addr||'')+(hasSpot(p)?'':(p.addr?' · ':'')+'No map spot yet');
+    html+=`<section class="pcard" aria-label="${esc(p.name)}"><h3>${esc(p.name)} <span class="kind">${p.kind==='web'?'Online':'Around Town'} · ${open.length} open</span></h3>`+
+      (meta?`<p class="meta">${meta}</p>`:'')+'<ul class="items">'+open.concat(done).map(c=>
+      `<li class="${c.done?'done':''}"><label class="item"><input type="checkbox" data-c="${c.id}" ${c.done?'checked':''}><span class="t">${esc(c.t)}</span></label>`+
+      `<button type="button" class="x" data-x="${c.id}" aria-label="Take ${esc(c.t)} off the list">×</button></li>`).join('')+'</ul></section>';
+  }
+  fillBox('byPlace',html);
+  $('emptyMsg').hidden=!!html;
+  txt('emptyMsg',D.places.length?(show==='all'?'No chores yet. Type one above and pick its place.':'No chores at '+(show==='web'?'online':'around-town')+' places.'):'No chores yet. Pick New place… to add your first place, or add one under Places.');
+  $('clearBox').hidden=!D.chores.some(c=>c.done);
+  $('undoBtn').hidden=!undoStack.length;$('status').hidden=!undoStack.length&&!$('listMsg').textContent;
+  fillBox('placeList',sortedPlaces().map(p=>{const n=choresAt(p.id,true).length;
+    const info=(p.kind==='web'?'Online'+(p.url?' · '+host(p.url):''):'Around Town'+(p.addr?' · '+p.addr:'')+(hasSpot(p)?' · map spot set':' · no map spot yet'))+' · '+plural(n,'open chore');
+    return`<li><div class="pi"><b>${esc(p.name)}</b><span>${esc(info)}</span></div><button type="button" class="btn" data-ed="${p.id}" aria-label="Change ${esc(p.name)}">Change</button></li>`}).join(''));
+  $('placeEmpty').hidden=!!D.places.length;
+  const ts=tripStops();
+  fillBox('stopList',ts.map(p=>`<label><input type="checkbox" data-s="${p.id}" ${skip.has(p.id)?'':'checked'}> ${esc(p.name)} <span>${plural(choresAt(p.id,true).length,'chore')}${hasSpot(p)?'':p.addr?', no map spot':', needs an address or map spot'}</span></label>`).join(''));
+  $('stopList').querySelectorAll('input[data-s]').forEach(i=>{i.checked=!skip.has(i.dataset.s)});
+  $('stopEmpty').hidden=!!ts.length;$('stopList').parentElement.hidden=!ts.length;$('planBtn').disabled=!ts.length;
+  const h=D.home;txt('homeShort',h?'· set':'· not set yet');
+  txt('homeMsg',h?'Home is at '+spotText(h.lat,h.lng)+'. Kept only on this device.':'Home isn’t set yet. Tap I’m Home Now while you’re at home, or paste its coordinates or a Google Maps link.');
+  $('homeClear').hidden=!h;
+}
+
+/* New place… in the add bar: the form opens, and what was typed waits for the new place */
+function newPlaceFor(v){pending=clean(v)?v:'';openForm(null);$('pCancel').hidden=false;
+  if(pending){txt('formHead','Add a Place for “'+clean(v,60)+'”')}}
+
+/* ---------- wiring ---------- */
+watch(/^chores\./,k=>{saveSettings();sync();if(k!=='chores.unit'&&k!=='chores.last'){render()}if(k==='chores.unit'&&$('tripOut').innerHTML)plan()});
+HOOK.load.push(()=>{D=tidyData(store.get(DKEY))});
+HOOK.refresh.push(render);
+HOOK.start.push(()=>{
+  $('addForm').addEventListener('submit',ev=>{ev.preventDefault();const v=$('addIn').value,pid=$('addPlace').value;
+    if(pid==='new'){newPlaceFor(v);return}
+    if(addChores(v,pid))$('addIn').value=''});
+  $('addPlace').addEventListener('change',()=>{const v=$('addPlace').value;if(v==='new')newPlaceFor($('addIn').value);else{st.chores.last=v;saveSettings()}});
+  $('undoBtn').addEventListener('click',undo);
+  $('clearBtn').addEventListener('click',clearDone);
+  $('byPlace').addEventListener('change',ev=>{const c=ev.target.closest('input[data-c]');if(c)toggle(c.dataset.c,c.checked)});
+  $('byPlace').addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(x)removeChore(x.dataset.x)});
+  $('placeList').addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(b)openForm(b.dataset.ed)});
+  $('kTown').addEventListener('click',()=>setKind('town'));$('kWeb').addEventListener('click',()=>setKind('web'));
+  $('pSave').addEventListener('click',savePlace);
+  $('pCancel').addEventListener('click',()=>{const id=form.id;closeForm();fillPlaces();const b=id&&document.querySelector('[data-ed="'+id+'"]');(b||$('addIn')).focus({preventScroll:true})});
+  $('pDel').addEventListener('click',deletePlace);
+  /* the message shows as soon as something is pasted or typed, so nothing moves under a finger on its way to Save Place */
+  $('pSpot').addEventListener('input',()=>{const s=$('pSpot').value.trim();if(!s){txt('spotMsg','');return}const r=parseSpot(s);
+    txt('spotMsg',r.err?(r.err==='bad'&&s.length<6?'':SPOT_ERR[r.err]):'Map spot read: '+spotText(r.lat,r.lng)+'.');
+    if(!r.err&&r.name&&!$('pName').value.trim())$('pName').value=r.name});
+  $('pSpot').addEventListener('change',()=>{const r=parseSpot($('pSpot').value);if(!r.err)$('pSpot').value=spotText(r.lat,r.lng)});
+  $('pHere').addEventListener('click',()=>locate($('spotMsg'),(lat,lng,acc)=>{$('pSpot').value=spotText(lat,lng);
+    const t='Map spot set to where you are'+within(acc)+'. Tap Save Place to keep it.';txt('spotMsg',t);say(t)}));
+  $('pName').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();savePlace()}});
+  $('homeSet').addEventListener('click',()=>{const r=parseSpot($('homeIn').value);if(r.err){txt('homeMsg',SPOT_ERR[r.err]);say(SPOT_ERR[r.err]);return}
+    act(()=>{D.home={lat:r.lat,lng:r.lng};return{changed:true,msg:'Home set.'}});$('homeIn').value=''});
+  $('homeHere').addEventListener('click',()=>locate($('homeMsg'),(lat,lng,acc)=>{act(()=>{D.home={lat,lng};return{changed:true,msg:'Home set to where you are'+within(acc)+'.'}})}));
+  $('homeClear').addEventListener('click',()=>act(()=>{if(!D.home)return null;D.home=null;return{changed:true,msg:'Forgot Home.'}}));
+  $('stopList').addEventListener('change',ev=>{const s=ev.target.closest('input[data-s]');if(!s)return;s.checked?skip.delete(s.dataset.s):skip.add(s.dataset.s)});
+  $('planBtn').addEventListener('click',plan);
+  $('copyBtn').addEventListener('click',copyOpen);
+  $('saveBtn').addEventListener('click',saveBackup);
+  $('openIn').addEventListener('change',ev=>{openBackup(ev.target.files&&ev.target.files[0]);ev.target.value=''});
+});
+/* for tests: the app's data and the spot reader, read only */
+window.__chores={data:()=>JSON.parse(JSON.stringify(dataOut())),parseSpot,order:(pts,s,e)=>order(pts,s,e).map(p=>p.name)};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
