@@ -15,10 +15,10 @@
  "code": "TELL",
  "name": "Tell: Who's Typing?",
  "tagline": "A storm-night chat game. Talk with seven contacts, watch a live evidence dashboard read every keystroke, and decide who, or what, is on the other end.",
- "version": "0.1",
+ "version": "0.1.1",
  "date": "18 December 2026",
  "accent": "#0E7C86",
- "story": "A storm is hitting the region and you have the duty desk at the emergency operations center. Messages pour in from people who say they are crews, vendors, liaisons and officials. Some are people. Some are machines. Some are people pasting machine text, one is an authorized agent, and one gets taken over halfway. Chat with each one, probe, and make the call. The dashboard beside you measures everyt",
+ "story": "Storm night. You have the duty desk at the emergency operations center, and contacts message you claiming to be crews, vendors, liaisons, and officials. Some are people, some are machines, and some are in between. Chat, probe, and make the call. The live dashboard beside you helps, and sometimes it's wrong.",
  "canvasLabel": "Storm radar behind the duty desk. The game itself is the chat and dashboard in front of it.",
  "playLabel": "Start Shift",
  "orientation": "both",
@@ -68,7 +68,8 @@
  },
  "make": null,
  "changes": [
-  "Version 0.1, 18 December 2026. The first version, made with Manifest 1.15.1."
+  "Version 0.1.1, 18 December 2026. The story on the menu fits in full (it was cut off at 400 characters).",
+  "Version 0.1, 18 December 2026. The first version: seven storm-desk contacts, live keystroke replay, a four-level evidence dashboard, swappable modules, a data flow view, and a hidden scorer. Made with Manifest 1.15.1."
  ],
  "credits": [
   "Game idea by Dave Schwartz. Built by Claude, an AI from Anthropic, with Dave Schwartz.",
@@ -465,7 +466,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* TELL: Tell: Who's Typing? 0.1. Made with Manifest 1.15.1 (game core 0.6).
+/* TELL: Tell: Who's Typing? 0.1.1. Made with Manifest 1.15.1 (game core 0.6).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
