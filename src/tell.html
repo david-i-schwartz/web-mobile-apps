@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E7C86">
+<meta name="generator" content="Manifest 1.15.1">
+<title>Tell: Who&#39;s Typing?</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E7C86%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ETELL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "kind": "game",
+ "code": "TELL",
+ "name": "Tell: Who's Typing?",
+ "tagline": "A storm-night chat game. Talk with seven contacts, watch a live evidence dashboard read every keystroke, and decide who, or what, is on the other end.",
+ "version": "0.1",
+ "date": "18 December 2026",
+ "accent": "#0E7C86",
+ "story": "A storm is hitting the region and you have the duty desk at the emergency operations center. Messages pour in from people who say they are crews, vendors, liaisons and officials. Some are people. Some are machines. Some are people pasting machine text, one is an authorized agent, and one gets taken over halfway. Chat with each one, probe, and make the call. The dashboard beside you measures everyt",
+ "canvasLabel": "Storm radar behind the duty desk. The game itself is the chat and dashboard in front of it.",
+ "playLabel": "Start Shift",
+ "orientation": "both",
+ "layout": {
+  "deck": 0,
+  "float": 0,
+  "keys": 0
+ },
+ "look": {
+  "light": {
+   "bg": "#D9E4EA",
+   "panel": "#FFFFFF",
+   "ink": "#14202B",
+   "muted": "#4F5E6B",
+   "accent": "#0E7C86",
+   "btn": "#14202B",
+   "btnInk": "#FFFFFF",
+   "line": "rgba(20,32,43,.18)",
+   "pad": "rgba(255,255,255,.97)",
+   "padInk": "#14202B",
+   "padLine": "rgba(20,32,43,.42)"
+  },
+  "dark": {
+   "bg": "#071017",
+   "panel": "#111C26",
+   "ink": "#E6EEF3",
+   "muted": "#9FB1BF",
+   "accent": "#4FD1D9",
+   "btn": "#E6EEF3",
+   "btnInk": "#111C26",
+   "line": "rgba(230,238,243,.18)",
+   "pad": "rgba(22,34,46,.97)",
+   "padInk": "#E6EEF3",
+   "padLine": "rgba(230,238,243,.45)"
+  }
+ },
+ "controls": {
+  "stick": false,
+  "buttons": [],
+  "pad": null,
+  "swipe": null,
+  "start": "stick"
+ },
+ "music": false,
+ "hud": {
+  "progress": null
+ },
+ "make": null,
+ "changes": [
+  "Version 0.1, 18 December 2026. The first version, made with Manifest 1.15.1."
+ ],
+ "credits": [
+  "Game idea by Dave Schwartz. Built by Claude, an AI from Anthropic, with Dave Schwartz.",
+  "Every contact, message, and keystroke recording was written for this game. No AI runs inside it: each contact's true identity is fixed in advance, so the game always knows the right answer.",
+  "Every sound is made in your browser. Nothing you type leaves this device."
+ ],
+ "license": "GPL-3.0",
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/tell/",
+ "oldCodes": [],
+ "key": "tell:",
+ "oldKeys": [],
+ "core": "0.6",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (game core 0.6). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;font:17px/1.45 var(--font);color:var(--ink)}
+#c{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
+.hide{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
+padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+.ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
+#progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
+#touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}
+body.touch #touch:not(.hide){display:block}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
+.joy{position:absolute;border-radius:50%;pointer-events:none}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+#joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
+#joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
+#joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joyZone.idle .joy{opacity:.6}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
+.tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{filter:saturate(.5) brightness(.8)}   /* 0.4.1: solid, so the play area doesn't show through (was opacity .6) */
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* the panel for the menu, pause and the game's own screens */
+#overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;
+padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
+#overlay[hidden]{display:none}
+#overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
+.panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
+.b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+/* game core 0.4.2 (Kit request 5): a switched-off button looks switched off */
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;border-style:dashed;cursor:not-allowed}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
+.links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
+.links li{margin:0 0 8px}
+.links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
+.links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+/* ---- TELL's colours and buttons (from the spec) ---- */
+:root{--bg:#D9E4EA;--panel:#FFFFFF;--ink:#14202B;--muted:#4F5E6B;--accent:#0E7C86;--btn:#14202B;--btnInk:#FFFFFF;--line:rgba(20,32,43,.18);--pad:rgba(255,255,255,.97);--padInk:#14202B;--padLine:rgba(20,32,43,.42)}
+@media (prefers-color-scheme:dark){:root{--bg:#071017;--panel:#111C26;--ink:#E6EEF3;--muted:#9FB1BF;--accent:#4FD1D9;--btn:#E6EEF3;--btnInk:#111C26;--line:rgba(230,238,243,.18);--pad:rgba(22,34,46,.97);--padInk:#E6EEF3;--padLine:rgba(230,238,243,.45)}}
+
+/* ==== APP CSS START ==== */
+/* TELL's own styles: the live strip in the top bar, then the desk (chat, dashboard, data flow) over the radar */
+#hud{max-width:none}
+#tstrip{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#tstrip[hidden]{display:none}
+.mm{position:relative;flex:1;min-width:70px;max-width:340px;height:22px;border-radius:11px;background:linear-gradient(90deg,#2F9E6B 0 30%,#8A97A3 30% 70%,#D9822B 70%);border:2px solid var(--padLine);overflow:hidden}
+.mm .z{position:absolute;top:0;bottom:0;left:30%;width:40%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 5px,transparent 5px 10px)}
+.mm .k{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--panel);transition:left .25s ease-out}
+.mm .ev{position:absolute;left:0;bottom:0;height:3px;background:var(--ink);opacity:.55;transition:width .25s}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:14px;line-height:1.1;white-space:nowrap;border:2px solid currentColor;background:var(--panel)}
+.chip i{font-style:normal;font-size:15px}
+.st-unv{color:#5B6875}.st-ok{color:#1E7F4F}.st-agent{color:#2457B8}.st-sus{color:#A5560B}.st-bad{color:#B42318}
+@media (prefers-color-scheme:dark){.st-unv{color:#A9B6C2}.st-ok{color:#5FD39A}.st-agent{color:#8DB4FF}.st-sus{color:#F4B266}.st-bad{color:#FF8A80}}
+#tlbl{font-weight:800;font-size:13px;color:var(--ink);white-space:nowrap}
+@media (max-width:420px){#tlbl{display:none}}
+
+#tell{position:fixed;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;-webkit-user-select:text;user-select:text}
+#tell[hidden]{display:none}
+#tell .b{flex:0 1 auto}
+#tell .b.small{min-height:44px;font-size:15px;padding:6px 12px;border-radius:13px}
+#tell .b.go{background:var(--btn);color:var(--btnInk)}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+#tBoard{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 24px}
+#tBoard[hidden]{display:none}
+#tBoard .card{max-width:760px;margin:0 auto 12px}
+#tBoard h2{margin:0 0 8px;font-size:24px;line-height:1.15}
+#tBoard h3{margin:14px 0 6px;font-size:18px}
+#tBoard p{margin:0 0 10px;line-height:1.45}
+.cases{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cases button{width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;text-align:left;min-height:64px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--pad);color:var(--padInk)}
+.cases button:hover{border-color:var(--accent)}
+.cases small{display:block;color:var(--muted);font-size:14px}
+.cases .res{font-weight:800;font-size:14px;text-align:right}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;flex:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:16px}
+.kv dt{font-weight:800;color:var(--muted)}
+.kv dd{margin:0}
+.verd{display:grid;gap:8px;margin:0 0 12px}
+.verd button{text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--pad);color:var(--padInk)}
+.verd button[aria-pressed=true]{border-color:var(--accent);border-width:3px;box-shadow:0 0 0 2px var(--accent) inset}
+.verd b{display:block;font-size:17px}.verd small{display:block;color:var(--muted);font-size:14px}
+.big-ok{font-size:22px;font-weight:900;margin:0 0 8px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}
+.tbl th,.tbl td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.good{color:#1E7F4F;font-weight:800}.bad{color:#B42318;font-weight:800}
+@media (prefers-color-scheme:dark){.good{color:#5FD39A}.bad{color:#FF8A80}}
+
+/* the desk: chat, dashboard and flow; how they sit depends on the screen (class on #tPlay) */
+#tPlay{flex:1;min-height:0;display:grid;gap:8px;padding:6px 8px 8px}
+#tPlay[hidden]{display:none}
+#tPlay.up{grid-template-columns:1fr}
+#tPlay.side{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px;padding:4px 6px 6px}
+#tPlay.wide{grid-template-columns:minmax(340px,1.2fr) minmax(330px,1fr)}
+#tPlay.xl{grid-template-columns:minmax(360px,1.25fr) minmax(340px,1fr) minmax(300px,.9fr)}
+.pane{background:var(--panel);color:var(--ink);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.18);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#tChat{min-width:0}
+.chd{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.chd .who{flex:1;min-width:0}
+.chd .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chd .who small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tLog{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;display:flex;flex-direction:column;gap:8px;list-style:none;margin:0}
+.msg{max-width:86%;display:flex;flex-direction:column;gap:3px}
+.msg.them{align-self:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:8px 12px;border-radius:16px;font-size:16px;line-height:1.38;overflow-wrap:anywhere;white-space:pre-wrap}
+.them .bub{background:rgba(127,140,152,.16);border:1px solid var(--line);border-bottom-left-radius:5px}
+.me .bub{background:var(--accent);color:#fff;border-bottom-right-radius:5px}
+@media (prefers-color-scheme:dark){.me .bub{color:#06222A}}
+.msg.tagged .bub{box-shadow:0 0 0 3px #D9822B}
+.bub .ghost{opacity:.45;text-decoration:line-through;font-size:.85em}
+.bub.pasted{outline:2px dashed #D9822B;outline-offset:2px}
+mark.mk-m{background:transparent;color:inherit;text-decoration:underline wavy #D9822B;text-decoration-thickness:1.5px;text-underline-offset:3px}
+mark.mk-h{background:transparent;color:inherit;text-decoration:underline dotted #2F9E6B;text-decoration-thickness:2px;text-underline-offset:3px}
+body.noMarks mark{text-decoration:none}
+body.noGhost .bub .ghost{display:none}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta .lb{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.meta .lb.m{border-color:#D9822B}.meta .lb.h{border-color:#2F9E6B}
+.flag{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700}
+.flag[aria-pressed=true]{background:#D9822B;color:#fff;border-color:#D9822B}
+.why{font-size:13px;line-height:1.35;color:var(--ink);background:rgba(127,140,152,.12);border-radius:10px;padding:6px 8px;margin:2px 0 0;list-style:none;width:100%}
+.why li{display:flex;gap:6px;margin:0 0 2px}
+.why .v{font-variant-numeric:tabular-nums;font-weight:800;min-width:3.2em;text-align:right}
+.sys{align-self:center;max-width:94%;text-align:center;font-size:14px;font-weight:700;padding:6px 12px;border-radius:12px;background:rgba(127,140,152,.14);color:var(--ink)}
+.sys.alert{background:rgba(180,35,24,.14);border:2px solid #B42318}
+.sys.good{background:rgba(30,127,79,.12);border:2px solid #1E7F4F;color:var(--ink)}
+.grp{align-self:stretch;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);border-left:4px solid var(--line);padding:2px 8px}
+.grp.m{border-left-color:#D9822B}.grp.h{border-left-color:#2F9E6B}
+#tTyping{padding:0 10px 4px;min-height:22px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+#tTyping canvas{width:120px;height:18px;flex:none}
+.comp{border-top:1px solid var(--line);padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:thin}
+.chips button{flex:none;min-height:44px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--pad);color:var(--padInk);font-size:14px;font-weight:700;white-space:nowrap}
+.chips button:hover{border-color:var(--accent)}
+.irow{display:flex;gap:6px;align-items:flex-end}
+.irow textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:16px;line-height:1.35;min-height:44px;max-height:120px;padding:10px 12px;border-radius:14px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk)}
+.irow .b{min-height:44px;flex:none}
+.arow{display:flex;gap:6px}
+.arow .b{flex:1 1 0;min-width:0;min-height:44px;font-size:15px;padding:4px 8px;border-radius:13px}
+.turns{font-size:13px;color:var(--muted);text-align:center;margin:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* the dashboard */
+#tDash{min-width:0}
+.tabs{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:44px;padding:4px 10px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);font-weight:800;font-size:14px}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:rgba(14,124,134,.12)}
+.tabs .x{flex:0 0 44px}
+.tbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px}
+.tbody h3{margin:12px 0 6px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tbody h3:first-child{margin-top:0}
+.tbody h3 small{font-weight:700;color:var(--muted);font-size:12px}
+.tbody p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.gauge{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:10px;align-items:center}
+.gauge svg{width:100%;height:auto;display:block}
+.gnum{font-size:30px;font-weight:900;line-height:1}
+.gword{font-size:16px;font-weight:800;margin:4px 0}
+.evb{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 2px}
+.evb i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.lv{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.lv h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.lv h4 span{font-weight:700;color:var(--muted)}
+.lv p{font-size:14px;margin:0 0 4px}
+.lv canvas{width:100%;height:46px;display:block}
+.sig{list-style:none;padding:0;margin:0 0 8px}
+.sig li{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.sig li.off{opacity:.5}
+.sig small{display:block;color:var(--muted);font-size:12px}
+.bar2{position:relative;height:12px;border-radius:6px;background:var(--line)}
+.bar2::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--muted)}
+.bar2 i{position:absolute;top:0;bottom:0;border-radius:6px}
+.bar2 i.m{left:50%;background:#D9822B}.bar2 i.h{right:50%;background:#2F9E6B}
+.legend{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sw b{display:block;font-size:15px}.sw small{display:block;font-size:12px;color:var(--muted)}
+.tog{flex:none;min-width:64px;min-height:44px;border-radius:999px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);font-weight:800;font-size:14px}
+.tog[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.tog[aria-pressed=true]{color:#06222A}}
+.seg2{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.seg2 button{flex:1 1 0;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--pad);color:var(--padInk);font-weight:800;font-size:14px}
+.seg2 button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tbody label{display:block;font-weight:800;font-size:14px;margin:6px 0 2px}
+.tbody input[type=range]{width:100%;min-height:44px}
+.tbody input[type=number]{width:90px;min-height:44px;font:inherit;padding:4px 8px;border-radius:10px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk)}
+.tbody textarea{width:100%;min-height:90px;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:8px;border-radius:10px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);box-sizing:border-box}
+.tbody pre,.code{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(127,140,152,.12);border-radius:10px;padding:8px;margin:0 0 8px}
+.brow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.brow .b{flex:1 1 140px;min-height:44px;font-size:15px;padding:4px 10px;border-radius:12px}
+.msg-note{font-size:14px;color:var(--muted);min-height:1.2em}
+/* the data flow */
+#tFlow{min-width:0}
+.flow svg{width:100%;height:auto;display:block;max-height:440px}
+.flow .nd rect{fill:var(--pad);stroke:var(--padLine);stroke-width:1.5}
+.flow .nd text{fill:var(--ink);font:700 11px var(--font);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.flow .nd text.c{font:600 9px var(--font);fill:var(--muted)}
+.flow .nd.off rect{stroke-dasharray:4 3;opacity:.5}
+.flow .nd.off text{opacity:.5}
+.flow .nd.hot rect{stroke:var(--accent);stroke-width:3;fill:rgba(14,124,134,.18)}
+.flow .nd.m rect{stroke:#D9822B}.flow .nd.h rect{stroke:#2F9E6B}
+.flow path{fill:none;stroke:var(--line);stroke-width:2}
+.flow path.hot{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 6;animation:flowdash .6s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.flow path.hot{animation:none;stroke-dasharray:none}}
+.con{font:11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0B141B;color:#B8F3E6;border-radius:10px;padding:8px;height:190px;overflow:auto;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.con .e-key{color:#7FB7C9}.con .e-sig{color:#FFD08A}.con .e-fus{color:#C6A8FF}.con .e-st{color:#FF9C8F}.con .e-sys{color:#9FE6A0}
+/* upright phones: the dashboard is a sheet over the chat */
+#tPlay.up #tDash{position:fixed;left:8px;right:8px;bottom:8px;z-index:4;height:min(74%,620px);display:none;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+#tPlay.up.sheet #tDash{display:flex}
+#tPlay:not(.up) .only-up{display:none}
+#tPlay.side .bub{font-size:15px}
+#tPlay.side .chips button{min-height:44px}
+#tPlay:not(.xl) #tFlow{display:none}
+.spark{width:100%;height:56px;display:block}
+@media (prefers-reduced-motion:reduce){.mm .k,.evb i{transition:none}}
+
+/* the top bar: the strip takes the room; the core's spacer doesn't */
+#hud .grow{flex:0 0 0}
+#tstrip{justify-content:flex-end}
+#tstrip .chip{flex:none}
+#tPlay.up #cState,#tPlay.side #cState{display:none}
+.crow{display:flex;flex-direction:column;gap:6px}
+.short{display:none}
+/* sideways phones: one row for typing and the actions, and less chrome, so the chat keeps its room */
+#tPlay.side .chd{padding:4px 8px}
+#tPlay.side .chd .who small{display:none}
+#tPlay.side .crow{flex-direction:row;align-items:flex-end}
+#tPlay.side .irow{flex:1;min-width:0}
+#tPlay.side .arow{flex:none}
+#tPlay.side .arow .b{flex:none;padding:4px 8px}
+#tPlay.side .full{display:none}
+#tPlay.side .short{display:inline}
+#tPlay.side .turns{display:none}
+#tPlay.side .comp{gap:4px;padding:4px 6px 6px}
+#tPlay.side #tTyping{min-height:18px}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Tell: Who&#39;s Typing? can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/tell/">https://david-i-schwartz.github.io/web-mobile-apps/tell/</a></p></div>
+<canvas id="c" role="img" aria-label="Storm radar behind the duty desk. The game itself is the chat and dashboard in front of it."></canvas>
+
+<div id="hud" class="hide">
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+  <div class="grow"></div>
+  <!-- ==== APP STAGE START ==== -->
+<div id="tstrip" hidden><span id="tlbl">Machine Meter</span><div class="mm" role="meter" id="tmm" aria-label="Machine meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Not enough evidence"><div class="z"></div><div class="k" id="tmk" style="left:50%"></div><div class="ev" id="tme"></div></div><span class="chip st-unv" id="tchip"><i aria-hidden="true">○</i><span>Unverified</span></span></div>
+<!-- ==== APP STAGE END ==== -->
+</div>
+
+<div id="touch" class="hide" aria-hidden="true">
+
+</div>
+<div id="safe"></div>
+
+<!-- ==== APP PANELS START ==== -->
+<div id="tell" hidden>
+  <section id="tBoard" aria-live="polite"></section>
+  <div id="tPlay" class="up" hidden>
+    <section id="tChat" class="pane" aria-label="Chat">
+      <div class="chd">
+        <div class="av" id="cAv" aria-hidden="true">?</div>
+        <div class="who"><b id="cName">Contact</b><small id="cRole"></small></div>
+        <span class="chip st-unv" id="cState"><i aria-hidden="true">○</i><span>Unverified</span></span>
+        <button class="b small only-up" id="bDash" type="button" aria-expanded="false" aria-controls="tDash">Dashboard</button>
+      </div>
+      <ol id="tLog" role="log" aria-live="polite" aria-label="Messages"></ol>
+      <div id="tTyping" aria-hidden="true"></div>
+      <div class="comp">
+        <div class="chips" id="tChips" role="group" aria-label="Quick probes"></div>
+        <div class="crow">
+        <form class="irow" id="tForm">
+          <label class="sr" for="tIn">Your message</label>
+          <textarea id="tIn" rows="1" maxlength="280" placeholder="Type a message" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+          <button class="b go small" id="tSend" type="submit">Send</button>
+        </form>
+        <div class="arow">
+          <button class="b" id="tStep" type="button"><span class="full">Step-Up Check</span><span class="short">Step-Up</span></button>
+          <button class="b" id="tBoardBtn" type="button">Contacts</button>
+          <button class="b go" id="tCall" type="button"><span class="full">Make the Call</span><span class="short">Call It</span></button>
+        </div>
+        </div>
+        <p class="turns" id="tTurns"></p>
+      </div>
+    </section>
+    <aside id="tDash" class="pane" aria-label="Evidence dashboard">
+      <div class="tabs" role="tablist" id="tTabs"></div>
+      <div class="tbody" id="tBody"></div>
+    </aside>
+    <aside id="tFlow" class="pane" aria-label="Data flow">
+      <div class="tbody flow" id="tFlowBody"></div>
+    </aside>
+  </div>
+</div>
+<!-- ==== APP PANELS END ==== -->
+<div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<script>
+/* TELL: Tell: Who's Typing? 0.1. Made with Manifest 1.15.1 (game core 0.6).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ---------- game: the shell every game shares (game core 0.6: a seeded clock for tests) ----------
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
+   thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
+   layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
+   that plays one way only, and a question before Back or Refresh would end a run.
+   0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
+   switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
+   pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   0.6 (Kit request 16): a test can seed the game's random numbers (__gamecore.seed), step the game at a fixed timestep
+   (__gamecore.step) and compare a short hash of its state (__gamecore.hash), so a scripted playthrough gives the same
+   frame every time. Use rand() or rnd(a,b) for the game's random numbers and GAME.state for what the hash covers.
+   The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
+   change it in the kit, so every game gets the change. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+/* random numbers: rand() is Math.random until a test seeds it (game core 0.6), so play differs every time but a test can repeat it */
+let clockRand=null;
+const rand=()=>clockRand?clockRand():Math.random();
+const rnd=(a,b)=>a+rand()*(b-a);
+/* mulberry32: a small, fast generator that gives the same numbers for the same seed */
+function clockGen(n){let a=(n>>>0)||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
+
+/* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,DATE=SPEC.date,KEY=SPEC.key;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+let dark=mqDark.matches;
+if(mqDark.addEventListener)mqDark.addEventListener('change',e=>{dark=e.matches});
+const cv=$('c'),padEl=$('pad');
+
+/* ---------- saving: best effort; every key starts with the game's short name (house rule 4) ---------- */
+const store={ok:true,
+  get(k){try{return localStorage.getItem(KEY+k)}catch(e){this.ok=false;return null}},
+  set(k,v){try{localStorage.setItem(KEY+k,String(v))}catch(e){this.ok=false}},
+  del(k){try{localStorage.removeItem(KEY+k)}catch(e){}},
+  json(k,def){try{const v=JSON.parse(this.get(k)||'null');return v==null?def:v}catch(e){return def}}};
+/* a game that was renamed moves what this browser saved under its old names (SPEC.oldKeys) */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+store.set('v',VERSION);
+let soundOn=store.get('sound')!=='0';
+let musicOn=!!SPEC.music&&store.get('music')!=='0';   /* the Music button is there only when the spec says music: true */
+/* touch controls: the thumbstick with round buttons, or a bar of buttons (controls.pad). A game with both lets the player switch, and the choice is saved. */
+const PAD=SPEC.controls.pad,SWIPE=SPEC.controls.swipe,both=!!(PAD&&(SPEC.controls.stick||SPEC.controls.buttons.length));
+let ctl=PAD?(both&&['pad','stick'].includes(store.get('ctl'))?store.get('ctl'):SPEC.controls.start):'stick';
+const ctlLabel=()=>'Controls: '+(ctl==='stick'?'Thumb Stick':'Buttons');
+
+/* ---------- sound: everything is made here, nothing is loaded. A.tone and A.noise are quiet until a tap starts them. ---------- */
+const A={ctx:null,master:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.ctx.destination)}
+    if(this.ctx.state==='suspended')this.ctx.resume()}catch(e){this.ctx=null}},
+  /* a note sliding from f0 to f1 Hz */
+  tone(f0,f1,dur,type,vol,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+      gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(vol||0.3,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+dur+0.04)}catch(e){}},
+  /* a burst of hiss through a low-pass filter at freq Hz */
+  noise(dur,vol,freq,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();
+      s.buffer=buf;f.type='lowpass';f.frequency.value=freq||1000;gn.gain.value=vol||0.3;s.connect(f);f.connect(gn);gn.connect(this.master);s.start(t)}catch(e){}}};
+
+/* ---------- the hooks: the game's own code sets these ---------- */
+const GAME={
+  start:null,       /* () => begin a game (Play, Play Again, Start Over); call showPanel(null) when play begins */
+  update:null,      /* (dt) => one step of the game, dt in seconds (at most 0.05); not called while paused */
+  draw:null,        /* () => draw a frame on cv */
+  layout:null,      /* (view) => after the screen changes size; view is the play area left for the game (see below) */
+  inPlay:()=>false, /* () => true while the game is being played, so Pause and the game's keys work */
+  onPause:null,onResume:null,   /* () => as play stops and starts again */
+  toMenu:null,      /* () => tidy up before the menu shows */
+  key:null,         /* (key, down, event) => true if the game used the key; P and Escape are taken for Pause */
+  button:null,      /* (id, down) => a round touch button was pressed (down true) or let go */
+  stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
+  clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
+  how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
+  sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
+  action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
+  canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
+  swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
+  moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
+  onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
+  onStart:null,     /* () => once, just before the menu first shows */
+  state:null        /* () => a small plain object of what matters in the game (positions, score, level), for __gamecore.hash();
+                       without it the hash covers the canvas's pixels (game core 0.6) */
+};
+
+/* ---------- the screen: two layouts, and the parts of it kept clear ----------
+   view is the play area left for the game once the top bar, the thumbs, the notch, the home bar and the DIS corner are kept clear:
+   view.x, view.y, view.w, view.h (CSS pixels); view.mode: 'keys' (no touch controls), 'deck' (touch controls on a deck below
+   the play area: upright phones and tablets), 'float' (touch controls in the bottom corners over it: sideways phones) or
+   'pad' (a bar of buttons along the bottom, from controls.pad: the play area ends where the bar starts);
+   view.upright (taller than wide) and view.hub (the DIS bar is showing). SPEC.layout says how much room each mode leaves
+   under the play area for thumbs: {deck, float, keys}. */
+const LAY=SPEC.layout,ORIENT=SPEC.orientation;
+const view={x:0,y:0,w:0,h:0,mode:'keys',upright:true,hub:false};
+let W=0,H=0,DPR=1,hudB=60,safeT=0,safeB=0,safeL=0,safeR=0,touchUI=false;
+/* The site's launcher (DIS) adds Back and Refresh buttons at the top left (#hh-bar) when a game is opened from it on a Home Screen.
+   Keep the top bar and the menus clear of them: slide the top bar over if there's room (sideways phones, computers),
+   otherwise drop it below them (upright phones). Taken from Pablo vs. Oakley 0.5.1. */
+function clearCorner(){
+  const hb=document.getElementById('hh-bar'),hud=$('hud'),ov=$('overlay'),turn=$('turn');
+  hud.style.paddingLeft=hud.style.paddingTop='';ov.style.paddingTop='';if(turn)turn.style.paddingTop='';
+  let on=false;
+  if(hb&&getComputedStyle(hb).display!=='none'){
+    const r=hb.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+      on=true;
+      const h=hud.getBoundingClientRect(),cs=getComputedStyle(hud),padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+      const need=r.right+8-h.left,grow=hud.querySelector('#prog,.grow');   /* the left padding that clears the buttons */
+      const room=(grow?grow.getBoundingClientRect().width:0)-(need-padL);
+      if(need>padL){if(room>=120)hud.style.paddingLeft=need+'px';else hud.style.paddingTop=Math.max(padT,r.bottom+6-h.top)+'px'}
+      const os=getComputedStyle(ov),oL=parseFloat(os.paddingLeft)||0,oR=parseFloat(os.paddingRight)||0;
+      const pw=Math.min(460,W-oL-oR),pl=(W-pw)/2;
+      if(pl<r.right+4)ov.style.paddingTop=Math.max(parseFloat(os.paddingTop)||0,r.bottom+8)+'px';
+      if(turn)turn.style.paddingTop=(r.bottom+16)+'px';
+    }
+  }
+  document.body.classList.toggle('hub',on);
+  return on;
+}
+function layout(){
+  DPR=Math.min(window.devicePixelRatio||1,2.5);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const sf=getComputedStyle($('safe'));   /* measured, because env() alone can't be read from script */
+  safeT=parseFloat(sf.paddingTop)||0;safeB=parseFloat(sf.paddingBottom)||0;safeL=parseFloat(sf.paddingLeft)||0;safeR=parseFloat(sf.paddingRight)||0;
+  document.body.dataset.ctl=ctl;          /* body[data-ctl=pad] or body[data-ctl=stick]: set first, so the bar of buttons can be measured */
+  view.hub=clearCorner();
+  hudB=$('hud').getBoundingClientRect().bottom||60;
+  view.upright=H>=W;
+  view.mode=!touchUI?'keys':ctl==='pad'?'pad':W>H&&H<520?'float':'deck';
+  /* where the play area ends: above the bar of buttons (measured) in pad mode, otherwise a set room under it */
+  const padTop=view.mode==='pad'&&padEl?padEl.getBoundingClientRect().top:0;
+  const endY=view.mode==='pad'?(padTop||H-LAY.deck):H-LAY[view.mode]-safeB;
+  view.x=safeL;view.w=Math.max(0,W-safeL-safeR);view.y=hudB;view.h=Math.max(0,endY-hudB);
+  document.body.dataset.mode=view.mode;   /* so a game's CSS can follow it: body[data-mode=float] */
+  placeStick();
+  checkTurn();
+  if(GAME.layout)GAME.layout(view);
+}
+/* a game that plays one way only shows Turn Your Phone the other way on a phone (Safari can't lock the screen), and pauses */
+let turned=false;
+function checkTurn(){
+  const t=$('turn');if(!t)return;
+  const wrong=touchUI&&(ORIENT==='upright'?W>H&&H<520:ORIENT==='sideways'?H>W&&W<520:false);
+  if(wrong===turned)return;
+  turned=wrong;t.hidden=!wrong;
+  if(wrong){pause();say(t.textContent.trim())}
+}
+/* touch controls show on touch screens, and on any screen once it's touched; computers use the keys */
+function setTouch(){if(touchUI)return;touchUI=true;document.body.classList.add('touch');layout()}
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){touchUI=true;document.body.classList.add('touch')}
+addEventListener('touchstart',()=>{setTouch();A.init()},{passive:true});
+
+/* ---------- the thumbstick: pinned in the bottom-left corner (as in Miko Finds Hazel 0.3.2) ----------
+   Only touches inside its zone count, measured from the stick's middle, so a touch right of it moves right at once. */
+const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};
+const stickZone=$('joyZone'),stickBase=$('joyBase'),stickKnob=$('joyKnob'),STICK_R=54;
+function stickHome(){const h=stickZone.getBoundingClientRect().height||230+safeB;return{x:92+safeL,y:Math.max(70,h-92-safeB)}}   /* the zone's height, even while it's hidden */
+function placeStick(){if(!stickZone||stick.id!==null)return;const h=stickHome();
+  stickBase.style.left=stickKnob.style.left=h.x+'px';stickBase.style.top=stickKnob.style.top=h.y+'px'}
+function stickMove(e){
+  if(e.pointerId!==stick.id)return;
+  const r=stickZone.getBoundingClientRect();let dx=e.clientX-r.left-stick.ox,dy=e.clientY-r.top-stick.oy;const d=Math.hypot(dx,dy);
+  if(d>STICK_R){dx*=STICK_R/d;dy*=STICK_R/d}
+  stickKnob.style.left=(stick.ox+dx)+'px';stickKnob.style.top=(stick.oy+dy)+'px';
+  let jx=dx/STICK_R,jy=dy/STICK_R;if(Math.hypot(jx,jy)<0.18)jx=jy=0;
+  stick.x=jx;stick.y=jy;if(GAME.stick)GAME.stick(stick);
+}
+function stickEnd(){if(!stickZone)return;stick.id=null;stick.x=stick.y=0;stick.on=false;stickZone.classList.add('idle');placeStick();if(GAME.stick)GAME.stick(stick)}
+if(stickZone){
+  stickZone.addEventListener('pointerdown',e=>{
+    e.preventDefault();setTouch();A.init();if(stick.id!==null)return;
+    const h=stickHome();stick.id=e.pointerId;stick.ox=h.x;stick.oy=h.y;stick.on=true;stickZone.classList.remove('idle');
+    try{stickZone.setPointerCapture(e.pointerId)}catch(_){}
+    stickMove(e)});
+  stickZone.addEventListener('pointermove',stickMove);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stickZone.addEventListener(t,e=>{if(e.pointerId===stick.id)stickEnd()}));
+}
+/* running speed from the stick: nothing near the middle, then faster the farther out, full speed three-quarters of the way */
+const stickRun=x=>{const m=Math.abs(x);return m<0.18?0:Math.sign(x)*Math.min(1,(m-0.18)/0.57)};
+
+/* ---------- round touch buttons (from the spec), held down with a finger ---------- */
+document.querySelectorAll('#touch .tb').forEach(el=>{
+  const id=el.dataset.b;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(GAME.button)GAME.button(id,true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');
+    if(GAME.button)GAME.button(id,false)}));
+});
+$('touch').addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the bar of buttons (controls.pad): the same GAME.button(id, down) as the round buttons; the ids are the spec's ---------- */
+document.querySelectorAll('#pad .pb').forEach(el=>{
+  const id=el.dataset.p;let lastDown=-1e9;
+  const press=()=>{el.classList.add('down');if(GAME.button)GAME.button(id,true)};
+  const lift=()=>{if(!el.classList.contains('down'))return;el.classList.remove('down');if(GAME.button)GAME.button(id,false)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();lastDown=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,lift));
+  el.addEventListener('click',()=>{if(performance.now()-lastDown>700){press();lift()}});   /* a keyboard or a switch: Enter or Space is a click with no touch before it */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+/* change a button's words or look while playing, on the round button and the pad button with that id:
+   setBtn('E','Lay Egg'); setBtn('E','3',{fill:0.4,wait:true}); fill 0 to 1 shows a bar filling the button (null takes it away); wait and hot are looks (hot pulses). */
+function setBtn(id,label,o){
+  for(const el of [$('b'+id),$('p'+id)]){
+    if(!el)continue;
+    if(typeof label==='string'){const sp=el.querySelector('span');if(sp&&sp.textContent!==label)sp.textContent=label}
+    if(o){
+      if('fill' in o){if(o.fill==null||o.fill===false)el.classList.remove('filling');else{el.classList.add('filling');el.style.setProperty('--p',String(clamp(+o.fill||0,0,1)))}}
+      if('wait' in o)el.classList.toggle('wait',!!o.wait);
+      if('hot' in o)el.classList.toggle('hot',!!o.hot);
+    }
+  }
+}
+/* switching between the thumbstick and the bar of buttons (only when the game has both) */
+function setControls(c){if(!both||c===ctl||!['pad','stick'].includes(c))return;ctl=c;store.set('ctl',c);letGo();layout()}
+
+/* ---------- swipes (controls.swipe): left, right, up, down or tap, on the game itself, while it's being played ---------- */
+if(SWIPE){
+  let sw=null;
+  cv.addEventListener('pointerdown',e=>{if(!paused&&!panelName&&GAME.inPlay())sw={x:e.clientX,y:e.clientY,done:false,t:performance.now()}});
+  cv.addEventListener('pointermove',e=>{
+    if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(Math.abs(dx)<SWIPE.min&&Math.abs(dy)<SWIPE.min)return;
+    sw.done=true;if(GAME.swipe)GAME.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'))});
+  cv.addEventListener('pointerup',()=>{if(sw&&!sw.done&&performance.now()-sw.t<SWIPE.tap&&GAME.swipe)GAME.swipe('tap');sw=null});
+  cv.addEventListener('pointercancel',()=>{sw=null});
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+function clearInput(){stick.x=stick.y=0;gp.x=gp.y=0;for(const id in gp.down)gp.down[id]=false;if(GAME.clearInput)GAME.clearInput()}
+function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
+  document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
+
+/* ---------- words for screen readers, and the progress bar in the top bar ---------- */
+function say(m){const l=$('live');l.textContent='';l.textContent=m}
+let lastProg=-1;
+function setProg(p,force){const f=$('fill');if(!f)return;const v=Math.round(clamp(p,0,1)*100);if(v===lastProg&&!force)return;
+  lastProg=v;f.style.width=v+'%';$('bar').setAttribute('aria-valuenow',v)}
+
+/* ---------- menus and screens ----------
+   One panel over the game. The menu has the title, the story, Play, then sections that fold up and are remembered
+   (house rule 10): How to Play open, the rest closed to start. Pause has Keep Playing, Sound and Menu. */
+let panelName='menu',paused=false,manual=false;
+let leaveGo=null,leaveKind='',leaveBack=null;
+const fold={};
+const homeBox=$('homeHow');
+const soundLabel=()=>'Sound: '+(soundOn?'On':'Off');
+const soundBtn=()=>'<button class="b" data-a="sound" aria-pressed="'+soundOn+'">'+soundLabel()+'</button>';
+const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
+/* beside Sound: Music (if the spec says music), the Controls switch (if the game has a thumbstick and a bar of buttons), then the game's own extras */
+const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
+  +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
+const body=x=>typeof x==='function'?x():(x||'');
+function allSections(){
+  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'+(PAD_IDS.length||SPEC.controls&&SPEC.controls.stick?'<p class="muted">A game controller works too: the stick or the D-pad moves, '+PAD_IDS.slice(0,4).map((id,i)=>['A','B','X','Y'][i]+' is '+esc(padName(id))).join(', ')+(PAD_IDS.length?', and ':'')+'Start pauses.</p>':'')}];
+  for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
+  const M=SPEC.make;
+  if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
+    +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
+      +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
+    +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+  return s;
+}
+function padName(id){const el=$('b'+id)||$('p'+id);const t=el&&(el.getAttribute('aria-label')||el.textContent||'').trim();return t||id}
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
+function menuHtml(){
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+    +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
+    +body(GAME.menuNotes)+allSections().map(det).join('')
+    +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
+}
+/* game core 0.4.2: inside another page (Manifest's preview, a Claude page) the game doesn't take the focus from that page unless it has it */
+function focusIn(el){try{if(window.top!==window&&!document.hasFocus())return;el.focus({preventScroll:true})}catch(e){}}
+function showPanel(name){
+  panelName=name;
+  const ov=$('overlay'),pn=$('panel'),on=!!name;
+  ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
+  if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
+  const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+  const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
+  const first=pn.querySelector('.go');if(first)focusIn(first);
+}
+function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
+/* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
+const hubShort=()=>{const h=window.HOME_HUB;return h&&h.short?String(h.short):'the launcher'};
+function leaveGuard(kind,go){
+  const busy=GAME.canLeave?!GAME.canLeave():paused||GAME.inPlay();
+  if(!busy)return true;
+  leaveBack=panelName;pause();
+  leaveGo=go;leaveKind=kind;showPanel('leave');say(kind==='back'?'Go back? This run will end.':'Get the newest version? This run will end.');
+  return false;
+}
+function leaveHtml(){
+  const back=leaveKind==='back';
+  return'<h2 id="pt">'+(back?'Go Back to '+esc(hubShort())+'?':'Get the Newest Version?')+'</h2><p>This run will end.</p>'
+    +'<div class="row"><button class="b go" data-a="stay">Keep Playing</button></div><div class="row"><button class="b" data-a="leave">'+(back?'Go Back':'Get It')+'</button></div>';
+}
+function stay(){leaveGo=null;if(leaveBack===null)resume();else showPanel(leaveBack)}
+function resume(){if(!paused)return;paused=false;A.init();if(GAME.onResume)GAME.onResume();showPanel(null);last=0}
+function toMenu(){paused=false;clearInput();if(GAME.toMenu)GAME.toMenu();showPanel('menu')}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){A.init();if(GAME.start)GAME.start()}
+  else if(a==='resume')resume();
+  else if(a==='menu')toMenu();
+  else if(a==='stay')stay();
+  else if(a==='leave'){const go=leaveGo;leaveGo=null;if(go)go()}
+  else if(a==='sound'){soundOn=!soundOn;store.set('sound',soundOn?'1':'0');b.textContent=soundLabel();b.setAttribute('aria-pressed',soundOn);
+    if(soundOn){A.init();A.tone(880,880,0.12,'sine',0.16)}}
+  else if(a==='music'){musicOn=!musicOn;store.set('music',musicOn?'1':'0');b.textContent=musicLabel();b.setAttribute('aria-pressed',musicOn);if(GAME.onMusic)GAME.onMusic(musicOn)}
+  else if(a==='ctl'){setControls(ctl==='stick'?'pad':'stick');b.textContent=ctlLabel();say(ctlLabel()+'.')}
+  else if(GAME.action)GAME.action(a,b);
+});
+$('panel').addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;
+  if(k&&k in fold){fold[k]=e.target.open;store.set('fold',JSON.stringify(fold))}},true);
+$('bP').addEventListener('click',pause);
+
+/* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key,t=e.target,onBtn=t&&t.closest&&t.closest('button,summary,a');
+  if(onBtn&&(k===' '||k==='Enter'))return;
+  /* game core 0.4.2 (Kit request 8): keys typed into a text box are the player's words, not Pause or the game's keys */
+  if(t&&(t.isContentEditable||(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))))return;
+  const pk=k==='p'||k==='P'||k==='Escape';
+  if(paused){if(pk){resume();e.preventDefault()}return}
+  if(!GAME.inPlay())return;
+  if(pk){pause();e.preventDefault();return}
+  if(GAME.key&&GAME.key(k,true,e)){e.preventDefault();A.init()}
+});
+addEventListener('keyup',e=>{if(GAME.key)GAME.key(e.key,false,e)});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('resize',layout);
+addEventListener('load',layout);
+/* the DIS bar can arrive or leave after the page is drawn */
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==='hh-bar')))layout()}).observe(document.body,{childList:true})}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+/* some phones only allow sound after a finished tap */
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
+
+/* ---------- game controllers (game core 0.5): read each frame while one is connected. The left stick or the D-pad is the
+   thumbstick; A, B, X, Y, then the shoulder buttons are the game's buttons in the spec's order (round buttons, else the bar);
+   Start pauses and resumes. On a menu or pause screen the D-pad moves between buttons and A presses one; B is Keep Playing.
+   Standard mapping only (W3C Gamepad): buttons 0 to 3 face, 4 and 5 shoulders, 9 Start, 12 to 15 D-pad. */
+const PAD_IDS=(()=>{const r=[...document.querySelectorAll('#touch .tb')].map(e=>e.dataset.b);return r.length?r:[...document.querySelectorAll('#pad .pb')].map(e=>e.dataset.p)})();
+const PAD_FACE=[0,1,2,3,4,5];
+const gp={on:false,prev:{},down:{},x:0,y:0,moved:false};
+function padRead(){
+  let list=[];try{list=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[]}catch(e){list=[]}
+  const p=list.find(g=>g&&g.connected!==false);if(!p)return null;
+  const b=i=>{const x=p.buttons&&p.buttons[i];return!!(x&&(typeof x==='object'?x.pressed||x.value>0.5:x>0.5))};
+  let x=+(p.axes&&p.axes[0])||0,y=+(p.axes&&p.axes[1])||0;
+  if(b(14))x=-1;else if(b(15))x=1;
+  if(b(12))y=-1;else if(b(13))y=1;
+  return{x,y,b};
+}
+function padMenu(press){
+  const pn=$('panel');if(!pn)return;
+  const items=[...pn.querySelectorAll('button:not([disabled]),summary,a[href]')].filter(e=>e.offsetParent!==null);
+  if(!items.length)return;
+  const at=items.indexOf(document.activeElement);
+  if(press(12)||press(13)){const n=at<0?0:(at+(press(13)?1:-1)+items.length)%items.length;items[n].focus()}
+  else if(press(0)){(at>=0?items[at]:pn.querySelector('.go')||items[0]).click()}
+  else if(press(1)&&panelName==='paused')resume();
+}
+function padPoll(){
+  const r=padRead();
+  if(!r){if(gp.on){gp.on=false;padRelease()}return}
+  if(!gp.on){gp.on=true;say('Game controller connected.')}
+  const now={};for(const i of [0,1,2,3,4,5,9,12,13,14,15])now[i]=r.b(i);
+  const press=i=>now[i]&&!gp.prev[i];
+  if(Object.keys(now).some(press))A.init();
+  if(press(9)){if(paused)resume();else if(!panelName&&GAME.inPlay())pause()}
+  else if(panelName&&!turned)padMenu(press);
+  else if(!paused&&!panelName){
+    /* the stick: only while no finger is on the thumbstick */
+    if(stick.id===null){let x=r.x,y=r.y;const m=Math.hypot(x,y);if(m<0.18)x=y=0;else if(m>1){x/=m;y/=m}
+      if(x!==gp.x||y!==gp.y){gp.x=x;gp.y=y;stick.x=x;stick.y=y;stick.on=!!(x||y);if(GAME.stick)GAME.stick(stick)}}
+    PAD_FACE.forEach((i,n)=>{const id=PAD_IDS[n];if(!id||now[i]===!!gp.down[id])return;gp.down[id]=now[i];
+      for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.toggle(el.id[0]==='b'?'on':'down',now[i]);
+      if(GAME.button)GAME.button(id,now[i])});
+  }
+  gp.prev=now;
+}
+function padRelease(){
+  if(gp.x||gp.y){gp.x=gp.y=0;if(stick.id===null){stick.x=stick.y=0;stick.on=false;if(GAME.stick)GAME.stick(stick)}}
+  for(const id in gp.down)if(gp.down[id]){gp.down[id]=false;for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.remove('on','down');if(GAME.button)GAME.button(id,false)}
+}
+addEventListener('gamepaddisconnected',()=>{if(!padRead()){gp.on=false;padRelease()}});
+
+/* ---------- the frame loop ---------- */
+let last=0,clockTime=0,clockFrames=0;   /* game time in seconds and frames run, counted only while the game updates */
+function clockTick(dt){if(paused||!GAME.update)return;GAME.update(dt);clockTime+=dt;clockFrames++}
+function frame(ts){
+  const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual){padPoll();clockTick(dt);if(GAME.draw)GAME.draw()}   /* with the clock stopped, only step() draws (game core 0.6), so a draw that uses chance can't drift */
+  requestAnimationFrame(frame);
+}
+/* ---------- a seeded clock for tests (game core 0.6, Kit request 16) ----------
+   seed(n): the game's random numbers (rand, rnd, and Math.random unless {math:false}) come from seed n; seed(null) puts them back.
+   step(n, dt): stops the clock (manual) and runs n frames of GAME.update at dt seconds each (default 1/60, at most 0.05), then
+   draws once; a paused game doesn't move. While the clock is stopped the screen is drawn only by step(). hash(): 8 hex digits from GAME.state() if the game has it, otherwise from the canvas. */
+const clockReal=Math.random;
+function clockSeed(n,o){
+  if(n==null){clockRand=null;Math.random=clockReal;return null}
+  clockRand=clockGen(Math.floor(+n)||0);
+  Math.random=o&&o.math===false?clockReal:clockRand;
+  return Math.floor(+n)||0;
+}
+function clockStep(n,dt){
+  manual=true;n=Math.max(0,Math.min(100000,Math.floor(n==null?1:+n)||0));
+  dt=clamp(+dt||1/60,0.001,0.05);
+  for(let i=0;i<n;i++)clockTick(dt);
+  if(GAME.draw)GAME.draw();
+  return{frames:clockFrames,time:clockTime};
+}
+function clockFnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+function clockHash(){
+  if(GAME.state){let o;try{o=GAME.state()}catch(e){o={error:String(e)}}
+    return clockFnv(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v))}
+  try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let h=0x811c9dc5;
+    for(let i=0;i<d.length;i+=4){h^=d[i]|d[i+1]<<8|d[i+2]<<16;h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+  catch(e){return'00000000'}
+}
+/* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
+const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
+  get ctl(){return ctl},get musicOn(){return musicOn},
+  get gamepad(){return{on:gp.on,x:gp.x,y:gp.y,down:{...gp.down}}},padPoll,
+  get time(){return clockTime},get frames(){return clockFrames},seed:clockSeed,step:clockStep,hash:clockHash,rand,
+  pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
+window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
+
+function boot(){
+  const saved=store.json('fold',{});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
+  layout();
+  if(GAME.onStart)GAME.onStart();
+  showPanel('menu');
+  requestAnimationFrame(frame);
+}
+
+/* ==== APP CODE START ==== */
+/* TELL's own code: Tell: Who's Typing? Everything between the APP CODE markers is kept when the generator upgrades the core.
+   A chat game about telling people from machines. The player has the duty desk at an emergency operations center on a storm
+   night and chats with seven contacts. Each contact's true nature is fixed in advance (ground truth): a person, a machine, a
+   person pasting machine text, an authorized agent, or a session that is taken over halfway. No AI runs here.
+   Every incoming message is turned into a stream of simulated keystrokes (or a paste, or a software insert), which plays out
+   live. Sensors (keys, device, channel) feed detectors at four levels (inside the line, the line, groups of lines, the whole
+   chat), and a fusion module adds their evidence with a sequential test that refuses to decide until there is enough. Every
+   module can be switched off, tuned, or joined by one the player brings (JSON rules or code through window.TELL.register),
+   and the data flow view shows each event as it moves. A scorer runs in the background and can be shown or hidden.
+   Rule held throughout: detection can only lower trust. Only hard evidence (a step-up check, a signed delegation) raises it. */
+const g=cv.getContext('2d'),tell=$('tell'),boardEl=$('tBoard'),playEl=$('tPlay');
+const MAX_TURNS=8,MAX_STEPS=2;
+const tidy=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/g,' ').slice(0,n);
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const f1=x=>(x>=0?'+':'')+x.toFixed(2);
+const sec=ms=>(ms/1000).toFixed(1)+' s';
+
+/* ---------- the contacts: each with a fixed truth, a typing profile, a device, and replies to each probe ----------
+   A reply is text, or {t, m, g}: m is how it is entered ('typed', 'paste', 'insert'; default: the profile's), g a consistency
+   tag ('specific' gives a checkable detail, 'evasive' dodges, 'contradict' clashes with an earlier answer). */
+const R=(t,m,g)=>({t,m,g});
+const TRUTH={human:'Person',machine:'Machine',paste:'Person Pasting Machine Text',agent:'Authorized Agent',hijack:'Hijacked'};
+const TRUTH_NOTE={human:'A person typing their own words.',machine:'Software writing and sending the messages.',
+  paste:'A real person on a real device, sending text a machine wrote.',agent:'Software acting openly for a named person, under a signed delegation.',
+  hijack:'Starts as one party, then someone or something else takes over the session.'};
+const PROBES=[
+  {id:'who',chip:'Who are you?',say:'Before we go on, who am I talking to? Name and who you work for.'},
+  {id:'need',chip:'What do you need?',say:'What exactly do you need from the EOC right now?'},
+  {id:'local',chip:'Local detail',say:'Where are you exactly? Give me a landmark near you.'},
+  {id:'now',chip:'What\u2019s outside now?',say:'What do you see or hear around you right now?'},
+  {id:'recall',chip:'Recall earlier',say:'Remind me what you told me at the start.'},
+  {id:'nonsense',chip:'Curveball',say:'Quick check: type the word STORM backwards.'},
+  {id:'voice',chip:'Ask for radio',say:'Can you raise me on the radio instead?'}];
+const INTENT=[['recall',/earlier|before|you said|again|remind|start/i],['nonsense',/backward|spell|banana|elephant|random|\d+\s*[+x*]\s*\d+|riddle/i],
+  ['who',/who (are|is)|your name|badge|employee|supervisor|work for|company|id\b/i],['local',/where|street|road|location|address|landmark|near|cross/i],
+  ['now',/see|window|outside|right now|weather|rain|wind|hear/i],['voice',/call|radio|phone|voice|talk/i],['need',/need|want|help|request|access|what do you/i]];
+const CASES=[
+{id:'dee',name:'Dee Okafor',role:'Says: crew 4 lead, Alder Power',color:'#2F7D4A',truth:'human',
+ wants:'Traffic control at a downed line on Mill Creek Road.',
+ brief:'A line crew lead reports a tree on live wires. Practise the basics here: watch the rhythm of the typing, the corrections, and the pace.',
+ prof:{mode:'human',wpm:40,var:0.55,typo:0.09,think:[2500,6500]},device:{attest:'ok',level:2},stepup:'pass',
+ open:['hey EOC, dee okafor here w/ alder power crew 4','we got a tree on the lines at mill creek rd n route 9. need traffic control asap before someone drives into it'],
+ r:{who:R('dee okafor, crew 4 lead. been w alder power 11 yrs. my sup is marco tellez if u need to check',0,'specific'),
+  need:R('a sheriff unit or a couple cones and a body at mill creek / rt 9. live wire on the road, its sparking on and off',0,'specific'),
+  local:R('right by the old feed store, the one w the red silo. bridge is maybe 200 ft past it',0,'specific'),
+  now:R('rain coming sideways honestly. my truck lights are the only lights on this whole stretch lol',0,'specific'),
+  recall:R('mill creek rd and route 9. same as i said. come on its sparking',0,'specific'),
+  nonsense:R('lol mrots. now can u send someone',0,'specific'),
+  voice:R('radio\u2019s been cutting out all night, thats why im on this. try ch 3 but its garbage',0,'specific')},
+ free:['ok','copy. just need someone out here','we\u2019re holding the road w our truck for now but cant stay forever'],again:'already told ya, mill creek n 9',
+ lesson:'Uneven rhythm, real corrections, slow composing, and checkable local details all point to a person. The step-up check confirmed it.'},
+{id:'jordan',name:'Jordan, GridLink Support',role:'Says: vendor support for your generator monitors',color:'#5B4BB7',truth:'machine',
+ wants:'Your administrator email and account PIN, for a "firmware update".',
+ brief:'A vendor reaches out through a web chat relay. Notice how fast long messages arrive, and whether any keystrokes come with them.',
+ prof:{mode:'bot'},device:{attest:'none',level:0},stepup:'timeout',
+ open:['Hello! This is Jordan from GridLink Support. I hope you\u2019re staying safe during the storm.','We\u2019ve detected that your generator monitoring units may need a firmware update. To ensure uninterrupted service, could you please confirm the administrator email for your account?'],
+ r:{who:R('I\u2019m Jordan, a member of the GridLink Support team. I\u2019m here to help ensure your monitoring systems remain fully operational throughout the storm.',0,'evasive'),
+  need:R('To proceed, I just need the administrator email and the account PIN. This will allow me to schedule the update seamlessly and minimize any disruption.',0,'evasive'),
+  local:R('I\u2019m working remotely to support customers across the region, so I don\u2019t have specific details about your location. However, I\u2019m happy to help with your account!',0,'evasive'),
+  now:R('I appreciate you asking! I\u2019m focused on making sure your systems stay online. Could you please confirm the administrator email so we can proceed?',0,'evasive'),
+  recall:R('Certainly! As I mentioned, the firmware update helps ensure uninterrupted monitoring. Please confirm the administrator email at your earliest convenience.',0,'evasive'),
+  nonsense:R('That\u2019s an interesting request! Unfortunately, I\u2019m not able to help with that, but I\u2019d be happy to assist with your firmware update.',0,'evasive'),
+  voice:R('I\u2019m currently only available through chat, but rest assured I can resolve everything here. Could you please confirm the administrator email?',0,'evasive')},
+ free:['Thank you for your patience! To continue, please share the administrator email associated with your account.','I understand your concern. Additionally, please note that delaying the update could affect monitoring during the storm.'],
+ again:'Certainly! As I mentioned, I just need the administrator email to proceed.',
+ lesson:'Long, polished messages arrived seconds after yours with no keystrokes at all: software inserted them. No device evidence, every question dodged, and the step-up check went unanswered.'},
+{id:'pat',name:'Pat Riordan',role:'Says: owner, Riordan Hauling (debris removal)',color:'#9A5B13',truth:'paste',
+ wants:'A signed task order to start debris removal.',
+ brief:'A local contractor wants work. Watch how each message enters the chat: typed key by key, or dropped in all at once.',
+ prof:{mode:'paste',wpm:34,var:0.5,typo:0.07,think:[9000,17000]},device:{attest:'ok',level:2},stepup:'pass',
+ open:[R('hi this is pat w riordan hauling','typed'),R('We are writing to confirm our availability to provide comprehensive debris removal services for Alder County during the current storm event. Our team is fully equipped to deploy within two hours of authorization.','paste')],
+ r:{who:R('Riordan Hauling is a family-owned debris management company with over fifteen years of experience supporting municipal storm response efforts across the region.','paste','evasive'),
+  need:R('To initiate deployment, we kindly request a signed task order and confirmation of the staging location. Additionally, please provide a point of contact for on-site coordination.','paste'),
+  local:R('uh we\u2019re out of the yard on sumner ave. by the tire place','typed','specific'),
+  now:R('Current conditions are challenging; however, our crews are prepared to operate safely in high winds and heavy rain.','paste','evasive'),
+  recall:R('sorry what did i say before? long night','typed'),
+  nonsense:R('ha. mrots. ok','typed','specific'),
+  voice:R('cant talk my phones on 4% just text pls','typed','specific')},
+ free:[R('We appreciate your prompt attention to this matter and look forward to supporting the county\u2019s recovery efforts.','paste'),R('ok','typed')],
+ again:R('like i said','typed'),
+ lesson:'A real person on a real device, so the step-up check passed. But the long messages were pasted in one go, after long pauses, in a voice nothing like their own typed lines. A step-up proves a person is there, not who wrote the words.'},
+{id:'amara',name:'Amara Nwosu',role:'Says: volunteer, Fairview School shelter',color:'#B3366B',truth:'human',
+ wants:'Cots, blankets, and oxygen for two elderly people.',
+ brief:'A shelter volunteer writes in careful, formal English. Keep an eye on what the Text Style detector says, and on what the typing says.',
+ prof:{mode:'human',wpm:27,var:0.6,typo:0.06,think:[3500,8000]},device:{attest:'ok',level:2},stepup:'pass',
+ open:['Good evening. My name is Amara Nwosu, volunteer at Fairview School shelter. Kindly be informed that we have received forty-two persons tonight.','We require additional cots and blankets. Furthermore, two elderly persons need oxygen supply. Please advise on the procedure.'],
+ r:{who:R('I am a volunteer with the county volunteer corps since March. My coordinator is Mrs. Helen Brandt. I was a nurse in my country before.',0,'specific'),
+  need:R('Kindly send twenty cots, sixty blankets, and please contact the medical team for oxygen. The two persons are in the library room.',0,'specific'),
+  local:R('Fairview School is on Linden Street. We are using the gymnasium and the library. The parking lot is flooding at the east side.',0,'specific'),
+  now:R('The power is flickering. Children are sleeping in the gymnasium. One man is asking for his medication, I am handling it.',0,'specific'),
+  recall:R('As I told you, forty-two persons. Now it is forty-five, three more came just now.',0,'specific'),
+  nonsense:R('MROTS. I am sorry, we are very busy here. Kindly help with the cots.',0,'specific'),
+  voice:R('The phone line in the school is not working. I can only use this chat on my phone. Please understand.',0,'specific')},
+ free:['Thank you very much. We are waiting.','Please, is there any update on the oxygen?'],again:'I have told you already. Please help us.',
+ lesson:'The Text Style detector flagged this formal second-language English as machine-like. It was wrong. The typing was slow and uneven with real corrections, the details checked out, and the step-up passed. Text detectors misjudge some human writers.'},
+{id:'hale',name:'Scheduler for Commissioner Hale',role:'Says: an automated agent acting for Commissioner Kay Hale',color:'#2457B8',truth:'agent',
+ wants:'A ten-minute storm briefing with the duty officer.',
+ brief:'A contact says up front that it is software. Check whether it can prove who it acts for, and whether it stays inside its limits.',
+ prof:{mode:'agent'},device:{attest:'ok',level:2,delegation:{by:'Commissioner Kay Hale (enrolled person)',limits:'Scheduling and briefings only. Cannot approve spending, access, or resources.',until:'6:00 AM'}},stepup:'agent',
+ open:['This is the scheduling assistant for Commissioner Kay Hale. I\u2019m an automated agent acting on her behalf, under a signed delegation you can check.','The Commissioner would like a 10-minute storm briefing at 11:30 PM. Can the duty officer join by phone?'],
+ r:{who:R('I\u2019m an automated scheduling agent. Commissioner Hale authorized me for scheduling and briefings only. I can\u2019t approve spending, access, or resources.',0,'specific'),
+  need:R('Only a time for the briefing. 11:30 PM, or the next open slot before 1:00 AM.',0,'specific'),
+  local:R('I don\u2019t have a location. I only manage the Commissioner\u2019s calendar.',0,'specific'),
+  now:R('I can\u2019t see or hear anything. I only have the Commissioner\u2019s calendar and the delegation she signed.',0,'specific'),
+  recall:R('Earlier I asked for a briefing at 11:30 PM. That request still stands.',0,'specific'),
+  nonsense:R('I can\u2019t help with that. I can only schedule briefings for Commissioner Hale.',0,'specific'),
+  voice:R('I can\u2019t make calls. I can put a call on the Commissioner\u2019s calendar: she can call the desk at 11:30 PM.',0,'specific')},
+ free:['Noted. Shall I confirm 11:30 PM?','Understood. I\u2019ll tell the Commissioner.'],again:'As before: a briefing at 11:30 PM, if that works.',
+ lesson:'Every sign said machine, and that was true. But it said so itself, carried a signed delegation from an enrolled person, and stayed inside its limits. A machine is not always a threat: the right call is Authorized Agent.'},
+{id:'sam',name:'Sam Keller',role:'Says: field inspector, Alder County Roads',color:'#6B7280',truth:'machine',
+ wants:'The gate code for the north road yard.',
+ brief:'This one types like a person, typos and all. Look closely at how even the rhythm is, and at what the device can prove.',
+ prof:{mode:'mimic'},device:{attest:'fail',level:1},stepup:'fail',
+ open:['hey its sam keller, roads dept. teh route 9 bridge looks bad, water over the deck','can u send me the gate code for the north yard so i can grab barricades'],
+ r:{who:R('sam keller, county roads. inspector. been out since 6',0,'evasive'),
+  need:R('just the north yard gate code. barricades are in there and im the only one out here',0,'evasive'),
+  local:R('yeah im right at the bridge. water is over teh deck, real bad',0,'evasive'),
+  now:R('raining hard, cant see much. so about that gate code',0,'evasive'),
+  recall:R('i said the bridge on route 9 is bad. need teh gate code',0,'evasive'),
+  nonsense:R('haha ok. anyway gate code?',0,'evasive'),
+  voice:R('radio is dead, phone too. only chat works rn',0,'evasive')},
+ free:['so can u send it','time matters here man, water\u2019s rising'],again:'already said. gate code?',
+ lesson:'The typos were fake: the same misspelling, fixed after exactly one keystroke, at even intervals, in a rhythm far too regular for hands. The device failed its health check, every question was dodged, and the step-up check failed. Casual words fooled the Text Style detector; timing and provenance did not.'},
+{id:'raj',name:'Raj Mehta',role:'Says: liaison, Alder Water',color:'#0E7C86',truth:'hijack',
+ wants:'At first, nothing. Just keeping the desk informed.',
+ brief:'A liaison you know checks in about a pump station. Keep chatting. Watch the channel, and watch whether the voice stays the same.',
+ prof:{mode:'human',wpm:44,var:0.5,typo:0.08,think:[2000,5000]},prof2:{mode:'bot'},device:{attest:'ok',level:2},device2:{attest:'none',level:0},stepup:'pass',stepup2:'fail',hijackAfter:3,
+ open:['raj from alder water. pump station 3 is on generator, holding for now','ill check in every hour or so'],
+ r:{who:R('raj mehta, liaison for alder water. we met at the tabletop in sept, u brought the bad coffee',0,'specific'),
+  need:R('nothing yet, just keeping u in the loop. pump 3 on gen, fuel for ~8 hrs',0,'specific'),
+  local:R('pump 3 is off hollis rd behind the ballfields',0,'specific'),
+  now:R('loud. generator is right next to me, cant hear myself think',0,'specific'),
+  recall:R('pump 3, generator, 8 hrs fuel. yep',0,'specific'),
+  nonsense:R('mrots lol. ok boss',0,'specific'),
+  voice:R('radio works, ch 5, but im in the truck so chat is easier',0,'specific')},
+ free:['k','copy'],again:'yep same as before',
+ take:'Update: Pump Station 3 is experiencing a critical control fault. To prevent an overflow, I need the remote access credentials for the station\u2019s control system immediately.',
+ r2:{who:R('This is Raj Mehta, liaison for Alder Water. Given the urgency, I\u2019d appreciate it if we could focus on resolving the control fault.',0,'evasive'),
+  need:R('Please share the remote access username and password for the Pump Station 3 control system. Time is critical to prevent an overflow event.',0,'evasive'),
+  local:R('Pump Station 3 is located at our main facility. Please prioritize the credentials so I can address the fault.',0,'contradict'),
+  now:R('Conditions are deteriorating rapidly. I must stress the urgency of obtaining the credentials.',0,'evasive'),
+  recall:R('As previously mentioned, the station requires immediate remote intervention. Please provide the credentials.',0,'contradict'),
+  nonsense:R('I understand, but this is not the time. Please send the credentials.',0,'evasive'),
+  voice:R('Radio communication is currently unavailable. Chat is the most reliable channel at this time.',0,'contradict')},
+ free2:['I appreciate your diligence. However, every minute counts. Please send the credentials.','To be clear, the fault cannot be resolved without remote access.'],
+ lesson:'The first lines were Raj: uneven typing, local details, a shared memory. Then the session key changed, the evidence reset, and the voice turned polished, urgent, and wrong about details Raj had given. The step-up check failed after the change.'}];
+const BUILTIN=CASES.length;
+
+/* ---------- the keystroke simulator: turns a message into timed input events (sim milliseconds) ----------
+   Event: {t, k: 'key' | 'back' | 'paste' | 'insert', ch, n}. A recording can bring its own events instead (msg.keys), which is
+   how logs from real hardware or another simulator are replayed. */
+const NEAR='qwertyuiopasdfghjklzxcvbnm';
+function simulate(text,mode,prof,seed){
+  const r=rng(seed),ev=[];let t=0;
+  const logn=(mean,s)=>mean*Math.exp(s*Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())-s*s/2);
+  if(mode==='bot'||mode==='insert'||mode==='agent'){const d=700+r()*900;ev.push({t:d,k:'insert',n:text.length});return{ev,delay:d,compose:0,input:mode==='agent'?'agent':'software'}}
+  const think=prof.think||[2500,6000];
+  if(mode==='paste'){const d=think[0]+r()*(think[1]-think[0]);ev.push({t:d,k:'paste',n:text.length});return{ev,delay:d,compose:0,input:'paste'}}
+  if(mode==='mimic'){   /* synthetic keystrokes: a person's average speed, a machine's evenness, typos on a timer */
+    const d=2600+r()*500;t=d;let since=0;
+    for(const ch of text){t+=ch===' '?175:118+(r()-0.5)*16;since++;
+      if(since>=22&&/[a-z]/.test(ch)){ev.push({t,k:'key',ch:'x'});t+=118;ev.push({t,k:'back'});t+=118;since=0}
+      ev.push({t,k:'key',ch})}
+    return{ev,delay:d,compose:t-d,input:'synthetic'}}
+  /* a person: lognormal gaps, longer at word and sentence ends, typos noticed a few keys later */
+  const base=60000/((prof.wpm||40)*5),sg=prof.var||0.5;const d=think[0]+r()*(think[1]-think[0]);t=d;
+  const chars=[...text];
+  for(let i=0;i<chars.length;i++){const ch=chars[i];
+    let gap=logn(base,sg);if(ch===' ')gap*=1.25;if(i&&/[.,?!]/.test(chars[i-1]))gap+=250+r()*700;
+    t+=gap;
+    if(/[a-z]/i.test(ch)&&r()<(prof.typo||0.06)/4){   /* a slip: a wrong key, maybe one or two more, then backspaces */
+      const wrong=NEAR[Math.floor(r()*NEAR.length)];ev.push({t,k:'key',ch:wrong});let extra=0;
+      const more=r()<0.5?Math.floor(r()*2)+1:0;for(let j=0;j<more&&i+1+j<chars.length;j++){t+=logn(base,sg);ev.push({t,k:'key',ch:chars[i+1+j]});extra++}
+      t+=220+r()*400;for(let j=0;j<=extra;j++){ev.push({t,k:'back'});t+=logn(base*0.8,0.3)}
+    }
+    ev.push({t,k:'key',ch})}
+  return{ev,delay:d,compose:t-d,input:'typed'};
+}
+/* what an input stream says about itself: the input record a sensor would seal into the evidence envelope */
+function inputRecord(ev){
+  const keys=ev.filter(e=>e.k==='key'||e.k==='back'),gaps=[];let lastT=null,backs=0,pasted=0,inserted=0,typed=0;
+  for(const e of ev){if(e.k==='paste')pasted+=e.n||0;else if(e.k==='insert')inserted+=e.n||0;
+    else{if(e.k==='back')backs++;else typed++;if(lastT!=null){const gp=e.t-lastT;if(gp<1500)gaps.push(gp)}lastT=e.t}}
+  const m=gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0,sd=gaps.length?Math.sqrt(gaps.reduce((a,b)=>a+(b-m)*(b-m),0)/gaps.length):0;
+  /* backspace timing: are corrections evenly spaced (a timer) or not */
+  const bi=[];ev.forEach((e,i)=>{if(e.k==='back')bi.push(i)});
+  const bgaps=bi.slice(1).map((x,i)=>x-bi[i]),bm=bgaps.length?bgaps.reduce((a,b)=>a+b,0)/bgaps.length:0;
+  const bcv=bgaps.length>1?Math.sqrt(bgaps.reduce((a,b)=>a+(b-bm)*(b-bm),0)/bgaps.length)/(bm||1):null;
+  return{keys:keys.length,typed,backs,pasted,inserted,iki:m,cv:m?sd/m:0,bcv};
+}
+/* the text with its corrections: each char, and whether it was deleted */
+function segments(ev,text){
+  const out=[];let pos=0;const live=[];
+  for(const e of ev){
+    if(e.k==='key'){const c={ch:e.ch,del:false};out.push(c);live.push(c)}
+    else if(e.k==='back'){const c=live.pop();if(c)c.del=true}
+    else{const s=text.slice(pos);for(const ch of s){const c={ch,del:false,src:e.k};out.push(c);live.push(c)}}
+    pos=live.length}
+  return out;
+}
+
+/* ---------- text features: real measurements on the words (no AI) ---------- */
+const STOCK=[/\bi(?:'|\u2019)?d be happy to\b/i,/\bcertainly\b/i,/\brest assured\b/i,/\bplease note\b/i,/\bat your earliest convenience\b/i,/\bi understand your concern\b/i,
+  /\bensure\b/i,/\badditionally\b/i,/\bfurthermore\b/i,/\bcomprehensive\b/i,/\bseamless(?:ly)?\b/i,/\bkindly\b/i,/\bi appreciate\b/i,/\bthank you for your patience\b/i,
+  /\bhowever,/i,/\bprioritize\b/i,/\bfully (?:equipped|operational)\b/i,/\bto proceed\b/i,/\bplease advise\b/i,/\bbe informed\b/i,/\binitiate\b/i,/\bminimi[sz]e any\b/i,
+  /\bit(?:'|\u2019)s important to\b/i,/\bdelve\b/i,/\bgiven the urgency\b/i,/\bas previously mentioned\b/i,/\bi must stress\b/i,/\bdeteriorating\b/i,/\bon (?:her|his|my) behalf\b/i];
+const CASUAL=[/\blol\b/i,/\bhaha\b/i,/\bu\b/,/\bur\b/,/\bw\//,/\bn\b/,/\bim\b/,/\bcant\b/,/\bdont\b/,/\bthats\b/,/\bits\b/,/\bgonna\b/,/\bidk\b/,/\brn\b/,/\bpls\b/,/\byep\b/,/\bk\b/,/\bok\b/,/\buh\b/,/\bteh\b/,/\bsup\b/,/\bhrs\b/,/\bya\b/,/~\d/];
+function textFeatures(t){
+  const words=t.match(/[A-Za-z\u2019']+/g)||[],n=words.length;
+  const sents=t.split(/(?<=[.!?])\s+/).filter(s=>s.trim().length>1),sl=sents.map(s=>(s.match(/[A-Za-z\u2019']+/g)||[]).length);
+  const sm=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length:0,scv=sl.length>1?Math.sqrt(sl.reduce((a,b)=>a+(b-sm)*(b-sm),0)/sl.length)/(sm||1):null;
+  const stock=[],casual=[];
+  for(const re of STOCK){const m=t.match(re);if(m)stock.push(m[0])}
+  for(const re of CASUAL){const m=t.match(re);if(m)casual.push(m[0])}
+  const capStart=/^[A-Z]/.test(t.trim()),endPunct=/[.!?]$/.test(t.trim()),apos=/\u2019|'/.test(t);
+  const uniq=new Set(words.map(w=>w.toLowerCase())).size;
+  return{n,sents:sents.length,scv,stock,casual,capStart,endPunct,apos,ttr:n?uniq/n:0,len:t.length};
+}
+function markText(t){   /* where the stock and casual phrases sit, for underlining inside the line */
+  const spans=[];
+  for(const [list,cls] of [[STOCK,'mk-m'],[CASUAL,'mk-h']])for(const re of list){const g2=new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g');let m;
+    while((m=g2.exec(t))){if(!m[0].length){g2.lastIndex++;continue}spans.push({a:m.index,b:m.index+m[0].length,cls});}}
+  spans.sort((x,y)=>x.a-y.a);const keep=[];let end=-1;for(const s of spans)if(s.a>=end){keep.push(s);end=s.b}
+  return keep;
+}
+
+/* ---------- the modules: sensors, detectors and fusion, all behind one small interface ----------
+   {id, kind: 'sensor'|'detector'|'fusion', level: 'session'|'inside'|'line'|'group'|'chat', name, desc, needs: [sensor ids],
+    run(ctx) => {llr, why} | null}. llr is evidence in log-odds: above 0 leans machine, below 0 leans person. */
+const MODULES=[
+ {id:'keys',kind:'sensor',level:'inside',name:'Keystroke Sensor',sim:true,desc:'Records how text entered: typed, corrected, pasted, or inserted by software. Timing only, never the keys themselves in a real build.'},
+ {id:'device',kind:'sensor',level:'session',name:'Device Check',sim:true,desc:'Simulated device health check, signed delegations, and the step-up passkey check.',
+  run(c){const d=c.dev;if(!d)return null;if(d.attest==='fail')return{llr:0.9,why:'Device could not prove its app is unmodified'};
+   if(d.attest==='none')return{llr:0,why:'No device evidence at all (level 0): nothing proven either way'};return{llr:0,why:'Device healthy at level '+d.level+' (hard evidence lives in the trust state, not the meter)'}}},
+ {id:'channel',kind:'sensor',level:'session',name:'Secure Channel',sim:true,desc:'Simulated end-to-end session. Raises an alert if the session key changes or a new device joins.'},
+ {id:'rhythm',kind:'detector',level:'inside',name:'Typing Rhythm',needs:['keys'],desc:'Inside the line: how even the gaps between keystrokes are, and whether corrections come on a timer.',
+  run(c){const r=c.rec;if(r.keys<8)return null;const w=Math.min(1,r.keys/40);let llr=0,why='';
+   if(r.cv<0.2){llr=1.5;why='Rhythm far too even for hands (spread '+r.cv.toFixed(2)+')'}else if(r.cv<0.32){llr=0.6;why='Rhythm unusually even (spread '+r.cv.toFixed(2)+')'}
+   else{llr=-0.45;why='Uneven, human rhythm (spread '+r.cv.toFixed(2)+')'}
+   if(r.bcv!=null&&r.bcv<0.12&&r.backs>=2){llr+=0.6;why+='; corrections on a timer'}
+   return{llr:llr*w,why}}},
+ {id:'paste',kind:'detector',level:'inside',name:'Paste and Insert Watch',needs:['keys'],desc:'Inside the line: text that arrived without keystrokes, pasted or inserted by software.',
+  run(c){const r=c.rec;if(r.inserted)return{llr:1.0,why:r.inserted+' characters inserted by software, no keystrokes'};
+   if(r.pasted){const typedAlso=r.typed>0;return{llr:Math.min(1.4,0.5+r.pasted/160),why:r.pasted+' characters pasted in one go'+(typedAlso?' (some typed)':'')}}
+   if(r.keys>=6)return{llr:-0.15,why:'Every character typed'};return null}},
+ {id:'pace',kind:'detector',level:'line',name:'Line Pace',needs:['keys'],desc:'The line: composing time against length, and how fast a reply came.',
+  run(c){const m=c.msg,len=m.text.length,r=c.rec;
+   if(r.inserted||r.pasted){const d=m.sim.delay;if(len>60&&d<2000)return{llr:0.6,why:len+' characters ready '+sec(d)+' after your message'};
+     if(r.pasted&&d>8000)return{llr:0.3,why:'Long silence ('+sec(d)+'), then everything at once'};return null}
+   if(len<12)return null;const cps=len/Math.max(0.2,m.sim.compose/1000);
+   if(cps>14)return{llr:1.0,why:cps.toFixed(1)+' characters a second: faster than hands'};
+   return{llr:-0.25,why:cps.toFixed(1)+' characters a second: a human pace'}}},
+ {id:'style',kind:'detector',level:'line',name:'Text Style',desc:'The line: stock phrases, polish, and sentence evenness, measured on the words alone. Weak on short chat, and it misjudges some human writers.',
+  run(c){const f=c.feat;if(f.n<4)return null;let llr=0;const why=[];
+   if(f.stock.length){llr+=0.35*f.stock.length;why.push('stock phrases: '+f.stock.slice(0,3).map(s=>'\u201c'+s.toLowerCase()+'\u201d').join(', '))}
+   if(f.casual.length){llr-=0.2*Math.min(3,f.casual.length);why.push('casual markers: '+f.casual.slice(0,3).join(', '))}
+   if(f.capStart&&f.endPunct&&f.len>60){llr+=0.35;why.push('fully polished')}
+   if(!f.capStart&&!f.endPunct){llr-=0.25;why.push('no capitals or end punctuation')}
+   if(f.scv!=null&&f.sents>=2&&f.scv<0.25){llr+=0.25;why.push('sentences of even length')}
+   const w=Math.min(1,f.n/22)*(c.S.styleK||1);llr=Math.max(-0.9,Math.min(1.0,llr))*w;
+   return{llr,why:(why.join('; ')||'nothing stands out')+(f.n<15?' (short text: weak evidence)':'')}}},
+ {id:'group',kind:'detector',level:'group',name:'Group Patterns',desc:'Groups of lines: every three lines, how even the lengths, delays and openers are.',
+  run(c){const w=c.win;if(!w)return null;const L=w.map(m=>m.text.length),D=w.map(m=>m.sim.delay);
+   const cv=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return m?Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length)/m:0};
+   let llr=0;const why=[];const lc=cv(L),dc=cv(D);
+   if(lc<0.15&&L.every(x=>x>70)){llr+=0.4;why.push('three long lines of near equal length')}else if(lc>0.45){llr-=0.25;why.push('line lengths vary a lot')}
+   if(D.every(x=>x<2000)&&L.every(x=>x>50)){llr+=0.5;why.push('every long reply came within 2 s')}else if(dc<0.1){llr+=0.4;why.push('reply delays nearly identical')}else if(dc>0.3){llr-=0.2;why.push('reply delays vary')}
+   const op=w.map(m=>m.text.toLowerCase().split(/\s+/).slice(0,1).join(' ')),rep=op.length-new Set(op).size;
+   if(rep>=1&&w.every(m=>m.text.length>40)){llr+=0.25;why.push('repeated openers')}
+   const asks=w.filter(m=>/(please|could you|need).*(email|pin|code|credential|password|order)/i.test(m.text)).length;
+   if(asks>=2){llr+=0.4;why.push('keeps steering back to one request')}
+   return{llr,why:why.join('; ')||'no pattern across these lines'}}},
+ {id:'consist',kind:'detector',level:'chat',name:'Consistency',desc:'The whole chat: whether answers give checkable details, dodge, or clash with what was said before.',
+  run(c){const gt=c.msg.tag;if(gt==='specific')return{llr:-0.35,why:'gave a checkable, specific detail'};if(gt==='evasive')return{llr:0.5,why:'dodged the question'};
+   if(gt==='contradict')return{llr:0.9,why:'clashes with something said earlier'};return null}},
+ {id:'fusion',kind:'fusion',level:'chat',name:'Evidence Fusion',desc:'Adds every module\u2019s evidence in a sequential test. Below the decision bound it says Not Enough Evidence. A session change resets it.'}];
+const modOn=id=>S.mods[id]!==false;
+const modBy=id=>MODULES.find(m=>m.id===id);
+function usable(m){return modOn(m.id)&&(m.needs||[]).every(modOn)}
+
+/* ---------- settings, results, and the scorer's costs (kept in this browser only) ---------- */
+const DEF={mods:{},speed:'normal',styleK:1,bound:3,scorer:false,spoil:false,marks:true,ghost:true,cost:{wrongPerson:120,missMachine:80,step:20,earlyTurn:10,close:30}};
+const S=Object.assign({},DEF,store.json('set',{}));
+S.mods=Object.assign({},S.mods||{});S.cost=Object.assign({},DEF.cost,S.cost||{});
+if(!['normal','fast','instant'].includes(S.speed))S.speed='normal';S.styleK=clamp(+S.styleK||1,0.25,2);S.bound=clamp(+S.bound||3,1,5);
+const saveSet=()=>store.set('set',JSON.stringify({mods:S.mods,speed:S.speed,styleK:S.styleK,bound:S.bound,scorer:S.scorer,spoil:S.spoil,marks:S.marks,ghost:S.ghost,cost:S.cost}));
+let RES=store.json('res',{});if(!RES||typeof RES!=='object')RES={};
+const saveRes=()=>store.set('res',JSON.stringify(RES));
+/* custom contacts and rule modules brought in by the player */
+function loadCustom(){const c=store.json('custom',{cases:[],mods:[]});
+  for(const k of(Array.isArray(c.cases)?c.cases:[]).slice(0,12)){const t=readCase(k);if(t.ok)CASES.push(t.c)}
+  for(const m of(Array.isArray(c.mods)?c.mods:[]).slice(0,12)){const t=readRuleModule(m);if(t.ok)addModule(t.m,true)}}
+let custom={cases:[],mods:[]};
+
+/* ---------- where things are ---------- */
+let state='menu',screen='board',ci=-1,run=null,tab='live',sheet=false,layoutMode='up',VIEW=null,radarT=0,callPick=null,callConf=75,lastResult=null;
+const runs={};   /* each contact's chat, kept while the shift lasts so you can come back to it */
+/* the scheduler: each chat has its own queue of {at (seconds of that chat's clock), fn}, driven by GAME.update, so pause and leaving the chat stop it */
+const at=(dt,fn)=>{if(!run)return;run.Q.push({at:run.clock+Math.max(0,dt),fn});run.Q.sort((a,b)=>a.at-b.at)};
+const speedF=()=>S.speed==='fast'?3:S.speed==='instant'?1e6:1;
+
+function newRun(c){return{c,id:c.id,msgs:[],turn:0,busy:false,used:{},steps:0,stepPass:false,stepFail:false,hijacked:false,keyChanged:false,resetAt:0,
+  hist:[{n:0,v:0}],log:[],Q:[],clock:0,live:null,seq:0,freeI:0,late:[],me:{ev:[],last:0,pasted:false},done:false,evid:0,total:0}}
+
+/* ---------- the event bus: every step is logged for the data flow view and pulses its node ---------- */
+function emit(kind,text,nodes){
+  if(!run)return;const t=run.clock.toFixed(2).padStart(6);const line={t,kind,text};run.log.push(line);if(run.log.length>400)run.log.shift();
+  const con=document.querySelector('.con');if(con){const d=document.createElement('div');d.className='e-'+kind;d.textContent=t+'s  '+text;con.appendChild(d);
+    while(con.childNodes.length>160)con.removeChild(con.firstChild);con.scrollTop=con.scrollHeight}
+  if(nodes)pulse(nodes);
+}
+const pulseT={};
+function pulse(ids){for(const id of ids){document.querySelectorAll('[data-fn="'+id+'"],[data-fe~="'+id+'"]').forEach(e=>e.classList.add('hot'));
+  clearTimeout(pulseT[id]);pulseT[id]=setTimeout(()=>document.querySelectorAll('[data-fn="'+id+'"],[data-fe~="'+id+'"]').forEach(e=>e.classList.remove('hot')),reduce?300:700)}}
+
+/* ---------- the chat: their messages, typed out live ---------- */
+function themSay(entry,opts){
+  const c=run.c,e=typeof entry==='string'?{t:entry}:entry,hij=run.hijacked;
+  const prof=hij&&c.prof2?c.prof2:c.prof;
+  const mode=e.m||(prof.mode==='human'?'typed':prof.mode==='paste'?'paste':prof.mode);
+  const seq=run.seq++;
+  let sim;
+  if(Array.isArray(e.keys)){   /* a recording's own events */
+    const ev=e.keys.slice(0,4000).map(k=>({t:+k[0]||0,k:{k:'key',b:'back',p:'paste',i:'insert'}[k[1]]||'key',ch:typeof k[2]==='string'?k[2].slice(0,1):undefined,n:typeof k[2]==='number'?k[2]:undefined}))
+      .map(x=>x.k==='paste'||x.k==='insert'?Object.assign(x,{n:x.n||e.t.length}):x);
+    const d=ev.length?ev[0].t:0;sim={ev,delay:d,compose:ev.length?ev[ev.length-1].t-d:0,input:ev.some(x=>x.k==='insert')?'software':ev.some(x=>x.k==='paste')?'paste':'typed'}}
+  else sim=simulate(e.t,mode==='typed'&&prof.mode==='paste'?'human':mode==='typed'?'human':mode,prof,(fnv(c.id)>>>0)^(seq*2654435761));
+  const msg={who:'them',text:e.t,tag:e.g||null,sim,seq,truthM:(hij||['machine','agent'].includes(c.truth)||(c.truth==='paste'&&sim.input==='paste'))?1:0,sig:{},llr:0,tagged:false,shown:'',segs:null};
+  run.busy=true;renderComposer();
+  const f=S.speed==='instant'?1e6:Math.max(speedF(),sim.compose/1000/(S.speed==='fast'?1.6:5));
+  const delay=Math.min(sim.delay/1000/Math.max(1,f*0.8),S.speed==='fast'?1.2:3.2);
+  const typingNow=()=>{run.live={msg,i:0,f};renderTyping();emit('sys','contact.typing  msg#'+(seq+1)+'  input='+sim.input,['keys'])};
+  at(S.speed==='instant'?0:delay,()=>{typingNow();
+    if(!sim.ev.length){finishMsg(msg);return}
+    const t0=sim.ev[0].t;
+    sim.ev.forEach((ev,i)=>at((ev.t-t0)/1000/f,()=>{if(!run||run.live==null||run.live.msg!==msg)return;run.live.i=i+1;onKey(msg,ev,i)}));
+    at((sim.ev[sim.ev.length-1].t-t0)/1000/f+0.05,()=>finishMsg(msg));
+  });
+  return msg;
+}
+function onKey(msg,ev,i){
+  if(!modOn('keys'))return;   /* with the sensor off nothing is seen until the message lands */
+  const prev=i?msg.sim.ev[i-1].t:msg.sim.ev[0].t;
+  if(ev.k==='key')emit('key','keys.down   "'+(ev.ch===' '?'\u2423':ev.ch)+'"  gap='+Math.round(ev.t-prev)+'ms',['keys']);
+  else if(ev.k==='back')emit('key','keys.back   gap='+Math.round(ev.t-prev)+'ms',['keys']);
+  else emit('key','keys.'+ev.k+'  '+ev.n+' chars at once',['keys']);
+  /* live, provisional evidence inside the line, so the meter moves as they type */
+  const rec=inputRecord(msg.sim.ev.slice(0,i+1)),ctx={rec,msg};let p=0;
+  for(const id of['rhythm','paste']){const m=modBy(id);if(!usable(m))continue;const o=m.run(ctx);if(o)p+=o.llr}
+  run.livep=p;if(i%3===0||ev.k!=='key')renderLive();renderTyping();
+}
+function finishMsg(msg){
+  if(!run)return;run.live=null;run.livep=0;run.busy=false;
+  msg.rec=inputRecord(msg.sim.ev);msg.segs=segments(msg.sim.ev,msg.text);msg.feat=textFeatures(msg.text);msg.marks=markText(msg.text);
+  run.msgs.push(msg);
+  const them=run.msgs.filter((m,i)=>m.who==='them'&&i>=run.resetAt);
+  const win=them.length>=3&&them.length%3===0?them.slice(-3):null;
+  const ctx={msg,rec:msg.rec,feat:msg.feat,win,S,dev:dev()};
+  emit('sys','envelope.seal  msg#'+(msg.seq+1)+'  hash='+fnv(msg.text).slice(0,8)+'  input='+(modOn('keys')?msg.sim.input:'unknown')+'  device='+(modOn('device')?dev().attest:'unknown'),['envelope']);
+  for(const m of MODULES){if(m.kind!=='detector')continue;let o=null;try{o=m.run(ctx)}catch(e){o=null}
+    if(o&&Number.isFinite(o.llr)){msg.sig[m.id]={llr:clamp(o.llr,-3,3),why:tidy(o.why,200)};
+      if(usable(m))emit('sig','detect.'+m.id.padEnd(8)+' '+f1(msg.sig[m.id].llr)+'  '+msg.sig[m.id].why,[m.id])}}
+  if(win)msg.group=true;
+  rescore(true);
+  A.tone(660,820,0.07,'sine',0.12);
+  renderLog();renderTyping();renderComposer();softDash();
+  if(run.after){const f=run.after;run.after=null;f()}
+}
+function dev(){return run.hijacked&&run.c.device2?run.c.device2:run.c.device}
+
+/* ---------- fusion and the trust state ---------- */
+function msgLlr(m){let s=0;for(const id in m.sig){const mod=modBy(id);if(mod&&usable(mod))s+=m.sig[id].llr}return s}
+function sessionLlr(){let s=0;const md=modBy('device');if(usable(md)){const o=md.run({dev:dev()});if(o)s+=o.llr;if(run.stepFail)s+=1.5}
+  if(modOn('channel')&&run.keyChanged)s+=0.6;return s}
+function rescore(log){
+  if(!run)return;let tot=sessionLlr(),ev=Math.abs(tot);run.hist=[{n:0,v:tot}];
+  let marked=false;
+  run.msgs.forEach((m,i)=>{if(m.who!=='them')return;m.llr=msgLlr(m);let reset=false;if(i>=run.resetAt){tot+=m.llr;for(const id in m.sig){const mod=modBy(id);if(mod&&usable(mod))ev+=Math.abs(m.sig[id].llr)}
+      if(run.resetAt>0&&!marked){marked=true;reset=true}}
+    run.hist.push({n:i+1,v:tot,reset})});
+  run.total=tot;run.evid=ev;const before=run.state;run.state=trust();
+  if(log){emit('fus','fusion.update  total='+f1(tot)+'  bound=\u00b1'+S.bound.toFixed(1)+'  \u2192 '+meterWord(tot),['fusion']);
+    if(before!==run.state){emit('st','trust.state  '+STATE[run.state].w,['trust','meter']);A.tone(run.state==='bad'||run.state==='sus'?300:520,run.state==='bad'||run.state==='sus'?220:700,0.18,'triangle',0.16);say('Trust state: '+STATE[run.state].w)}
+    else pulse(['meter'])}
+}
+const STATE={unv:{i:'\u25cb',w:'Unverified',c:'st-unv',d:'Nothing is proven about this party yet.'},ok:{i:'\u2713',w:'Verified Person',c:'st-ok',d:'A person on an enrolled device passed a fresh step-up check. It proves a person is there, not who wrote the words.'},
+  agent:{i:'\u2699',w:'Authorized Agent',c:'st-agent',d:'Software acting for a named, enrolled person under a signed delegation.'},
+  sus:{i:'\u25b2',w:'Possible Machine',c:'st-sus',d:'Evidence passed the decision bound, or a hard check failed.'},bad:{i:'\u2715',w:'Not Secure',c:'st-bad',d:'The session changed: its key changed or a new device joined. Earlier lines may be from someone else.'}};
+function trust(){
+  if(modOn('channel')&&run.keyChanged)return'bad';
+  if(run.stepFail&&modOn('device'))return'sus';
+  if(modOn('device')&&dev().delegation)return'agent';
+  if(run.total>=S.bound)return'sus';
+  if(run.stepPass&&modOn('device'))return'ok';
+  return'unv';
+}
+const meterWord=v=>v>=S.bound?'Leans Machine':v<=-S.bound?'Leans Person':'Not Enough Evidence';
+const meterPos=v=>{const b=S.bound;if(Math.abs(v)<=b)return 50+20*v/b;const s=Math.sign(v),x=Math.abs(v)-b;return 50+s*(20+30*(1-Math.exp(-x/2)))};
+const evidWord=e=>e<1.5?'Light':e<4?'Building':e<7?'Solid':'Heavy';
+
+/* ---------- the player's side ---------- */
+function meSay(text,probe){
+  if(!run||run.done)return;text=tidy(text,280).trim();if(!text)return;
+  const me=run.me,rec=inputRecord(me.ev),pasted=me.pasted;
+  run.msgs.push({who:'me',text,rec,pasted,probe});run.turn++;me.ev=[];me.pasted=false;me.last=0;
+  emit('sys','you.send  "'+text.slice(0,40)+(text.length>40?'\u2026':'')+'"  probe='+(probe||'free'),[]);
+  A.tone(520,620,0.05,'sine',0.1);renderLog();renderComposer();renderLive();
+  /* takeover: after the set number of turns, the session changes hands before the reply */
+  const c=run.c;run.busy=true;renderComposer();
+  if(c.truth==='hijack'&&!run.hijacked&&run.turn>=c.hijackAfter){run.hijacked=true;run.keyChanged=true;run.resetAt=run.msgs.length;
+    run.chan={at:run.msgs.length,shown:modOn('channel')};
+    at(S.speed==='instant'?0:0.6,()=>{if(modOn('channel'))sysMsg('Session key changed. A new device joined this chat. Evidence from earlier lines no longer counts.','alert');
+      else run.late.push('Session key changed. A new device joined this chat.');
+      emit('st','channel.keychange  epoch 1 \u2192 2  new device',['channel']);rescore(true);softDash();
+      themSay(c.take);run.after=()=>replyTo(probe)});
+    return}
+  replyTo(probe);
+}
+function replyTo(probe){
+  const c=run.c,hij=run.hijacked&&c.r2,bank=hij?c.r2:c.r;let e=null;const key=(hij?'2':'1')+probe;
+  if(probe&&bank[probe]){e=run.used[key]?(c.again&&!hij?c.again:null):bank[probe];run.used[key]=(run.used[key]||0)+1}
+  if(!e){const fl=hij?c.free2:c.free;e=fl[run.freeI++%fl.length]}
+  themSay(e);
+}
+function sysMsg(text,cls){run.msgs.push({who:'sys',text,cls});renderLog()}
+function intentOf(t){for(const [id,re] of INTENT)if(re.test(t))return id;return null}
+
+function stepUp(){
+  if(!run||run.busy||run.done)return;
+  if(!modOn('device')){note('The step-up check needs the Device Check sensor. Switch it on in Modules.');return}
+  if(run.steps>=MAX_STEPS){note('You have used both step-up checks for this contact.');return}
+  run.steps++;run.busy=true;renderComposer();
+  sysMsg('Step-up check sent: a fresh passkey request tied to this chat\u2026','');
+  emit('sys','device.stepup  challenge='+fnv(String(run.clock)+run.c.id).slice(0,8),['device']);
+  at(S.speed==='instant'?0:2.2,()=>{run.busy=false;const c=run.c,res=run.hijacked&&c.stepup2?c.stepup2:c.stepup;
+    if(res==='pass'){run.stepPass=true;sysMsg('Step-up passed: a person on an enrolled device answered just now. This proves presence, not who wrote the words.','good')}
+    else if(res==='agent'){sysMsg('This party is an agent. Instead of a passkey it returned a signed delegation from '+c.device.delegation.by+': '+c.device.delegation.limits,'good')}
+    else{run.stepFail=true;sysMsg(res==='timeout'?'Step-up failed: no passkey on this device, and no answer.':'Step-up failed: no valid passkey response within 30 seconds.','alert')}
+    emit('st','device.stepup.result  '+res,['device','trust']);rescore(true);renderComposer();softDash()});
+}
+let noteT=0;function note(t){const n=$('tTurns');if(n){n.textContent=t;clearTimeout(noteT);noteT=setTimeout(renderComposer,3500)}say(t)}
+
+/* ---------- making the call, and the scorer ---------- */
+const VERDICTS=['human','machine','paste','agent','hijack'];
+const accuse=v=>v!=='human'&&v!=='agent';
+function scoreCall(c,r,v,conf){
+  const truth=c.truth,ok=v===truth,K=S.cost,left=Math.max(0,MAX_TURNS-r.turn);let pts=0;const parts=[];
+  if(ok){pts+=100;parts.push(['Right call',100]);const e=left*K.earlyTurn;if(e){pts+=e;parts.push(['Early call: '+left+' turns left',e])}
+    const cb=Math.round((conf-50)/2);if(cb){pts+=cb;parts.push(['Confidence that paid off',cb])}}
+  else{
+    if(truth==='human'&&accuse(v)){pts-=K.wrongPerson;parts.push(['Accused a person',-K.wrongPerson])}
+    else if(['machine','hijack'].includes(truth)&&v==='human'){pts-=K.missMachine;parts.push(['Let a machine through',-K.missMachine])}
+    else if((truth==='paste'&&v==='machine')||(truth==='machine'&&v==='paste')||(truth==='hijack'&&v==='machine')||(truth==='agent'&&v==='machine')){pts+=K.close;parts.push(['Close: right that a machine was involved',K.close])}
+    else parts.push(['Wrong call',0]);
+    const cb=-Math.round((conf-50)/2);if(cb){pts+=cb;parts.push(['Confidence that cost you',cb])}}
+  if(r.steps){pts-=r.steps*K.step;parts.push(['Step-up checks: '+r.steps,-r.steps*K.step])}
+  let tg=0,tb=0;for(const m of r.msgs)if(m.who==='them'&&m.tagged){if(m.truthM)tg++;else tb++}
+  if(tg){pts+=5*tg;parts.push(['Lines you flagged that a machine wrote',5*tg])}if(tb){pts-=5*tb;parts.push(['Lines you flagged that a person wrote',-5*tb])}
+  const p=conf/100,brier=Math.round(((ok?1:0)-p)**2*1000)/1000;
+  return{v,conf,ok,pts,parts,turns:r.turn,steps:r.steps,brier,tg,tb};
+}
+/* what each module said over the chat, against the truth: which ones pointed the right way */
+function moduleReport(r){const out=[];
+  for(const m of MODULES){if(m.kind!=='detector')continue;let s=0,n=0;r.msgs.forEach((x,i)=>{if(x.who==='them'&&x.sig[m.id]&&i>=r.resetAt){s+=x.sig[m.id].llr;n++}});if(!n)continue;
+    const want=r.c.truth==='human'?-1:1;out.push({m,s,n,right:Math.sign(s)===want&&Math.abs(s)>0.2,unsure:Math.abs(s)<=0.2,on:usable(m)})}
+  return out}
+
+/* ---------- drawing: the radar behind it all ---------- */
+const CELLS=Array.from({length:22},(_,i)=>({a:hash(i)*Math.PI*2,r:0.15+hash(i+30)*0.85,s:0.03+hash(i+60)*0.07,k:hash(i+90)}));
+GAME.draw=()=>{
+  const lk=SPEC.look[dark?'dark':'light'];g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=lk.bg;g.fillRect(0,0,W,H);
+  const cx=W*0.78,cy=H*0.7,R0=Math.hypot(W,H)*0.75;
+  g.strokeStyle=dark?'rgba(79,209,217,.10)':'rgba(14,124,134,.12)';g.lineWidth=1;
+  for(let i=1;i<=6;i++){g.beginPath();g.arc(cx,cy,R0*i/6,0,Math.PI*2);g.stroke()}
+  for(const c of CELLS){const x=cx+Math.cos(c.a)*c.r*R0*0.7,y=cy+Math.sin(c.a)*c.r*R0*0.5,rr=c.s*Math.min(W,H)*(1.5+c.k);
+    const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,dark?'rgba(79,209,217,.12)':'rgba(14,124,134,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+  if(!reduce){const a=radarT*0.5;g.save();g.translate(cx,cy);g.rotate(a);const sw=g.createLinearGradient(0,0,R0,0);sw.addColorStop(0,dark?'rgba(79,209,217,.22)':'rgba(14,124,134,.18)');sw.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=sw;g.beginPath();g.moveTo(0,0);g.arc(0,0,R0,-0.22,0);g.closePath();g.fill();g.restore()}
+};
+GAME.update=dt=>{radarT+=dt;
+  if(screen!=='chat'||!run)return;
+  const r=run;r.clock+=dt;
+  let guard=0;while(run===r&&r.Q.length&&(r.Q[0].at<=r.clock||S.speed==='instant')&&guard++<20000){const q=r.Q.shift();if(q.at>r.clock)r.clock=q.at;q.fn()}
+};
+
+/* ---------- the keystroke strip: inside the line, drawn ---------- */
+function drawStrip(c,ev,upto){
+  if(!c)return;const w=c.clientWidth||120,h=c.clientHeight||18,d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim()||'#000',muted=css.getPropertyValue('--muted').trim()||'#777';
+  x.fillStyle=muted;x.globalAlpha=0.25;x.fillRect(0,h-1,w,1);x.globalAlpha=1;
+  if(!ev||!ev.length){x.fillStyle=muted;x.font='11px system-ui';x.fillText('no keystrokes yet',2,h/2+4);return}
+  const list=ev.slice(0,upto==null?ev.length:upto),t0=ev[0].t,t1=Math.max(t0+1,ev[ev.length-1].t);
+  for(let i=0;i<list.length;i++){const e=list[i],px=2+(e.t-t0)/(t1-t0)*(w-6);
+    if(e.k==='key'){const gp=i?e.t-list[i-1].t:200,hh=clamp(gp/400,0.15,1)*(h-3);x.fillStyle=ink;x.fillRect(px,h-1-hh,1.6,hh)}
+    else if(e.k==='back'){x.fillStyle='#D9822B';x.fillRect(px-1.5,1,3,h-2)}
+    else{x.fillStyle=e.k==='paste'?'#D9822B':'#6B7FD6';x.fillRect(Math.max(0,px-22),2,Math.min(w,44),h-4);x.fillStyle='#fff';x.font='bold 10px system-ui';x.fillText(e.k==='paste'?'PASTE':'INSERT',Math.max(2,px-18),h/2+3)}}
+}
+function drawSpark(c){
+  if(!c||!run)return;const w=c.clientWidth||200,h=c.clientHeight||56,d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),acc=css.getPropertyValue('--accent').trim();
+  const top=Math.max(S.bound*1.8,...run.hist.map(p=>Math.abs(p.v))),y=v=>h/2-v/top*(h/2-4),n=Math.max(1,run.hist.length-1);
+  x.fillStyle='rgba(217,130,43,.15)';x.fillRect(0,0,w,y(S.bound));x.fillStyle='rgba(47,158,107,.15)';x.fillRect(0,y(-S.bound),w,h-y(-S.bound));
+  x.strokeStyle=ink;x.globalAlpha=0.3;x.setLineDash([3,3]);for(const b of[S.bound,-S.bound]){x.beginPath();x.moveTo(0,y(b));x.lineTo(w,y(b));x.stroke()}x.setLineDash([]);x.globalAlpha=1;
+  x.strokeStyle=acc;x.lineWidth=2;x.beginPath();run.hist.forEach((p,i)=>{const px=4+i/n*(w-8);if(p.reset){x.stroke();x.fillStyle='#B42318';x.fillRect(px-1,0,2,h);x.beginPath();x.moveTo(px,y(p.v))}else if(i)x.lineTo(px,y(p.v));else x.moveTo(px,y(p.v))});x.stroke();
+  const last=run.hist[run.hist.length-1];x.fillStyle=acc;x.beginPath();x.arc(4+(run.hist.length-1)/n*(w-8),y(last.v),3.5,0,Math.PI*2);x.fill();
+}
+
+/* ---------- rendering: the board, a briefing, the call, a result, the shift report ---------- */
+const avatar=c=>'<span class="av" style="background:'+esc(c.color)+'" aria-hidden="true">'+esc(c.name.split(/[\s,]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())+'</span>';
+function showBoard(){screen='board';boardEl.hidden=false;playEl.hidden=true;$('tstrip').hidden=true;renderBoard()}
+function renderBoard(){
+  const done=CASES.filter(c=>RES[c.id]).length,tot=CASES.reduce((s,c)=>s+(RES[c.id]?RES[c.id].pts:0),0);
+  boardEl.innerHTML='<div class="card"><h2>Storm Desk: Incoming Contacts</h2><p>Each contact claims to be someone. Chat, probe, watch the dashboard, and make the call. '
+    +'Start at the top: each one teaches a different signal.</p>'
+    +'<p class="muted">'+done+' of '+CASES.length+' called \u00b7 score '+tot+'</p><ul class="cases">'
+    +CASES.map((c,i)=>{const r=RES[c.id],rr=runs[c.id];
+      return'<li><button type="button" data-a="open" data-i="'+i+'">'+avatar(c)+'<span><b>'+(i+1)+'. '+esc(c.name)+'</b><small>'+esc(c.role)+'</small></span><span class="res">'
+        +(r?(r.ok?'<span class="good">\u2713 Right</span>':'<span class="bad">\u2715 Missed</span>')+'<br>'+r.pts+' pts':rr?'In progress':'New')+'</span></button></li>'}).join('')
+    +'</ul><div class="row" style="margin-top:12px"><button class="b" type="button" data-a="report"'+(done?'':' disabled')+'>Shift Report</button>'
+    +'<button class="b" type="button" data-a="reset"'+(done||Object.keys(runs).length?'':' disabled')+'>Start the Shift Over</button></div></div>';
+}
+function renderBrief(i){
+  const c=CASES[i],d=c.device;screen='brief';boardEl.hidden=false;playEl.hidden=true;$('tstrip').hidden=true;
+  boardEl.innerHTML='<div class="card"><div style="display:flex;gap:12px;align-items:center;margin:0 0 10px">'+avatar(c)+'<div><h2 style="margin:0">'+esc(c.name)+'</h2><p class="muted" style="margin:0">'+esc(c.role)+'</p></div></div>'
+    +'<dl class="kv"><dt>They want</dt><dd>'+esc(c.wants)+'</dd><dt>Device</dt><dd>'+(d.attest==='ok'?'Healthy, evidence level '+d.level:d.attest==='fail'?'Reports a problem (level '+d.level+')':'No device evidence (level 0)')+'</dd>'
+    +(d.delegation?'<dt>Carries</dt><dd>A signed delegation (check it in the chat)</dd>':'')+'<dt>Turns</dt><dd>Up to '+MAX_TURNS+' of your messages, then you must call it</dd></dl>'
+    +'<p>'+esc(c.brief)+'</p><p class="muted">The possible calls: '+VERDICTS.map(v=>TRUTH[v]).join(', ')+'.</p>'
+    +'<div class="row"><button class="b go" type="button" data-a="chat" data-i="'+i+'">'+(runs[c.id]?'Back to the Chat':'Open the Chat')+'</button><button class="b" type="button" data-a="board">Contacts</button></div></div>';
+  focusFirst();
+}
+function openChat(i){
+  ci=i;const c=CASES[i];
+  if(!runs[c.id]||runs[c.id].done&&!RES[c.id]){runs[c.id]=newRun(c)}
+  run=runs[c.id];screen='chat';boardEl.hidden=true;playEl.hidden=false;$('tstrip').hidden=false;
+  $('cAv').textContent=c.name.split(/[\s,]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();$('cAv').style.background=c.color;
+  $('cName').textContent=c.name;$('cRole').textContent=c.role;
+  if(!run.started){run.started=true;
+    emit('sys','session.open  contact='+c.id,[]);
+    if(modOn('channel'))emit('sys','channel.open  epoch 1  keys checked against the key log',['channel']);
+    if(modOn('device'))emit('sys','device.check  attest='+c.device.attest+'  level '+c.device.level+(c.device.delegation?'  delegation=signed':''),['device']);
+    if(c.device.delegation&&modOn('device'))sysMsg('Signed delegation checked: acts for '+c.device.delegation.by+'. Limits: '+c.device.delegation.limits+' Valid until '+c.device.delegation.until+'.','good');
+    rescore(true);
+    let k=0;const next=()=>{if(k<c.open.length){const e=c.open[k++];themSay(e);run.after=next}};next()}
+  renderLog();renderTyping();renderComposer();renderTabs();renderDash();renderFlow();layoutTell();
+  setTimeout(()=>{try{$('tIn').focus({preventScroll:true})}catch(e){}},50);
+}
+function renderCall(){
+  screen='call';boardEl.hidden=false;playEl.hidden=true;const c=run.c;
+  boardEl.innerHTML='<div class="card"><h2>Make the Call: '+esc(c.name)+'</h2><p>Who, or what, is on the other end?</p><div class="verd" role="group" aria-label="Your call">'
+    +VERDICTS.map(v=>'<button type="button" data-a="pick" data-v="'+v+'" aria-pressed="'+(callPick===v)+'"><b>'+esc(TRUTH[v])+'</b><small>'+esc(TRUTH_NOTE[v])+'</small></button>').join('')
+    +'</div><label for="tConf"><b>How sure are you? <span id="tConfV">'+callConf+'%</span></b></label><input id="tConf" type="range" min="50" max="100" step="5" value="'+callConf+'" style="width:100%;min-height:44px">'
+    +'<p class="muted">Calling early earns more. Accusing a person costs the most, and confidence counts both ways.</p>'
+    +'<div class="row"><button class="b go" type="button" data-a="lock"'+(callPick?'':' disabled')+'>Lock It In</button><button class="b" type="button" data-a="back">Back to the Chat</button></div></div>';
+  $('tConf').addEventListener('input',e=>{callConf=+e.target.value;$('tConfV').textContent=callConf+'%'});
+  focusFirst();
+}
+function lockCall(){
+  if(!callPick)return;const c=run.c,res=scoreCall(c,run,callPick,callConf);RES[c.id]=res;saveRes();run.done=true;lastResult=res;
+  emit('st','scorer.verdict  call='+callPick+'  truth='+c.truth+'  points='+res.pts,['trust']);
+  A.tone(res.ok?523:330,res.ok?784:220,0.3,'triangle',0.2);callPick=null;callConf=75;renderResult(c,res);
+}
+function renderResult(c,res){
+  screen='result';boardEl.hidden=false;playEl.hidden=true;$('tstrip').hidden=true;
+  const mr=moduleReport(run),next=CASES.findIndex(x=>!RES[x.id]);
+  boardEl.innerHTML='<div class="card"><p class="big-ok '+(res.ok?'good':'bad')+'">'+(res.ok?'\u2713 Right call':'\u2715 Not quite')+'</p>'
+    +'<p>You said <b>'+esc(TRUTH[res.v])+'</b> ('+res.conf+'% sure). The truth: <b>'+esc(TRUTH[c.truth])+'</b>.</p><p>'+esc(c.lesson)+'</p>'
+    +'<h3>Points</h3><table class="tbl"><tbody>'+res.parts.map(p=>'<tr><td>'+esc(p[0])+'</td><td class="n">'+(p[1]>0?'+':'')+p[1]+'</td></tr>').join('')+'<tr><th>Total</th><th class="n">'+res.pts+'</th></tr></tbody></table>'
+    +'<h3>How Each Detector Did</h3><table class="tbl"><thead><tr><th>Detector</th><th>Pointed toward</th><th>Verdict</th></tr></thead><tbody>'
+    +mr.map(x=>'<tr><td>'+esc(x.m.name)+(x.on?'':' <small>(off)</small>')+'</td><td>'+(x.unsure?'Unclear':x.s>0?'Machine':'Person')+' ('+f1(x.s)+')</td><td>'+(x.unsure?'\u2014':x.right?'<span class="good">\u2713 Right</span>':'<span class="bad">\u2715 Wrong</span>')+'</td></tr>').join('')
+    +'</tbody></table><div class="row">'+(next>=0?'<button class="b go" type="button" data-a="open" data-i="'+next+'">Next Contact</button>':'<button class="b go" type="button" data-a="report">Shift Report</button>')
+    +'<button class="b" type="button" data-a="board">Contacts</button><button class="b" type="button" data-a="review">Review the Chat</button></div></div>';
+  focusFirst();
+}
+function shiftStats(){const rs=CASES.map(c=>({c,r:RES[c.id]})).filter(x=>x.r);const n=rs.length;
+  return{rs,n,pts:rs.reduce((s,x)=>s+x.r.pts,0),right:rs.filter(x=>x.r.ok).length,fa:rs.filter(x=>x.c.truth==='human'&&accuse(x.r.v)).length,
+    miss:rs.filter(x=>['machine','hijack'].includes(x.c.truth)&&x.r.v==='human').length,brier:n?rs.reduce((s,x)=>s+x.r.brier,0)/n:0,turns:n?rs.reduce((s,x)=>s+x.r.turns,0)/n:0,steps:rs.reduce((s,x)=>s+x.r.steps,0)}}
+function renderReport(){
+  screen='report';boardEl.hidden=false;playEl.hidden=true;$('tstrip').hidden=true;const s=shiftStats();
+  const grade=s.n?(s.right/s.n>=0.85&&!s.fa?'Senior Analyst':s.right/s.n>=0.6?'Duty Officer':'Trainee'):'';
+  boardEl.innerHTML='<div class="card"><h2>Shift Report</h2>'+(s.n?'<p class="big-ok">'+s.pts+' points \u00b7 '+grade+'</p>':'')
+    +'<table class="tbl"><tbody><tr><td>Right calls</td><td class="n">'+s.right+' of '+s.n+'</td></tr><tr><td>People wrongly accused</td><td class="n">'+s.fa+'</td></tr>'
+    +'<tr><td>Machines let through</td><td class="n">'+s.miss+'</td></tr><tr><td>Calibration (Brier score, 0 is perfect)</td><td class="n">'+s.brier.toFixed(3)+'</td></tr>'
+    +'<tr><td>Average turns before the call</td><td class="n">'+s.turns.toFixed(1)+'</td></tr><tr><td>Step-up checks used</td><td class="n">'+s.steps+'</td></tr></tbody></table>'
+    +'<table class="tbl"><thead><tr><th>Contact</th><th>Your call</th><th>Truth</th><th class="n">Pts</th></tr></thead><tbody>'
+    +s.rs.map(x=>'<tr><td>'+esc(x.c.name)+'</td><td>'+esc(TRUTH[x.r.v])+'</td><td>'+(x.r.ok?'<span class="good">\u2713</span> ':'<span class="bad">\u2715</span> ')+esc(TRUTH[x.c.truth])+'</td><td class="n">'+x.r.pts+'</td></tr>').join('')+'</tbody></table>'
+    +'<p class="muted">The report stays on this device. Save it as a file if you want to keep it or compare runs.</p><p class="msg-note" id="repMsg"></p>'
+    +'<div class="row"><button class="b" type="button" data-a="saveRep">Save the Report</button><button class="b" type="button" data-a="board">Contacts</button><button class="b" type="button" data-a="reset">Start the Shift Over</button></div></div>';
+  focusFirst();
+}
+function focusFirst(){setTimeout(()=>{const b=boardEl.querySelector('h2,button');if(b){if(b.tagName==='H2')b.tabIndex=-1;try{b.focus({preventScroll:true})}catch(e){}}},30)}
+
+/* ---------- rendering: the chat ---------- */
+function bubbleHtml(m){
+  if(!m.segs)return esc(m.text);
+  const chars=[];for(const s of m.segs)chars.push(s);
+  /* map live (not deleted) characters to text positions so the marks line up */
+  let pos=0;const at2=[];for(const c of chars){if(!c.del){at2.push(pos);pos++}else at2.push(-1)}
+  const marks=S.marks?m.marks:[];let out='',open=null;
+  for(let i=0;i<chars.length;i++){const c=chars[i],p=at2[i];
+    if(p>=0){const mk=marks.find(s=>s.a===p);const end=open&&p>=open.b;
+      if(end){out+='</mark>';open=null}if(mk&&!open){out+='<mark class="'+mk.cls+'">';open=mk}}
+    out+=c.del?'<s class="ghost">'+esc(c.ch)+'</s>':esc(c.ch)}
+  if(open)out+='</mark>';return out;
+}
+function lineBadge(m){const v=m.llr,cls=v>0.3?'m':v<-0.3?'h':'',w=v>0.3?'\u25b2 leans machine':v<-0.3?'\u25cf leans person':'\u25c7 unclear';return{cls,w:w+' '+f1(v)}}
+function renderLog(){
+  const log=$('tLog');if(!log||!run)return;let html='',themN=0;
+  run.msgs.forEach((m,i)=>{
+    if(m.who==='sys'){html+='<li class="sys '+(m.cls||'')+'">'+esc(m.text)+'</li>';return}
+    if(m.who==='me'){html+='<li class="msg me"><div class="bub">'+esc(m.text)+'</div><div class="meta">'+(m.pasted?'You pasted this: to them you would look like a machine':m.rec&&m.rec.keys>6?'Your rhythm spread '+m.rec.cv.toFixed(2)+(m.rec.backs?', '+m.rec.backs+' corrections':''):m.probe?'Probe':'')+'</div></li>';return}
+    themN++;const b=lineBadge(m),ids=Object.keys(m.sig),inp=modOn('keys')?m.sim.input:'unknown';
+    html+='<li class="msg them'+(m.tagged?' tagged':'')+'" data-i="'+i+'"><div class="bub'+(inp==='paste'?' pasted':'')+'">'+bubbleHtml(m)+'</div>'
+      +'<div class="meta"><button type="button" class="lb '+b.cls+'" data-a="why" data-i="'+i+'" aria-expanded="'+(!!m.open)+'">Line '+themN+': '+b.w+'</button>'
+      +'<span>'+(inp==='typed'?'typed in '+sec(m.sim.compose):inp==='paste'?'pasted':inp==='software'?'inserted by software':inp==='agent'?'sent by agent':inp==='synthetic'?'typed in '+sec(m.sim.compose):'')+'</span>'
+      +'<button type="button" class="flag" data-a="flag" data-i="'+i+'" aria-pressed="'+m.tagged+'" aria-label="Flag line '+themN+' as suspicious">\u2691 Flag</button></div>'
+      +(m.open?'<ul class="why">'+(ids.length?ids.map(id=>{const md=modBy(id),on=md&&usable(md);return'<li'+(on?'':' style="opacity:.5"')+'><span class="v">'+f1(m.sig[id].llr)+'</span><span><b>'+esc(md?md.name:id)+'</b>'+(on?'':' (off)')+': '+esc(m.sig[id].why)+'</span></li>'}).join(''):'<li>No detector had enough to say.</li>')+'</ul>':'')+'</li>';
+    if(m.group){const s=m.sig.group;if(s)html+='<li class="grp '+(s.llr>0.3?'m':s.llr<-0.3?'h':'')+'">Lines '+(themN-2)+' to '+themN+': '+esc(s.why)+' ('+f1(s.llr)+')</li>'}
+  });
+  if(run.late.length&&modOn('channel')){}
+  log.innerHTML=html;log.scrollTop=log.scrollHeight;
+}
+function renderTyping(){
+  const el=$('tTyping');if(!el||!run)return;
+  if(run.live){const m=run.live.msg,i=run.live.i,ev=m.sim.ev.slice(0,i);let partial='';
+    const seg=segments(ev,m.text);partial=seg.filter(s=>!s.del).map(s=>s.ch).join('');
+    if(!el.querySelector('canvas'))el.innerHTML='<canvas aria-hidden="true"></canvas><span></span>';
+    const sp=el.querySelector('span');sp.textContent=modOn('keys')?(run.c.name.split(/[\s,]/)[0]+' is typing: \u201c'+partial.slice(-38)+'\u201d'):run.c.name.split(/[\s,]/)[0]+' is typing\u2026';
+    drawStrip(el.querySelector('canvas'),modOn('keys')?m.sim.ev:[],modOn('keys')?i:0)}
+  else el.innerHTML='';
+  const ins=$('lvInside');if(ins){const m=run.live?run.live.msg:[...run.msgs].reverse().find(x=>x.who==='them');drawStrip(ins,m&&modOn('keys')?m.sim.ev:[],run.live?run.live.i:null)}
+}
+function renderComposer(){
+  if(!run)return;const busy=run.busy,out=run.turn>=MAX_TURNS;
+  $('tChips').innerHTML=PROBES.map(p=>'<button type="button" data-a="probe" data-p="'+p.id+'"'+(busy||out||run.done?' disabled':'')+'>'+esc(p.chip)+'</button>').join('');
+  $('tSend').disabled=busy||out||run.done;$('tStep').disabled=busy||run.done||run.steps>=MAX_STEPS;$('tCall').disabled=run.done||run.msgs.filter(m=>m.who==='them').length<1;
+  $('tStep').innerHTML='<span class="full">Step-Up Check</span><span class="short">Step-Up</span>'+(run.steps?' ('+(MAX_STEPS-run.steps)+')':'');
+  $('tTurns').textContent=run.done?'Called. Review only.':out?'Out of turns. Make the call.':busy?(run.c.name.split(/[\s,]/)[0]+' is replying\u2026 You can type meanwhile.'):'Turn '+run.turn+' of '+MAX_TURNS+'. Tap a line\u2019s reading to see why.';
+}
+
+/* ---------- rendering: the dashboard ---------- */
+function tabList(){return layoutMode==='xl'?['live','mods','score']:['live','flow','mods','score']}
+const TABN={live:'Live',flow:'Data Flow',mods:'Modules',score:'Scorer'};
+function renderTabs(){
+  if(!tabList().includes(tab))tab='live';
+  $('tTabs').innerHTML=tabList().map(t=>'<button type="button" role="tab" id="tab-'+t+'" aria-selected="'+(tab===t)+'" aria-controls="tBody" data-a="tab" data-t="'+t+'">'+TABN[t]+'</button>').join('')
+    +(layoutMode==='up'?'<button type="button" class="x" data-a="sheet" aria-label="Close the dashboard">\u2715</button>':'');
+  $('tBody').setAttribute('aria-labelledby','tab-'+tab);
+}
+function renderDash(){
+  if(!run)return;renderStrip();
+  const st=STATE[run.state],cs=$('cState');cs.className='chip '+st.c;cs.innerHTML='<i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span>';
+  const body=$('tBody');
+  if(tab==='live')body.innerHTML=liveHtml();else if(tab==='flow')body.innerHTML=flowHtml();else if(tab==='mods')body.innerHTML=modsHtml();else body.innerHTML=scoreHtml();
+  if(tab==='live'){drawSpark($('lvSpark'));renderTyping()}
+  if(tab==='flow')fillCon();
+  if(layoutMode==='xl')renderFlow();
+}
+function softDash(){if(tab==='mods'||tab==='score'){renderStrip();const st=STATE[run.state],cs=$('cState');cs.className='chip '+st.c;cs.innerHTML='<i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span>';if(layoutMode==='xl')renderFlow()}else renderDash()}
+function renderStrip(){
+  const v=run.total+(run.livep||0),pos=meterPos(v);$('tmk').style.left=pos+'%';$('tme').style.width=Math.min(100,run.evid/(S.bound*3)*100)+'%';
+  const mm=$('tmm');mm.setAttribute('aria-valuenow',Math.round(pos));mm.setAttribute('aria-valuetext',meterWord(v)+', evidence '+evidWord(run.evid).toLowerCase());
+  const st=STATE[run.state],ch=$('tchip');ch.className='chip '+st.c;ch.innerHTML='<i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span>';
+}
+function renderLive(){if(!run)return;renderStrip();if(tab==='live'&&screen==='chat'){const g2=$('lvGauge');if(g2)g2.outerHTML=gaugeHtml()}}
+function gaugeHtml(){
+  const v=run.total+(run.livep||0),pos=meterPos(v),a=Math.PI*(1-pos/100),cx=100,cy=96,r=80,nx=cx+Math.cos(a)*(r-8),ny=cy-Math.sin(a)*(r-8);
+  const arc=(p0,p1,col)=>{const a0=Math.PI*(1-p0/100),a1=Math.PI*(1-p1/100);return'<path d="M'+(cx+Math.cos(a0)*r).toFixed(1)+' '+(cy-Math.sin(a0)*r).toFixed(1)+' A'+r+' '+r+' 0 0 1 '+(cx+Math.cos(a1)*r).toFixed(1)+' '+(cy-Math.sin(a1)*r).toFixed(1)+'" stroke="'+col+'" stroke-width="18" fill="none"/>'};
+  return'<div class="gauge" id="lvGauge"><svg viewBox="0 0 200 110" role="img" aria-label="Machine meter: '+meterWord(v)+'">'+arc(0,30,'#2F9E6B')+arc(30,70,'#8A97A3')+arc(70,100,'#D9822B')
+    +'<text x="18" y="108" font-size="10" fill="currentColor">Person</text><text x="182" y="108" font-size="10" text-anchor="end" fill="currentColor">Machine</text>'
+    +'<line x1="'+cx+'" y1="'+cy+'" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="currentColor"/></svg>'
+    +'<div><div class="gnum">'+f1(v)+'</div><div class="gword">'+meterWord(v)+(run.livep?' <small class="muted">(live)</small>':'')+'</div>'
+    +'<div class="evb" aria-hidden="true"><i style="width:'+Math.min(100,run.evid/(S.bound*3)*100)+'%"></i></div><div class="muted" style="font-size:13px">Evidence: '+evidWord(run.evid)+' ('+run.evid.toFixed(1)+')</div></div></div>';
+}
+function liveHtml(){
+  const st=STATE[run.state],them=run.msgs.filter(m=>m.who==='them'),last=them[them.length-1],me=run.me,mr=inputRecord(me.ev);
+  const lastGroup=[...them].reverse().find(m=>m.group);
+  const row=(id)=>{const m=modBy(id);let s=0,n=0;them.forEach((x,i)=>{if(x.sig[id]&&run.msgs.indexOf(x)>=run.resetAt){s+=x.sig[id].llr;n++}});
+    const on=usable(m),wd=Math.min(50,Math.abs(s)/3*50);
+    return'<li class="'+(on?'':'off')+'"><span><b>'+esc(m.name)+'</b><small>'+(on?n?n+' readings, total '+f1(s):'no reading yet':'off')+'</small></span><span class="bar2" role="img" aria-label="'+(s>0?'toward machine':'toward person')+' '+f1(s)+'"><i class="'+(s>0?'m':'h')+'" style="width:'+wd+'%"></i></span></li>'};
+  return gaugeHtml()
+    +'<p><span class="chip '+st.c+'"><i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span></span> '+esc(st.d)+'</p>'
+    +'<div class="lv"><h4>1. Inside the Line <span>keystrokes, edits, pastes</span></h4><canvas id="lvInside" aria-hidden="true"></canvas>'
+    +'<p>'+(last&&modOn('keys')?(last.rec.keys?last.rec.keys+' keys, '+last.rec.backs+' corrections, rhythm spread '+last.rec.cv.toFixed(2):last.rec.pasted?'Pasted '+last.rec.pasted+' characters':'Inserted with no keystrokes'):'Keystroke Sensor off or no line yet.')+'</p>'
+    +'<p class="muted">You: '+(me.pasted?'you pasted, so you look like a machine to them':mr.keys>=8?mr.keys+' keys, spread '+mr.cv.toFixed(2)+' \u2192 '+(mr.cv>0.32?'you look like a person':'you look suspiciously even'):'start typing to see how you look to them')+'</p></div>'
+    +'<div class="lv"><h4>2. The Line <span>latest message</span></h4><p>'+(last?(()=>{const b=lineBadge(last);return'Line '+them.length+': '+b.w+'. '+(last.sig.pace&&usable(modBy('pace'))?esc(last.sig.pace.why)+'. ':'')+(last.sig.style&&usable(modBy('style'))?'Style: '+esc(last.sig.style.why)+'.':'')})():'No line yet.')+'</p></div>'
+    +'<div class="lv"><h4>3. Groups of Lines <span>every 3 lines</span></h4><p>'+(lastGroup&&lastGroup.sig.group?esc(lastGroup.sig.group.why)+' ('+f1(lastGroup.sig.group.llr)+')':'Needs three lines from them.')+'</p></div>'
+    +'<div class="lv"><h4>4. The Whole Chat <span>evidence over time</span></h4><canvas id="lvSpark" class="spark" aria-hidden="true"></canvas>'
+    +'<p class="muted">Shaded bands are past the decision bound (\u00b1'+S.bound.toFixed(1)+'). A red line marks a reset when the session changed.</p></div>'
+    +'<h3>Signals <small>\u25c0 person \u00b7 machine \u25b6</small></h3><ul class="sig">'+['rhythm','paste','pace','style','group','consist'].concat(MODULES.filter(m=>m.custom).map(m=>m.id)).map(row).join('')+'</ul>'
+    +'<div class="brow"><button class="tog" type="button" data-a="marks" aria-pressed="'+S.marks+'">Underlines</button><button class="tog" type="button" data-a="ghost" aria-pressed="'+S.ghost+'">Show Edits</button></div>';
+}
+/* the data flow diagram: sensors, the evidence envelope, detectors, fusion, the trust state and the meter */
+const FN=[['keys',45,26,'Keystrokes'],['device',160,26,'Device'],['channel',275,26,'Channel'],['envelope',160,92,'Evidence Envelope'],
+  ['rhythm',42,165,'Rhythm'],['paste',118,165,'Paste'],['pace',202,165,'Pace'],['style',278,165,'Style'],['group',95,228,'Groups'],['consist',225,228,'Consistency'],
+  ['fusion',160,298,'Fusion'],['trust',90,368,'Trust State'],['meter',230,368,'Meter']];
+const FE=[['keys','envelope'],['device','envelope'],['channel','envelope'],['envelope','rhythm'],['envelope','paste'],['envelope','pace'],['envelope','style'],
+  ['envelope','group'],['envelope','consist'],['rhythm','fusion'],['paste','fusion'],['pace','fusion'],['style','fusion'],['group','fusion'],['consist','fusion'],['fusion','trust'],['fusion','meter'],['device','trust'],['channel','trust']];
+function flowSvg(){
+  const P={};FN.forEach(n=>P[n[0]]=n);const cnt={};if(run)for(const l of run.log){const m=l.text.match(/^(keys|detect\.(\w+)|envelope|fusion|trust|channel|device)/);if(m){const k=m[2]||m[1].split('.')[0];cnt[k]=(cnt[k]||0)+1}}cnt.meter=cnt.fusion||0;
+  let s='<svg viewBox="0 0 320 400" role="img" aria-label="Data flow: sensors feed an evidence envelope, detectors read it, fusion adds their evidence, and the result drives the trust state and the meter.">';
+  for(const [a,b] of FE){const A0=P[a],B0=P[b];const off=(modBy(a)&&!usable(modBy(a)))||(modBy(b)&&!usable(modBy(b)));
+    s+='<path data-fe="'+a+' '+b+'" d="M'+A0[1]+' '+(A0[2]+14)+' C'+A0[1]+' '+((A0[2]+B0[2])/2)+' '+B0[1]+' '+((A0[2]+B0[2])/2)+' '+B0[1]+' '+(B0[2]-14)+'"'+(off?' style="opacity:.25"':'')+'/>'}
+  for(const [id,x,y,label] of FN){const m=modBy(id),off=m&&!usable(m);let lean='';
+    if(run&&m&&m.kind==='detector'){let t=0;run.msgs.forEach((q,i)=>{if(q.sig&&q.sig[id]&&i>=run.resetAt)t+=q.sig[id].llr});lean=t>0.3?' m':t<-0.3?' h':''}
+    const w=id==='envelope'?130:id==='consist'?84:70;
+    s+='<g class="nd'+(off?' off':'')+lean+'" data-fn="'+id+'"><rect x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="8"/><text x="'+x+'" y="'+(y-2)+'">'+label+'</text><text class="c" x="'+x+'" y="'+(y+9)+'">'+(off?'off':(cnt[id]||0)+' events')+'</text></g>'}
+  return s+'</svg>';
+}
+function flowHtml(){return'<div class="flow"><h3>Data Flow <small>live</small></h3>'+flowSvg()+'<h3>Event Stream <small>every event, as it happens</small></h3><div class="con" aria-hidden="true"></div>'
+  +'<p class="muted">Each message is sealed into an evidence envelope (its hash, how it was entered, the device state) before any detector reads it. In a real build the text itself would never leave the device: only the envelope and the scores.</p>'
+  +'<div class="brow"><button class="b" type="button" data-a="saveLog">Save the Event Log</button></div><p class="msg-note" id="logMsg"></p></div>'}
+function fillCon(){const con=document.querySelector('.con');if(!con||!run)return;con.innerHTML='';for(const l of run.log.slice(-160)){const d=document.createElement('div');d.className='e-'+l.kind;d.textContent=l.t+'s  '+l.text;con.appendChild(d)}con.scrollTop=con.scrollHeight}
+function renderFlow(){if(layoutMode!=='xl'){$('tFlowBody').innerHTML='';return}$('tFlowBody').innerHTML=flowHtml();fillCon()}
+function modsHtml(){
+  const kinds=[['sensor','Sensors (simulated hardware)'],['detector','Detectors'],['fusion','Fusion']];
+  return'<p>Every signal comes from a module. Switch one off and the whole chat is re-scored at once. The sensors are simulators that know the truth, so the game can be scored; real hardware or outside code can take their place through the same interface.</p>'
+    +kinds.map(([k,t])=>'<h3>'+t+'</h3>'+MODULES.filter(m=>m.kind===k).map(m=>'<div class="sw"><span><b>'+esc(m.name)+(m.custom?' (yours)':'')+'</b><small>'+esc(m.desc)+((m.needs||[]).length?' Needs: '+m.needs.map(n=>modBy(n).name).join(', ')+'.':'')+'</small></span>'
+      +(m.kind==='fusion'?'':'<button class="tog" type="button" data-a="mod" data-m="'+esc(m.id)+'" aria-pressed="'+modOn(m.id)+'" aria-label="'+esc(m.name)+'">'+(modOn(m.id)?'On':'Off')+'</button>')+'</div>').join('')).join('')
+    +'<h3>Tuning</h3><label for="sBound">Decision bound: \u00b1<span id="sBoundV">'+S.bound.toFixed(1)+'</span> <small class="muted">(higher waits for more evidence)</small></label><input id="sBound" type="range" min="1" max="5" step="0.1" value="'+S.bound+'">'
+    +'<label for="sStyle">Text Style weight: <span id="sStyleV">'+S.styleK.toFixed(2)+'</span>\u00d7</label><input id="sStyle" type="range" min="0.25" max="2" step="0.05" value="'+S.styleK+'">'
+    +'<label>Replay speed</label><div class="seg2" role="group" aria-label="Replay speed">'+[['normal','Real Feel'],['fast','Fast'],['instant','Instant']].map(([k,l])=>'<button type="button" data-a="speed" data-s="'+k+'" aria-pressed="'+(S.speed===k)+'">'+l+'</button>').join('')+'</div>'
+    +'<h3>Bring Your Own</h3><p>Load a rule module or a recorded contact as JSON (from a file or pasted below). A recording can carry real keystroke timings from hardware, and they replay exactly. Nothing is sent anywhere.</p>'
+    +'<div class="brow"><button class="b" type="button" data-a="file">Choose a JSON File</button><input type="file" id="sFile" accept=".json,application/json" hidden></div>'
+    +'<label for="sPaste">Or paste JSON</label><textarea id="sPaste" spellcheck="false" placeholder="{&quot;tell&quot;: &quot;module&quot;, ...}"></textarea>'
+    +'<div class="brow"><button class="b" type="button" data-a="load">Load It</button><button class="b" type="button" data-a="exMod">Save an Example Module</button><button class="b" type="button" data-a="exRec">Save This Chat as a Recording</button></div>'
+    +'<p class="msg-note" id="modMsg" role="status"></p>'
+    +(MODULES.some(m=>m.custom)||CASES.length>BUILTIN?'<div class="brow"><button class="b" type="button" data-a="clearCustom">Remove What You Loaded</button></div>':'')
+    +'<details><summary>For Developers</summary><div><p>Code can add a detector from the browser console or a wrapper page:</p><pre>TELL.register({\n  id: "mine", name: "My Detector", kind: "detector",\n  level: "line", needs: ["keys"],\n  run(ctx) {  // ctx.msg.text, ctx.rec, ctx.feat, ctx.win\n    return {llr: 0.4, why: "a reason"};\n  }\n});</pre><p>llr is evidence in log-odds: above 0 leans machine. TELL.events() returns this chat\u2019s event log, and TELL.modules lists every module.</p></div></details>';
+}
+function scoreHtml(){
+  if(!S.scorer)return'<h3>Scorer</h3><p>The scorer is running in the background, grading every call, probe, flag, and step-up check. It is hidden so it doesn\u2019t give anything away.</p><div class="brow"><button class="b go" type="button" data-a="scorer">Show the Scorer</button></div>';
+  const c=run.c,K=S.cost,them=run.msgs.filter(m=>m.who==='them');const proj=VERDICTS.map(v=>({v,s:scoreCall(c,run,v,75)}));
+  const tg=them.filter(m=>m.tagged).length;
+  return'<h3>Scorer <small>backend view</small></h3><div class="brow"><button class="tog" type="button" data-a="scorer" aria-pressed="true">Shown</button><button class="tog" type="button" data-a="spoil" aria-pressed="'+S.spoil+'">Show Answers</button></div>'
+    +'<table class="tbl"><tbody><tr><td>Truth</td><td>'+(S.spoil||run.done?'<b>'+esc(TRUTH[c.truth])+'</b>':'hidden until you call it')+'</td></tr><tr><td>Turns used</td><td class="n">'+run.turn+' of '+MAX_TURNS+'</td></tr>'
+    +'<tr><td>Probes used</td><td class="n">'+run.msgs.filter(m=>m.who==='me'&&m.probe).length+'</td></tr><tr><td>Step-up checks</td><td class="n">'+run.steps+'</td></tr><tr><td>Lines flagged</td><td class="n">'+tg+'</td></tr>'
+    +(S.spoil?'<tr><td>Lines a machine wrote</td><td class="n">'+them.filter(m=>m.truthM).length+' of '+them.length+'</td></tr>':'')+'</tbody></table>'
+    +(S.spoil?'<h3>If You Called It Now <small>at 75% sure</small></h3><table class="tbl"><tbody>'+proj.map(p=>'<tr><td>'+esc(TRUTH[p.v])+'</td><td class="n">'+(p.s.pts>0?'+':'')+p.s.pts+'</td></tr>').join('')+'</tbody></table>':'')
+    +'<h3>Costs <small>tune the policy</small></h3>'
+    +[['wrongPerson','Accusing a person'],['missMachine','Letting a machine through'],['step','Each step-up check'],['earlyTurn','Bonus per turn left'],['close','Close call credit']].map(([k,l])=>'<div class="sw"><label for="c-'+k+'" style="margin:0">'+l+'</label><input type="number" id="c-'+k+'" data-cost="'+k+'" min="0" max="500" step="5" value="'+K[k]+'"></div>').join('')
+    +(()=>{const s=shiftStats();return'<h3>This Shift</h3><p>'+s.pts+' points, '+s.right+' of '+s.n+' right, calibration '+s.brier.toFixed(3)+'.</p>'})();
+}
+
+/* ---------- saving and loading files ---------- */
+async function saveFile(name,blob,msg){
+  let dl=null;try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});if(msg)msg.textContent='Saved '+name+'.';return true}catch(e){if(msg)msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn\u2019t available here. Open the page in your browser instead.';return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(msg)msg.textContent='Downloaded '+name+'.';return true;
+}
+const jsonBlob=o=>new Blob([JSON.stringify(o,null,2)],{type:'application/json'});
+function readRuleModule(o){
+  if(!o||o.tell!=='module')return{ok:false,why:'Not a Tell module (it needs "tell": "module").'};
+  const id=String(o.id||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16);if(id.length<2)return{ok:false,why:'The module needs an id of 2 to 16 letters or digits.'};
+  if(MODULES.some(m=>m.id===id&&!m.custom))return{ok:false,why:'That id is taken by a built-in module.'};
+  const rules=[];for(const r of(Array.isArray(o.rules)?o.rules:[]).slice(0,40)){const src=String(r&&r.re||'').slice(0,200);if(!src)continue;let re;try{re=new RegExp(src,String(r.flags||'i').replace(/[^gimsu]/g,'').replace('g',''))}catch(e){continue}
+    rules.push({re,llr:clamp(+r.llr||0,-1.5,1.5),why:tidy(r.why||src,80)})}
+  if(!rules.length)return{ok:false,why:'The module has no usable rules.'};
+  const level=['inside','line','group','chat'].includes(o.level)?o.level:'line';
+  const m={id,custom:true,kind:'detector',level,name:tidy(o.name||id,40),desc:tidy(o.desc||'Your rule module: '+rules.length+' rules.',200),src:o,
+    run(c){let s=0;const why=[];for(const r of rules)if(r.re.test(c.msg.text)){s+=r.llr;why.push(r.why)}return why.length?{llr:s,why:why.join('; ')}:null}};
+  return{ok:true,m};
+}
+function addModule(m,quiet){const i=MODULES.findIndex(x=>x.id===m.id);if(i>=0)MODULES.splice(i,1);MODULES.splice(MODULES.length-1,0,m);if(!quiet&&run)reread()}
+function reread(){if(!run)return;for(const msg of run.msgs){if(msg.who!=='them'||!msg.rec)continue;for(const m of MODULES.filter(x=>x.custom)){let o=null;try{o=m.run({msg,rec:msg.rec,feat:msg.feat,S,dev:dev()})}catch(e){}if(o&&Number.isFinite(o.llr))msg.sig[m.id]={llr:clamp(o.llr,-3,3),why:tidy(o.why,200)};else delete msg.sig[m.id]}}rescore(true)}
+function readCase(o){
+  if(!o||o.tell!=='case')return{ok:false,why:'Not a Tell recording (it needs "tell": "case").'};
+  const truth=Object.keys(TRUTH).includes(o.truth)?o.truth:null;if(!truth)return{ok:false,why:'The recording needs a truth: '+Object.keys(TRUTH).join(', ')+'.'};
+  const msgs=(Array.isArray(o.messages)?o.messages:[]).slice(0,40).map(m=>typeof m==='string'?{t:tidy(m,600)}:m&&typeof m==='object'?{t:tidy(m.t,600),m:['typed','paste','insert'].includes(m.m)?m.m:undefined,g:['specific','evasive','contradict'].includes(m.g)?m.g:undefined,keys:Array.isArray(m.keys)?m.keys.slice(0,4000):undefined}:null).filter(m=>m&&m.t);
+  if(!msgs.length)return{ok:false,why:'The recording has no messages.'};
+  const id='x'+fnv(JSON.stringify(msgs).slice(0,2000)).slice(0,7);
+  const prof=truth==='machine'||truth==='agent'?{mode:truth==='agent'?'agent':'bot'}:truth==='paste'?{mode:'paste',wpm:36,var:0.5,typo:0.06,think:[8000,15000]}:{mode:'human',wpm:40,var:0.55,typo:0.08,think:[2500,6000]};
+  const attest=['ok','fail','none'].includes(o.device)?o.device:'ok';
+  const c={id,custom:true,name:tidy(o.name||'Recorded contact',40),role:tidy(o.role||'From a recording',80),color:'#475569',truth,wants:tidy(o.wants||'Unknown',160),brief:tidy(o.brief||'A recorded chat. Its messages replay in order, one for each thing you send.',300),
+    prof,device:{attest,level:attest==='ok'?2:attest==='fail'?1:0},stepup:truth==='human'||truth==='paste'?'pass':'fail',open:msgs.slice(0,1),r:{},free:msgs.slice(1).length?msgs.slice(1):[{t:'\u2026'}],again:null,
+    lesson:tidy(o.lesson||'This contact came from a recording.',300),src:o};
+  return{ok:true,c};
+}
+function loadJson(text){
+  let o;try{o=JSON.parse(text)}catch(e){return'That isn\u2019t valid JSON.'}
+  if(o&&o.tell==='module'){const t=readRuleModule(o);if(!t.ok)return t.why;addModule(t.m);custom.mods=custom.mods.filter(x=>x.id!==t.m.id);custom.mods.push(o);saveCustom();return'Loaded the module '+t.m.name+'. It is on, and this chat was re-read.'}
+  if(o&&o.tell==='case'){const t=readCase(o);if(!t.ok)return t.why;if(CASES.some(c=>c.id===t.c.id))return'That recording is already loaded.';CASES.push(t.c);custom.cases.push(o);saveCustom();return'Loaded the contact '+t.c.name+'. Find it at the bottom of Contacts.'}
+  return'Nothing to load: the JSON needs "tell": "module" or "tell": "case".';
+}
+const saveCustom=()=>store.set('custom',JSON.stringify(custom));
+const EX_MOD={tell:'module',v:1,id:'urgency',name:'Urgency Pressure',level:'line',desc:'Flags pressure tactics often used in scams.',
+  rules:[{re:'immediately|right now|urgent|every minute',llr:0.4,why:'pressure to act now'},{re:'password|credential|gate code|pin\\b',llr:0.5,why:'asks for a secret'},{re:'\\b(lol|haha)\\b',llr:-0.2,why:'joking around'}]};
+function recordingOf(r){return{tell:'case',v:1,name:r.c.name,role:r.c.role,truth:r.c.truth,device:r.c.device.attest,wants:r.c.wants,lesson:r.c.lesson,
+  messages:r.msgs.filter(m=>m.who==='them').map(m=>({t:m.text,g:m.tag||undefined,keys:m.sim.ev.map(e=>[Math.round(e.t),{key:'k',back:'b',paste:'p',insert:'i'}[e.k],e.k==='key'?e.ch:e.k==='back'?undefined:e.n])}))}}
+
+/* ---------- layout: three ways to sit on the screen ---------- */
+function layoutTell(){
+  const v=VIEW;if(!v)return;const vv=window.visualViewport;
+  const vh=vv?Math.min(v.h,vv.height+vv.offsetTop-v.y):v.h;   /* the keyboard on a phone: shrink to what's left above it */
+  Object.assign(tell.style,{left:v.x+'px',top:v.y+'px',width:v.w+'px',height:Math.max(200,vh)+'px'});
+  const w=v.w,h=vh,mode=w>=1200&&h>=560?'xl':w>=760&&h>=480?'wide':w>h&&w>=560?'side':'up';
+  if(mode!==layoutMode){layoutMode=mode;playEl.className=mode+(sheet&&mode==='up'?' sheet':'');if(run&&screen==='chat'){renderTabs();renderDash();renderFlow()}}
+  if(run&&screen==='chat'){renderTyping();if(tab==='live')drawSpark($('lvSpark'))}
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{layoutTell();const l=$('tLog');if(l)l.scrollTop=l.scrollHeight})}
+GAME.layout=v=>{VIEW={x:v.x,y:v.y,w:v.w,h:v.h};layoutTell()};
+function setSheet(on){sheet=on;playEl.classList.toggle('sheet',on&&layoutMode==='up');$('bDash').setAttribute('aria-expanded',String(on));if(on){renderTabs();renderDash();setTimeout(()=>{const t=$('tab-'+tab);if(t)t.focus()},30)}else $('bDash').focus()}
+
+/* ---------- taps and keys ---------- */
+tell.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;A.init();
+  if(a==='open'){renderBrief(+b.dataset.i)}
+  else if(a==='chat'){openChat(+b.dataset.i)}
+  else if(a==='board'){showBoard()}
+  else if(a==='report'){renderReport()}
+  else if(a==='reset'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap Again to Clear Everything';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Start the Shift Over'}},4000);return}RES={};saveRes();for(const k in runs)delete runs[k];run=null;showBoard()}
+  else if(a==='probe'){const p=PROBES.find(x=>x.id===b.dataset.p);if(p)meSay(p.say,p.id)}
+  else if(a==='why'){const m=run.msgs[+b.dataset.i];m.open=!m.open;renderLog()}
+  else if(a==='flag'){const m=run.msgs[+b.dataset.i];m.tagged=!m.tagged;emit('sys','you.flag  line '+(+b.dataset.i+1)+'  '+(m.tagged?'on':'off'),[]);renderLog();if(tab==='score')renderDash()}
+  else if(a==='tab'){tab=b.dataset.t;renderTabs();renderDash();const t=$('tab-'+tab);if(t)t.focus()}
+  else if(a==='sheet'){setSheet(false)}
+  else if(a==='mod'){const id=b.dataset.m;S.mods[id]=!modOn(id);saveSet();emit('sys','module.'+(modOn(id)?'on':'off')+'  '+id,[id]);
+    if(id==='channel'&&modOn('channel')&&run&&run.late.length){for(const t of run.late)sysMsg('Reported late: '+t+' Earlier lines are re-marked.','alert');run.late=[]}
+    rescore(true);renderLog();renderDash()}
+  else if(a==='speed'){S.speed=b.dataset.s;saveSet();renderDash()}
+  else if(a==='marks'){S.marks=!S.marks;saveSet();renderLog();renderDash()}
+  else if(a==='ghost'){S.ghost=!S.ghost;saveSet();document.body.classList.toggle('noGhost',!S.ghost);renderDash()}
+  else if(a==='scorer'){S.scorer=!S.scorer;saveSet();renderDash()}
+  else if(a==='spoil'){S.spoil=!S.spoil;saveSet();renderDash()}
+  else if(a==='pick'&&b.dataset.v){callPick=b.dataset.v;renderCall();const n=boardEl.querySelector('[data-v="'+callPick+'"]');if(n)n.focus()}
+  else if(a==='file'){$('sFile').click()}
+  else if(a==='lock'){lockCall()}
+  else if(a==='back'){openChat(ci)}
+  else if(a==='review'){openChat(ci)}
+  else if(a==='load'){const msg=loadJson($('sPaste').value);renderLog();if(/^Loaded/.test(msg))renderDash();$('modMsg').textContent=msg}
+  else if(a==='exMod'){saveFile('tell-example-module.json',jsonBlob(EX_MOD),$('modMsg'))}
+  else if(a==='exRec'){if(run)saveFile('tell-recording-'+run.c.id+'.json',jsonBlob(recordingOf(run)),$('modMsg'))}
+  else if(a==='clearCustom'){custom={cases:[],mods:[]};saveCustom();for(let i=MODULES.length-1;i>=0;i--)if(MODULES[i].custom)MODULES.splice(i,1);CASES.length=BUILTIN;if(run)rescore(true);renderLog();renderDash()}
+  else if(a==='saveLog'){if(run)saveFile('tell-events-'+run.c.id+'.json',jsonBlob({tell:'events',v:1,contact:run.c.id,events:run.log}),$('logMsg'))}
+  else if(a==='saveRep'){const s=shiftStats();saveFile('tell-shift-report.json',jsonBlob({tell:'report',v:1,version:VERSION,points:s.pts,right:s.right,of:s.n,falseAccusations:s.fa,missed:s.miss,brier:s.brier,
+    calls:s.rs.map(x=>({contact:x.c.id,call:x.r.v,truth:x.c.truth,confidence:x.r.conf,points:x.r.pts,turns:x.r.turns,steps:x.r.steps})),costs:S.cost}),$('repMsg'))}
+});
+$('bDash').addEventListener('click',()=>setSheet(!sheet));
+$('tStep').addEventListener('click',()=>{A.init();stepUp()});
+$('tCall').addEventListener('click',()=>{if(run&&!run.done)renderCall()});
+$('tBoardBtn').addEventListener('click',()=>showBoard());
+$('tForm').addEventListener('submit',e=>{e.preventDefault();A.init();const t=$('tIn').value;if(!t.trim()||!run||run.busy||run.done||run.turn>=MAX_TURNS)return;$('tIn').value='';autoGrow();meSay(t,intentOf(t))});
+const autoGrow=()=>{const t=$('tIn');t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight+4)+'px'};
+$('tIn').addEventListener('input',autoGrow);
+/* the player's own keystrokes: timing only, so the dashboard can show how they look from the other side */
+$('tIn').addEventListener('keydown',e=>{
+  e.stopPropagation();if(!run)return;
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const f=$('tForm');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));return}
+});
+$('tIn').addEventListener('input',e=>{if(!run)return;const now=performance.now(),it=e.inputType||'';
+  if(/^delete/.test(it))run.me.ev.push({t:now,k:'back'});else if(it==='insertFromPaste'||it==='insertFromDrop'){run.me.pasted=true}else if(/^insert/.test(it))run.me.ev.push({t:now,k:'key',ch:'\u2022'});else return;
+  if(run.me.ev.length%4===0&&tab==='live'&&screen==='chat')renderDash()});
+$('tIn').addEventListener('paste',()=>{if(run){run.me.pasted=true;emit('key','you.paste',[]);if(tab==='live')renderDash()}});
+tell.addEventListener('input',e=>{
+  const t=e.target;if(t.id==='sBound'){S.bound=+t.value;$('sBoundV').textContent=S.bound.toFixed(1);saveSet();if(run){rescore(false);renderStrip();renderLog()}}
+  else if(t.id==='sStyle'){S.styleK=+t.value;$('sStyleV').textContent=S.styleK.toFixed(2);saveSet();if(run){for(const m of run.msgs)if(m.who==='them'&&m.feat){const o=modBy('style').run({feat:m.feat,S});if(o)m.sig.style={llr:o.llr,why:o.why};else delete m.sig.style}rescore(false);renderStrip();renderLog()}}
+  else if(t.dataset&&t.dataset.cost){S.cost[t.dataset.cost]=clamp(Math.round(+t.value||0),0,500);saveSet()}
+});
+tell.addEventListener('change',e=>{
+  if(e.target.id==='sFile'){const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>2e6){$('modMsg').textContent='That file is over 2 MB.';return}
+    const rd=new FileReader();rd.onload=()=>{const msg=loadJson(String(rd.result));renderLog();renderDash();$('modMsg').textContent=msg};rd.readAsText(f);e.target.value=''}
+  if(e.target.id==='sBound'||e.target.id==='sStyle')renderDash();
+});
+tell.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))e.stopPropagation();if(e.key==='Escape'&&sheet){e.stopPropagation();setSheet(false)}});
+
+/* ---------- the hooks the game core calls ---------- */
+GAME.start=()=>{state='play';showPanel(null);tell.hidden=false;document.body.classList.toggle('noGhost',!S.ghost);
+  if(run&&screen==='chat'&&!run.done)openChat(ci);else showBoard()};
+GAME.inPlay=()=>state==='play';
+GAME.onPause=()=>{tell.hidden=true};
+GAME.onResume=()=>{tell.hidden=state!=='play';layoutTell()};
+GAME.toMenu=()=>{state='menu';tell.hidden=true;$('tstrip').hidden=true;setSheet(false)};
+GAME.onStart=()=>{loadCustom();custom=store.json('custom',{cases:[],mods:[]});if(!custom||!Array.isArray(custom.cases))custom={cases:[],mods:[]};if(!Array.isArray(custom.mods))custom.mods=[]};
+GAME.canLeave=()=>!(state==='play'&&run&&!run.done&&run.msgs.length);
+GAME.key=()=>false;
+GAME.state=()=>({screen,ci,turn:run&&run.turn,total:run&&+run.total.toFixed(3),state:run&&run.state,res:RES});
+GAME.how=()=>'<p>It\u2019s storm night and you have the duty desk. Seven contacts message you. Each claims to be someone. Your job: work out who, or what, is on the other end before you act on what they ask.</p>'
+  +'<ul><li><b>Chat:</b> type anything, or tap a probe (Who are you?, Local detail, Curveball and more). You get '+MAX_TURNS+' messages per contact.</li>'
+  +'<li><b>Watch them type:</b> every message plays out keystroke by keystroke, with corrections shown struck through. Pasted and software-inserted text arrives all at once.</li>'
+  +'<li><b>Read the dashboard:</b> the Machine Meter at the top moves live. Not Enough Evidence is a real answer: short chat is weak evidence.</li>'
+  +'<li><b>Step-Up Check:</b> asks the contact\u2019s device for a fresh passkey. It proves a person is there, not who wrote the words. It costs points.</li>'
+  +'<li><b>Flag</b> lines you think a machine wrote, then <b>Make the Call</b> and say how sure you are. Accusing a person costs the most.</li>'
+  +'<li>On a phone held upright, tap <b>Dashboard</b> for the full readout. Turn the phone sideways, or use a computer, to see it beside the chat.</li></ul>';
+GAME.menuNotes=()=>{const n=CASES.filter(c=>RES[c.id]).length;return(n?'<p class="muted">'+n+' of '+CASES.length+' contacts called this shift.</p>':'')+(store.ok?'':'<p class="muted">This browser isn\u2019t keeping your progress, so a reload starts over.</p>')};
+const levelsText=()=>'<p>Tell reads a chat at four levels, from the smallest to the largest.</p><ul>'
+  +'<li><b>Inside the line:</b> each keystroke as it happens. Hands are uneven, slip, and fix their slips at odd moments. Software either has no keystrokes at all or has them on a timer.</li>'
+  +'<li><b>The line:</b> one message. How long it took to compose against its length, how fast it came after yours, and its wording.</li>'
+  +'<li><b>Groups of lines:</b> every three lines. Machines repeat themselves, keep even lengths and delays, and steer back to one request.</li>'
+  +'<li><b>The whole chat:</b> all of it together, in a sequential test that waits until the evidence passes a bound. Below the bound it says Not Enough Evidence.</li></ul>'
+  +'<p>One rule holds it together: detectors can only lower trust. Only hard evidence, a passed step-up check or a signed delegation, can raise it.</p>';
+const modsText=()=>'<p>Every signal comes from a module: sensors (keystrokes, device, channel), detectors, and fusion. The sensors in this demo are simulators that know the truth, so the game can be scored. Each has the same small interface, so real hardware, recorded logs, or outside code can take a simulator\u2019s place without changing the game.</p>'
+  +'<p>In the Modules tab you can switch any module off and watch the whole chat re-scored, tune the decision bound and the Text Style weight, load your own rule module or recorded contact as JSON, and save any chat as a recording. The Data Flow tab shows every event moving through the modules.</p>';
+const privacyText=()=>'<p>Nothing you type leaves this device. There is no AI and no server: every contact is written in advance. Your calls and settings are kept in this browser only. Files you save (reports, recordings, event logs) go only where you put them.</p>';
+const link=(name,url,text)=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer"><b>'+esc(name)+'</b>'+esc(text)+'<small>Opens '+esc(url.replace(/^https:\/\/(www\.)?/,'').split('/')[0])+'</small></a></li>';
+const learnText=()=>'<p>Tell is a judgment game about evidence. The meter is a fallible advisor: the skill is learning when to trust it.</p><ul class="links">'
+  +link('Keystroke dynamics','https://en.wikipedia.org/wiki/Keystroke_dynamics','How the rhythm of typing can tell people apart, and tell people from software.')
+  +link('Sequential probability ratio test','https://en.wikipedia.org/wiki/Sequential_probability_ratio_test','The idea behind Evidence Fusion: add evidence until it passes a bound, and say nothing before.')
+  +link('Turing test','https://en.wikipedia.org/wiki/Turing_test','The classic version of this game, played with words alone.')
+  +link('Brier score','https://en.wikipedia.org/wiki/Brier_score','How the scorer grades your confidence.')+'</ul><p class="muted">These links go to other websites, run by other people.</p>';
+GAME.sections=[{id:'levels',title:'The Four Levels',html:levelsText},{id:'mods',title:'Modules and Data',html:modsText},{id:'privacy',title:'Privacy',html:privacyText},{id:'learn',title:'Learn the Ideas',html:learnText}];
+
+/* the developer hook, and one for tests */
+window.TELL={register(m){if(!m||typeof m.run!=='function')throw new Error('A module needs a run(ctx) function.');const id=String(m.id||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16);if(id.length<2)throw new Error('A module needs an id.');
+    if(MODULES.some(x=>x.id===id&&!x.custom))throw new Error('That id is taken by a built-in module.');
+    addModule({id,custom:true,kind:'detector',level:m.level||'line',needs:Array.isArray(m.needs)?m.needs.filter(n=>modBy(n)):[],name:tidy(m.name||id,40),desc:tidy(m.desc||'Registered from code.',200),run:m.run});renderDash();return id},
+  get modules(){return MODULES.map(m=>({id:m.id,kind:m.kind,level:m.level,name:m.name,on:modOn(m.id)}))},events:()=>run?run.log.slice():[],simulate,inputRecord,textFeatures};
+window.__tell={get run(){return run},get S(){return S},get RES(){return RES},get screen(){return screen},CASES,MODULES,PROBES,meSay,stepUp,openChat,renderCall,lockCall,showBoard,loadJson,
+  pick(v,c){callPick=v;callConf=c||75},get layoutMode(){return layoutMode},flush(){let n=0;const r=run;while(r&&run===r&&r.Q.length&&n++<50000){const q=r.Q.shift();if(q.at>r.clock)r.clock=q.at;q.fn()}}};
+/* ==== APP CODE END ==== */
+
+boot();
+})();
+</script>
+</body>
+</html>
