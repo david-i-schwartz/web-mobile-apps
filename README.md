@@ -81,6 +81,8 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
 - [`shed/`](https://david-i-schwartz.github.io/web-mobile-apps/shed/): SHED, Woodshed
+- [`viz/`](https://david-i-schwartz.github.io/web-mobile-apps/viz/): VIZ, Live Visualizer
+- [`z3/`](https://david-i-schwartz.github.io/web-mobile-apps/z3/): Z3, Moto Z3 Projector
 
 ### Make Your Own
 
