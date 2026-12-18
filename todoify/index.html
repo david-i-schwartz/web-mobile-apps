@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4F46E5">
+<meta name="generator" content="Manifest 1.15.1">
+<title>TODO: ToDoIfy</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234F46E5%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ETODO%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "TODO",
+ "name": "ToDoIfy",
+ "tagline": "Turn a photo of scrawled notes into to-do cards: read the handwriting, fix what it got wrong, assign each one, and keep the list on this device.",
+ "version": "0.1",
+ "date": "18 Dec 2026",
+ "unit": {
+  "one": "to-do",
+  "many": "to-dos"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#4F46E5",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Reading handwriting by computer",
+   "links": [
+    {
+     "title": "Handwriting recognition",
+     "url": "https://en.wikipedia.org/wiki/Handwriting_recognition",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Optical character recognition",
+     "url": "https://en.wikipedia.org/wiki/Optical_character_recognition",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Vision language model",
+     "url": "https://en.wikipedia.org/wiki/Large_language_model#Multimodality",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "Turning notes into actions",
+   "links": [
+    {
+     "title": "Getting Things Done",
+     "url": "https://en.wikipedia.org/wiki/Getting_Things_Done",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Action item",
+     "url": "https://en.wikipedia.org/wiki/Action_item",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "The files it saves",
+   "links": [
+    {
+     "title": "iCalendar (.ics)",
+     "url": "https://en.wikipedia.org/wiki/ICalendar",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Comma-separated values (.csv)",
+     "url": "https://en.wikipedia.org/wiki/Comma-separated_values",
+     "source": "Wikipedia"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1, 18 Dec 2026: the first version, made with Manifest 1.15.1.",
+  "Add Notes takes photos or scans of handwritten notes (several pages at once), or notes you type or paste.",
+  "Read My Notes asks an AI you choose to read the handwriting: Claude when the page is open on claude.ai, or any AI with an OpenAI-style address. With no AI, you type what the notes say and ToDoIfy makes the cards.",
+  "Check the Cards shows each to-do with what was written, the best reading, other possible readings and an Other box for what you meant. Give it a person, a date and a list, then Approve or Skip.",
+  "My To-Dos keeps the approved list. Copy it, share it, or save it for a calendar (.ics) or a spreadsheet (.csv). Save Backup and Open Backup keep a copy in a file."
+ ],
+ "credits": [
+  "Written for TODO by Dave Schwartz with Claude. No outside code, fonts or pictures.",
+  "Handwriting is read only by the AI you turn on under AI Reader; ToDoIfy itself contacts nothing.",
+  "The offline helper and Home Screen icons come from the Web & Mobile Apps site builder (Manifest)."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/todoify/",
+ "oldCodes": [],
+ "key": "todo:",
+ "oldKeys": [],
+ "ext": ".todo.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- TODO's accent colours (from the spec) ---- */
+:root{--accent:#4F46E5;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#8D87EE;--accent-ink:#171626}}
+:root[data-theme="dark"]{--accent:#8D87EE;--accent-ink:#171626}
+/* ==== APP CSS START ==== */
+/* TODO's own styles: big touch targets, one card per to-do. */
+.controls.solo{max-width:680px}
+.btn.big{min-height:52px;font-size:17px;padding:0 22px;font-weight:700}
+.fl{display:block;font-weight:600;margin:12px 0 4px}
+.pickrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch;margin-top:6px}
+@media (max-width:420px){.pickrow{grid-template-columns:1fr}}
+#pickLbl{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#pasteIn{height:52px;min-height:52px;resize:none;align-self:center;font:inherit;font-size:15px;padding:12px;border-radius:12px;border:2px dashed var(--line);background:var(--panel);color:var(--ink);box-sizing:border-box;width:100%}
+#pasteIn.over{border-color:var(--accent)}
+.thumbs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.thumbs li{position:relative;width:96px}
+.thumbs img{display:block;width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--chip)}
+.thumbs span{display:block;font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
+.thumbs .x{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#ctxIn,.otherIn,.assign input,.ep input,.ep select,.opt input{min-height:48px;font-size:16px;width:100%;box-sizing:border-box}
+#typeIn,#copyBox{width:100%;box-sizing:border-box;font:inherit;font-size:16px}
+#readOut{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:6px 0}
+.status{display:flex;align-items:center;gap:10px;min-height:48px;margin:2px 0 4px;font-size:15px;color:var(--muted)}
+.status span{flex:1;min-width:0}
+.tcard{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:6px 14px 12px;margin:14px 0}
+.tcard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:8px 0 4px}
+.kind{font-size:13px;font-weight:600;color:var(--muted)}
+.wrote{margin:4px 0 8px;font-size:15px;overflow-wrap:anywhere}
+.wrote b{color:var(--muted);font-weight:600}
+.reads{border:0;margin:0;padding:0}
+.reads legend{font-weight:700;padding:0;margin-bottom:2px}
+.reads label{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;line-height:1.3;cursor:pointer;overflow-wrap:anywhere}
+.reads input[type=radio]{width:24px;height:24px;flex:none;margin:0}
+.reads .alt{color:var(--muted);font-size:13px;margin-left:auto;flex:none}
+.otherRow{padding-left:36px}
+.unsure{font-size:14px;color:var(--muted);margin:6px 0 0}
+.assign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:480px){.assign{grid-template-columns:1fr 1fr}.assign label:last-child{grid-column:1/-1}}
+.assign label{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.assign input{margin-top:2px}
+.group .items{list-style:none;margin:0;padding:0}
+.items li{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.items li:first-child{border-top:0}
+.item{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 4px;cursor:pointer;font-size:18px;line-height:1.3}
+.item input[type=checkbox]{width:28px;height:28px;flex:none;margin:0}
+.item .t{overflow-wrap:anywhere}
+.item small{display:block;font-size:14px;color:var(--muted)}
+.items li.done .t>span{text-decoration:line-through;color:var(--muted)}
+.ix{flex:none;width:48px;min-height:54px;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
+.ix:active{background:var(--chip)}
+#whoShow{min-height:48px;font-size:16px;margin:6px 0}
+.modes{border:0;margin:6px 0 0;padding:0}
+.modes legend{font-weight:700;padding:0}
+.modes label{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:6px 0;cursor:pointer}
+.modes input{width:24px;height:24px;flex:none;margin:2px 0 0}
+.modes small{display:block;color:var(--muted);font-size:14px}
+.ep{border-top:1px solid var(--line);margin-top:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:48px}
+.checks input{width:24px;height:24px}
+#openLbl{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+input[type=date],input[type=url],input[type=password],#typeIn,#copyBox{border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:7px 10px;min-height:44px}
+.pick{position:relative;overflow:hidden}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TODO">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../general-apps/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so TODO can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/todoify/">https://david-i-schwartz.github.io/web-mobile-apps/todoify/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">TODO: ToDoIfy</h1>
+  <p id="appTag">Turn a photo of scrawled notes into to-do cards: read the handwriting, fix what it got wrong, assign each one, and keep the list on this device.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="notesGroup" data-ui="notesSec" open>
+      <summary><h2>1. Add Notes</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-notes" aria-label="Help: add notes">?</button>
+      <div class="sub tip" id="t-notes" hidden>
+        <p>Start with a photo or scan of your notes. Several pages at once is fine.</p>
+        <ul>
+          <li><b>Choose Photos</b> takes pictures from your phone or computer, or opens the camera. If a viewer blocks that, copy the photo and paste it in the box beside it.</li>
+          <li>Say what the notes are about, if you like (<i>meeting with our adviser</i>). It helps the AI guess what you meant.</li>
+          <li><b>Read My Notes</b> sends the photos to the AI you chose under <b>AI Reader</b>, which reads the handwriting and makes a card for each to-do.</li>
+          <li>No AI? Tap <b>Type Them Instead</b>, look at the photo, and type one to-do on each line.</li>
+          <li>Photos stay on this page only until you close it. ToDoIfy keeps the cards and to-dos, not the pictures.</li>
+        </ul>
+      </div>
+      <div class="pickrow">
+        <label class="btn primary big pick" id="pickLbl">Choose Photos<input type="file" id="pickIn" accept="image/*" multiple aria-label="Choose photos"></label>
+        <textarea id="pasteIn" rows="1" aria-label="Paste a photo here" placeholder="Or paste a photo here"></textarea>
+      </div>
+      <ul class="thumbs" id="thumbs" aria-label="Pages to read"></ul>
+      <label class="fl" for="ctxIn">What are these notes about? (optional)</label>
+      <input type="text" id="ctxIn" maxlength="200" placeholder="Like: meeting with our financial adviser" autocapitalize="sentences">
+      <div class="btns">
+        <button type="button" class="btn primary big" id="readBtn">Read My Notes</button>
+        <button type="button" class="btn" id="stopBtn" hidden>Stop Reading</button>
+        <button type="button" class="btn" id="typeBtn" aria-expanded="false" aria-controls="typeBox">Type Them Instead</button>
+      </div>
+      <p class="sub" id="readMsg" aria-live="polite"></p>
+      <div id="typeBox" hidden>
+        <label class="fl" for="typeIn">Type or paste your notes, one to-do on each line</label>
+        <textarea id="typeIn" rows="6" autocapitalize="sentences"></textarea>
+        <div class="btns"><button type="button" class="btn primary" id="makeBtn">Make Cards</button></div>
+      </div>
+      <details class="mini" id="readBox" data-ui="readSec" hidden>
+        <summary><h3>What the AI Read</h3></summary>
+        <div id="readOut"></div>
+      </details>
+    </details>
+    <details class="group" id="cardsGroup" data-ui="cardsSec" open>
+      <summary><h2>2. Check the Cards</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-cards" aria-label="Help: check the cards">?</button>
+      <div class="sub tip" id="t-cards" hidden>
+        <p>Each card is one to-do. Nothing goes on your list until you approve it.</p>
+        <ul>
+          <li><b>Written</b> is what the notes say, word for word. A <b>[?]</b> marks a word that was hard to read.</li>
+          <li>Pick the reading that says what you meant. If none is right, pick <b>Other</b> and type it.</li>
+          <li>Give it a person (<b>Who</b>), a date (<b>When</b>) and a <b>List</b> if you like. All three are optional.</li>
+          <li><b>Approve</b> puts it on <b>My To-Dos</b>. <b>Skip</b> drops the card. <b>Undo</b> takes back the last change.</li>
+        </ul>
+      </div>
+      <p class="status" id="cardStatus"><span id="cardMsg"></span><button type="button" class="btn" id="undoBtn" hidden>Undo</button></p>
+      <div id="cardList"></div>
+      <p class="sub" id="cardEmpty">No cards yet. Add notes above, then tap Read My Notes or Type Them Instead.</p>
+      <div class="btns" id="cardBtns" hidden>
+        <button type="button" class="btn" id="approveAll">Approve All Cards</button>
+        <button type="button" class="btn" id="clearCards">Skip All Cards</button>
+      </div>
+    </details>
+    <details class="group" id="todoGroup" data-ui="todoSec" open>
+      <summary><h2>3. My To-Dos</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-todo" aria-label="Help: my to-dos">?</button>
+      <div class="sub tip" id="t-todo" hidden>
+        <p>Your approved to-dos, kept on this device. Tap one to check it off, and tap it again to put it back.</p>
+        <ul>
+          <li><b>✎</b> sends a to-do back to <b>Check the Cards</b> to change it. <b>×</b> takes it off.</li>
+          <li><b>Copy To-Dos</b> puts the list on the clipboard, for a note, a message or another to-do app. <b>Share</b> opens your phone’s share menu.</li>
+          <li><b>Save for Calendar</b> makes an .ics file with each to-do that has a date, as an all-day item. Open it with Google Calendar or Outlook.</li>
+          <li><b>Save Spreadsheet</b> makes a .csv file that opens in Google Sheets or Excel.</li>
+        </ul>
+      </div>
+      <label class="fl" for="whoShow">Show to-dos for</label>
+      <select id="whoShow"></select>
+      <ul class="items" id="todoList" aria-label="To-dos"></ul>
+      <p class="sub" id="todoEmpty">No to-dos yet. Approve a card to put it here.</p>
+      <div class="btns">
+        <button type="button" class="btn" id="copyBtn">Copy To-Dos</button>
+        <button type="button" class="btn" id="shareBtn" hidden>Share</button>
+        <button type="button" class="btn" id="icsBtn">Save for Calendar</button>
+        <button type="button" class="btn" id="csvBtn">Save Spreadsheet</button>
+        <button type="button" class="btn" id="clearDone" hidden>Clear Checked To-Dos</button>
+      </div>
+      <p class="sub" id="todoMsg" aria-live="polite"></p>
+      <textarea id="copyBox" rows="6" readonly aria-label="To-dos as text" hidden></textarea>
+    </details>
+    <details class="group" id="aiGroup" data-ui="aiSec">
+      <summary><h2>AI Reader <span class="sub" id="aiShort"></span></h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-ai" aria-label="Help: AI reader">?</button>
+      <div class="sub tip" id="t-ai" hidden>
+        <p>ToDoIfy can’t read handwriting by itself. An AI you choose does it, and only when you tap <b>Read My Notes</b>. Until then, nothing leaves this device.</p>
+        <ul>
+          <li><b>Claude</b> works when this page is open on claude.ai. Claude asks you once before the first read.</li>
+          <li><b>My own AI</b> works anywhere: give the address of any AI that speaks the OpenAI style and can read pictures (OpenAI, Google Gemini, a school gateway, or Ollama or LM Studio on this computer), the model’s name, and a key if it needs one.</li>
+          <li>What goes: the photos, made smaller, and your line about what the notes are about. What comes back: the reading and the to-dos.</li>
+          <li>The key stays in this browser. Tick <b>Remember the key</b> only on your own device.</li>
+        </ul>
+      </div>
+      <fieldset class="modes">
+        <legend>Who reads the handwriting</legend>
+        <label><input type="radio" name="aiMode" value="none"> <span><b>No AI</b><small>You type what the notes say. Works with no signal.</small></span></label>
+        <label><input type="radio" name="aiMode" value="claude"> <span><b>Claude</b><small id="claudeNote">Only when this page is open on claude.ai.</small></span></label>
+        <label><input type="radio" name="aiMode" value="endpoint"> <span><b>My own AI</b><small>Any OpenAI-style address with a model that can read pictures.</small></span></label>
+      </fieldset>
+      <div class="ep" id="epBox" hidden>
+        <label class="fl" for="epPreset">Start from</label>
+        <select id="epPreset"></select>
+        <label class="fl" for="epUrl">Address</label>
+        <input type="url" id="epUrl" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <label class="fl" for="epModel">Model</label>
+        <input type="text" id="epModel" placeholder="The model’s name" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <label class="fl" for="epKey">Key</label>
+        <input type="password" id="epKey" placeholder="Leave blank for a model on this computer" autocomplete="off">
+        <div class="checks"><label><input type="checkbox" id="epRemember"> Remember the key on this device</label></div>
+        <div class="btns"><button type="button" class="btn" id="epTest">Test Connection</button></div>
+        <p class="sub" id="epMsg" aria-live="polite"></p>
+        <p class="sub">Each read sends the photos (made smaller) and your line about the notes to this address, and nothing else.</p>
+      </div>
+    </details>
+    <details class="group" id="optGroup" data-ui="optSec">
+      <summary><h2>Options</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-opt" aria-label="Help: options">?</button>
+      <div class="sub tip" id="t-opt" hidden>
+        <p><b>People</b> and <b>Lists</b> are offered when you fill in Who and List on a card. Separate them with commas.</p>
+        <p><b>Save Backup</b> keeps your cards, to-dos, people and lists in a file. <b>Open Backup</b> reads one back, on this device or another, and replaces what’s here (Undo takes it back).</p>
+      </div>
+      <div class="opt">
+        <label class="fl" for="peopleIn">People</label>
+        <input type="text" id="peopleIn" maxlength="400" placeholder="Like: Me, Sam, the accountant" autocapitalize="words">
+        <label class="fl" for="listsIn">Lists</label>
+        <input type="text" id="listsIn" maxlength="400" placeholder="Like: Money, House, Health" autocapitalize="words">
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="saveBtn">Save Backup</button>
+        <label class="btn pick" id="openLbl">Open Backup<input type="file" id="openIn" accept=".json,application/json" aria-label="Open backup"></label>
+      </div>
+      <p class="sub" id="optMsg" aria-live="polite"></p>
+    </details>
+    <datalist id="peopleDl"></datalist>
+    <datalist id="listsDl"></datalist>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">TODO 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* TODO: ToDoIfy 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* TODO's own code: photos in, an AI reader (optional), to-do cards to check and approve, the to-do list, files out.
+   Kept in this browser: todoify:data (cards, to-dos, people, lists), todoify:ai (which AI, its address and model, and the key
+   only if the person ticks Remember), and the core's todoify:settings. Photos are kept in memory only, never stored.
+   ToDoIfy contacts nothing until the person taps Read My Notes or Test Connection, and then only the AI they chose.
+   Data: {v:1, cards:[{id, page, written, opts:[text], pick (index, or -1 for Other), other, unsure, who, due, list, at}],
+          todos:[{id, t, who, due, list, written, done, at, doneAt}], people:[name], lists:[name]} */
+const DKEY=KEY+'data',AKEY=KEY+'ai',MAX_CARDS=300,MAX_TODOS=2000,MAX_PAGES=12,UNDO_MAX=30,TEXT_MAX=300,IMG_SIDE=1600;
+const clean=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n||TEXT_MAX).trim();
+const norm=s=>clean(s).toLocaleLowerCase();
+const when=v=>{const n=Math.round(Number(v));return Number.isFinite(n)&&n>0&&n<8.64e15?n:0};
+const okDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v+'T12:00:00'))?v:'';
+const nameList=(a,n)=>{const out=[],seen=new Set();for(const x of Array.isArray(a)?a:String(a||'').split(',')){const s=clean(x,40);if(s&&!seen.has(norm(s))){seen.add(norm(s));out.push(s)}if(out.length>=(n||50))break}return out};
+let idN=0;
+const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-12);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const niceDate=v=>{if(!v)return'';const d=new Date(v+'T12:00:00');return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})};
+
+/* ---------- data: everything read from storage or a file is tidied first (house rule 8) ---------- */
+function tidyCard(c){if(!c||typeof c!=='object')return null;
+  const opts=[];for(const o of Array.isArray(c.opts)?c.opts:[]){const s=clean(o);if(s&&!opts.some(x=>norm(x)===norm(s)))opts.push(s);if(opts.length>=4)break}
+  const other=clean(c.other);if(!opts.length&&!other)return null;
+  let pick=Math.round(Number(c.pick));if(!Number.isFinite(pick)||pick<-1||pick>=opts.length)pick=opts.length?0:-1;
+  return{id:clean(c.id,20)||newId(),page:Math.max(0,Math.min(99,Math.round(Number(c.page))||0)),written:clean(c.written),opts,pick,other,
+    unsure:clean(c.unsure),who:clean(c.who,40),due:okDate(c.due),list:clean(c.list,40),at:when(c.at)||Date.now()}}
+function tidyTodo(t){if(!t||typeof t!=='object')return null;const s=clean(t.t);if(!s)return null;
+  return{id:clean(t.id,20)||newId(),t:s,who:clean(t.who,40),due:okDate(t.due),list:clean(t.list,40),written:clean(t.written),done:!!t.done,at:when(t.at)||Date.now(),doneAt:when(t.doneAt)}}
+function tidyData(d){if(!d||typeof d!=='object')d={};const ids=new Set();
+  const uniq=x=>{if(!x)return null;while(ids.has(x.id))x.id=newId();ids.add(x.id);return x};
+  return{v:1,cards:(Array.isArray(d.cards)?d.cards:[]).slice(0,MAX_CARDS).map(tidyCard).map(uniq).filter(Boolean),
+    todos:(Array.isArray(d.todos)?d.todos:[]).slice(0,MAX_TODOS).map(tidyTodo).map(uniq).filter(Boolean),
+    people:nameList(d.people),lists:nameList(d.lists)}}
+let D=tidyData(null);
+const dataOut=()=>({v:1,cards:D.cards,todos:D.todos,people:D.people,lists:D.lists});
+const keep=()=>store.set(DKEY,dataOut());
+
+/* every change: snapshot for Undo, change, keep, redraw, and say what happened */
+const undoStack=[];
+function act(fn,full){const before=JSON.stringify(dataOut());const r=fn();if(!r)return null;
+  undoStack.push({d:before,msg:r.msg});if(undoStack.length>UNDO_MAX)undoStack.shift();
+  keep();txt('cardMsg',r.msg||'');if(r.msg)say(r.msg);render(full!==false);return r}
+function undo(){const u=undoStack.pop();if(!u)return;D=tidyData(JSON.parse(u.d));keep();const m='Undone: '+(u.msg||'last change');txt('cardMsg',m);say(m);render(true)}
+
+/* ---------- photos: shrunk on this device, kept in memory only ---------- */
+const pages=[];   /* {id, blob, url, name} */
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,IMG_SIDE/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    cv.toBlob(b=>b?ok(b):no(new Error('shrink')),'image/jpeg',0.85)};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('notImage'))};im.src=u})}
+async function addPhotos(files){
+  const list=[...files||[]].filter(f=>f&&(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name||'')));
+  if(!list.length){txt('readMsg','That isn’t a photo. Choose a picture of your notes.');return}
+  let added=0,bad=0;
+  for(const f of list){if(pages.length>=MAX_PAGES)break;
+    try{const b=await shrink(f);pages.push({id:newId(),blob:b,url:URL.createObjectURL(b),name:clean(f.name,60)});added++}catch(e){bad++}}
+  drawPages();
+  const m=(added?plural(added,'page')+' added. ':'')+(bad?plural(bad,'picture')+' couldn’t be opened here (an iPhone HEIC photo may need to be saved as a JPEG). ':'')+(pages.length>=MAX_PAGES?'That’s the most at once ('+MAX_PAGES+').':'');
+  txt('readMsg',m.trim());say(m.trim())}
+function drawPages(){fillBox('thumbs',pages.map((p,i)=>`<li><img src="${p.url}" alt="Page ${i+1} of your notes"><span>Page ${i+1}</span><button type="button" class="x" data-px="${p.id}" aria-label="Take off page ${i+1}">×</button></li>`).join(''));
+  $('thumbs').hidden=!pages.length;readyRead()}
+function dropPage(id){const i=pages.findIndex(p=>p.id===id);if(i<0)return;URL.revokeObjectURL(pages[i].url);pages.splice(i,1);drawPages();
+  const m='Page taken off. '+plural(pages.length,'page')+' left.';txt('readMsg',m);say(m);(($('thumbs').querySelector('.x'))||$('pickIn')).focus({preventScroll:true})}
+
+/* ---------- the AI reader: none, Claude (on claude.ai), or the person's own OpenAI-style address ---------- */
+const PRESETS={openai:{label:'OpenAI',url:'https://api.openai.com/v1'},gemini:{label:'Google Gemini',url:'https://generativelanguage.googleapis.com/v1beta/openai'},
+  ollama:{label:'Ollama on this computer',url:'http://localhost:11434/v1'},lmstudio:{label:'LM Studio on this computer',url:'http://localhost:1234/v1'},custom:{label:'School gateway or other',url:''}};
+const AI={mode:'',preset:'custom',url:'',model:'',key:'',remember:false};
+const CL={inViewer:!!(window.claude&&typeof window.claude.use==='function'),sample:null,images:false,checked:false};
+let busy=null;
+function loadAI(){const s=store.get(AKEY)||{};AI.mode=['none','claude','endpoint'].includes(s.mode)?s.mode:'';
+  AI.preset=PRESETS[s.preset]?s.preset:'custom';AI.url=clean(s.url,300);AI.model=clean(s.model,100);AI.remember=!!s.remember;AI.key=AI.remember?clean(s.key,400):''}
+function keepAI(){store.set(AKEY,{mode:AI.mode,preset:AI.preset,url:AI.url,model:AI.model,remember:AI.remember,key:AI.remember?AI.key:''})}
+const mode=()=>AI.mode||(CL.inViewer?'claude':'none');
+const okUrl=u=>/^https?:\/\/[^\s"<>]+$/i.test(u);
+function aiReady(){const m=mode();if(m==='claude')return!!(CL.sample&&CL.images);if(m==='endpoint')return okUrl(AI.url)&&!!AI.model;return false}
+async function findClaude(){if(!CL.inViewer){CL.checked=true;drawAI();return}
+  try{const s=await window.claude.use('sample');if(s){CL.sample=s;try{const l=await s.limits();CL.images=!!(l&&l.images)}catch(e){CL.images=false}}}catch(e){}
+  CL.checked=true;drawAI()}
+function drawAI(){const m=mode();document.querySelectorAll('input[name=aiMode]').forEach(r=>{r.checked=r.value===m});
+  $('epBox').hidden=m!=='endpoint';
+  txt('claudeNote',!CL.inViewer?'Only when this page is open on claude.ai. Here, choose My own AI or No AI.':!CL.checked?'Checking whether Claude can read pictures here…':CL.sample&&CL.images?'Ready. Claude asks you once before the first read.':'Claude can’t read pictures on this page.');
+  txt('aiShort',m==='claude'?'· Claude':m==='endpoint'?'· '+(AI.model||'my own AI'):'· none');
+  readyRead()}
+function readyRead(){const m=mode(),ok=aiReady();$('readBtn').disabled=!!busy;
+  const tip=!pages.length?'':m==='none'?'No AI is turned on, so type the notes instead, or choose an AI under AI Reader.':!ok?(m==='claude'?(CL.checked?'Claude can’t read pictures here. Choose My own AI under AI Reader, or type the notes.':'Getting Claude ready…'):'Finish setting up My own AI under AI Reader (address and model).'):'';
+  $('readBtn').dataset.tip=tip}
+
+function prompt(n){const ctx=clean($('ctxIn').value,200);
+  return['You read photos of handwritten notes and turn them into to-do items for the person who wrote them.',
+  'There '+(n===1?'is 1 page':'are '+n+' pages')+', in order. What the notes are about: '+(ctx||'not given')+'. Today is '+ymd(new Date())+'.',
+  'Steps:','1. Transcribe each page as written, line by line. Put [?] right after any word you can’t read for sure.',
+  '2. Find every action the writer needs to take, including ones the notes only imply (for example "Medicare 3 mo window" means "Sign up for Medicare within the 3-month window"). Leave out plain facts that need no action.',
+  '3. For each action give: the words as written; your best reading as a short, plain to-do that starts with a verb; up to 2 other likely readings if the handwriting or the meaning is unsure; and a few words on what was unsure. Fill in who, due (YYYY-MM-DD) and list (a one- or two-word topic) only when the notes say or make them clear; otherwise leave them empty.',
+  'Answer with JSON only, no other words, in this shape:',
+  '{"pages":[{"page":1,"text":"..."}],"items":[{"page":1,"written":"...","reading":"...","others":["..."],"unsure":"...","who":"","due":"","list":""}]}'].join('\n')}
+/* pull the JSON out of an answer, even with words or code fences around it */
+function parseAnswer(text){const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<=a)throw new Error('noJson');
+  const o=JSON.parse(s.slice(a,b+1));const pagesOut=(Array.isArray(o.pages)?o.pages:[]).slice(0,MAX_PAGES).map((p,i)=>({page:Math.round(Number(p&&p.page))||i+1,text:String(p&&p.text||'').slice(0,8000)}));
+  const cards=(Array.isArray(o.items)?o.items:[]).slice(0,100).map(it=>it&&typeof it==='object'?tidyCard({page:it.page,written:it.written,opts:[it.reading].concat(Array.isArray(it.others)?it.others:[]),pick:0,unsure:it.unsure,who:it.who,due:it.due,list:it.list}):null).filter(Boolean);
+  return{pages:pagesOut,cards}}
+const toDataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+async function askEndpoint(text,blobs,signal){const content=[{type:'text',text}];for(const b of blobs)content.push({type:'image_url',image_url:{url:await toDataUrl(b)}});
+  const h={'Content-Type':'application/json'};if(AI.key)h.Authorization='Bearer '+AI.key;
+  const r=await fetch(AI.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:h,signal,body:JSON.stringify({model:AI.model,messages:[{role:'user',content}]})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const m=j&&j.error&&(j.error.message||j.error)||('HTTP '+r.status);throw new Error(String(m).slice(0,200))}
+  const c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  return Array.isArray(c)?c.map(x=>x&&x.text||'').join(''):String(c||'')}
+function aiError(e){const m=String(e&&e.message||e||'');
+  if(e&&e.name==='AbortError')return'Stopped.';
+  if(e&&e.code==='not_granted')return'Claude wasn’t allowed to read the notes. You can type them instead.';
+  if(e&&e.code==='rate_limited')return'Claude is busy just now. Try again in a minute.';
+  if(m==='noJson'||e instanceof SyntaxError)return'The AI answered, but not in a form ToDoIfy can read. Try again, or type the notes.';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Couldn’t reach that address. Check it, and that you’re online. A model on this computer must allow web pages to reach it (Ollama: set OLLAMA_ORIGINS; LM Studio: turn on CORS).';
+  return'The AI couldn’t read the notes: '+m}
+async function readNotes(){
+  if(!pages.length){txt('readMsg','Choose a photo of your notes first.');say('Choose a photo of your notes first.');$('pickIn').focus();return}
+  if(!aiReady()){const t=$('readBtn').dataset.tip||'Choose an AI under AI Reader first.';txt('readMsg',t);say(t);
+    if(mode()==='none'){openType()}else{reveal($('aiGroup'));$('aiGroup').open=true}return}
+  const ctl=new AbortController();busy=ctl;$('stopBtn').hidden=false;readyRead();
+  const m=mode(),who=m==='claude'?'Claude':(AI.model||'your AI');txt('readMsg','Reading '+plural(pages.length,'page')+' with '+who+'… this can take a minute.');say('Reading your notes.');
+  try{const text=prompt(pages.length),blobs=pages.map(p=>p.blob);let ans='';
+    if(m==='claude'){const r=await CL.sample(text,{images:blobs,modelTier:'complex',signal:ctl.signal,
+      onText:x=>{if(x&&x.text)txt('readMsg','Reading with Claude… ('+x.text.length.toLocaleString()+' characters so far)')}});ans=r&&r.text||''}
+    else ans=await askEndpoint(text,blobs,ctl.signal);
+    const got=parseAnswer(ans);
+    $('readOut').innerHTML=got.pages.map(p=>`<h4>Page ${p.page}</h4><p>${esc(p.text).replace(/\n/g,'<br>')}</p>`).join('')||'<p>(No transcript came back.)</p>';
+    $('readBox').hidden=false;
+    if(!got.cards.length){txt('readMsg','The AI read the notes but found no to-dos. See What the AI Read, or type them instead.');say('No to-dos found.');return}
+    addCards(got.cards,'Made '+plural(got.cards.length,'card')+' from your notes. Check each one below.');
+    txt('readMsg','Done: '+plural(got.cards.length,'card')+' to check.');
+    const first=$('cardList').querySelector('.tcard');if(first){reveal(first);first.scrollIntoView({block:'start',behavior:'smooth'});first.querySelector('input').focus({preventScroll:true})}
+  }catch(e){const t=aiError(e);txt('readMsg',t);say(t)}
+  finally{busy=null;$('stopBtn').hidden=true;readyRead()}}
+async function testEndpoint(){if(!okUrl(AI.url)||!AI.model){txt('epMsg','Fill in the address and the model first.');return}
+  txt('epMsg','Testing…');const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+  try{const a=await askEndpoint('Reply with the word ready.',[],ctl.signal);txt('epMsg','Connected. The model said: '+clean(a,80))}catch(e){txt('epMsg',aiError(e))}finally{clearTimeout(t)}}
+
+/* ---------- cards ---------- */
+function addCards(list,msg){act(()=>{const room=MAX_CARDS-D.cards.length;if(room<=0)return{msg:'Too many cards. Approve or skip some first.'};
+  const now=Date.now();list.slice(0,room).forEach((c,i)=>{c.id=newId();c.at=now+i;D.cards.push(c)});return{msg}})}
+function makeTyped(){const lines=String($('typeIn').value||'').split(/\n+/).map(s=>clean(s.replace(/^\s*([-*•☐□]|\d+[.)])\s*/,''))).filter(Boolean);
+  if(!lines.length){txt('readMsg','Type at least one to-do, one on each line.');$('typeIn').focus();return}
+  addCards(lines.map(l=>tidyCard({written:l,opts:[l],pick:0})),'Made '+plural(lines.length,'card')+'. Check each one below.');
+  $('typeIn').value='';txt('readMsg','');const first=$('cardList').querySelector('.tcard');if(first){reveal(first);first.querySelector('input').focus()}}
+function openType(){const b=$('typeBox'),open=b.hidden;b.hidden=!open;$('typeBtn').setAttribute('aria-expanded',String(open));if(open)$('typeIn').focus()}
+const cardText=c=>c.pick>=0?c.opts[c.pick]:clean(c.other);
+function cardHtml(c,n){const nm='r'+c.id;
+  return`<article class="tcard" data-id="${c.id}" aria-labelledby="h${c.id}"><h3 id="h${c.id}">Card ${n}${c.page?` <span class="kind">Page ${c.page}</span>`:''}</h3>`+
+  (c.written?`<p class="wrote"><b>Written:</b> “${esc(c.written)}”</p>`:'')+
+  `<fieldset class="reads"><legend>It means</legend>`+
+  c.opts.map((o,i)=>`<label><input type="radio" name="${nm}" value="${i}" ${c.pick===i?'checked':''}><span>${esc(o)}</span>${c.opts.length>1?`<span class="alt">${i?'or':'best guess'}</span>`:''}</label>`).join('')+
+  `<label><input type="radio" name="${nm}" value="-1" ${c.pick===-1?'checked':''}><span>Other: what I meant</span></label>`+
+  `<div class="otherRow" ${c.pick===-1?'':'hidden'}><input type="text" class="otherIn" data-f="other" maxlength="${TEXT_MAX}" value="${esc(c.other)}" aria-label="Card ${n}: what you meant" placeholder="Type what you meant" autocapitalize="sentences"></div></fieldset>`+
+  (c.unsure?`<p class="unsure">Unsure: ${esc(c.unsure)}</p>`:'')+
+  `<div class="assign"><label>Who<input type="text" data-f="who" list="peopleDl" maxlength="40" value="${esc(c.who)}" aria-label="Card ${n}: who does it" autocapitalize="words"></label>`+
+  `<label>When<input type="date" data-f="due" value="${esc(c.due)}" aria-label="Card ${n}: when"></label>`+
+  `<label>List<input type="text" data-f="list" list="listsDl" maxlength="40" value="${esc(c.list)}" aria-label="Card ${n}: list" autocapitalize="words"></label></div>`+
+  `<div class="btns"><button type="button" class="btn primary" data-a="ok" aria-label="Approve card ${n}">Approve</button><button type="button" class="btn" data-a="skip" aria-label="Skip card ${n}">Skip</button></div></article>`}
+const findCard=id=>D.cards.find(c=>c.id===id);
+/* typing in a card changes the data without redrawing it, so the cursor stays put */
+function cardInput(ev){const el=ev.target,art=el.closest('.tcard'),c=art&&findCard(art.dataset.id);if(!c)return;
+  if(el.type==='radio'){c.pick=Math.round(Number(el.value));const row=art.querySelector('.otherRow');row.hidden=c.pick!==-1;if(c.pick===-1&&ev.type==='change')row.querySelector('input').focus()}
+  else if(el.dataset.f==='other')c.other=String(el.value).slice(0,TEXT_MAX);
+  else if(el.dataset.f==='who'||el.dataset.f==='list')c[el.dataset.f]=String(el.value).slice(0,40);
+  else if(el.dataset.f==='due')c.due=okDate(el.value);
+  keep()}
+function approve(id){const c=findCard(id);if(!c)return;const t=clean(cardText(c));
+  if(!t){const m='Type what you meant in Other, or pick a reading, before approving.';txt('cardMsg',m);say(m);const o=document.querySelector(`.tcard[data-id="${id}"] .otherIn`);if(o)o.focus();return}
+  const next=nextCard(id);
+  act(()=>{D.cards=D.cards.filter(x=>x!==c);D.todos.push({id:newId(),t,who:clean(c.who,40),due:c.due,list:clean(c.list,40),written:c.written,done:false,at:Date.now(),doneAt:0});
+    learnNames(c);return{msg:'Approved: '+t}});focusCard(next)}
+function skip(id){const c=findCard(id);if(!c)return;const next=nextCard(id);act(()=>{D.cards=D.cards.filter(x=>x!==c);return{msg:'Skipped: '+(cardText(c)||c.written||'card')}});focusCard(next)}
+function learnNames(c){const w=clean(c.who,40),l=clean(c.list,40);if(w&&!D.people.some(p=>norm(p)===norm(w)))D.people=nameList(D.people.concat(w));if(l&&!D.lists.some(p=>norm(p)===norm(l)))D.lists=nameList(D.lists.concat(l))}
+function nextCard(id){const i=D.cards.findIndex(c=>c.id===id);const n=D.cards[i+1]||D.cards[i-1];return n?n.id:''}
+function focusCard(id){const b=id&&document.querySelector(`.tcard[data-id="${id}"] [data-a="ok"]`);(b||$('undoBtn').hidden?b||$('cardsGroup').querySelector('summary'):$('undoBtn')).focus({preventScroll:!!b})}
+function approveAll(){const ok=D.cards.filter(c=>clean(cardText(c)));if(!ok.length)return;
+  act(()=>{const now=Date.now();ok.forEach((c,i)=>{D.todos.push({id:newId(),t:clean(cardText(c)),who:clean(c.who,40),due:c.due,list:clean(c.list,40),written:c.written,done:false,at:now+i,doneAt:0});learnNames(c)});
+    D.cards=D.cards.filter(c=>!ok.includes(c));return{msg:'Approved '+plural(ok.length,'card')+(D.cards.length?'. '+plural(D.cards.length,'card')+' still need what you meant.':'.')}})}
+
+/* ---------- to-dos ---------- */
+function shown(){const w=st.todo.who;return D.todos.filter(t=>!w||norm(t.who)===norm(w)).sort((a,b)=>(a.done-b.done)||((a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:a.at-b.at))}
+const meta=t=>[t.who,t.due?niceDate(t.due):'',t.list].filter(Boolean).join(' · ');
+function toggle(id,on){const t=D.todos.find(x=>x.id===id);if(!t)return;act(()=>{t.done=on;t.doneAt=on?Date.now():0;return{msg:(on?'Checked off: ':'Back on the list: ')+t.t}},false);
+  const li=document.querySelector(`#todoList li[data-t="${id}"]`);if(li)li.classList.toggle('done',on);drawExtras()}
+function editTodo(id){const t=D.todos.find(x=>x.id===id);if(!t)return;
+  act(()=>{D.todos=D.todos.filter(x=>x!==t);D.cards.unshift(tidyCard({written:t.written,opts:[t.t],pick:0,who:t.who,due:t.due,list:t.list}));return{msg:'Back on a card to change: '+t.t}});
+  const a=$('cardList').querySelector('.tcard');if(a){reveal(a);a.scrollIntoView({block:'start',behavior:'smooth'});a.querySelector('input').focus({preventScroll:true})}}
+function removeTodo(id){const t=D.todos.find(x=>x.id===id);if(!t)return;act(()=>{D.todos=D.todos.filter(x=>x!==t);return{msg:'Taken off: '+t.t}});$('whoShow').focus()}
+function asText(){const by=new Map();for(const t of shown().filter(t=>!t.done)){const k=t.list||'To-dos';if(!by.has(k))by.set(k,[]);by.get(k).push(t)}
+  return[...by].map(([k,ts])=>k+'\n'+ts.map(t=>'☐ '+t.t+(meta({...t,list:''})?' ('+meta({...t,list:''})+')':'')).join('\n')).join('\n\n')}
+async function copyList(){const s=asText();if(!s){txt('todoMsg','No open to-dos to copy.');return}const box=$('copyBox');box.value=s;
+  try{await navigator.clipboard.writeText(s);box.hidden=true;txt('todoMsg','Copied the open to-dos. Paste them anywhere.');say('Copied.')}
+  catch(e){box.hidden=false;box.focus();box.select();txt('todoMsg','Copying isn’t allowed here, so the list is in the box below: select it and copy.')}}
+async function shareList(){const s=asText();if(!s){txt('todoMsg','No open to-dos to share.');return}try{await navigator.share({title:'To-dos',text:s})}catch(e){if(e&&e.name!=='AbortError')txt('todoMsg','Sharing didn’t work here. Use Copy To-Dos instead.')}}
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{const out=[];let s=l;while(s.length>73){out.push(s.slice(0,73));s=' '+s.slice(73)}out.push(s);return out.join('\r\n')};
+function saveIcs(){const ts=shown().filter(t=>!t.done&&t.due);if(!ts.length){txt('todoMsg','None of the open to-dos has a date yet. Give one a date on its card (✎) to put it in a calendar.');return}
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=ts.map(t=>{const d=t.due.replace(/-/g,''),n=new Date(t.due+'T12:00:00');n.setDate(n.getDate()+1);
+    return['BEGIN:VEVENT','UID:'+t.id+'@todoify','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+ymd(n).replace(/-/g,''),'SUMMARY:'+icsEsc(t.t),
+      'DESCRIPTION:'+icsEsc([t.who?'Who: '+t.who:'',t.list?'List: '+t.list:'',t.written?'Written: '+t.written:''].filter(Boolean).join('\n')),'TRANSP:TRANSPARENT','END:VEVENT'].map(fold).join('\r\n')});
+  const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ToDoIfy//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n';
+  saveFile('todoify-'+ymd(new Date())+'.ics',new Blob([s],{type:'text/calendar'}),$('todoMsg')).then(ok=>{if(ok){const m=plural(ts.length,'to-do')+' with dates saved for your calendar.'+(shown().some(t=>!t.done&&!t.due)?' To-dos without a date aren’t in it.':'');txt('todoMsg',m);say(m)}})}
+function saveCsv(){const ts=shown();if(!ts.length){txt('todoMsg','No to-dos to save yet.');return}
+  const rows=[['Done','To-do','Who','Due','List','Written','Added']].concat(ts.map(t=>[t.done?'yes':'',t.t,t.who,t.due,t.list,t.written,ymd(new Date(t.at))]));
+  saveFile('todoify-'+ymd(new Date())+'.csv',new Blob(['\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}),$('todoMsg'))}
+function clearDone(){const n=D.todos.filter(t=>t.done).length;if(!n)return;act(()=>{D.todos=D.todos.filter(t=>!t.done);return{msg:'Cleared '+plural(n,'checked to-do')+'.'}})}
+
+/* ---------- backups ---------- */
+function saveBackup(){saveFile('todoify-backup-'+ymd(new Date())+SPEC.ext,new Blob([JSON.stringify({app:'todoify',version:VERSION,saved:new Date().toISOString(),data:dataOut()},null,1)],{type:'application/json'}),$('optMsg'))}
+function openBackup(f){if(!f)return;if(f.size>5e6){txt('optMsg','That file is too big to be a ToDoIfy backup.');return}
+  const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}
+    const d=o&&o.data&&typeof o.data==='object'?o.data:o;if(!d||(!Array.isArray(d.todos)&&!Array.isArray(d.cards))){txt('optMsg','That isn’t a ToDoIfy backup.');return}
+    act(()=>{D=tidyData(d);return{msg:'Opened the backup: '+plural(D.todos.length,'to-do')+' and '+plural(D.cards.length,'card')+'.'}});txt('optMsg',$('cardMsg').textContent)};
+  r.onerror=()=>txt('optMsg','That file couldn’t be read.');r.readAsText(f)}
+
+/* ---------- drawing ---------- */
+function render(full){
+  if(full!==false){fillBox('cardList',D.cards.map((c,i)=>cardHtml(c,i+1)).join(''))}
+  $('cardEmpty').hidden=!!D.cards.length;$('cardBtns').hidden=D.cards.length<2;
+  $('undoBtn').hidden=!undoStack.length;
+  const whos=nameList(D.people.concat(D.todos.map(t=>t.who)));if(st.todo.who&&!whos.some(w=>norm(w)===norm(st.todo.who)))whos.push(st.todo.who);
+  fillBox('whoShow',`<option value="">Everyone (${D.todos.filter(t=>!t.done).length} open)</option>`+whos.map(w=>`<option value="${esc(w)}">${esc(w)} (${D.todos.filter(t=>!t.done&&norm(t.who)===norm(w)).length} open)</option>`).join(''));
+  $('whoShow').value=whos.find(w=>norm(w)===norm(st.todo.who))||'';
+  if(full!==false){const ts=shown();fillBox('todoList',ts.map(t=>`<li data-t="${t.id}" class="${t.done?'done':''}"><label class="item"><input type="checkbox" data-c="${t.id}" ${t.done?'checked':''}><span class="t"><span>${esc(t.t)}</span>${meta(t)?`<small>${esc(meta(t))}</small>`:''}</span></label>`+
+    `<button type="button" class="ix" data-e="${t.id}" aria-label="Change ${esc(t.t)}">✎</button><button type="button" class="ix" data-x="${t.id}" aria-label="Take off ${esc(t.t)}">×</button></li>`).join(''));
+    $('todoList').querySelectorAll('input[data-c]').forEach(i=>{const t=D.todos.find(x=>x.id===i.dataset.c);i.checked=!!(t&&t.done)})}
+  txt('todoEmpty',D.todos.length?'No to-dos for '+st.todo.who+'.':'No to-dos yet. Approve a card to put it here.');$('todoEmpty').hidden=!!shown().length;
+  fillBox('peopleDl',D.people.map(p=>`<option value="${esc(p)}"></option>`).join(''));fillBox('listsDl',D.lists.map(p=>`<option value="${esc(p)}"></option>`).join(''));
+  if(document.activeElement!==$('peopleIn'))$('peopleIn').value=D.people.join(', ');if(document.activeElement!==$('listsIn'))$('listsIn').value=D.lists.join(', ');
+  drawExtras()}
+function drawExtras(){$('clearDone').hidden=!D.todos.some(t=>t.done);$('undoBtn').hidden=!undoStack.length}
+
+/* ---------- wiring ---------- */
+addSettings({todo:{who:''}});
+TIDY.push(o=>{o.todo.who=clean(o.todo.who,40)});
+HOOK.load.push(()=>{D=tidyData(store.get(DKEY));loadAI()});
+HOOK.refresh.push(()=>render(true));
+HOOK.start.push(()=>{
+  $('pickIn').addEventListener('change',ev=>{addPhotos(ev.target.files);ev.target.value=''});
+  const pasteBox=$('pasteIn');
+  pasteBox.addEventListener('paste',ev=>{const fs=[...(ev.clipboardData&&ev.clipboardData.files)||[]];ev.preventDefault();
+    if(fs.length)addPhotos(fs);else txt('readMsg','There’s no picture to paste. Copy the photo first, or use Choose Photos.')});
+  pasteBox.addEventListener('input',()=>{pasteBox.value=''});
+  ['dragenter','dragover'].forEach(t=>pasteBox.addEventListener(t,ev=>{ev.preventDefault();pasteBox.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>pasteBox.addEventListener(t,()=>pasteBox.classList.remove('over')));
+  pasteBox.addEventListener('drop',ev=>{ev.preventDefault();addPhotos(ev.dataTransfer&&ev.dataTransfer.files)});
+  $('thumbs').addEventListener('click',ev=>{const b=ev.target.closest('[data-px]');if(b)dropPage(b.dataset.px)});
+  $('readBtn').addEventListener('click',readNotes);
+  $('stopBtn').addEventListener('click',()=>{if(busy)busy.abort()});
+  $('typeBtn').addEventListener('click',openType);
+  $('makeBtn').addEventListener('click',makeTyped);
+  const cl=$('cardList');cl.addEventListener('input',cardInput);cl.addEventListener('change',cardInput);
+  cl.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const id=b.closest('.tcard').dataset.id;b.dataset.a==='ok'?approve(id):skip(id)});
+  $('undoBtn').addEventListener('click',undo);
+  $('approveAll').addEventListener('click',approveAll);
+  twoTap('clearCards','Tap again to skip all',()=>act(()=>{const n=D.cards.length;if(!n)return null;D.cards=[];return{msg:'Skipped '+plural(n,'card')+'.'}}));
+  $('whoShow').addEventListener('change',()=>{st.todo.who=clean($('whoShow').value,40);saveSettings();render(true)});
+  $('todoList').addEventListener('change',ev=>{const c=ev.target.closest('input[data-c]');if(c)toggle(c.dataset.c,c.checked)});
+  $('todoList').addEventListener('click',ev=>{const e=ev.target.closest('[data-e]'),x=ev.target.closest('[data-x]');if(e)editTodo(e.dataset.e);if(x)removeTodo(x.dataset.x)});
+  $('copyBtn').addEventListener('click',copyList);
+  if(navigator.share){$('shareBtn').hidden=false;$('shareBtn').addEventListener('click',shareList)}
+  $('icsBtn').addEventListener('click',saveIcs);$('csvBtn').addEventListener('click',saveCsv);$('clearDone').addEventListener('click',clearDone);
+  document.querySelectorAll('input[name=aiMode]').forEach(r=>r.addEventListener('change',()=>{AI.mode=r.value;keepAI();drawAI();if(r.value==='endpoint')$('epPreset').focus()}));
+  $('epPreset').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${esc(p.label)}</option>`).join('');
+  $('epPreset').value=AI.preset;$('epUrl').value=AI.url;$('epModel').value=AI.model;$('epKey').value=AI.key;$('epRemember').checked=AI.remember;
+  $('epPreset').addEventListener('change',()=>{AI.preset=$('epPreset').value;const u=PRESETS[AI.preset].url;if(u){AI.url=u;$('epUrl').value=u}keepAI();drawAI()});
+  $('epUrl').addEventListener('change',()=>{AI.url=clean($('epUrl').value,300);$('epUrl').value=AI.url;keepAI();drawAI();if(AI.url&&!okUrl(AI.url))txt('epMsg','That address should start with https:// (or http:// for this computer).')});
+  $('epModel').addEventListener('change',()=>{AI.model=clean($('epModel').value,100);keepAI();drawAI()});
+  $('epKey').addEventListener('change',()=>{AI.key=clean($('epKey').value,400);keepAI()});
+  $('epRemember').addEventListener('change',()=>{AI.remember=$('epRemember').checked;keepAI()});
+  $('epTest').addEventListener('click',testEndpoint);
+  $('peopleIn').addEventListener('change',()=>act(()=>{D.people=nameList($('peopleIn').value);return{msg:'People saved.'}},false));
+  $('listsIn').addEventListener('change',()=>act(()=>{D.lists=nameList($('listsIn').value);return{msg:'Lists saved.'}},false));
+  $('saveBtn').addEventListener('click',saveBackup);
+  $('openIn').addEventListener('change',ev=>{openBackup(ev.target.files&&ev.target.files[0]);ev.target.value=''});
+  drawPages();drawAI();setTimeout(findClaude,0);
+});
+/* for tests: read only views, and the answer reader */
+window.__todo={data:()=>JSON.parse(JSON.stringify(dataOut())),parseAnswer,ai:()=>({...AI,key:AI.key?'(set)':'',mode:mode(),ready:aiReady()}),pages:()=>pages.length};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

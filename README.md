@@ -75,6 +75,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`chores/`](https://david-i-schwartz.github.io/web-mobile-apps/chores/): CHORES, Chores
 - [`rec/`](https://david-i-schwartz.github.io/web-mobile-apps/rec/): REC, Letter Writer
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
+- [`todoify/`](https://david-i-schwartz.github.io/web-mobile-apps/todoify/): TODO, ToDoIfy
 
 ### Audio & Video
 
