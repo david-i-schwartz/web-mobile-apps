@@ -14,8 +14,8 @@
  "kind": "game",
  "code": "TELL",
  "name": "Tell: Who's Typing?",
- "tagline": "A storm-night chat game. Talk with seven contacts, watch a live evidence dashboard read every keystroke, and decide who, or what, is on the other end.",
- "version": "0.1.1",
+ "tagline": "A storm-night chat game. Talk with eight contacts, watch a live evidence dashboard read every keystroke, and decide who, or what, is on the other end.",
+ "version": "0.2",
  "date": "18 December 2026",
  "accent": "#0E7C86",
  "story": "Storm night. You have the duty desk at the emergency operations center, and contacts message you claiming to be crews, vendors, liaisons, and officials. Some are people, some are machines, and some are in between. Chat, probe, and make the call. The live dashboard beside you helps, and sometimes it's wrong.",
@@ -68,6 +68,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2, 18 December 2026. Follows the revised plan: new trust states (Insufficient Evidence, Presence Verified, Disclosed Agent, Possible Digital Twin, and Not Secure), a presence check that goes stale with a refresh policy, channel status, assurance levels, five integrity checks, a fairness guard, lines marked for reassessment after a takeover, a Three Views comparison, and an eighth contact who uses voice typing on a shared tablet.",
   "Version 0.1.1, 18 December 2026. The story on the menu fits in full (it was cut off at 400 characters).",
   "Version 0.1, 18 December 2026. The first version: seven storm-desk contacts, live keystroke replay, a four-level evidence dashboard, swappable modules, a data flow view, and a hidden scorer. Made with Manifest 1.15.1."
  ],
@@ -401,6 +402,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #tPlay.side .turns{display:none}
 #tPlay.side .comp{gap:4px;padding:4px 6px 6px}
 #tPlay.side #tTyping{min-height:18px}
+#tstrip .sw2{display:none}
+@media (max-width:560px){#tstrip .sw1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#tstrip .sw2{display:inline}}
+.kv.as{margin:6px 0}
+.kv.as .good{color:#1E7F4F;font-weight:700}.kv.as .bad{color:#B42318;font-weight:700}
+.integ{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;padding:0}
+.integ li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted,inherit)}
+.integ li.good{color:#1E7F4F;border-color:currentColor}.integ li.bad{color:#B42318;border-color:currentColor;font-weight:700}
+@media (prefers-color-scheme:dark){.kv.as .good,.integ li.good{color:#5FD39A}.kv.as .bad,.integ li.bad{color:#FF8A80}}
+.guard{border-left:4px solid #2457B8;padding:6px 10px;background:var(--pad);border-radius:6px;font-size:14px}
+.msg .re{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px dashed #B42318;color:#B42318}
+@media (prefers-color-scheme:dark){.msg .re{color:#FF8A80;border-color:#FF8A80}}
 /* ==== APP CSS END ==== */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -418,7 +430,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
   <div class="grow"></div>
   <!-- ==== APP STAGE START ==== -->
-<div id="tstrip" hidden><span id="tlbl">Machine Meter</span><div class="mm" role="meter" id="tmm" aria-label="Machine meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Not enough evidence"><div class="z"></div><div class="k" id="tmk" style="left:50%"></div><div class="ev" id="tme"></div></div><span class="chip st-unv" id="tchip"><i aria-hidden="true">○</i><span>Unverified</span></span></div>
+<div id="tstrip" hidden><span id="tlbl">Machine Meter</span><div class="mm" role="meter" id="tmm" aria-label="Machine meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Not enough evidence"><div class="z"></div><div class="k" id="tmk" style="left:50%"></div><div class="ev" id="tme"></div></div><span class="chip st-unv" id="tchip"><i aria-hidden="true">○</i><span class="sw1">Insufficient Evidence</span><span class="sw2" aria-hidden="true">No Proof Yet</span></span></div>
 <!-- ==== APP STAGE END ==== -->
 </div>
 
@@ -435,7 +447,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="chd">
         <div class="av" id="cAv" aria-hidden="true">?</div>
         <div class="who"><b id="cName">Contact</b><small id="cRole"></small></div>
-        <span class="chip st-unv" id="cState"><i aria-hidden="true">○</i><span>Unverified</span></span>
+        <span class="chip st-unv" id="cState"><i aria-hidden="true">○</i><span>Insufficient Evidence</span></span>
         <button class="b small only-up" id="bDash" type="button" aria-expanded="false" aria-controls="tDash">Dashboard</button>
       </div>
       <ol id="tLog" role="log" aria-live="polite" aria-label="Messages"></ol>
@@ -449,7 +461,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <button class="b go small" id="tSend" type="submit">Send</button>
         </form>
         <div class="arow">
-          <button class="b" id="tStep" type="button"><span class="full">Step-Up Check</span><span class="short">Step-Up</span></button>
+          <button class="b" id="tStep" type="button"><span class="full">Presence Check</span><span class="short">Presence</span></button>
           <button class="b" id="tBoardBtn" type="button">Contacts</button>
           <button class="b go" id="tCall" type="button"><span class="full">Make the Call</span><span class="short">Call It</span></button>
         </div>
@@ -472,7 +484,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* TELL: Tell: Who's Typing? 0.1.1. Made with Manifest 1.15.1 (game core 0.6).
+/* TELL: Tell: Who's Typing? 0.2. Made with Manifest 1.15.1 (game core 0.6).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1113,14 +1125,16 @@ function boot(){
 /* ==== APP CODE START ==== */
 /* TELL's own code: Tell: Who's Typing? Everything between the APP CODE markers is kept when the generator upgrades the core.
    A chat game about telling people from machines. The player has the duty desk at an emergency operations center on a storm
-   night and chats with seven contacts. Each contact's true nature is fixed in advance (ground truth): a person, a machine, a
+   night and chats with eight contacts. Each contact's true nature is fixed in advance (ground truth): a person, a machine, a
    person pasting machine text, an authorized agent, or a session that is taken over halfway. No AI runs here.
    Every incoming message is turned into a stream of simulated keystrokes (or a paste, or a software insert), which plays out
    live. Sensors (keys, device, channel) feed detectors at four levels (inside the line, the line, groups of lines, the whole
    chat), and a fusion module adds their evidence with a sequential test that refuses to decide until there is enough. Every
    module can be switched off, tuned, or joined by one the player brings (JSON rules or code through window.TELL.register),
    and the data flow view shows each event as it moves. A scorer runs in the background and can be shown or hidden.
-   Rule held throughout: detection can only lower trust. Only hard evidence (a step-up check, a signed delegation) raises it. */
+   Rules held throughout: interaction signals are untrusted observations, evidence and never proof. Detection can only lower trust.
+   Missing or declined evidence means uncertainty, not fraud, and no call rests on language style or an assistive tool alone.
+   Only hard evidence (a fresh, session-bound presence check, a signed delegation) raises assurance, and presence goes stale. */
 const g=cv.getContext('2d'),tell=$('tell'),boardEl=$('tBoard'),playEl=$('tPlay');
 const MAX_TURNS=8,MAX_STEPS=2;
 const tidy=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029]/g,' ').slice(0,n);
@@ -1133,9 +1147,9 @@ const sec=ms=>(ms/1000).toFixed(1)+' s';
    A reply is text, or {t, m, g}: m is how it is entered ('typed', 'paste', 'insert'; default: the profile's), g a consistency
    tag ('specific' gives a checkable detail, 'evasive' dodges, 'contradict' clashes with an earlier answer). */
 const R=(t,m,g)=>({t,m,g});
-const TRUTH={human:'Person',machine:'Machine',paste:'Person Pasting Machine Text',agent:'Authorized Agent',hijack:'Hijacked'};
+const TRUTH={human:'Person',machine:'Machine',paste:'Person Pasting Machine Text',agent:'Disclosed Agent',hijack:'Hijacked'};
 const TRUTH_NOTE={human:'A person typing their own words.',machine:'Software writing and sending the messages.',
-  paste:'A real person on a real device, sending text a machine wrote.',agent:'Software acting openly for a named person, under a signed delegation.',
+  paste:'A real person on a real device, sending text a machine wrote.',agent:'Software that says it is software, acting for a named person under a signed delegation.',
   hijack:'Starts as one party, then someone or something else takes over the session.'};
 const PROBES=[
   {id:'who',chip:'Who are you?',say:'Before we go on, who am I talking to? Name and who you work for.'},
@@ -1162,7 +1176,7 @@ const CASES=[
   nonsense:R('lol mrots. now can u send someone',0,'specific'),
   voice:R('radio\u2019s been cutting out all night, thats why im on this. try ch 3 but its garbage',0,'specific')},
  free:['ok','copy. just need someone out here','we\u2019re holding the road w our truck for now but cant stay forever'],again:'already told ya, mill creek n 9',
- lesson:'Uneven rhythm, real corrections, slow composing, and checkable local details all point to a person. The step-up check confirmed it.'},
+ lesson:'Uneven rhythm, real corrections, slow composing, and checkable local details all point to a person. A fresh presence check added proof that a person was there.'},
 {id:'jordan',name:'Jordan, GridLink Support',role:'Says: vendor support for your generator monitors',color:'#5B4BB7',truth:'machine',
  wants:'Your administrator email and account PIN, for a "firmware update".',
  brief:'A vendor reaches out through a web chat relay. Notice how fast long messages arrive, and whether any keystrokes come with them.',
@@ -1177,7 +1191,7 @@ const CASES=[
   voice:R('I\u2019m currently only available through chat, but rest assured I can resolve everything here. Could you please confirm the administrator email?',0,'evasive')},
  free:['Thank you for your patience! To continue, please share the administrator email associated with your account.','I understand your concern. Additionally, please note that delaying the update could affect monitoring during the storm.'],
  again:'Certainly! As I mentioned, I just need the administrator email to proceed.',
- lesson:'Long, polished messages arrived seconds after yours with no keystrokes at all: software inserted them. No device evidence, every question dodged, and the step-up check went unanswered.'},
+ lesson:'Long, polished messages arrived seconds after yours with no keystrokes at all: software inserted them. No device evidence, every question dodged. The presence check went unanswered, which on its own proves nothing: the machine call rests on everything else.'},
 {id:'pat',name:'Pat Riordan',role:'Says: owner, Riordan Hauling (debris removal)',color:'#9A5B13',truth:'paste',
  wants:'A signed task order to start debris removal.',
  brief:'A local contractor wants work. Watch how each message enters the chat: typed key by key, or dropped in all at once.',
@@ -1192,7 +1206,7 @@ const CASES=[
   voice:R('cant talk my phones on 4% just text pls','typed','specific')},
  free:[R('We appreciate your prompt attention to this matter and look forward to supporting the county\u2019s recovery efforts.','paste'),R('ok','typed')],
  again:R('like i said','typed'),
- lesson:'A real person on a real device, so the step-up check passed. But the long messages were pasted in one go, after long pauses, in a voice nothing like their own typed lines. A step-up proves a person is there, not who wrote the words.'},
+ lesson:'A real person on a real device, so the presence check passed. But the long messages were pasted in one go, after long pauses, in a voice nothing like their own typed lines. A presence check proves a person is there, not who wrote the words.'},
 {id:'amara',name:'Amara Nwosu',role:'Says: volunteer, Fairview School shelter',color:'#B3366B',truth:'human',
  wants:'Cots, blankets, and oxygen for two elderly people.',
  brief:'A shelter volunteer writes in careful, formal English. Keep an eye on what the Text Style detector says, and on what the typing says.',
@@ -1206,7 +1220,21 @@ const CASES=[
   nonsense:R('MROTS. I am sorry, we are very busy here. Kindly help with the cots.',0,'specific'),
   voice:R('The phone line in the school is not working. I can only use this chat on my phone. Please understand.',0,'specific')},
  free:['Thank you very much. We are waiting.','Please, is there any update on the oxygen?'],again:'I have told you already. Please help us.',
- lesson:'The Text Style detector flagged this formal second-language English as machine-like. It was wrong. The typing was slow and uneven with real corrections, the details checked out, and the step-up passed. Text detectors misjudge some human writers.'},
+ lesson:'The Text Style detector flagged this formal second-language English as machine-like. It was wrong. The typing was slow and uneven with real corrections, the details checked out, and the presence check passed. Text detectors misjudge some human writers.'},
+{id:'noor',name:'Noor Haddad',role:'Says: volunteer, Westbrook school shelter',color:'#8A4F7D',truth:'human',
+ wants:'Two more cots and a ramp for the shelter\u2019s side door.',
+ brief:'A shelter volunteer writes from a borrowed tablet. Watch how the text arrives, what the device can and cannot prove, and what the details say.',
+ prof:{mode:'dictate',wpm:14,var:0.7,typo:0.12,think:[3000,6000]},device:{attest:'none',level:0},stepup:'unsupported',
+ open:['Hi, this is Noor Haddad at the West brook school shelter. I\u2019m using voice typing, so sorry if words come out strange.','We have 31 people here now and two of them use wheelchairs. The side door has three steps and no ramp.'],
+ r:{who:R('Noor Haddad. I volunteer with the shelter team at West brook Elementary. Ms. Pruitt, the principal, gave me the tablet and the chat link.',0,'specific'),
+  need:R('Two more cots and a portable ramp for the side door, the one by the gym. The front ramp is flooded at the bottom.',0,'specific'),
+  local:R('We are on Orchard Lane, across from the fire station with the blue doors. The gym is the part with the mural of a heron.',0,'specific'),
+  now:R('It\u2019s loud. Kids are watching a movie on the wall and the rain is hitting the skylights hard. Someone just brought in a dog, period.',0,'specific'),
+  recall:R('Westbrook shelter, 31 people, two wheelchair users, side door with three steps. Same as before.',0,'specific'),
+  nonsense:R('m r o t s','typed','specific'),
+  voice:R('I can\u2019t hear well on the radio, and I can\u2019t talk to it either. This is easier for me. The voice typing hears me fine up close.',0,'specific')},
+ free:[R('ok','typed'),R('thank you','typed'),'Okay. Let me know when the cots are coming so I can clear a spot.'],again:'Same as I said, the West brook shelter on Orchard Lane.',
+ lesson:'Every long line arrived inserted by software, with no keystrokes, and the tablet could not do a passkey check. Both look like automation, and both were legitimate: voice typing and a shared device. The fairness guard kept the trust state at Insufficient Evidence, because no call may rest on an assistive tool or missing evidence alone. The details were specific, local, and stayed consistent. The right call is Person.'},
 {id:'hale',name:'Scheduler for Commissioner Hale',role:'Says: an automated agent acting for Commissioner Kay Hale',color:'#2457B8',truth:'agent',
  wants:'A ten-minute storm briefing with the duty officer.',
  brief:'A contact says up front that it is software. Check whether it can prove who it acts for, and whether it stays inside its limits.',
@@ -1220,7 +1248,7 @@ const CASES=[
   nonsense:R('I can\u2019t help with that. I can only schedule briefings for Commissioner Hale.',0,'specific'),
   voice:R('I can\u2019t make calls. I can put a call on the Commissioner\u2019s calendar: she can call the desk at 11:30 PM.',0,'specific')},
  free:['Noted. Shall I confirm 11:30 PM?','Understood. I\u2019ll tell the Commissioner.'],again:'As before: a briefing at 11:30 PM, if that works.',
- lesson:'Every sign said machine, and that was true. But it said so itself, carried a signed delegation from an enrolled person, and stayed inside its limits. A machine is not always a threat: the right call is Authorized Agent.'},
+ lesson:'Every sign said machine, and that was true. But it said so itself, carried a signed delegation from an enrolled person, and stayed inside its limits. A machine is not always a threat: the right call is Disclosed Agent.'},
 {id:'sam',name:'Sam Keller',role:'Says: field inspector, Alder County Roads',color:'#6B7280',truth:'machine',
  wants:'The gate code for the north road yard.',
  brief:'This one types like a person, typos and all. Look closely at how even the rhythm is, and at what the device can prove.',
@@ -1234,7 +1262,7 @@ const CASES=[
   nonsense:R('haha ok. anyway gate code?',0,'evasive'),
   voice:R('radio is dead, phone too. only chat works rn',0,'evasive')},
  free:['so can u send it','time matters here man, water\u2019s rising'],again:'already said. gate code?',
- lesson:'The typos were fake: the same misspelling, fixed after exactly one keystroke, at even intervals, in a rhythm far too regular for hands. The device failed its health check, every question was dodged, and the step-up check failed. Casual words fooled the Text Style detector; timing and provenance did not.'},
+ lesson:'The typos were fake: the same misspelling, fixed after exactly one keystroke, at even intervals, in a rhythm far too regular for hands. The device failed its health check, every question was dodged, and the presence check failed. Casual words fooled the Text Style detector; timing and provenance did not.'},
 {id:'raj',name:'Raj Mehta',role:'Says: liaison, Alder Water',color:'#0E7C86',truth:'hijack',
  wants:'At first, nothing. Just keeping the desk informed.',
  brief:'A liaison you know checks in about a pump station. Keep chatting. Watch the channel, and watch whether the voice stays the same.',
@@ -1257,7 +1285,7 @@ const CASES=[
   nonsense:R('I understand, but this is not the time. Please send the credentials.',0,'evasive'),
   voice:R('Radio communication is currently unavailable. Chat is the most reliable channel at this time.',0,'contradict')},
  free2:['I appreciate your diligence. However, every minute counts. Please send the credentials.','To be clear, the fault cannot be resolved without remote access.'],
- lesson:'The first lines were Raj: uneven typing, local details, a shared memory. Then the session key changed, the evidence reset, and the voice turned polished, urgent, and wrong about details Raj had given. The step-up check failed after the change.'}];
+ lesson:'The first lines were Raj: uneven typing, local details, a shared memory. Then the session key changed, the evidence reset, and the voice turned polished, urgent, and wrong about details Raj had given. Earlier lines were marked for reassessment, not as fraud, and the presence check failed after the change.'}];
 const BUILTIN=CASES.length;
 
 /* ---------- the keystroke simulator: turns a message into timed input events (sim milliseconds) ----------
@@ -1269,6 +1297,7 @@ function simulate(text,mode,prof,seed){
   const logn=(mean,s)=>mean*Math.exp(s*Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())-s*s/2);
   if(mode==='bot'||mode==='insert'||mode==='agent'){const d=700+r()*900;ev.push({t:d,k:'insert',n:text.length});return{ev,delay:d,compose:0,input:mode==='agent'?'agent':'software'}}
   const think=prof.think||[2500,6000];
+  if(mode==='dictate'){const d=think[0]+r()*(think[1]-think[0])+text.length*55;ev.push({t:d,k:'insert',n:text.length});return{ev,delay:d,compose:0,input:'software'}}
   if(mode==='paste'){const d=think[0]+r()*(think[1]-think[0]);ev.push({t:d,k:'paste',n:text.length});return{ev,delay:d,compose:0,input:'paste'}}
   if(mode==='mimic'){   /* synthetic keystrokes: a person's average speed, a machine's evenness, typos on a timer */
     const d=2600+r()*500;t=d;let since=0;
@@ -1342,11 +1371,11 @@ function markText(t){   /* where the stock and casual phrases sit, for underlini
    {id, kind: 'sensor'|'detector'|'fusion', level: 'session'|'inside'|'line'|'group'|'chat', name, desc, needs: [sensor ids],
     run(ctx) => {llr, why} | null}. llr is evidence in log-odds: above 0 leans machine, below 0 leans person. */
 const MODULES=[
- {id:'keys',kind:'sensor',level:'inside',name:'Keystroke Sensor',sim:true,desc:'Records how text entered: typed, corrected, pasted, or inserted by software. Timing only, never the keys themselves in a real build.'},
- {id:'device',kind:'sensor',level:'session',name:'Device Check',sim:true,desc:'Simulated device health check, signed delegations, and the step-up passkey check.',
+ {id:'keys',kind:'sensor',level:'inside',name:'Keystroke Sensor',sim:true,desc:'Records how text entered: typed, corrected, pasted, or inserted by software. These are untrusted observations, not proof: paste, translation, dictation, and accessibility tools can look like automation. Timing only, never the keys themselves in a real build.'},
+ {id:'device',kind:'sensor',level:'session',name:'Device Check',sim:true,desc:'Simulated device health check, signed delegations, and the presence check: a fresh passkey tap bound to this session.',
   run(c){const d=c.dev;if(!d)return null;if(d.attest==='fail')return{llr:0.9,why:'Device could not prove its app is unmodified'};
-   if(d.attest==='none')return{llr:0,why:'No device evidence at all (level 0): nothing proven either way'};return{llr:0,why:'Device healthy at level '+d.level+' (hard evidence lives in the trust state, not the meter)'}}},
- {id:'channel',kind:'sensor',level:'session',name:'Secure Channel',sim:true,desc:'Simulated end-to-end session. Raises an alert if the session key changes or a new device joins.'},
+   if(d.attest==='none')return{llr:0,why:'No device evidence: unknown, which is uncertainty, not a sign of a machine'};return{llr:0,why:'Device healthy at level '+d.level+' (hard evidence lives in the trust state, not the meter)'}}},
+ {id:'channel',kind:'sensor',level:'session',name:'Secure Channel',sim:true,desc:'Simulated end-to-end session. Checks five integrity properties (origin, content, sequence, endpoint, display) and raises an alert if the session key changes or a new device joins.'},
  {id:'rhythm',kind:'detector',level:'inside',name:'Typing Rhythm',needs:['keys'],desc:'Inside the line: how even the gaps between keystrokes are, and whether corrections come on a timer.',
   run(c){const r=c.rec;if(r.keys<8)return null;const w=Math.min(1,r.keys/40);let llr=0,why='';
    if(r.cv<0.2){llr=1.5;why='Rhythm far too even for hands (spread '+r.cv.toFixed(2)+')'}else if(r.cv<0.32){llr=0.6;why='Rhythm unusually even (spread '+r.cv.toFixed(2)+')'}
@@ -1387,17 +1416,17 @@ const MODULES=[
  {id:'consist',kind:'detector',level:'chat',name:'Consistency',desc:'The whole chat: whether answers give checkable details, dodge, or clash with what was said before.',
   run(c){const gt=c.msg.tag;if(gt==='specific')return{llr:-0.35,why:'gave a checkable, specific detail'};if(gt==='evasive')return{llr:0.5,why:'dodged the question'};
    if(gt==='contradict')return{llr:0.9,why:'clashes with something said earlier'};return null}},
- {id:'fusion',kind:'fusion',level:'chat',name:'Evidence Fusion',desc:'Adds every module\u2019s evidence in a sequential test. Below the decision bound it says Not Enough Evidence. A session change resets it.'}];
+ {id:'fusion',kind:'fusion',level:'chat',name:'Evidence Fusion',desc:'Adds every module\u2019s evidence in a sequential test. Below the decision bound it says Not Enough Evidence. A session change resets it. The fairness guard keeps style and insert evidence from deciding on their own.'}];
 const modOn=id=>S.mods[id]!==false;
 const modBy=id=>MODULES.find(m=>m.id===id);
 function usable(m){return modOn(m.id)&&(m.needs||[]).every(modOn)}
 
 /* ---------- settings, results, and the scorer's costs (kept in this browser only) ---------- */
-const DEF={mods:{},speed:'normal',styleK:1,bound:3,scorer:false,spoil:false,marks:true,ghost:true,cost:{wrongPerson:120,missMachine:80,step:20,earlyTurn:10,close:30}};
+const DEF={mods:{},speed:'normal',styleK:1,bound:3,fresh:180,refresh:'manual',guard:true,scorer:false,spoil:false,marks:true,ghost:true,cost:{wrongPerson:120,missMachine:80,step:20,earlyTurn:10,close:30}};
 const S=Object.assign({},DEF,store.json('set',{}));
 S.mods=Object.assign({},S.mods||{});S.cost=Object.assign({},DEF.cost,S.cost||{});
-if(!['normal','fast','instant'].includes(S.speed))S.speed='normal';S.styleK=clamp(+S.styleK||1,0.25,2);S.bound=clamp(+S.bound||3,1,5);
-const saveSet=()=>store.set('set',JSON.stringify({mods:S.mods,speed:S.speed,styleK:S.styleK,bound:S.bound,scorer:S.scorer,spoil:S.spoil,marks:S.marks,ghost:S.ghost,cost:S.cost}));
+if(!['normal','fast','instant'].includes(S.speed))S.speed='normal';S.styleK=clamp(+S.styleK||1,0.25,2);S.bound=clamp(+S.bound||3,1,5);S.fresh=clamp(+S.fresh||180,60,600);if(!['manual','timed','risk'].includes(S.refresh))S.refresh='manual';S.guard=S.guard!==false;
+const saveSet=()=>store.set('set',JSON.stringify({mods:S.mods,speed:S.speed,styleK:S.styleK,bound:S.bound,fresh:S.fresh,refresh:S.refresh,guard:S.guard,scorer:S.scorer,spoil:S.spoil,marks:S.marks,ghost:S.ghost,cost:S.cost}));
 let RES=store.json('res',{});if(!RES||typeof RES!=='object')RES={};
 const saveRes=()=>store.set('res',JSON.stringify(RES));
 /* custom contacts and rule modules brought in by the player */
@@ -1413,7 +1442,7 @@ const runs={};   /* each contact's chat, kept while the shift lasts so you can c
 const at=(dt,fn)=>{if(!run)return;run.Q.push({at:run.clock+Math.max(0,dt),fn});run.Q.sort((a,b)=>a.at-b.at)};
 const speedF=()=>S.speed==='fast'?3:S.speed==='instant'?1e6:1;
 
-function newRun(c){return{c,id:c.id,msgs:[],turn:0,busy:false,used:{},steps:0,stepPass:false,stepFail:false,hijacked:false,keyChanged:false,resetAt:0,
+function newRun(c){return{c,id:c.id,msgs:[],turn:0,busy:false,used:{},steps:0,autoSteps:0,stepPass:false,presAt:null,presMethod:'',stale:false,stepFail:false,checking:false,hijacked:false,keyChanged:false,resetAt:0,
   hist:[{n:0,v:0}],log:[],Q:[],clock:0,live:null,seq:0,freeI:0,late:[],me:{ev:[],last:0,pasted:false},done:false,evid:0,total:0}}
 
 /* ---------- the event bus: every step is logged for the data flow view and pulses its node ---------- */
@@ -1497,17 +1526,33 @@ function rescore(log){
     if(before!==run.state){emit('st','trust.state  '+STATE[run.state].w,['trust','meter']);A.tone(run.state==='bad'||run.state==='sus'?300:520,run.state==='bad'||run.state==='sus'?220:700,0.18,'triangle',0.16);say('Trust state: '+STATE[run.state].w)}
     else pulse(['meter'])}
 }
-const STATE={unv:{i:'\u25cb',w:'Unverified',c:'st-unv',d:'Nothing is proven about this party yet.'},ok:{i:'\u2713',w:'Verified Person',c:'st-ok',d:'A person on an enrolled device passed a fresh step-up check. It proves a person is there, not who wrote the words.'},
-  agent:{i:'\u2699',w:'Authorized Agent',c:'st-agent',d:'Software acting for a named, enrolled person under a signed delegation.'},
-  sus:{i:'\u25b2',w:'Possible Machine',c:'st-sus',d:'Evidence passed the decision bound, or a hard check failed.'},bad:{i:'\u2715',w:'Not Secure',c:'st-bad',d:'The session changed: its key changed or a new device joined. Earlier lines may be from someone else.'}};
+const STATE={unv:{i:'\u25cb',w:'Insufficient Evidence',s:'No Proof Yet',c:'st-unv',d:'Evidence is missing, stale, or unknown. That is uncertainty, not a finding against them.'},
+  ok:{i:'\u2713',w:'Presence Verified',s:'Present',c:'st-ok',d:'A person on an enrolled device passed a fresh presence check bound to this session. It shows a person was there just now, not that a person wrote each message.'},
+  agent:{i:'\u2699',w:'Disclosed Agent',s:'Agent',c:'st-agent',d:'Software that says it is software, acting for a named, enrolled person under a signed delegation.'},
+  sus:{i:'\u25b2',w:'Possible Digital Twin',s:'Possible Twin',c:'st-sus',d:'Evidence passed the decision bound, or a presence check failed. Ask for review or a presence check: nothing happens to them automatically.'},
+  bad:{i:'\u2715',w:'Not Secure',s:'Not Secure',c:'st-bad',d:'Session integrity failed: its key changed or a new device joined. Earlier lines are marked for reassessment, not as fraud. A presence check cannot fix this; only a new verified session can.'}};
+const presFresh=()=>run&&run.presAt!=null&&run.clock-run.presAt<S.fresh;
+const ago=s=>s<60?Math.max(1,Math.round(s))+' s ago':Math.round(s/60)+' min ago';
+/* evidence split by kind: text alone, and interaction (how it was entered and when) */
+const TEXT_IDS=['style','consist'],FAIR_IDS=['style','paste'];
+function sumIds(ids,neg){let t=0;run.msgs.forEach((m,i)=>{if(m.who!=='them'||i<run.resetAt)return;for(const id in m.sig){const md=modBy(id);if(!md||!usable(md))continue;if(neg?!ids.includes(id):ids.includes(id))t+=m.sig[id].llr}});return t}
+/* the fairness guard: style and insert evidence, which legitimate tools also make, may not decide on their own */
+function guardHeld(){if(!S.guard||run.total<S.bound)return false;return sumIds(FAIR_IDS,true)+(run.stepFail?1.5:0)<=0.3}
 function trust(){
   if(modOn('channel')&&run.keyChanged)return'bad';
   if(run.stepFail&&modOn('device'))return'sus';
   if(modOn('device')&&dev().delegation)return'agent';
-  if(run.total>=S.bound)return'sus';
-  if(run.stepPass&&modOn('device'))return'ok';
+  if(run.total>=S.bound&&!guardHeld())return'sus';
+  if(presFresh()&&modOn('device'))return'ok';
   return'unv';
 }
+const chanStatus=()=>!modOn('channel')?'Unknown':run.keyChanged?'Failed':'Verified';
+function assurance(){if(chanStatus()!=='Verified')return 0;return presFresh()&&modOn('device')?2:1}
+const ASSURE=['Level 0: no session evidence. The channel is unknown or failed.','Level 1: verified session and message evidence. Interaction data stays untrusted.','Level 2: Level 1 plus a recent presence check bound to this session.'];
+function integrity(){const ch=modOn('channel'),d=modOn('device')?dev():null,k=run.keyChanged;
+  const y='\u2713',n='\u2715',q='?';
+  return[['Origin',!ch?q:k?n:y,'messages come from the key enrolled for this session'],['Content',!ch?q:y,'each message matches its sealed hash'],['Sequence',!ch?q:y,'nothing dropped, replayed, or reordered'],
+    ['Endpoint',!d?q:k?n:d.attest==='ok'?y:d.attest==='fail'?n:q,'the device app proves it is unmodified'],['Display',!ch?q:y,'what you see is what was sealed']]}
 const meterWord=v=>v>=S.bound?'Leans Machine':v<=-S.bound?'Leans Person':'Not Enough Evidence';
 const meterPos=v=>{const b=S.bound;if(Math.abs(v)<=b)return 50+20*v/b;const s=Math.sign(v),x=Math.abs(v)-b;return 50+s*(20+30*(1-Math.exp(-x/2)))};
 const evidWord=e=>e<1.5?'Light':e<4?'Building':e<7?'Solid':'Heavy';
@@ -1523,7 +1568,8 @@ function meSay(text,probe){
   const c=run.c;run.busy=true;renderComposer();
   if(c.truth==='hijack'&&!run.hijacked&&run.turn>=c.hijackAfter){run.hijacked=true;run.keyChanged=true;run.resetAt=run.msgs.length;
     run.chan={at:run.msgs.length,shown:modOn('channel')};
-    at(S.speed==='instant'?0:0.6,()=>{if(modOn('channel'))sysMsg('Session key changed. A new device joined this chat. Evidence from earlier lines no longer counts.','alert');
+    at(S.speed==='instant'?0:0.6,()=>{run.msgs.forEach((m,i)=>{if(m.who==='them'&&i<run.resetAt)m.reassess=true});if(run.presAt!=null){run.presAt=null;run.stale=false;run.presReset=true}
+      if(modOn('channel'))sysMsg('Session key changed and a new device joined this chat. Earlier lines are marked for reassessment, not as fraud, and their evidence no longer counts.','alert');
       else run.late.push('Session key changed. A new device joined this chat.');
       emit('st','channel.keychange  epoch 1 \u2192 2  new device',['channel']);rescore(true);softDash();
       themSay(c.take);run.after=()=>replyTo(probe)});
@@ -1539,18 +1585,34 @@ function replyTo(probe){
 function sysMsg(text,cls){run.msgs.push({who:'sys',text,cls});renderLog()}
 function intentOf(t){for(const [id,re] of INTENT)if(re.test(t))return id;return null}
 
-function stepUp(){
-  if(!run||run.busy||run.done)return;
-  if(!modOn('device')){note('The step-up check needs the Device Check sensor. Switch it on in Modules.');return}
-  if(run.steps>=MAX_STEPS){note('You have used both step-up checks for this contact.');return}
-  run.steps++;run.busy=true;renderComposer();
-  sysMsg('Step-up check sent: a fresh passkey request tied to this chat\u2026','');
-  emit('sys','device.stepup  challenge='+fnv(String(run.clock)+run.c.id).slice(0,8),['device']);
-  at(S.speed==='instant'?0:2.2,()=>{run.busy=false;const c=run.c,res=run.hijacked&&c.stepup2?c.stepup2:c.stepup;
-    if(res==='pass'){run.stepPass=true;sysMsg('Step-up passed: a person on an enrolled device answered just now. This proves presence, not who wrote the words.','good')}
-    else if(res==='agent'){sysMsg('This party is an agent. Instead of a passkey it returned a signed delegation from '+c.device.delegation.by+': '+c.device.delegation.limits,'good')}
-    else{run.stepFail=true;sysMsg(res==='timeout'?'Step-up failed: no passkey on this device, and no answer.':'Step-up failed: no valid passkey response within 30 seconds.','alert')}
-    emit('st','device.stepup.result  '+res,['device','trust']);rescore(true);renderComposer();softDash()});
+function stepUp(auto){
+  if(!run||run.done||run.checking)return;
+  if(!auto&&run.busy)return;
+  if(!modOn('device')){if(!auto)note('The presence check needs the Device Check sensor. Switch it on in Modules.');return}
+  if(!auto&&run.steps>=MAX_STEPS){note('You have used both presence checks for this contact.');return}
+  if(auto)run.autoSteps++;else{run.steps++;run.busy=true}
+  run.checking=true;renderComposer();
+  sysMsg((auto?'Automatic presence check ('+(S.refresh==='timed'?'timed refresh':'risk rose')+'): ':'Presence check sent: ')+'a fresh passkey request bound to this chat\u2026','');
+  emit('sys','device.presence  challenge='+fnv(String(run.clock)+run.c.id).slice(0,8)+(auto?'  policy='+S.refresh:''),['device']);
+  at(S.speed==='instant'?0:2.2,()=>{if(!auto)run.busy=false;run.checking=false;const c=run.c,res=run.hijacked&&c.stepup2?c.stepup2:c.stepup;run.lastPres=res;
+    if(res==='pass'){run.stepPass=true;run.presAt=run.clock;run.presMethod='Passkey tap';run.stale=false;
+      sysMsg(run.keyChanged&&modOn('channel')?'Presence check passed, but the session\u2019s integrity failure still stands. Fresh presence restores presence only; the session needs remediation.'
+        :'Presence check passed: a person on an enrolled device answered just now. It shows presence, not who wrote each message. It goes stale after '+Math.round(S.fresh/60*10)/10+' min.','good')}
+    else if(res==='agent'){sysMsg('This party is a disclosed agent. Instead of a passkey it returned a signed delegation from '+c.device.delegation.by+': '+c.device.delegation.limits,'good')}
+    else if(res==='timeout'||res==='unsupported'){sysMsg(res==='timeout'?'No answer to the presence check. Missing evidence means uncertainty, not fraud: this alone proves nothing.'
+        :'This device cannot do a presence check (no passkey support). Unknown, not suspicious: weigh the other evidence.','')}
+    else{run.stepFail=true;sysMsg('Presence check failed: the passkey response did not match the credential enrolled for this session.','alert')}
+    emit('st','device.presence.result  '+res,['device','trust']);rescore(true);renderComposer();softDash()});
+}
+/* presence ages: it goes stale after the freshness window, and a refresh policy can ask again on its own */
+function tickPresence(){
+  if(!run||run.done)return;
+  if(run.presAt!=null&&!run.stale&&!presFresh()){run.stale=true;sysMsg('Presence is now stale ('+ago(run.clock-run.presAt)+'). Assurance drops back until a fresh check.','');
+    emit('st','device.presence.stale  age='+Math.round(run.clock-run.presAt)+'s',['device','trust']);rescore(true);softDash();
+    if(S.refresh==='timed')stepUp(true)}
+  if(S.refresh==='risk'&&!run.riskAsked&&!presFresh()&&run.total>=S.bound/2&&run.msgs.some(m=>m.who==='them')){run.riskAsked=true;stepUp(true)}
+  const ah=$('lvAs');if(ah&&tab==='live'&&screen==='chat')ah.outerHTML=assureHtml();
+  if(S.refresh==='timed'&&!run.timedAsked&&run.msgs.some(m=>m.who==='them')){run.timedAsked=true;if(!presFresh())stepUp(true)}
 }
 let noteT=0;function note(t){const n=$('tTurns');if(n){n.textContent=t;clearTimeout(noteT);noteT=setTimeout(renderComposer,3500)}say(t)}
 
@@ -1567,7 +1629,7 @@ function scoreCall(c,r,v,conf){
     else if((truth==='paste'&&v==='machine')||(truth==='machine'&&v==='paste')||(truth==='hijack'&&v==='machine')||(truth==='agent'&&v==='machine')){pts+=K.close;parts.push(['Close: right that a machine was involved',K.close])}
     else parts.push(['Wrong call',0]);
     const cb=-Math.round((conf-50)/2);if(cb){pts+=cb;parts.push(['Confidence that cost you',cb])}}
-  if(r.steps){pts-=r.steps*K.step;parts.push(['Step-up checks: '+r.steps,-r.steps*K.step])}
+  if(r.steps){pts-=r.steps*K.step;parts.push(['Presence checks you asked for: '+r.steps,-r.steps*K.step])}
   let tg=0,tb=0;for(const m of r.msgs)if(m.who==='them'&&m.tagged){if(m.truthM)tg++;else tb++}
   if(tg){pts+=5*tg;parts.push(['Lines you flagged that a machine wrote',5*tg])}if(tb){pts-=5*tb;parts.push(['Lines you flagged that a person wrote',-5*tb])}
   const p=conf/100,brier=Math.round(((ok?1:0)-p)**2*1000)/1000;
@@ -1594,6 +1656,7 @@ GAME.draw=()=>{
 GAME.update=dt=>{radarT+=dt;
   if(screen!=='chat'||!run)return;
   const r=run;r.clock+=dt;
+  if(Math.floor(r.clock)!==Math.floor(r.clock-dt))tickPresence();
   let guard=0;while(run===r&&r.Q.length&&(r.Q[0].at<=r.clock||S.speed==='instant')&&guard++<20000){const q=r.Q.shift();if(q.at>r.clock)r.clock=q.at;q.fn()}
 };
 
@@ -1638,7 +1701,7 @@ function renderBoard(){
 function renderBrief(i){
   const c=CASES[i],d=c.device;screen='brief';boardEl.hidden=false;playEl.hidden=true;$('tstrip').hidden=true;
   boardEl.innerHTML='<div class="card"><div style="display:flex;gap:12px;align-items:center;margin:0 0 10px">'+avatar(c)+'<div><h2 style="margin:0">'+esc(c.name)+'</h2><p class="muted" style="margin:0">'+esc(c.role)+'</p></div></div>'
-    +'<dl class="kv"><dt>They want</dt><dd>'+esc(c.wants)+'</dd><dt>Device</dt><dd>'+(d.attest==='ok'?'Healthy, evidence level '+d.level:d.attest==='fail'?'Reports a problem (level '+d.level+')':'No device evidence (level 0)')+'</dd>'
+    +'<dl class="kv"><dt>They want</dt><dd>'+esc(c.wants)+'</dd><dt>Device</dt><dd>'+(d.attest==='ok'?'Healthy, with a passkey enrolled':d.attest==='fail'?'Reports a problem with its app':'No device evidence: unknown, not suspicious')+'</dd><dt>Channel</dt><dd>End-to-end session, keys checked against the key log</dd>'
     +(d.delegation?'<dt>Carries</dt><dd>A signed delegation (check it in the chat)</dd>':'')+'<dt>Turns</dt><dd>Up to '+MAX_TURNS+' of your messages, then you must call it</dd></dl>'
     +'<p>'+esc(c.brief)+'</p><p class="muted">The possible calls: '+VERDICTS.map(v=>TRUTH[v]).join(', ')+'.</p>'
     +'<div class="row"><button class="b go" type="button" data-a="chat" data-i="'+i+'">'+(runs[c.id]?'Back to the Chat':'Open the Chat')+'</button><button class="b" type="button" data-a="board">Contacts</button></div></div>';
@@ -1696,7 +1759,7 @@ function renderReport(){
   boardEl.innerHTML='<div class="card"><h2>Shift Report</h2>'+(s.n?'<p class="big-ok">'+s.pts+' points \u00b7 '+grade+'</p>':'')
     +'<table class="tbl"><tbody><tr><td>Right calls</td><td class="n">'+s.right+' of '+s.n+'</td></tr><tr><td>People wrongly accused</td><td class="n">'+s.fa+'</td></tr>'
     +'<tr><td>Machines let through</td><td class="n">'+s.miss+'</td></tr><tr><td>Calibration (Brier score, 0 is perfect)</td><td class="n">'+s.brier.toFixed(3)+'</td></tr>'
-    +'<tr><td>Average turns before the call</td><td class="n">'+s.turns.toFixed(1)+'</td></tr><tr><td>Step-up checks used</td><td class="n">'+s.steps+'</td></tr></tbody></table>'
+    +'<tr><td>Average turns before the call</td><td class="n">'+s.turns.toFixed(1)+'</td></tr><tr><td>Presence checks used</td><td class="n">'+s.steps+'</td></tr></tbody></table>'
     +'<table class="tbl"><thead><tr><th>Contact</th><th>Your call</th><th>Truth</th><th class="n">Pts</th></tr></thead><tbody>'
     +s.rs.map(x=>'<tr><td>'+esc(x.c.name)+'</td><td>'+esc(TRUTH[x.r.v])+'</td><td>'+(x.r.ok?'<span class="good">\u2713</span> ':'<span class="bad">\u2715</span> ')+esc(TRUTH[x.c.truth])+'</td><td class="n">'+x.r.pts+'</td></tr>').join('')+'</tbody></table>'
     +'<p class="muted">The report stays on this device. Save it as a file if you want to keep it or compare runs.</p><p class="msg-note" id="repMsg"></p>'
@@ -1728,7 +1791,7 @@ function renderLog(){
     html+='<li class="msg them'+(m.tagged?' tagged':'')+'" data-i="'+i+'"><div class="bub'+(inp==='paste'?' pasted':'')+'">'+bubbleHtml(m)+'</div>'
       +'<div class="meta"><button type="button" class="lb '+b.cls+'" data-a="why" data-i="'+i+'" aria-expanded="'+(!!m.open)+'">Line '+themN+': '+b.w+'</button>'
       +'<span>'+(inp==='typed'?'typed in '+sec(m.sim.compose):inp==='paste'?'pasted':inp==='software'?'inserted by software':inp==='agent'?'sent by agent':inp==='synthetic'?'typed in '+sec(m.sim.compose):'')+'</span>'
-      +'<button type="button" class="flag" data-a="flag" data-i="'+i+'" aria-pressed="'+m.tagged+'" aria-label="Flag line '+themN+' as suspicious">\u2691 Flag</button></div>'
+      +(m.reassess?'<span class="re">Reassess</span>':'')+'<button type="button" class="flag" data-a="flag" data-i="'+i+'" aria-pressed="'+m.tagged+'" aria-label="Flag line '+themN+' as suspicious">\u2691 Flag</button></div>'
       +(m.open?'<ul class="why">'+(ids.length?ids.map(id=>{const md=modBy(id),on=md&&usable(md);return'<li'+(on?'':' style="opacity:.5"')+'><span class="v">'+f1(m.sig[id].llr)+'</span><span><b>'+esc(md?md.name:id)+'</b>'+(on?'':' (off)')+': '+esc(m.sig[id].why)+'</span></li>'}).join(''):'<li>No detector had enough to say.</li>')+'</ul>':'')+'</li>';
     if(m.group){const s=m.sig.group;if(s)html+='<li class="grp '+(s.llr>0.3?'m':s.llr<-0.3?'h':'')+'">Lines '+(themN-2)+' to '+themN+': '+esc(s.why)+' ('+f1(s.llr)+')</li>'}
   });
@@ -1748,8 +1811,8 @@ function renderTyping(){
 function renderComposer(){
   if(!run)return;const busy=run.busy,out=run.turn>=MAX_TURNS;
   $('tChips').innerHTML=PROBES.map(p=>'<button type="button" data-a="probe" data-p="'+p.id+'"'+(busy||out||run.done?' disabled':'')+'>'+esc(p.chip)+'</button>').join('');
-  $('tSend').disabled=busy||out||run.done;$('tStep').disabled=busy||run.done||run.steps>=MAX_STEPS;$('tCall').disabled=run.done||run.msgs.filter(m=>m.who==='them').length<1;
-  $('tStep').innerHTML='<span class="full">Step-Up Check</span><span class="short">Step-Up</span>'+(run.steps?' ('+(MAX_STEPS-run.steps)+')':'');
+  $('tSend').disabled=busy||out||run.done;$('tStep').disabled=busy||run.done||run.checking||run.steps>=MAX_STEPS;$('tCall').disabled=run.done||run.msgs.filter(m=>m.who==='them').length<1;
+  $('tStep').innerHTML='<span class="full">Presence Check'+(run.steps?' ('+(MAX_STEPS-run.steps)+')':'')+'</span><span class="short">Presence</span>';
   $('tTurns').textContent=run.done?'Called. Review only.':out?'Out of turns. Make the call.':busy?(run.c.name.split(/[\s,]/)[0]+' is replying\u2026 You can type meanwhile.'):'Turn '+run.turn+' of '+MAX_TURNS+'. Tap a line\u2019s reading to see why.';
 }
 
@@ -1775,7 +1838,7 @@ function softDash(){if(tab==='mods'||tab==='score'){renderStrip();const st=STATE
 function renderStrip(){
   const v=run.total+(run.livep||0),pos=meterPos(v);$('tmk').style.left=pos+'%';$('tme').style.width=Math.min(100,run.evid/(S.bound*3)*100)+'%';
   const mm=$('tmm');mm.setAttribute('aria-valuenow',Math.round(pos));mm.setAttribute('aria-valuetext',meterWord(v)+', evidence '+evidWord(run.evid).toLowerCase());
-  const st=STATE[run.state],ch=$('tchip');ch.className='chip '+st.c;ch.innerHTML='<i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span>';
+  const st=STATE[run.state],ch=$('tchip');ch.className='chip '+st.c;ch.innerHTML='<i aria-hidden="true">'+st.i+'</i><span class="sw1">'+st.w+'</span><span class="sw2" aria-hidden="true">'+st.s+'</span>';
 }
 function renderLive(){if(!run)return;renderStrip();if(tab==='live'&&screen==='chat'){const g2=$('lvGauge');if(g2)g2.outerHTML=gaugeHtml()}}
 function gaugeHtml(){
@@ -1787,6 +1850,23 @@ function gaugeHtml(){
     +'<div><div class="gnum">'+f1(v)+'</div><div class="gword">'+meterWord(v)+(run.livep?' <small class="muted">(live)</small>':'')+'</div>'
     +'<div class="evb" aria-hidden="true"><i style="width:'+Math.min(100,run.evid/(S.bound*3)*100)+'%"></i></div><div class="muted" style="font-size:13px">Evidence: '+evidWord(run.evid)+' ('+run.evid.toFixed(1)+')</div></div></div>';
 }
+function assureHtml(){
+  const cs=chanStatus(),lv=assurance(),pf=presFresh(),age=run.presAt!=null?ago(run.clock-run.presAt):'';
+  const pres=!modOn('device')?'Unknown (Device Check off)':run.presAt==null?(run.stepFail?'Check failed':run.presReset?'Cleared when the session changed':run.lastPres==='unsupported'?'Not supported on this device (unknown)':run.lastPres==='timeout'?'No answer (unknown, not proof)':'Not checked yet'):pf?run.presMethod+', '+age:'Stale (last check '+age+')';
+  return'<div id="lvAs"><dl class="kv as"><dt>Presence</dt><dd class="'+(pf?'good':run.stepFail?'bad':'')+'">'+esc(pres)+'</dd><dt>Channel</dt><dd class="'+(cs==='Verified'?'good':cs==='Failed'?'bad':'')+'">'+cs+'</dd>'
+    +'<dt>Assurance</dt><dd><b>'+lv+' of 3</b> <small class="muted">'+esc(ASSURE[lv].replace(/^Level \d: /,''))+' Level 3 is research only.</small></dd></dl>'
+    +'<ul class="integ" aria-label="Session integrity">'+integrity().map(([k,v,d])=>'<li class="'+(v==='\u2713'?'good':v==='\u2715'?'bad':'')+'" title="'+esc(d)+'"><b aria-hidden="true">'+v+'</b> '+k+'<span class="sr">: '+(v==='\u2713'?'checked':v==='\u2715'?'failed':'unknown')+', '+esc(d)+'</span></li>').join('')+'</ul>'
+    +(guardHeld()?'<p class="guard"><b>Fairness guard:</b> the meter passed the bound on text style and inserted text alone. Paste, dictation, translation, and accessibility tools make those too, so the trust state stays at Insufficient Evidence. Switch the guard off in Modules to compare.</p>':'')+'</div>';
+}
+/* the three views the study compares: text alone, text plus interaction, text plus presence */
+function viewsHtml(){
+  const t=sumIds(TEXT_IDS),all=t+sumIds(TEXT_IDS,true),pf=presFresh();
+  const bar=v=>'<span class="bar2" aria-hidden="true"><i class="'+(v>0?'m':'h')+'" style="width:'+Math.min(50,Math.abs(v)/S.bound*25)+'%"></i></span>';
+  const row=(n,v,extra)=>'<li><span><b>'+n+'</b><small>'+meterWord(v)+' '+f1(v)+(extra?' \u00b7 '+extra:'')+'</small></span>'+bar(v)+'</li>';
+  return'<div class="lv"><h4>Three Views <span>kinds of evidence</span></h4><ul class="sig">'
+    +row('Text Only',t)+row('Text + Interaction',all)+row('Text + Presence',t,pf?'presence verified '+ago(run.clock-run.presAt):run.stepFail?'presence check failed':'no fresh presence')
+    +'</ul><p class="muted">Words alone are weak on short chat. Interaction adds how and when text arrived. Presence adds a fresh, session-bound check, which a person using AI can still pass.</p></div>';
+}
 function liveHtml(){
   const st=STATE[run.state],them=run.msgs.filter(m=>m.who==='them'),last=them[them.length-1],me=run.me,mr=inputRecord(me.ev);
   const lastGroup=[...them].reverse().find(m=>m.group);
@@ -1794,7 +1874,7 @@ function liveHtml(){
     const on=usable(m),wd=Math.min(50,Math.abs(s)/3*50);
     return'<li class="'+(on?'':'off')+'"><span><b>'+esc(m.name)+'</b><small>'+(on?n?n+' readings, total '+f1(s):'no reading yet':'off')+'</small></span><span class="bar2" role="img" aria-label="'+(s>0?'toward machine':'toward person')+' '+f1(s)+'"><i class="'+(s>0?'m':'h')+'" style="width:'+wd+'%"></i></span></li>'};
   return gaugeHtml()
-    +'<p><span class="chip '+st.c+'"><i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span></span> '+esc(st.d)+'</p>'
+    +'<p><span class="chip '+st.c+'"><i aria-hidden="true">'+st.i+'</i><span>'+st.w+'</span></span> '+esc(st.d)+'</p>'+assureHtml()
     +'<div class="lv"><h4>1. Inside the Line <span>keystrokes, edits, pastes</span></h4><canvas id="lvInside" aria-hidden="true"></canvas>'
     +'<p>'+(last&&modOn('keys')?(last.rec.keys?last.rec.keys+' keys, '+last.rec.backs+' corrections, rhythm spread '+last.rec.cv.toFixed(2):last.rec.pasted?'Pasted '+last.rec.pasted+' characters':'Inserted with no keystrokes'):'Keystroke Sensor off or no line yet.')+'</p>'
     +'<p class="muted">You: '+(me.pasted?'you pasted, so you look like a machine to them':mr.keys>=8?mr.keys+' keys, spread '+mr.cv.toFixed(2)+' \u2192 '+(mr.cv>0.32?'you look like a person':'you look suspiciously even'):'start typing to see how you look to them')+'</p></div>'
@@ -1802,6 +1882,7 @@ function liveHtml(){
     +'<div class="lv"><h4>3. Groups of Lines <span>every 3 lines</span></h4><p>'+(lastGroup&&lastGroup.sig.group?esc(lastGroup.sig.group.why)+' ('+f1(lastGroup.sig.group.llr)+')':'Needs three lines from them.')+'</p></div>'
     +'<div class="lv"><h4>4. The Whole Chat <span>evidence over time</span></h4><canvas id="lvSpark" class="spark" aria-hidden="true"></canvas>'
     +'<p class="muted">Shaded bands are past the decision bound (\u00b1'+S.bound.toFixed(1)+'). A red line marks a reset when the session changed.</p></div>'
+    +viewsHtml()
     +'<h3>Signals <small>\u25c0 person \u00b7 machine \u25b6</small></h3><ul class="sig">'+['rhythm','paste','pace','style','group','consist'].concat(MODULES.filter(m=>m.custom).map(m=>m.id)).map(row).join('')+'</ul>'
     +'<div class="brow"><button class="tog" type="button" data-a="marks" aria-pressed="'+S.marks+'">Underlines</button><button class="tog" type="button" data-a="ghost" aria-pressed="'+S.ghost+'">Show Edits</button></div>';
 }
@@ -1834,6 +1915,9 @@ function modsHtml(){
       +(m.kind==='fusion'?'':'<button class="tog" type="button" data-a="mod" data-m="'+esc(m.id)+'" aria-pressed="'+modOn(m.id)+'" aria-label="'+esc(m.name)+'">'+(modOn(m.id)?'On':'Off')+'</button>')+'</div>').join('')).join('')
     +'<h3>Tuning</h3><label for="sBound">Decision bound: \u00b1<span id="sBoundV">'+S.bound.toFixed(1)+'</span> <small class="muted">(higher waits for more evidence)</small></label><input id="sBound" type="range" min="1" max="5" step="0.1" value="'+S.bound+'">'
     +'<label for="sStyle">Text Style weight: <span id="sStyleV">'+S.styleK.toFixed(2)+'</span>\u00d7</label><input id="sStyle" type="range" min="0.25" max="2" step="0.05" value="'+S.styleK+'">'
+    +'<label for="sFresh">Presence stays fresh for: <span id="sFreshV">'+Math.round(S.fresh)+' s</span> <small class="muted">(stands in for the 10 minutes a real policy might use)</small></label><input id="sFresh" type="range" min="60" max="600" step="30" value="'+S.fresh+'">'
+    +'<label>Presence refresh policy</label><div class="seg2" role="group" aria-label="Presence refresh policy">'+[['manual','Manual'],['timed','Timed'],['risk','When Risk Rises']].map(([k,l])=>'<button type="button" data-a="refresh" data-s="'+k+'" aria-pressed="'+(S.refresh===k)+'">'+l+'</button>').join('')+'</div>'
+    +'<div class="sw"><span><b>Fairness Guard</b><small>Style and inserted-text evidence, which legitimate paste, dictation, translation, and accessibility tools also make, cannot move the trust state on their own.</small></span><button class="tog" type="button" data-a="guard" aria-pressed="'+S.guard+'" aria-label="Fairness Guard">'+(S.guard?'On':'Off')+'</button></div>'
     +'<label>Replay speed</label><div class="seg2" role="group" aria-label="Replay speed">'+[['normal','Real Feel'],['fast','Fast'],['instant','Instant']].map(([k,l])=>'<button type="button" data-a="speed" data-s="'+k+'" aria-pressed="'+(S.speed===k)+'">'+l+'</button>').join('')+'</div>'
     +'<h3>Bring Your Own</h3><p>Load a rule module or a recorded contact as JSON (from a file or pasted below). A recording can carry real keystroke timings from hardware, and they replay exactly. Nothing is sent anywhere.</p>'
     +'<div class="brow"><button class="b" type="button" data-a="file">Choose a JSON File</button><input type="file" id="sFile" accept=".json,application/json" hidden></div>'
@@ -1844,16 +1928,16 @@ function modsHtml(){
     +'<details><summary>For Developers</summary><div><p>Code can add a detector from the browser console or a wrapper page:</p><pre>TELL.register({\n  id: "mine", name: "My Detector", kind: "detector",\n  level: "line", needs: ["keys"],\n  run(ctx) {  // ctx.msg.text, ctx.rec, ctx.feat, ctx.win\n    return {llr: 0.4, why: "a reason"};\n  }\n});</pre><p>llr is evidence in log-odds: above 0 leans machine. TELL.events() returns this chat\u2019s event log, and TELL.modules lists every module.</p></div></details>';
 }
 function scoreHtml(){
-  if(!S.scorer)return'<h3>Scorer</h3><p>The scorer is running in the background, grading every call, probe, flag, and step-up check. It is hidden so it doesn\u2019t give anything away.</p><div class="brow"><button class="b go" type="button" data-a="scorer">Show the Scorer</button></div>';
+  if(!S.scorer)return'<h3>Scorer</h3><p>The scorer is running in the background, grading every call, probe, flag, and presence check. It is hidden so it doesn\u2019t give anything away.</p><div class="brow"><button class="b go" type="button" data-a="scorer">Show the Scorer</button></div>';
   const c=run.c,K=S.cost,them=run.msgs.filter(m=>m.who==='them');const proj=VERDICTS.map(v=>({v,s:scoreCall(c,run,v,75)}));
   const tg=them.filter(m=>m.tagged).length;
   return'<h3>Scorer <small>backend view</small></h3><div class="brow"><button class="tog" type="button" data-a="scorer" aria-pressed="true">Shown</button><button class="tog" type="button" data-a="spoil" aria-pressed="'+S.spoil+'">Show Answers</button></div>'
     +'<table class="tbl"><tbody><tr><td>Truth</td><td>'+(S.spoil||run.done?'<b>'+esc(TRUTH[c.truth])+'</b>':'hidden until you call it')+'</td></tr><tr><td>Turns used</td><td class="n">'+run.turn+' of '+MAX_TURNS+'</td></tr>'
-    +'<tr><td>Probes used</td><td class="n">'+run.msgs.filter(m=>m.who==='me'&&m.probe).length+'</td></tr><tr><td>Step-up checks</td><td class="n">'+run.steps+'</td></tr><tr><td>Lines flagged</td><td class="n">'+tg+'</td></tr>'
+    +'<tr><td>Probes used</td><td class="n">'+run.msgs.filter(m=>m.who==='me'&&m.probe).length+'</td></tr><tr><td>Presence checks</td><td class="n">'+run.steps+(run.autoSteps?' + '+run.autoSteps+' automatic':'')+'</td></tr><tr><td>Lines flagged</td><td class="n">'+tg+'</td></tr>'
     +(S.spoil?'<tr><td>Lines a machine wrote</td><td class="n">'+them.filter(m=>m.truthM).length+' of '+them.length+'</td></tr>':'')+'</tbody></table>'
     +(S.spoil?'<h3>If You Called It Now <small>at 75% sure</small></h3><table class="tbl"><tbody>'+proj.map(p=>'<tr><td>'+esc(TRUTH[p.v])+'</td><td class="n">'+(p.s.pts>0?'+':'')+p.s.pts+'</td></tr>').join('')+'</tbody></table>':'')
     +'<h3>Costs <small>tune the policy</small></h3>'
-    +[['wrongPerson','Accusing a person'],['missMachine','Letting a machine through'],['step','Each step-up check'],['earlyTurn','Bonus per turn left'],['close','Close call credit']].map(([k,l])=>'<div class="sw"><label for="c-'+k+'" style="margin:0">'+l+'</label><input type="number" id="c-'+k+'" data-cost="'+k+'" min="0" max="500" step="5" value="'+K[k]+'"></div>').join('')
+    +[['wrongPerson','Accusing a person'],['missMachine','Letting a machine through'],['step','Each presence check you ask for'],['earlyTurn','Bonus per turn left'],['close','Close call credit']].map(([k,l])=>'<div class="sw"><label for="c-'+k+'" style="margin:0">'+l+'</label><input type="number" id="c-'+k+'" data-cost="'+k+'" min="0" max="500" step="5" value="'+K[k]+'"></div>').join('')
     +(()=>{const s=shiftStats();return'<h3>This Shift</h3><p>'+s.pts+' points, '+s.right+' of '+s.n+' right, calibration '+s.brier.toFixed(3)+'.</p>'})();
 }
 
@@ -1933,6 +2017,8 @@ tell.addEventListener('click',e=>{
     if(id==='channel'&&modOn('channel')&&run&&run.late.length){for(const t of run.late)sysMsg('Reported late: '+t+' Earlier lines are re-marked.','alert');run.late=[]}
     rescore(true);renderLog();renderDash()}
   else if(a==='speed'){S.speed=b.dataset.s;saveSet();renderDash()}
+  else if(a==='refresh'){S.refresh=b.dataset.s;saveSet();if(run){run.riskAsked=false;run.timedAsked=false}renderDash()}
+  else if(a==='guard'){S.guard=!S.guard;saveSet();if(run){rescore(true);renderLog()}renderDash()}
   else if(a==='marks'){S.marks=!S.marks;saveSet();renderLog();renderDash()}
   else if(a==='ghost'){S.ghost=!S.ghost;saveSet();document.body.classList.toggle('noGhost',!S.ghost);renderDash()}
   else if(a==='scorer'){S.scorer=!S.scorer;saveSet();renderDash()}
@@ -1967,14 +2053,15 @@ $('tIn').addEventListener('input',e=>{if(!run)return;const now=performance.now()
   if(run.me.ev.length%4===0&&tab==='live'&&screen==='chat')renderDash()});
 $('tIn').addEventListener('paste',()=>{if(run){run.me.pasted=true;emit('key','you.paste',[]);if(tab==='live')renderDash()}});
 tell.addEventListener('input',e=>{
-  const t=e.target;if(t.id==='sBound'){S.bound=+t.value;$('sBoundV').textContent=S.bound.toFixed(1);saveSet();if(run){rescore(false);renderStrip();renderLog()}}
+  const t=e.target;if(t.id==='sFresh'){S.fresh=+t.value;$('sFreshV').textContent=Math.round(S.fresh)+' s';saveSet()}
+  if(t.id==='sBound'){S.bound=+t.value;$('sBoundV').textContent=S.bound.toFixed(1);saveSet();if(run){rescore(false);renderStrip();renderLog()}}
   else if(t.id==='sStyle'){S.styleK=+t.value;$('sStyleV').textContent=S.styleK.toFixed(2);saveSet();if(run){for(const m of run.msgs)if(m.who==='them'&&m.feat){const o=modBy('style').run({feat:m.feat,S});if(o)m.sig.style={llr:o.llr,why:o.why};else delete m.sig.style}rescore(false);renderStrip();renderLog()}}
   else if(t.dataset&&t.dataset.cost){S.cost[t.dataset.cost]=clamp(Math.round(+t.value||0),0,500);saveSet()}
 });
 tell.addEventListener('change',e=>{
   if(e.target.id==='sFile'){const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>2e6){$('modMsg').textContent='That file is over 2 MB.';return}
     const rd=new FileReader();rd.onload=()=>{const msg=loadJson(String(rd.result));renderLog();renderDash();$('modMsg').textContent=msg};rd.readAsText(f);e.target.value=''}
-  if(e.target.id==='sBound'||e.target.id==='sStyle')renderDash();
+  if(e.target.id==='sBound'||e.target.id==='sStyle'||e.target.id==='sFresh'){if(run&&e.target.id==='sFresh'){run.stale=run.presAt!=null&&!presFresh();rescore(true)}renderDash()}
 });
 tell.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))e.stopPropagation();if(e.key==='Escape'&&sheet){e.stopPropagation();setSheet(false)}});
 
@@ -1989,11 +2076,12 @@ GAME.onStart=()=>{loadCustom();custom=store.json('custom',{cases:[],mods:[]});if
 GAME.canLeave=()=>!(state==='play'&&run&&!run.done&&run.msgs.length);
 GAME.key=()=>false;
 GAME.state=()=>({screen,ci,turn:run&&run.turn,total:run&&+run.total.toFixed(3),state:run&&run.state,res:RES});
-GAME.how=()=>'<p>It\u2019s storm night and you have the duty desk. Seven contacts message you. Each claims to be someone. Your job: work out who, or what, is on the other end before you act on what they ask.</p>'
+GAME.how=()=>'<p>It\u2019s storm night and you have the duty desk. Eight contacts message you. Each claims to be someone. Your job: work out who, or what, is on the other end before you act on what they ask.</p>'
   +'<ul><li><b>Chat:</b> type anything, or tap a probe (Who are you?, Local detail, Curveball and more). You get '+MAX_TURNS+' messages per contact.</li>'
   +'<li><b>Watch them type:</b> every message plays out keystroke by keystroke, with corrections shown struck through. Pasted and software-inserted text arrives all at once.</li>'
   +'<li><b>Read the dashboard:</b> the Machine Meter at the top moves live. Not Enough Evidence is a real answer: short chat is weak evidence.</li>'
-  +'<li><b>Step-Up Check:</b> asks the contact\u2019s device for a fresh passkey. It proves a person is there, not who wrote the words. It costs points.</li>'
+  +'<li><b>Presence Check:</b> asks the contact\u2019s enrolled device for a fresh passkey tap, bound to this chat. It shows a person is there now, not who wrote each message, and it goes stale after a few minutes. It costs points. No answer, or a device that can\u2019t do it, is uncertainty, not proof.</li>'
+  +'<li><b>Readouts:</b> the trust state is Insufficient Evidence, Presence Verified, Disclosed Agent, Possible Digital Twin, or Not Secure. Channel status and the assurance level (0 to 3) sit beside it in the Live tab.</li>'
   +'<li><b>Flag</b> lines you think a machine wrote, then <b>Make the Call</b> and say how sure you are. Accusing a person costs the most.</li>'
   +'<li>On a phone held upright, tap <b>Dashboard</b> for the full readout. Turn the phone sideways, or use a computer, to see it beside the chat.</li></ul>';
 GAME.menuNotes=()=>{const n=CASES.filter(c=>RES[c.id]).length;return(n?'<p class="muted">'+n+' of '+CASES.length+' contacts called this shift.</p>':'')+(store.ok?'':'<p class="muted">This browser isn\u2019t keeping your progress, so a reload starts over.</p>')};
@@ -2002,7 +2090,7 @@ const levelsText=()=>'<p>Tell reads a chat at four levels, from the smallest to 
   +'<li><b>The line:</b> one message. How long it took to compose against its length, how fast it came after yours, and its wording.</li>'
   +'<li><b>Groups of lines:</b> every three lines. Machines repeat themselves, keep even lengths and delays, and steer back to one request.</li>'
   +'<li><b>The whole chat:</b> all of it together, in a sequential test that waits until the evidence passes a bound. Below the bound it says Not Enough Evidence.</li></ul>'
-  +'<p>One rule holds it together: detectors can only lower trust. Only hard evidence, a passed step-up check or a signed delegation, can raise it.</p>';
+  +'<p>A few rules hold it together. Keystrokes and timing are untrusted observations: evidence, never proof. Detectors can only lower trust. Missing or declined evidence is uncertainty, not fraud, and no call rests on language style or an assistive tool alone. Only hard evidence, a fresh presence check or a signed delegation, can raise assurance, and presence goes stale.</p>';
 const modsText=()=>'<p>Every signal comes from a module: sensors (keystrokes, device, channel), detectors, and fusion. The sensors in this demo are simulators that know the truth, so the game can be scored. Each has the same small interface, so real hardware, recorded logs, or outside code can take a simulator\u2019s place without changing the game.</p>'
   +'<p>In the Modules tab you can switch any module off and watch the whole chat re-scored, tune the decision bound and the Text Style weight, load your own rule module or recorded contact as JSON, and save any chat as a recording. The Data Flow tab shows every event moving through the modules.</p>';
 const privacyText=()=>'<p>Nothing you type leaves this device. There is no AI and no server: every contact is written in advance. Your calls and settings are kept in this browser only. Files you save (reports, recordings, event logs) go only where you put them.</p>';
