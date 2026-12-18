@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5F8B">
+<meta name="generator" content="Manifest 1.15.1">
+<title>TRAVEL: Travel Expense Packet</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231F5F8B%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ETRAV%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "TRAVEL",
+ "name": "Travel Expense Packet",
+ "tagline": "Enter an RIT trip once (days, hotels, mileage, meals, and receipts), see what RIT’s travel rules flag, then save a packet that you or Claude can type into a Workday expense report. Everything stays in this browser.",
+ "version": "0.1",
+ "date": "18 Dec 2026",
+ "unit": {
+  "one": "trip",
+  "many": "trips"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#1F5F8B",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "RIT’s rules",
+   "links": [
+    {
+     "title": "Travel & Expense Policies",
+     "url": "https://www.rit.edu/controller/travel-policies-procedures",
+     "source": "RIT Controller"
+    },
+    {
+     "title": "Employee Reimbursements Under an Accountable Plan (the 90-day rule)",
+     "url": "https://www.rit.edu/controller/employee-reimbursements-under-accountable-plan",
+     "source": "RIT Controller"
+    },
+    {
+     "title": "Employee Expense Reimbursements (Workday steps)",
+     "url": "https://www.rit.edu/controller/employee-expense-reimbursements",
+     "source": "RIT Controller"
+    }
+   ]
+  },
+  {
+   "topic": "Rates",
+   "links": [
+    {
+     "title": "Per diem rates by city",
+     "url": "https://www.gsa.gov/travel/plan-book/per-diem-rates",
+     "source": "U.S. General Services Administration"
+    },
+    {
+     "title": "M&IE breakdowns",
+     "url": "https://www.gsa.gov/travel/per-diem-rates/mie-breakdowns",
+     "source": "U.S. General Services Administration"
+    },
+    {
+     "title": "Standard mileage rates",
+     "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+     "source": "Internal Revenue Service"
+    }
+   ]
+  },
+  {
+   "topic": "How the files are made",
+   "links": [
+    {
+     "title": "ZIP file format specification",
+     "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+     "source": "PKWARE"
+    },
+    {
+     "title": "IndexedDB (where receipts are kept)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+     "source": "MDN"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first version. Enter a trip (its purpose, dates, and destination), your hotels, mileage, meals (GSA per diem, with first and last days at 75% and provided meals taken off, or receipts), and other costs, and attach a photo or PDF of each receipt. A Policy Check lists what RIT’s rules flag, with"
+ ],
+ "credits": [
+  "Written for TRAVEL by David I. Schwartz with Claude. The zip code comes from FEAD and REC. Rules are summarised from RIT’s published Travel & Expense Policies; rates come from GSA and the IRS. No outside code, fonts or pictures."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/travel/",
+ "oldCodes": [],
+ "key": "travel:",
+ "oldKeys": [],
+ "ext": ".travel.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- TRAVEL's accent colours (from the spec) ---- */
+:root{--accent:#1F5F8B;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#6D97B4;--accent-ink:#11181D}}
+:root[data-theme="dark"]{--accent:#6D97B4;--accent-ink:#11181D}
+/* ==== APP CSS START ==== */
+/* TRAVEL's own styles: a long form in sections, cards for hotels, drives, and costs, a day table for per diem, receipts, checks, and the packet preview. */
+.controls.solo{max-width:860px}
+.frm{display:grid;gap:4px}
+.frm label,.frm .lbl{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.two,.three{grid-template-columns:1fr}}
+.frm input[type=text],.frm input[type=date],.frm select,.frm textarea{width:100%}
+.frm input[type=date]{min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea.prose{font-family:inherit;font-size:16px;line-height:1.45;height:90px;margin-top:2px;width:100%}
+.frm input::placeholder,.frm textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--ink) 50%,transparent);opacity:1}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;margin-top:6px;cursor:pointer}
+.ck input{flex:none}
+.savebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+.savebar p{margin:0;font-size:15px;max-width:70ch}
+.savebar .btns{margin-top:8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin:14px 0;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.card h3{margin:8px 0 0;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .amt{font-variant-numeric:tabular-nums;font-weight:700}
+.money{font-variant-numeric:tabular-nums}
+.tot{font-weight:700;margin:10px 0 0}
+.flag{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-size:14px;border-left:4px solid var(--edge)}
+.flag.fix{border-color:#C62828;background:color-mix(in srgb,#C62828 10%,transparent)}
+.flag.check{border-color:#B26A00;background:color-mix(in srgb,#E09B1A 12%,transparent)}
+.recs{list-style:none;margin:6px 0 0;padding:0}
+.recs li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0;font-size:14px}
+.recs .nm{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.btn.sm{min-height:44px;padding:0 12px;font-size:14px}
+.days{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.days th,.days td{border-bottom:1px solid var(--line);padding:4px 4px;text-align:left;vertical-align:middle}
+.days td.n,.days th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days input[type=checkbox]{width:24px;height:24px}
+.days label.cell{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.tblwrap{overflow-x:auto}
+.checks-list{list-style:none;margin:8px 0;padding:0}
+.checks-list li{margin:6px 0;padding:8px 12px;border-radius:10px;border-left:5px solid var(--edge);background:var(--panel)}
+.checks-list li.fix{border-color:#C62828}
+.checks-list li.check{border-color:#B26A00}
+.checks-list li.ok{border-color:#2E7D32}
+.checks-list li.note{border-color:var(--accent)}
+.checks-list b.lv{margin-right:6px}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:20px 22px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;max-height:560px;overflow:auto;margin-top:8px}
+.paper h3{font-size:17px;margin:4px 0 8px;color:#111}
+.paper h4{font-size:15px;margin:14px 0 4px;color:#123}
+.paper table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:13px}
+.paper th,.paper td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}
+.paper th{background:#e6eef4}
+.paper td.n,.paper th.n{text-align:right;white-space:nowrap}
+.paper tr.b td{font-weight:700}
+.paper p{margin:0 0 6px}
+.saved{list-style:none;margin:8px 0;padding:0}
+.saved li{border-top:1px solid var(--line)}
+.saved li:first-child{border-top:0}
+.saved button{display:block;width:100%;text-align:left;min-height:52px;padding:8px 6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;border-radius:10px}
+.saved button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}
+.saved .sub{display:block;font-weight:400;font-size:14px}
+@media print{
+  body *{visibility:hidden}
+  #paper,#paper *{visibility:visible}
+  #paper{position:absolute;left:0;top:0;width:100%;max-height:none;overflow:visible;border:0;padding:0}
+}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so TRAVEL can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/travel/">https://david-i-schwartz.github.io/web-mobile-apps/travel/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">TRAVEL: Travel Expense Packet</h1>
+  <p id="appTag">Enter an RIT trip once (days, hotels, mileage, meals, and receipts), see what RIT’s travel rules flag, then save a packet that you or Claude can type into a Workday expense report. Everything stays in this browser.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <section class="savebar" id="saveBar" aria-labelledby="h-savebar">
+      <p><b id="h-savebar">Saving and Backing Up.</b> Your trips are kept in this browser as you type, and your receipts are kept with them. <b>Back Up</b> puts every trip and receipt in one file; <b>Restore</b> reads it back, on this or another device. New here? <b>Load Example</b> opens a made-up trip.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="topSaveBtn">Save Progress</button>
+        <button type="button" class="btn" id="newBtn">New Trip</button>
+        <button type="button" class="btn" id="exampleBtn">Load Example</button>
+        <button type="button" class="btn" id="topPacketBtn">Go to the Packet</button>
+      </div>
+      <p class="sub" id="topMsg" aria-live="polite"></p>
+    </section>
+
+    <details class="group" id="tripGroup" data-ui="tripSec" open>
+      <summary><h2>The Trip</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-trip" aria-label="Help: the trip">?</button>
+      <div class="sub tip" id="t-trip" hidden>
+        <p>What the trip was for, where you went, and when. These go at the top of the Workday expense report.</p>
+        <p>RIT reimburses under an Accountable Plan: every cost needs a clear business purpose, so say why the trip served RIT (for example, presenting a paper at a named conference).</p>
+        <p>Pick <b>Outside the continental U.S.</b> for Alaska, Hawaii, U.S. territories, and other countries. RIT then uses its own flat meal rates, and every amount must be in U.S. dollars.</p>
+        <p>Your name and department are remembered for your next trip. Nothing leaves this browser.</p>
+      </div>
+      <div class="frm" id="tripForm"></div>
+    </details>
+
+    <details class="group" id="mealGroup" data-ui="mealSec" open>
+      <summary><h2>Meals</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-meal" aria-label="Help: meals">?</button>
+      <div class="sub tip" id="t-meal" hidden>
+        <p>How you’re paid for meals. RIT lets you use <b>per diem</b> or <b>receipts</b>, but only one of them for the whole trip.</p>
+        <p><b>Per diem</b> needs an overnight stay. In the continental U.S. it is the GSA rate for where you stayed (look up the city on GSA’s site and pick its M&amp;IE amount), with the first and last days at 75%. Tick any meal someone else gave you (a conference breakfast, say): it comes off that day. Outside the continental U.S., RIT pays $110 a day.</p>
+        <p><b>Receipts</b> pay what you spent, up to the full GSA rate each day (or $131 a day outside the continental U.S.). Day trips are paid on receipts. Alcohol is never paid, so leave it out of each amount.</p>
+        <p>Workday works out the per diem itself from your dates, destination, and provided meals. The amount here is a check, so you know what to expect.</p>
+      </div>
+      <div class="frm" id="mealForm"></div>
+    </details>
+
+    <details class="group" id="hotelGroup" data-ui="hotelSec" open>
+      <summary><h2>Lodging</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-hotel" aria-label="Help: lodging">?</button>
+      <div class="sub tip" id="t-hotel" hidden>
+        <p>Each hotel, motel, or short-term rental you paid for. RIT pays the actual, reasonable cost of each night away, including business Wi-Fi. There is no fixed cap, but the GSA lodging rate for the city is a fair yardstick: if you paid more, say why.</p>
+        <p>Attach the hotel’s itemized folio (the bill that lists each night), not just the card slip.</p>
+        <p>RIT doesn’t pay New York State sales tax. Give a New York hotel RIT’s tax-exempt certificate; if the hotel refused it, tick that box, and the reason goes in the Justification.</p>
+      </div>
+      <div id="hotelList"></div>
+      <div class="btns"><button type="button" class="btn" id="addHotel">Add a Hotel</button></div>
+    </details>
+
+    <details class="group" id="mileGroup" data-ui="mileSec" open>
+      <summary><h2>Mileage</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-mile" aria-label="Help: mileage">?</button>
+      <div class="sub tip" id="t-mile" hidden>
+        <p>Drives in your own car. RIT pays its business mileage rate in effect on the day you drove, and you can’t also claim gas. Your usual commute isn’t paid, and neither are repairs, fines, or insurance deductibles.</p>
+        <p>In Workday this is <b>Mileage - Google Distance</b>: it works out the miles from the start and end addresses. The estimate here uses the IRS business rate for the date; change it if RIT’s rate is different. Attach a Google Map of the route as backup.</p>
+      </div>
+      <div class="frm" id="mileForm"></div>
+      <div id="mileList"></div>
+      <div class="btns"><button type="button" class="btn" id="addMile">Add a Drive</button></div>
+    </details>
+
+    <details class="group" id="otherGroup" data-ui="otherSec" open>
+      <summary><h2>Other Costs</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-other" aria-label="Help: other costs">?</button>
+      <div class="sub tip" id="t-other" hidden>
+        <p>Everything else: airfare, a checked bag, registration, a rental car, taxis and ride shares, trains, parking, tolls, business Wi-Fi, laundry (only on trips of 7 days or more), a host gift, or a business meal with guests (hospitality).</p>
+        <p>RIT never pays: travel or rental car insurance in the U.S., cancellation fees you could have avoided, alcohol, entertainment or in-room movies, upgrades, TSA PreCheck or passport fees, foreign transaction fees, card late fees, sales tax, fines, childcare, pet boarding, or a spouse’s travel.</p>
+        <p>If RIT already paid for something (airfare booked through RIT’s travel agency, or a registration on a P-card), add it and pick <b>RIT paid</b>: it stays in your record but not on the report.</p>
+      </div>
+      <div id="otherList"></div>
+      <div class="btns"><button type="button" class="btn" id="addOther">Add a Cost</button></div>
+    </details>
+
+    <details class="group" id="checkGroup" data-ui="checkSec" open>
+      <summary><h2>Policy Check</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-check" aria-label="Help: policy check">?</button>
+      <div class="sub tip" id="t-check" hidden>
+        <p>What RIT’s travel rules say about this trip, as you type. <b>Fix</b> means Workday or the Controller’s office is likely to send it back. <b>Check</b> means it might be fine, but look again or add a reason. <b>Note</b> is a reminder.</p>
+        <p>This is a helper, not the policy itself. When in doubt, the Controller’s Travel &amp; Expense Policies page (under About, Learn the Ideas) and travel@rit.edu have the final word.</p>
+      </div>
+      <p id="deadline" class="tot" aria-live="polite"></p>
+      <ul class="checks-list" id="checkList"></ul>
+    </details>
+
+    <details class="group" id="packetGroup" data-ui="packetSec" open>
+      <summary><h2>Packet for Workday</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-packet" aria-label="Help: packet for Workday">?</button>
+      <div class="sub tip" id="t-packet" hidden>
+        <p>Everything Workday’s expense report asks for, one line at a time, in the order to enter it. <b>Save Packet</b> makes one zip file with the receipts (numbered to match the lines), a readable summary, and the same lines as a list a computer can read, so Claude can enter them for you on your computer.</p>
+        <p>In Workday: search <b>Create Expense Report</b>, add each line below with its receipt, check the cost center, and submit. Set up a payment election first, or Workday stops you. Claude never presses Submit: you review and submit it yourself.</p>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="packetBtn">Save Packet (zip)</button>
+        <button type="button" class="btn" id="sumBtn">Save Summary (text)</button>
+        <button type="button" class="btn" id="copyBtn">Copy Summary</button>
+        <button type="button" class="btn" id="printBtn">Print</button>
+      </div>
+      <p class="sub" id="packetMsg" aria-live="polite"></p>
+      <div class="paper" id="paper" tabindex="0" role="region" aria-label="Packet preview"></div>
+    </details>
+
+    <details class="group" id="listGroup" data-ui="listSec">
+      <summary><h2>My Trips</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-list" aria-label="Help: my trips">?</button>
+      <div class="sub tip" id="t-list" hidden>
+        <p>Every trip kept in this browser. Tap one to open it. <b>Back Up</b> saves them all, with receipts, in one file, so you can move them to another device or keep a record. <b>Delete This Trip</b> asks for a second tap.</p>
+      </div>
+      <ul class="saved" id="savedList" aria-label="Saved trips"></ul>
+      <div class="btns">
+        <button type="button" class="btn" id="backupBtn">Back Up</button>
+        <button type="button" class="btn" id="restoreBtn">Restore</button>
+        <button type="button" class="btn" id="delTripBtn">Delete This Trip</button>
+      </div>
+      <p class="sub" id="savedMsg" aria-live="polite"></p>
+    </details>
+    <input type="file" id="recIn" accept="image/*,application/pdf" multiple hidden aria-label="Choose receipt files">
+    <input type="file" id="restoreIn" accept=".json,application/json" hidden aria-label="Choose a TRAVEL backup file">
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">TRAVEL 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* TRAVEL: Travel Expense Packet 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* TRAVEL's own code: an RIT trip (purpose, dates, meals, lodging, mileage, other costs, and receipts), checked against
+   RIT's published travel rules, and saved as a packet (a zip with the receipts, a summary, and the Workday lines as JSON
+   and CSV) for a Workday expense report. Trips are kept under travel:trips ({v:1, cur, items}) and travel:me (name and
+   department); receipt files are kept in this browser's IndexedDB, in the database "travel:receipts". Nothing is sent anywhere. */
+const TKEY=KEY+'trips',MEKEY=KEY+'me',MAX_TRIPS=60,MAX_ROWS=40,MAX_REC=12,MAX_FILE=15*1024*1024;
+
+/* ---------- rates (checked 18 Dec 2026; each one can be changed in the form) ---------- */
+/* GSA FY2027 M&IE tiers for the continental U.S. (gsa.gov, M&IE breakdowns): breakfast, lunch, dinner, incidentals */
+const TIERS={68:[16,19,28,5],74:[18,20,31,5],80:[20,22,33,5],86:[22,23,36,5],92:[23,26,38,5]};
+const OCONUS_PD=110,OCONUS_RCPT=131;            /* RIT: outside the continental U.S., per day */
+const GSA_STD_LODGING=113;                      /* FY2027 standard CONUS lodging, for the yardstick when none is entered */
+/* IRS business standard mileage rate by date (RIT pays its business rate in effect at the time of travel) */
+const IRS_MILE=[['2026-07-01',0.76],['2026-01-01',0.725],['2025-01-01',0.70],['2024-01-01',0.67],['0000-01-01',0.655]];
+const mileRateFor=d=>{for(const[from,r]of IRS_MILE)if((d||todayISO())>=from)return r;return 0.76};
+
+/* ---------- what each part may hold (house rule 8: everything read back is tidied) ---------- */
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||300);
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'));
+const TF={name:160,purpose:3000,traveler:120,dept:160,dest:160,state:40,start:10,end:10,sa:60,advance:12,exception:1000,costc:160};
+const TB={federal:false,converted:false};
+const ROWS={
+  hotels:{f:{name:120,city:120,inDate:10,outDate:10,rate:12,tax:12,total:12,gsa:12,salesTax:12,just:600},b:{refused:false}},
+  drives:{f:{date:10,from:200,to:200,miles:10,note:300},b:{round:true}},
+  other:{f:{type:20,date:10,vendor:120,amt:12,desc:300,attendees:600,just:600},b:{rit:false,economy:true,insurance:false,itemized:true}},
+  meals:{f:{date:10,place:120,amt:12,note:200},b:{alcohol:false}}
+};
+const TYPES=[['airfare','Airfare'],['bag','Checked bag'],['reg','Registration'],['rental','Rental car'],['fuel','Rental car fuel'],
+  ['taxi','Taxi or ride share'],['rail','Train, bus, or shuttle'],['parking','Parking'],['tolls','Tolls'],['wifi','Business Wi-Fi'],
+  ['laundry','Laundry'],['hosp','Hospitality (meal with guests)'],['gift','Host gift'],['other','Something else']];
+const TYPE_LABEL=Object.fromEntries(TYPES);
+/* Workday expense items. RIT's pages name the per diem and mileage items; the others are the closest names to look for. */
+const WD_ITEM={airfare:'Airfare',bag:'Airline Baggage Fees',reg:'Conference Registration',rental:'Car Rental',fuel:'Car Rental Fuel',
+  taxi:'Taxi / Ride Share',rail:'Train / Bus / Shuttle',parking:'Parking',tolls:'Tolls',wifi:'Internet / Wi-Fi',laundry:'Laundry',
+  hosp:'Hospitality',gift:'Gifts',other:'Miscellaneous',lodging:'Lodging',meal:'Meals - Travel',mileage:'Mileage - Google Distance',
+  pdUS:'Per Diem (US)',pdIntl:'Per Diem (International & Territories)'};
+const WD_SURE=new Set(['mileage','pdUS','pdIntl']);
+let idN=0;const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-12);
+const okId=s=>typeof s==='string'&&/^[a-z0-9]{1,16}$/.test(s);
+function blankRow(kind){const R=ROWS[kind],o={id:newId(),rec:[]};for(const k in R.f)o[k]='';Object.assign(o,clone(R.b));if(kind==='other')o.type='airfare';return o}
+function tidyRec(a){const out=[];for(const r of Array.isArray(a)?a.slice(0,MAX_REC):[])if(r&&okId(r.id))out.push({id:r.id,name:clean(r.name,120)||'receipt',type:clean(r.type,80),size:Math.max(0,Math.round(Number(r.size))||0)});return out}
+function tidyRow(kind,o){
+  const R=ROWS[kind],x=blankRow(kind);if(!o||typeof o!=='object')return x;
+  for(const k in R.f)if(o[k]!=null)x[k]=clean(o[k],R.f[k]);
+  for(const k in R.b)if(typeof o[k]==='boolean')x[k]=o[k];
+  for(const k of['date','inDate','outDate'])if(k in x&&x[k]&&!isDate(x[k]))x[k]='';
+  if(kind==='other'&&!TYPE_LABEL[x.type])x.type='other';
+  if(okId(o.id))x.id=o.id;x.rec=tidyRec(o.rec);return x;
+}
+function blank(){
+  const T={id:newId(),at:Date.now(),region:'conus',hotels:[],drives:[],other:[],
+    meal:{method:'perdiem',tier:'68',custom:'',days:{},items:[]},mile:{rate:''}};
+  for(const k in TF)T[k]='';Object.assign(T,clone(TB));
+  T.traveler=ME.traveler||'';T.dept=ME.dept||'';
+  return T;
+}
+function tidyTrip(o){
+  const T=blank();if(!o||typeof o!=='object')return T;
+  for(const k in TF)if(o[k]!=null)T[k]=clean(o[k],TF[k]);
+  for(const k in TB)if(typeof o[k]==='boolean')T[k]=o[k];
+  for(const k of['start','end'])if(T[k]&&!isDate(T[k]))T[k]='';
+  T.region=o.region==='oconus'?'oconus':'conus';
+  if(okId(o.id))T.id=o.id;
+  const a=Math.round(Number(o.at));T.at=Number.isFinite(a)&&a>0&&a<8.64e15?a:Date.now();
+  for(const k of['hotels','drives','other'])T[k]=Array.isArray(o[k])?o[k].slice(0,MAX_ROWS).map(r=>tidyRow(k,r)):[];
+  const m=o.meal&&typeof o.meal==='object'?o.meal:{};
+  T.meal.method=['perdiem','receipts','none'].includes(m.method)?m.method:'perdiem';
+  T.meal.tier=String(m.tier||'')in TIERS||m.tier==='custom'?String(m.tier):'68';
+  T.meal.custom=clean(m.custom,8);
+  if(m.days&&typeof m.days==='object')for(const d in m.days)if(isDate(d)&&Object.keys(T.meal.days).length<120){const v=m.days[d]||{};T.meal.days[d]={b:v.b===true,l:v.l===true,d:v.d===true}}
+  T.meal.items=Array.isArray(m.items)?m.items.slice(0,MAX_ROWS*2).map(r=>tidyRow('meals',r)):[];
+  T.mile={rate:clean(o.mile&&o.mile.rate,8)};
+  return T;
+}
+const tidyMe=o=>({traveler:clean(o&&o.traveler,120),dept:clean(o&&o.dept,160)});
+let ME=tidyMe(null),D={cur:'',items:[]};
+function tidyData(o){
+  const out={cur:'',items:[]},ids=new Set();
+  for(const it of o&&Array.isArray(o.items)?o.items.slice(0,MAX_TRIPS):[]){const T=tidyTrip(it);while(ids.has(T.id))T.id=newId();ids.add(T.id);out.items.push(T)}
+  if(!out.items.length)out.items.push(blank());
+  out.cur=o&&typeof o.cur==='string'&&ids.has(o.cur)?o.cur:out.items[0].id;
+  return out;
+}
+const cur=()=>D.items.find(x=>x.id===D.cur)||D.items[0];
+let saveT=0;
+function save(now){clearTimeout(saveT);const go=()=>{const T=cur();T.at=Date.now();ME={traveler:T.traveler,dept:T.dept};store.set(MEKEY,ME);return store.set(TKEY,{v:1,cur:D.cur,items:D.items})};if(now)return go();saveT=setTimeout(go,300);return true}
+
+/* ---------- receipts: kept in IndexedDB (database travel:receipts), or in memory if this browser won't keep them ---------- */
+const RDB={db:null,mem:new Map(),failed:false,
+  open(){if(this.db||this.failed)return Promise.resolve(this.db);return new Promise(res=>{
+    try{const r=indexedDB.open(KEY+'receipts',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');
+      r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>{this.failed=true;res(null)};r.onblocked=()=>{this.failed=true;res(null)}}
+    catch(e){this.failed=true;res(null)}})},
+  async tx(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const t=db.transaction('files',mode),s=t.objectStore('files'),q=fn(s);
+    t.oncomplete=()=>res(q&&'result'in q?q.result:true);t.onerror=t.onabort=()=>res(null)}catch(e){res(null)}})},
+  async put(id,blob){this.mem.set(id,blob);const ok=await this.tx('readwrite',s=>s.put(blob,id));if(!ok)showKeep();return!!ok},
+  async get(id){if(this.mem.has(id))return this.mem.get(id);const b=await this.tx('readonly',s=>s.get(id));if(b instanceof Blob){this.mem.set(id,b);return b}return null},
+  async del(id){this.mem.delete(id);await this.tx('readwrite',s=>s.delete(id))}
+};
+function showKeep(){txt('topMsg','This browser isn’t keeping receipt files between visits. Save the packet or Back Up before you leave.')}
+
+/* ---------- dates and money ---------- */
+const pad=n=>String(n).padStart(2,'0');
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+const dms=s=>Date.parse(s+'T00:00:00Z');
+const addDays=(s,n)=>{const d=new Date(dms(s)+n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const diffDays=(a,b)=>Math.round((dms(b)-dms(a))/864e5);
+const WK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nice=s=>{if(!isDate(s))return'';const d=new Date(dms(s));return WK[d.getUTCDay()]+' '+MO[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear()};
+const num=s=>{const v=parseFloat(String(s||'').replace(/[$,\s]/g,''));return Number.isFinite(v)&&v>=0?v:0};
+const r2=v=>Math.round(v*100)/100;
+const money=v=>'$'+r2(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function tripDays(T){if(!isDate(T.start)||!isDate(T.end)||T.end<T.start)return[];const n=diffDays(T.start,T.end);if(n>90)return[];const a=[];for(let i=0;i<=n;i++)a.push(addDays(T.start,i));return a}
+const overnight=T=>isDate(T.start)&&isDate(T.end)&&T.end>T.start;
+const inNY=T=>/\b(NY|N\.Y\.|New York)\b/i.test(T.state||'');
+const hotelNY=(T,h)=>inNY(T)||/,\s*(NY|N\.Y\.|New York)\b/i.test(h.city||'');
+
+/* ---------- the sums ---------- */
+function mie(T){
+  if(T.region==='oconus')return{rate:OCONUS_PD,parts:[OCONUS_PD*0.235,OCONUS_PD*0.28,OCONUS_PD*0.41,OCONUS_PD*0.075],est:true};
+  if(T.meal.tier==='custom'){const r=num(T.meal.custom)||68;const p=TIERS[68];return{rate:r,parts:p.map(x=>x*r/68),est:true}}
+  const r=+T.meal.tier;return{rate:r,parts:TIERS[r],est:false};
+}
+function perDiem(T){
+  const days=tripDays(T),M=mie(T),rows=[];let total=0;
+  days.forEach((d,i)=>{
+    const edge=i===0||i===days.length-1,base=T.region==='conus'&&edge?M.rate*0.75:M.rate,p=T.meal.days[d]||{};
+    const off=(p.b?M.parts[0]:0)+(p.l?M.parts[1]:0)+(p.d?M.parts[2]:0),amt=Math.max(0,r2(base-off));
+    rows.push({date:d,edge,base:r2(base),off:r2(off),amt,b:!!p.b,l:!!p.l,d:!!p.d});total+=amt;
+  });
+  return{rows,total:r2(total),M};
+}
+const hotelNights=h=>isDate(h.inDate)&&isDate(h.outDate)&&h.outDate>h.inDate?diffDays(h.inDate,h.outDate):0;
+const hotelTotal=h=>num(h.total)||r2(hotelNights(h)*num(h.rate)+num(h.tax));
+const driveMiles=d=>r2(num(d.miles)*(d.round?2:1));
+const mileRate=(T,d)=>num(T.mile.rate)||mileRateFor(d.date||T.start);
+const driveAmt=(T,d)=>r2(driveMiles(d)*mileRate(T,d));
+const mealRcptTotal=T=>r2(T.meal.items.reduce((s,m)=>s+num(m.amt),0));
+
+/* ---------- the Workday lines, in the order to enter them ---------- */
+function lines(T){
+  const L=[],dest=[T.dest,T.state].filter(Boolean).join(', ');
+  const push=o=>{o.n=L.length+1;L.push(o)};
+  for(const h of T.hotels){const n=hotelNights(h);
+    push({kind:'lodging',item:WD_ITEM.lodging,date:h.inDate||T.start,amount:hotelTotal(h),merchant:h.name,quantity:n,unit:'nights',
+      memo:`${h.name||'Hotel'}${h.city?', '+h.city:''}: ${n} night${n===1?'':'s'}, ${nice(h.inDate)} to ${nice(h.outDate)}`+(num(h.rate)?`, ${money(num(h.rate))} a night`:'')+(num(h.tax)?` plus ${money(num(h.tax))} taxes and fees`:''),
+      details:{checkIn:h.inDate,checkOut:h.outDate,nights:n,nightlyRate:num(h.rate),taxesAndFees:num(h.tax),salesTax:num(h.salesTax),vendorRefusedTaxExemption:h.refused},
+      justification:[h.just,h.refused&&num(h.salesTax)?'The hotel would not accept RIT’s New York State sales tax exemption certificate.':''].filter(Boolean).join(' '),rec:h.rec})}
+  if(T.meal.method==='perdiem'&&overnight(T)){const P=perDiem(T),provided=P.rows.filter(r=>r.b||r.l||r.d);
+    push({kind:'perdiem',item:T.region==='oconus'?WD_ITEM.pdIntl:WD_ITEM.pdUS,date:T.start,amount:P.total,estimate:true,merchant:'',
+      memo:`Per diem, ${dest||'destination'}, ${nice(T.start)} to ${nice(T.end)}`,
+      details:{startDate:T.start,endDate:T.end,destination:dest,mieRate:P.M.rate,firstLastDayPercent:T.region==='conus'?75:100,
+        mealsProvided:provided.map(r=>({date:r.date,breakfast:r.b,lunch:r.l,dinner:r.d}))},justification:'',rec:[]})}
+  if(T.meal.method==='receipts')for(const m of T.meal.items)
+    push({kind:'meal',item:WD_ITEM.meal,date:m.date,amount:num(m.amt),merchant:m.place,memo:`Meal${m.place?' at '+m.place:''}${m.note?' ('+m.note+')':''}, alcohol not included`,details:{},justification:'',rec:m.rec});
+  for(const d of T.drives)
+    push({kind:'mileage',item:WD_ITEM.mileage,date:d.date,amount:driveAmt(T,d),estimate:true,merchant:'',quantity:driveMiles(d),unit:'miles',
+      memo:`Drove ${d.from||'?'} to ${d.to||'?'}${d.round?' and back':''}${d.note?' ('+d.note+')':''}`,
+      details:{origin:d.from,destination:d.to,roundTrip:d.round,milesEntered:driveMiles(d),ratePerMile:mileRate(T,d)},justification:'',rec:d.rec});
+  for(const o of T.other){if(o.rit)continue;
+    push({kind:o.type,item:WD_ITEM[o.type]||WD_ITEM.other,date:o.date,amount:num(o.amt),merchant:o.vendor,
+      memo:`${TYPE_LABEL[o.type]}${o.desc?': '+o.desc:''}`,details:o.type==='hosp'?{attendees:o.attendees}:{},
+      justification:[o.just,o.type==='hosp'&&o.attendees?'Attendees: '+o.attendees:''].filter(Boolean).join(' '),rec:o.rec})}
+  for(const l of L){l.itemConfirmed=WD_SURE.has(l.kind==='perdiem'?(T.region==='oconus'?'pdIntl':'pdUS'):l.kind);l.amount=r2(l.amount)}
+  return L;
+}
+const claimTotal=L=>r2(L.reduce((s,l)=>s+l.amount,0));
+
+/* ---------- RIT's rules, as checks ---------- */
+function checks(T){
+  const C=[],add=(lv,t)=>C.push({lv,t});
+  const days=tripDays(T),n=days.length;
+  if(!T.purpose.trim())add('fix','Say what the trip was for. RIT’s Accountable Plan needs a clear business purpose on every report.');
+  if(!T.name.trim())add('check','Give the trip a short name (for example, “GDC 2027, San Francisco”). It becomes the report’s memo.');
+  if(!isDate(T.start)||!isDate(T.end))add('fix','Enter the first and last days of the trip.');
+  else if(T.end<T.start)add('fix','The trip ends before it starts. Check the dates.');
+  else if(n===0)add('fix','The trip is longer than 90 days. Check the dates.');
+  if(!T.dest.trim())add('check','Enter where you went. Workday needs it for per diem.');
+  /* the 90-day rule */
+  if(isDate(T.end)){const age=diffDays(T.end,todayISO());
+    if(age>=120)add('fix','It has been '+age+' days since the trip ended. RIT doesn’t process reports 120 or more days after the trip.');
+    else if(age>90)add('fix','It has been '+age+' days since the trip ended. After 90 days the reimbursement is taxable income on your W-2; after 119 it isn’t processed. Submit now.');
+    else if(age>=75)add('check','Only '+(90-age)+' days left before the 90-day deadline.');}
+  /* meals */
+  const M=T.meal;
+  if(M.method==='perdiem'){
+    if(isDate(T.start)&&isDate(T.end)&&!overnight(T))add('fix','Per diem is only for trips with an overnight stay. Switch Meals to receipts for a day trip.');
+    if(M.items.length)add('fix','You have meal receipts and per diem on one trip. RIT allows one method per trip: under Meals, remove the receipts or switch to receipts.');
+    if(T.region==='conus'&&M.tier==='custom'&&!num(M.custom))add('check','Enter the GSA M&IE rate for the city, or pick one of the amounts.');
+    if(T.region==='conus')add('note','Per diem uses the GSA rate for where you stayed: '+money(mie(T).rate)+' a day, with the first and last days at 75%. Workday works out the final amount.');
+    else add('note','Outside the continental U.S., RIT’s per diem is $110 a day. Workday works out the final amount, with meals provided taken off.');
+  }
+  if(M.method==='receipts'){
+    const cap=T.region==='oconus'?OCONUS_RCPT:mie(T).rate,by={};
+    for(const m of M.items){if(!m.date)add('check','A meal receipt has no date.');else by[m.date]=(by[m.date]||0)+num(m.amt);
+      if(m.alcohol)add('fix','A meal on '+(nice(m.date)||'an undated day')+' includes alcohol. RIT doesn’t pay for alcohol: take it out of the amount and untick the box.');
+      if(!m.rec.length)add('fix','Attach the itemized receipt for the meal'+(m.place?' at '+m.place:'')+(m.date?' on '+nice(m.date):'')+'.');
+      if(m.date&&days.length&&(m.date<T.start||m.date>T.end))add('check','A meal on '+nice(m.date)+' falls outside the trip’s dates.')}
+    for(const d in by)if(by[d]>cap+0.005&&overnight(T))add('check','Meals on '+nice(d)+' add up to '+money(by[d])+', more than the '+money(cap)+' a day RIT pays on receipts.');
+    if(!M.items.length)add('check','Meals are set to receipts, but none are entered.');
+  }
+  /* lodging */
+  if(overnight(T)&&!T.hotels.length)add('check','This trip has nights away but no lodging. If you stayed with friends or RIT paid the hotel, that’s fine.');
+  for(const h of T.hotels){const nm=h.name||'a hotel',nts=hotelNights(h);
+    if(!nts)add('fix','Enter check-in and check-out dates for '+nm+'.');
+    else if(isDate(T.start)&&isDate(T.end)&&(h.inDate<T.start||h.outDate>T.end))add('check',nm+'’s dates go outside the trip’s dates. RIT pays only nights away on business; extra personal nights are yours.');
+    if(!hotelTotal(h))add('fix','Enter what '+nm+' cost.');
+    if(!h.rec.length)add('fix','Attach '+nm+'’s itemized folio (the bill that lists each night).');
+    const yard=num(h.gsa)||(T.region==='conus'?GSA_STD_LODGING:0),rate=num(h.rate)||(nts?hotelTotal(h)/nts:0);
+    if(yard&&rate>yard*1.25&&!h.just.trim())add('check',nm+' was '+money(rate)+' a night, well over '+(num(h.gsa)?'the GSA rate you entered':'GSA’s standard rate')+' of '+money(yard)+'. RIT pays reasonable cost: enter the city’s GSA lodging rate, or add a reason (the conference hotel, say).');
+    if(hotelNY(T,h)&&num(h.salesTax)>0&&!h.refused)add('check',nm+' is in New York and charged sales tax. RIT doesn’t pay NY sales tax unless the hotel refused the exemption certificate. Tick that box if it did, or take the tax off.');
+  }
+  /* mileage */
+  const fuel=T.other.some(o=>o.type==='fuel'&&!o.rit);
+  if(T.drives.length){
+    if(fuel)add('check','You claimed mileage and rental car fuel. That’s fine for a rental, but RIT never pays gas for your own car on top of mileage.');
+    for(const d of T.drives){if(!d.from.trim()||!d.to.trim())add('fix','A drive is missing its start or end. Workday’s Google Distance needs both.');
+      if(!num(d.miles))add('check','Enter the miles for the drive'+(d.to?' to '+d.to:'')+', so the estimate is right.');
+      if(!d.rec.length)add('check','Attach a Google Map of the drive'+(d.to?' to '+d.to:'')+' as backup.')}
+    add('note','Mileage is estimated at '+money(mileRate(T,T.drives[0]))+' a mile (the IRS business rate for the date'+(num(T.mile.rate)?', changed by you':'')+'). RIT pays its own business rate in effect that day; Workday works it out.');
+  }
+  /* other costs */
+  for(const o of T.other){const nm=TYPE_LABEL[o.type].toLowerCase()+(o.vendor?' ('+o.vendor+')':'');
+    if(!num(o.amt))add('fix','Enter the amount for the '+nm+'.');
+    if(!o.date)add('check','Enter the date of the '+nm+'.');
+    if(!o.rit&&!o.rec.length)add('fix','Attach the receipt for the '+nm+'.');
+    if(o.type==='airfare'){if(!o.rit)add('check','You paid for the airfare yourself. RIT asks travelers to book flights through its designated travel agencies, which prepay them. Say why in the Justification if needed.');
+      if(!o.economy)add('fix','RIT pays economy airfare. Business class is only for university officers flying internationally.');}
+    if(o.type==='rental'){if(o.insurance&&T.region==='conus')add('fix','Rental car insurance (collision damage waiver or liability) isn’t paid in the U.S. Take it off the amount.');
+      if(!o.economy&&!o.just.trim())add('check','A rental larger than standard needs a written reason.');}
+    if(o.type==='laundry'&&n<7)add('fix','Laundry is paid only on trips of 7 or more days in a row.');
+    if(o.type==='hosp'){if(!o.attendees.trim())add('fix','A hospitality meal needs the names, affiliations, and RIT connection of everyone there.');
+      if(!o.itemized)add('fix','Hospitality needs an itemized receipt. If it’s lost, write a memo, have your budget authority sign it, and attach that.');
+      if(T.federal)add('fix','Hospitality can’t be charged to a federal or state grant or contract.');}
+    if(o.type==='gift')add('note','A host gift is paid up to what the lodging or meals would have cost.');
+    if(o.type==='other')add('note','Check the '+nm+' against RIT’s list of costs it never pays (under Other Costs, the ?).');
+  }
+  if(T.region==='oconus'&&!T.converted)add('fix','Convert every foreign amount to U.S. dollars (OANDA, on each receipt’s date), note it on the receipt, attach the conversion, and tick the box under The Trip.');
+  if(T.federal&&T.other.some(o=>o.type==='airfare'))add('note','On a federal grant, flights must follow the Fly America Act (U.S. airlines), and Workday asks for that information on the airfare line.');
+  if(num(T.advance))add('note','You had a cash advance of '+money(num(T.advance))+'. Select it on the expense report so it’s settled.');
+  if(T.exception.trim())add('note','Attach the written approval for your exception to policy.');
+  add('note','Workday needs a payment election (where the money goes) before it accepts an expense report.');
+  const L=lines(T);
+  if(!C.some(c=>c.lv==='fix'||c.lv==='check'))C.unshift({lv:'ok',t:'Nothing to fix. '+L.length+' line'+(L.length===1?'':'s')+', '+money(claimTotal(L))+' to claim.'});
+  const order={fix:0,check:1,ok:2,note:3};C.sort((a,b)=>order[a.lv]-order[b.lv]);
+  return C;
+}
+const LV={fix:'Fix',check:'Check',ok:'Ready',note:'Note'};
+
+/* ---------- the form ---------- */
+let uid=0;
+const fid=()=>'f'+(++uid);
+function field(o,f,label,opt={}){
+  const id=fid(),v=o[f]==null?'':o[f],ph=opt.ph?` placeholder="${esc(opt.ph)}"`:'',re=opt.re?' data-re="1"':'';
+  if(opt.type==='area')return`<div${opt.cls?` class="${opt.cls}"`:''}><label for="${id}">${label}</label><textarea id="${id}" class="prose" data-f="${f}" maxlength="${opt.max||600}"${ph}${re}>${esc(v)}</textarea></div>`;
+  if(opt.type==='date')return`<div><label for="${id}">${label}</label><input type="date" id="${id}" data-f="${f}" value="${esc(v)}"${re}></div>`;
+  if(opt.type==='select')return`<div><label for="${id}">${label}</label><select id="${id}" data-f="${f}"${re}>${opt.choices.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+  if(opt.type==='check')return`<label class="ck" for="${id}"><input type="checkbox" id="${id}" data-f="${f}"${o[f]?' checked':''}${re}> ${label}</label>`;
+  return`<div><label for="${id}">${label}</label><input type="text" id="${id}" data-f="${f}" value="${esc(v)}" maxlength="${opt.max||160}" autocomplete="off"${opt.money?' inputmode="decimal"':''}${ph}${re}></div>`;
+}
+function recHtml(r){
+  return`<ul class="recs">${r.rec.map(x=>`<li><span class="nm">📎 ${esc(x.name)} <span class="sub">(${Math.max(1,Math.round(x.size/1024))} KB)</span></span>`+
+    `<button type="button" class="btn sm" data-act="view" data-rid="${x.id}" aria-label="Open ${esc(x.name)}">Open</button>`+
+    `<button type="button" class="btn sm" data-act="unrec" data-rid="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></li>`).join('')}</ul>`+
+    `<div class="btns"><button type="button" class="btn" data-act="attach">${r.rec.length?'Attach Another':'Attach Receipt'}</button></div>`;
+}
+const delBtn=(what)=>`<button type="button" class="btn sm" data-act="del" aria-label="Remove this ${what}">Remove</button>`;
+
+function drawTrip(){const T=cur();
+  $('tripForm').innerHTML=
+    field(T,'name','Trip name (the report’s memo)',{ph:'Example Games Summit 2027, Pittsburgh',max:160})+
+    field(T,'purpose','Business purpose',{type:'area',max:3000,ph:'Presented a paper on accessible game design at the Example Games Summit, and met two partners for the IGM capstone.'})+
+    `<div class="two">${field(T,'traveler','Your name',{ph:'Alex Rivera',max:120})}${field(T,'dept','Department',{ph:'School of Interactive Games and Media',max:160})}</div>`+
+    `<div class="two">${field(T,'dest','City you traveled to',{ph:'Pittsburgh',max:160})}${field(T,'state','State or country',{ph:'PA',max:40})}</div>`+
+    field(T,'region','Where',{type:'select',re:1,choices:[['conus','Continental U.S. (48 states, D.C.)'],['oconus','Alaska, Hawaii, territories, abroad']]})+
+    `<div class="two">${field(T,'start','First day (left home)',{type:'date',re:1})}${field(T,'end','Last day (back home)',{type:'date',re:1})}</div>`+
+    `<p class="sub" id="tripDays"></p>`+
+    `<div class="two">${field(T,'sa','Spend authorization number (optional)',{ph:'SA-0012345',max:60})}${field(T,'advance','Cash advance received, in dollars (optional)',{money:1,max:12,ph:'0'})}</div>`+
+    field(T,'costc','Cost center or worktags, if not your usual (optional)',{max:160,ph:'Leave blank to use Workday’s default'})+
+    field(T,'federal','Paid from a federal or state grant or contract',{type:'check'})+
+    (T.region==='oconus'?field(T,'converted','Every foreign amount is converted to U.S. dollars, with the conversion attached',{type:'check'}):'')+
+    field(T,'exception','Exception to policy approved in advance (optional: who approved what)',{type:'area',max:1000,ph:'Dean approved a hotel over the GSA rate, email of March 2, 2027.'});
+  drawDays();
+}
+function drawDays(){const T=cur(),n=tripDays(T).length,e=$('tripDays');if(!e)return;
+  e.textContent=n?(n===1?'A day trip (no overnight stay).':n+' days, '+(n-1)+' night'+(n===2?'':'s')+' away.')+(isDate(T.end)?' Submit within 90 days of the last day: by '+nice(addDays(T.end,90))+'.':''):''}
+
+function drawMeals(){const T=cur(),M=T.meal;let h='';
+  h+=field(M,'method','How meals are paid',{type:'select',re:1,choices:[['perdiem','Per diem (GSA rate, no meal receipts)'],['receipts','Receipts (what I spent)'],['none','No meals to claim']]});
+  if(M.method!=='none'&&T.region==='conus')h+=field(M,'tier','GSA M&IE rate for where you stayed',{type:'select',re:1,choices:Object.keys(TIERS).map(k=>[k,'$'+k+' a day'+(k==='68'?' (the standard rate)':'')]).concat([['custom','Another amount']])})+
+    (M.tier==='custom'?field(M,'custom','M&IE a day, in dollars',{money:1,max:8,re:1,ph:'86'}):'')+
+    `<p class="sub">Look up the city on <a href="https://www.gsa.gov/travel/plan-book/per-diem-rates" target="_blank" rel="noopener noreferrer">GSA’s per diem rates</a> (Rochester is $80 for FY2027).</p>`;
+  if(M.method==='perdiem'){const P=perDiem(T);
+    if(!P.rows.length)h+='<p class="sub">Enter the trip’s dates under The Trip to see each day.</p>';
+    else if(!overnight(T))h+='<p class="flag fix">Per diem needs an overnight stay. For a day trip, choose Receipts.</p>';
+    else h+=(M.items.length?`<p class="flag fix">${plural(M.items.length,'meal receipt')} from before ${M.items.length===1?'is':'are'} still here. RIT allows one method per trip.</p><div class="btns"><button type="button" class="btn" data-act="clearMeals">Remove the Meal Receipts</button></div>`:'')+`<p class="sub">Tick a meal that was provided (by a conference, a host, or a flight): it comes off that day.</p><div class="tblwrap"><table class="days"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th class="n">Per diem</th></tr></thead><tbody>`+
+      P.rows.map(r=>`<tr data-day="${r.date}"><td>${esc(nice(r.date))}${r.edge&&T.region==='conus'?' <span class="sub">(75%)</span>':''}</td>`+
+        ['b','l','d'].map((k,i)=>{const id=fid(),nm=['Breakfast','Lunch','Dinner'][i];return`<td><label class="cell" for="${id}"><input type="checkbox" id="${id}" data-mealday="${k}"${r[k]?' checked':''} aria-label="${nm} provided, ${esc(nice(r.date))}"></label></td>`}).join('')+
+        `<td class="n money" data-pdamt>${money(r.amt)}</td></tr>`).join('')+
+      `</tbody></table></div><p class="tot" id="pdTotal">Per diem, about ${money(P.total)}</p>`;
+  }
+  if(M.method==='receipts'){
+    h+=`<p class="sub">One line per meal. Leave alcohol out of each amount.</p><div id="mealItems">`+M.items.map(m=>`<div class="card frm" data-list="meals" data-id="${m.id}"><h3><span>Meal</span>${delBtn('meal')}</h3>`+
+      `<div class="three">${field(m,'date','Date',{type:'date'})}${field(m,'place','Where',{max:120,ph:'Café on Penn Ave'})}${field(m,'amt','Amount, $',{money:1,max:12,ph:'18.40'})}</div>`+
+      field(m,'note','Note (optional)',{max:200,ph:'Dinner'})+field(m,'alcohol','This amount includes alcohol',{type:'check'})+recHtml(m)+'</div>').join('')+
+      `</div><div class="btns"><button type="button" class="btn" data-act="addMeal">Add a Meal</button></div><p class="tot">Meals, ${money(mealRcptTotal(T))}</p>`;
+  }
+  $('mealForm').innerHTML=h;
+}
+function hotelCard(h){
+  return`<div class="card frm" data-list="hotels" data-id="${h.id}"><h3><span>${esc(h.name||'Hotel')}</span>${delBtn('hotel')}</h3>`+
+    `<div class="two">${field(h,'name','Hotel name',{max:120,ph:'Example Hotel Downtown'})}${field(h,'city','City',{max:120,ph:'Pittsburgh, PA'})}</div>`+
+    `<div class="two">${field(h,'inDate','Check in',{type:'date'})}${field(h,'outDate','Check out',{type:'date'})}</div>`+
+    `<div class="three">${field(h,'rate','Room, $ a night',{money:1,max:12,ph:'159'})}${field(h,'tax','Taxes and fees, $ in all',{money:1,max:12,ph:'71.55'})}${field(h,'total','Total paid, $ (if different)',{money:1,max:12,ph:'from the folio'})}</div>`+
+    `<div class="two">${field(h,'gsa','GSA lodging rate for the city, $ (optional)',{money:1,max:12,ph:String(GSA_STD_LODGING)})}${field(h,'salesTax','Of that, sales tax, $ (NY only)',{money:1,max:12,ph:'0'})}</div>`+
+    field(h,'refused','The hotel refused RIT’s tax-exempt certificate',{type:'check'})+
+    field(h,'just','Justification (optional)',{type:'area',max:600,ph:'The conference hotel; the GSA-rate hotels were full.'})+
+    `<p class="tot" data-sum>${hotelSum(h)}</p>`+recHtml(h)+'</div>';
+}
+const hotelSum=h=>{const n=hotelNights(h);return(n?n+' night'+(n===1?'':'s')+', ':'')+money(hotelTotal(h))};
+function drawHotels(){$('hotelList').innerHTML=cur().hotels.map(hotelCard).join('')||'<p class="sub">No lodging yet.</p>'}
+function driveCard(d){const T=cur();
+  return`<div class="card frm" data-list="drives" data-id="${d.id}"><h3><span>Drive</span>${delBtn('drive')}</h3>`+
+    `<div class="two">${field(d,'from','From (address or place)',{max:200,ph:'RIT, Rochester, NY'})}${field(d,'to','To',{max:200,ph:'Example Convention Center, Pittsburgh, PA'})}</div>`+
+    `<div class="two">${field(d,'date','Date',{type:'date'})}${field(d,'miles','Miles one way',{money:1,max:10,ph:'285'})}</div>`+
+    field(d,'round','Round trip (there and back)',{type:'check'})+field(d,'note','Note (optional)',{max:300,ph:'To the summit'})+
+    `<p class="tot" data-sum>${driveSum(T,d)}</p>`+recHtml(d)+'</div>';
+}
+const driveSum=(T,d)=>driveMiles(d)+' miles at '+money(mileRate(T,d))+', about '+money(driveAmt(T,d));
+function drawMiles(){const T=cur();
+  $('mileForm').innerHTML=T.drives.length?field(T.mile,'rate','Rate, $ a mile (blank for the IRS rate on the date)',{money:1,max:8,ph:String(mileRateFor(T.start))}):'';
+  $('mileList').innerHTML=T.drives.map(driveCard).join('')||'<p class="sub">No drives yet.</p>'}
+function otherCard(o){const t=o.type;
+  return`<div class="card frm" data-list="other" data-id="${o.id}"><h3><span>${esc(TYPE_LABEL[t])}</span>${delBtn('cost')}</h3>`+
+    `<div class="two">${field(o,'type','What',{type:'select',re:1,choices:TYPES})}${field(o,'date','Date',{type:'date'})}</div>`+
+    `<div class="two">${field(o,'vendor','Paid to',{max:120,ph:t==='airfare'?'Example Air':'Vendor'})}${field(o,'amt','Amount, $',{money:1,max:12,ph:'0.00'})}</div>`+
+    field(o,'desc','Description',{max:300,ph:t==='airfare'?'ROC to SFO round trip, economy':'What it was'})+
+    (t==='airfare'?field(o,'economy','Economy class',{type:'check'}):'')+
+    (t==='rental'?field(o,'economy','Economy, compact, or standard size',{type:'check'})+field(o,'insurance','The amount includes rental insurance (collision damage waiver or liability)',{type:'check'}):'')+
+    (t==='hosp'?field(o,'attendees','Who was there (names, affiliations, and RIT connection)',{type:'area',max:600,ph:'Dr. Sam Lee, Example University, capstone partner; Alex Rivera, RIT'})+field(o,'itemized','I have the itemized receipt',{type:'check'}):'')+
+    field(o,'just','Justification (optional)',{type:'area',max:600,ph:'Why this cost was needed'})+
+    field(o,'rit','RIT paid (agency, P-card, or travel card): keep it in my record, not on the report',{type:'check'})+
+    recHtml(o)+'</div>';
+}
+function drawOther(){$('otherList').innerHTML=cur().other.map(otherCard).join('')||'<p class="sub">No other costs yet.</p>'}
+
+/* ---------- checks, packet preview, and the saved list ---------- */
+function drawChecks(){const T=cur(),C=checks(T);
+  txt('deadline',isDate(T.end)?'Submit by '+nice(addDays(T.end,90))+' (90 days after the trip).':'Enter the trip’s dates to see the deadline.');
+  $('checkList').innerHTML=C.map(c=>`<li class="${c.lv}"><b class="lv">${LV[c.lv]}</b> ${esc(c.t)}</li>`).join('');
+}
+function recNames(T){const L=lines(T),names=new Map();let k=0;
+  for(const l of L)for(const r of l.rec){k++;const ext=(/\.([a-z0-9]{1,5})$/i.exec(r.name)||[,(/pdf/.test(r.type)?'pdf':/png/.test(r.type)?'png':'jpg')])[1].toLowerCase();
+    const what=l.kind==='lodging'?'lodging-'+slug(l.merchant||'hotel').slice(0,20):l.kind==='mileage'?'mileage-map':l.kind==='meal'?'meal'+(l.merchant?'-'+slug(l.merchant).slice(0,16):''):slug(TYPE_LABEL[l.kind]||'receipt').slice(0,20);
+    names.set(r.id,'receipts/'+pad(l.n)+'-'+what.replace(/-+$/,'')+'-'+k+'.'+ext)}
+  for(const o of T.other)if(o.rit)for(const r of o.rec){k++;const ext=(/\.([a-z0-9]{1,5})$/i.exec(r.name)||[,'pdf'])[1].toLowerCase();names.set(r.id,'receipts/rit-paid-'+slug(TYPE_LABEL[o.type])+'-'+k+'.'+ext)}
+  return names}
+function packet(T){
+  const L=lines(T),names=recNames(T),dest=[T.dest,T.state].filter(Boolean).join(', ');
+  return{format:'rit-travel-packet',version:1,app:SPEC.code+' '+SPEC.version,made:new Date().toISOString(),
+    report:{memo:T.name||('Travel to '+dest),businessPurpose:T.purpose,traveler:T.traveler,department:T.dept,destination:dest,
+      region:T.region==='oconus'?'Outside the continental U.S.':'Continental U.S.',startDate:T.start,endDate:T.end,
+      spendAuthorization:T.sa,cashAdvance:num(T.advance),costCenterNote:T.costc,federalOrStateFunds:T.federal,exceptionApproval:T.exception,
+      submitBy:isDate(T.end)?addDays(T.end,90):''},
+    lines:L.map(l=>({n:l.n,expenseItem:l.item,expenseItemConfirmed:l.itemConfirmed,date:l.date,amount:l.amount,amountIsEstimate:!!l.estimate,
+      currency:'USD',quantity:l.quantity||null,unit:l.unit||null,merchant:l.merchant||'',memo:l.memo,justification:l.justification,details:l.details,
+      receipts:l.rec.map(r=>names.get(r.id)).filter(Boolean)})),
+    ritPaid:T.other.filter(o=>o.rit).map(o=>({type:TYPE_LABEL[o.type],date:o.date,amount:num(o.amt),vendor:o.vendor,description:o.desc,receipts:o.rec.map(r=>names.get(r.id)).filter(Boolean)})),
+    total:claimTotal(L),checks:checks(T).map(c=>({level:LV[c.lv],text:c.t})),
+    notes:['Enter the lines in order with Create Expense Report in Workday. Stop before Submit: the traveler reviews and submits.',
+      'expenseItemConfirmed false means the item name is the closest guess: pick the matching item in Workday’s list.',
+      'Per diem and mileage amounts are estimates; Workday computes them.']};
+}
+function summaryText(T){
+  const P=packet(T),R=P.report,o=[];
+  o.push('# '+(R.memo||'Trip'),'');
+  o.push('Traveler: '+(R.traveler||'—')+(R.department?', '+R.department:''));
+  o.push('Business purpose: '+(R.businessPurpose||'—'));
+  o.push('Destination: '+(R.destination||'—')+' ('+R.region+')');
+  o.push('Dates: '+(nice(R.startDate)||'—')+' to '+(nice(R.endDate)||'—')+(R.submitBy?'. Submit by '+nice(R.submitBy)+'.':''));
+  if(R.spendAuthorization)o.push('Spend authorization: '+R.spendAuthorization);
+  if(R.cashAdvance)o.push('Cash advance: '+money(R.cashAdvance));
+  if(R.costCenterNote)o.push('Cost center or worktags: '+R.costCenterNote);
+  if(R.exceptionApproval)o.push('Exception approved: '+R.exceptionApproval);
+  o.push('','## Workday lines ('+money(P.total)+')','');
+  for(const l of P.lines){o.push(l.n+'. '+l.expenseItem+(l.expenseItemConfirmed?'':' (or the closest item)')+', '+(nice(l.date)||'no date')+', '+money(l.amount)+(l.amountIsEstimate?' (estimate; Workday computes it)':''));
+    o.push('   Memo: '+l.memo);if(l.justification)o.push('   Justification: '+l.justification);
+    if(l.details&&l.details.mealsProvided&&l.details.mealsProvided.length)o.push('   Meals provided: '+l.details.mealsProvided.map(m=>nice(m.date)+' '+['breakfast','lunch','dinner'].filter((k,i)=>[m.breakfast,m.lunch,m.dinner][i]).join(', ')).join('; '));
+    if(l.details&&l.details.origin)o.push('   From '+l.details.origin+' to '+l.details.destination+(l.details.roundTrip?', round trip':''));
+    o.push('   Receipts: '+(l.receipts.length?l.receipts.join(', '):'none attached'))}
+  if(P.ritPaid.length){o.push('','## Paid by RIT (not on the report)','');for(const x of P.ritPaid)o.push('- '+x.type+', '+(nice(x.date)||'no date')+', '+money(x.amount)+(x.vendor?', '+x.vendor:''))}
+  o.push('','## Policy check','');for(const c of P.checks)o.push('- '+c.level+': '+c.text);
+  o.push('','Made with '+SPEC.code+' '+SPEC.version+' on '+nice(todayISO())+'. Claude never presses Submit: review the report in Workday and submit it yourself.');
+  return o.join('\n')+'\n';
+}
+function drawPaper(){const T=cur(),P=packet(T),R=P.report;
+  $('paper').innerHTML=`<h3>${esc(R.memo||'Trip')}</h3><p><b>Purpose:</b> ${esc(R.businessPurpose||'—')}</p>`+
+    `<p><b>${esc(R.destination||'—')}</b>, ${esc(nice(R.startDate)||'—')} to ${esc(nice(R.endDate)||'—')}${R.submitBy?'. Submit by '+esc(nice(R.submitBy))+'.':''}</p>`+
+    `<h4>Workday Lines</h4><table><thead><tr><th>#</th><th>Expense item</th><th>Date</th><th>Memo</th><th class="n">Amount</th><th>Receipts</th></tr></thead><tbody>`+
+    (P.lines.map(l=>`<tr><td>${l.n}</td><td>${esc(l.expenseItem)}${l.expenseItemConfirmed?'':' <i>(closest)</i>'}</td><td>${esc(l.date)}</td><td>${esc(l.memo)}${l.justification?'<br><i>'+esc(l.justification)+'</i>':''}</td><td class="n">${money(l.amount)}${l.amountIsEstimate?'*':''}</td><td>${l.receipts.length||'<b>none</b>'}</td></tr>`).join('')||'<tr><td colspan="6">No lines yet.</td></tr>')+
+    `<tr class="b"><td colspan="4">Total to claim</td><td class="n">${money(P.total)}</td><td></td></tr></tbody></table>`+
+    (P.lines.some(l=>l.amountIsEstimate)?'<p>* An estimate: Workday works out per diem and mileage itself.</p>':'')+
+    (P.ritPaid.length?'<h4>Paid by RIT (Not on the Report)</h4><ul>'+P.ritPaid.map(x=>`<li>${esc(x.type)}, ${esc(x.date)}, ${money(x.amount)}${x.vendor?', '+esc(x.vendor):''}</li>`).join('')+'</ul>':'');
+}
+function drawSaved(){
+  $('savedList').innerHTML=D.items.slice().sort((a,b)=>b.at-a.at).map(T=>{const L=lines(T);
+    return`<li><button type="button" data-trip="${T.id}" aria-current="${T.id===D.cur}">${esc(T.name||T.dest||'Untitled trip')}<span class="sub">${esc([nice(T.start),money(claimTotal(L))].filter(Boolean).join(' · '))}</span></button></li>`}).join('');
+}
+function drawAll(){drawTrip();drawMeals();drawHotels();drawMiles();drawOther();drawLive()}
+function drawLive(){drawChecks();drawPaper();drawSaved()}
+
+/* ---------- reading the form ---------- */
+function ownerOf(el){const T=cur(),row=el.closest('[data-list]');
+  if(row){const L=row.dataset.list==='meals'?T.meal.items:T[row.dataset.list];return{T,obj:L&&L.find(x=>x.id===row.dataset.id),row,list:row.dataset.list}}
+  if(el.closest('#mealForm'))return{T,obj:T.meal};
+  if(el.closest('#mileForm'))return{T,obj:T.mile};
+  return{T,obj:T};
+}
+function onField(ev){
+  const el=ev.target;
+  if(el.dataset.mealday){const T=cur(),d=el.closest('[data-day]').dataset.day;const p=T.meal.days[d]||(T.meal.days[d]={b:false,l:false,d:false});p[el.dataset.mealday]=el.checked;
+    const r=perDiem(T).rows.find(x=>x.date===d),c=el.closest('tr').querySelector('[data-pdamt]');if(r&&c)c.textContent=money(r.amt);txt('pdTotal','Per diem, about '+money(perDiem(T).total));save();drawLive();return}
+  const f=el.dataset.f;if(!f)return;const{obj,row,list}=ownerOf(el);if(!obj)return;
+  const lim=(list?ROWS[list].f[f]:TF[f])||200;
+  obj[f]=el.type==='checkbox'?el.checked:clean(el.value,lim);
+  save();
+  if(el.dataset.re&&ev.type==='change'){const sec=el.closest('.group').id,isSel=el.tagName==='SELECT';
+    if(sec==='tripGroup'){if(f==='region')drawTrip();drawMeals();drawMiles()}
+    else if(sec==='mealGroup')drawMeals();else if(sec==='otherGroup')drawOther();
+    if(isSel&&!el.isConnected){const again=document.querySelector((row?`[data-id="${row.dataset.id}"] `:'#'+sec+' ')+`select[data-f="${f}"]`);if(again)again.focus()}}
+  else if(row){const s=row.querySelector('[data-sum]');if(s)s.textContent=list==='hotels'?hotelSum(obj):list==='drives'?driveSum(cur(),obj):'';
+    if(list==='hotels'&&f==='name')row.querySelector('h3 span').textContent=obj.name||'Hotel'}
+  if(el.closest('#tripGroup'))drawDays();
+  if(el.closest('#mileForm'))cur().drives.forEach(d=>{const c=document.querySelector(`[data-id="${d.id}"] [data-sum]`);if(c)c.textContent=driveSum(cur(),d)});
+  drawLive();
+}
+let attachTo=null;
+async function onAct(ev){
+  const b=ev.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,{T,obj,row,list}=ownerOf(b);
+  if(act==='attach'){attachTo={tid:T.id,list,id:row&&row.dataset.id};$('recIn').value='';$('recIn').click();return}
+  if(act==='view'){const blob=await RDB.get(b.dataset.rid);if(!blob){say('That receipt isn’t in this browser any more.');b.textContent='Missing';return}
+    const u=URL.createObjectURL(blob),w=window.open(u,'_blank','noopener');if(!w){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+  if(act==='unrec'||act==='del'||act==='clearMeals'){
+    if(!b.dataset.armed){b.dataset.armed='1';const t=b.textContent;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return}
+    if(act==='clearMeals'){for(const m of T.meal.items)for(const r of m.rec)RDB.del(r.id);T.meal.items=[];save();drawMeals();drawLive();say('Meal receipts removed.');return}
+    if(act==='unrec'){const i=obj.rec.findIndex(r=>r.id===b.dataset.rid);if(i>=0){RDB.del(obj.rec[i].id);obj.rec.splice(i,1)}}
+    else{const L=list==='meals'?T.meal.items:T[list],i=L.findIndex(x=>x.id===obj.id);if(i>=0){for(const r of L[i].rec)RDB.del(r.id);L.splice(i,1)}}
+    save();redraw(list);say(act==='del'?'Removed.':'Receipt removed.');return}
+  if(act==='addMeal'){T.meal.items.push(Object.assign(blankRow('meals'),{date:T.start||''}));save();drawMeals();drawLive();focusLast('#mealItems');return}
+}
+function redraw(list){if(list==='hotels')drawHotels();else if(list==='drives')drawMiles();else if(list==='other')drawOther();else drawMeals();drawLive()}
+function focusLast(sel){const c=document.querySelectorAll(sel+' > .card');const last=c[c.length-1];if(last){const i=last.querySelector('input,select,textarea');if(i)i.focus()}}
+async function onReceipts(){
+  const files=[...$('recIn').files];if(!files.length||!attachTo)return;
+  const T=D.items.find(x=>x.id===attachTo.tid);if(!T)return;
+  const L=attachTo.list==='meals'?T.meal.items:T[attachTo.list],obj=L&&L.find(x=>x.id===attachTo.id);if(!obj)return;
+  let n=0,big=0;
+  for(const f of files){if(obj.rec.length>=MAX_REC)break;if(f.size>MAX_FILE){big++;continue}
+    const id=newId();await RDB.put(id,f);obj.rec.push({id,name:clean(f.name,120)||'receipt',type:clean(f.type,80),size:f.size});n++}
+  save(true);redraw(attachTo.list);
+  say(n?(n===1?'Receipt attached.':n+' receipts attached.'):'No receipt attached.');
+  if(big)txt('topMsg',big+' file'+(big===1?' is':'s are')+' over 15 MB, so '+(big===1?'it was':'they were')+' left out. Try a smaller photo or PDF.');
+}
+
+/* ---------- files: bytes and zip (from FEAD and REC) ---------- */
+const bin=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return s};
+const unbin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const utf8=s=>new TextEncoder().encode(s);
+const cat=arr=>{let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function deflate(u8){
+  if(typeof CompressionStream!=='function')return null;
+  try{const rd=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw')).getReader(),out=[];for(;;){const{done,value}=await rd.read();if(done)break;out.push(value)}return cat(out)}catch(e){return null}
+}
+async function writeZip(entries){
+  const loc=[],cen=[];let off=0;
+  for(const[name,raw]of entries){
+    const z=raw.length>64?await deflate(raw):null,meth=z&&z.length<raw.length?8:0,data=meth?z:raw;
+    const nb=utf8(name),crc=crc32(raw),h=new Uint8Array(30+nb.length),d=new DataView(h.buffer);
+    d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint16(8,meth,true);d.setUint16(10,0,true);d.setUint16(12,0x21,true);
+    d.setUint32(14,crc,true);d.setUint32(18,data.length,true);d.setUint32(22,raw.length,true);d.setUint16(26,nb.length,true);h.set(nb,30);
+    const c=new Uint8Array(46+nb.length),cd=new DataView(c.buffer);
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,meth,true);cd.setUint16(14,0x21,true);
+    cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,raw.length,true);cd.setUint16(28,nb.length,true);cd.setUint32(42,off,true);c.set(nb,46);
+    loc.push(h,data);cen.push(c);off+=h.length+data.length;
+  }
+  const cs=cat(cen),end=new Uint8Array(22),ed=new DataView(end.buffer);
+  ed.setUint32(0,0x06054b50,true);ed.setUint16(8,entries.length,true);ed.setUint16(10,entries.length,true);ed.setUint32(12,cs.length,true);ed.setUint32(16,off,true);
+  return cat([...loc,cs,end]);
+}
+const README_TXT=['Expense packet for an RIT Workday expense report, made by '+SPEC.code+' '+SPEC.version+'.','',
+  'summary.md          what to enter, line by line, in plain words',
+  'workday-lines.json  the same lines for Claude or another helper to read',
+  'workday-lines.csv   the same lines for a spreadsheet',
+  'receipts/           each receipt, numbered to match its line','',
+  'Unzip this folder first. To have Claude enter it on your computer:',
+  '1. Open Chrome, sign in to Workday yourself, and finish Duo. Claude never types your password or answers Duo.',
+  '2. Tell Claude: "Enter the travel packet in this folder into a new Workday expense report. Stop before Submit."',
+  '3. Claude reads workday-lines.json, searches Create Expense Report, adds each line in order with its receipt,',
+  '   and checks Workday’s per diem and mileage against the estimates here.',
+  '4. Claude saves the report as a draft and stops. It never presses Submit, and never changes payment elections.',
+  '5. You review the report in Workday and submit it yourself.','',
+  'Lines marked expenseItemConfirmed: false use the closest expense item name; pick the matching item in Workday.',''].join('\n');
+const tripBase=T=>(slug(T.name||T.dest||'trip')||'trip')+(T.start?'-'+T.start:'');
+function linesCsv(P){const H=['n','expenseItem','expenseItemConfirmed','date','amount','amountIsEstimate','quantity','unit','merchant','memo','justification','receipts'];
+  return H.join(',')+'\n'+P.lines.map(l=>H.map(k=>csv(k==='receipts'?l.receipts.join(' | '):l[k]==null?'':l[k])).join(',')).join('\n')+'\n'}
+async function savePacket(){const T=cur(),m=$('packetMsg');save(true);m.textContent='Making the packet…';
+  const P=packet(T),names=recNames(T),E=[],missing=[];
+  E.push(['README.txt',utf8(README_TXT)]);
+  E.push(['summary.md',utf8(summaryText(T))]);
+  E.push(['workday-lines.json',utf8(JSON.stringify(P,null,1))]);
+  E.push(['workday-lines.csv',utf8(linesCsv(P))]);
+  for(const[id,nm]of names){const b=await RDB.get(id);if(b)E.push([nm,new Uint8Array(await b.arrayBuffer())]);else missing.push(nm)}
+  const z=await writeZip(E);
+  const ok=await saveFile(tripBase(T)+'-packet.zip',new Blob([z],{type:'application/zip'}),m);
+  if(ok&&missing.length)m.textContent+=' '+missing.length+' receipt'+(missing.length===1?' wasn’t':'s weren’t')+' in this browser any more, so the packet doesn’t have '+(missing.length===1?'it':'them')+'.';
+}
+
+/* ---------- back up and restore (trips with their receipts) ---------- */
+async function backup(msgId){const m=$(msgId);save(true);m.textContent='Making the backup…';
+  const recs={};for(const T of D.items)for(const r of allRecs(T)){const b=await RDB.get(r.id);if(b)recs[r.id]=btoa(bin(new Uint8Array(await b.arrayBuffer())))}
+  const data={format:'travel-backup',v:1,app:SPEC.code+' '+SPEC.version,saved:new Date().toISOString(),cur:D.cur,items:D.items,receipts:recs};
+  await saveFile('travel-backup-'+todayISO()+SPEC.ext,new Blob([JSON.stringify(data)],{type:'application/json'}),m);
+}
+const allRecs=T=>[...T.hotels,...T.drives,...T.other,...T.meal.items].flatMap(x=>x.rec);
+async function restore(file){const m=$('savedMsg');
+  try{if(file.size>400*1024*1024)throw 0;const o=JSON.parse(await file.text());if(!o||o.format!=='travel-backup')throw 0;
+    const got=tidyData(o),have=new Set(D.items.map(x=>x.id));let n=0;
+    for(const T of got.items){if(!T.name&&!T.dest&&!T.start&&!lines(T).length)continue;
+      for(const r of allRecs(T)){const s=o.receipts&&typeof o.receipts[r.id]==='string'?o.receipts[r.id]:null;if(s){try{await RDB.put(r.id,new Blob([unbin(atob(s))],{type:r.type||''}))}catch(e){}}}
+      const i=D.items.findIndex(x=>x.id===T.id);if(i>=0)D.items[i]=T;else D.items.push(T);n++;if(!have.has(T.id))have.add(T.id)}
+    D.items=D.items.slice(0,MAX_TRIPS);if(got.cur&&D.items.some(x=>x.id===got.cur))D.cur=got.cur;
+    save(true);drawAll();m.textContent=n?'Restored '+plural(n,'trip')+'.':'That backup had no trips in it.';
+  }catch(e){m.textContent='That isn’t a TRAVEL backup file, so nothing changed.'}
+}
+
+/* ---------- a made-up example ---------- */
+function example(){
+  const T=blank(),s='2027-03-10',e='2027-03-13';
+  Object.assign(T,{name:'Example Games Summit 2027, Pittsburgh',purpose:'Presented a paper on accessible game design at the Example Games Summit, and met two partners for the IGM capstone.',
+    traveler:T.traveler||'Alex Rivera',dept:T.dept||'School of Interactive Games and Media',dest:'Pittsburgh',state:'PA',start:s,end:e});
+  T.meal={method:'perdiem',tier:'80',custom:'',days:{'2027-03-11':{b:true,l:true,d:false},'2027-03-12':{b:true,l:false,d:false}},items:[]};
+  T.hotels.push(Object.assign(blankRow('hotels'),{name:'Example Hotel Downtown',city:'Pittsburgh, PA',inDate:s,outDate:e,rate:'159',tax:'71.55'}));
+  T.drives.push(Object.assign(blankRow('drives'),{date:s,from:'RIT, Rochester, NY',to:'Example Convention Center, Pittsburgh, PA',miles:'285',round:true,note:'To the summit and home'}));
+  T.other.push(Object.assign(blankRow('other'),{type:'reg',date:'2027-01-15',vendor:'Example Games Summit',amt:'425',desc:'Speaker registration'}));
+  T.other.push(Object.assign(blankRow('other'),{type:'parking',date:e,vendor:'Example Hotel Downtown',amt:'84',desc:'Hotel garage, 3 nights'}));
+  return T;
+}
+
+/* ---------- wiring ---------- */
+function openTrip(id){save(true);D.cur=id;save(true);drawAll();reveal($('tripForm'));window.scrollTo({top:$('tripGroup').offsetTop-8});say('Opened '+(cur().name||'the trip')+'.')}
+function wire(){
+  const main=document.querySelector('main');
+  main.addEventListener('input',onField);main.addEventListener('change',ev=>{if(ev.target.matches('select,[data-re],input[type=checkbox],input[type=date]'))onField(ev)});
+  main.addEventListener('click',onAct);
+  $('recIn').addEventListener('change',onReceipts);
+  $('addHotel').addEventListener('click',()=>{const T=cur();T.hotels.push(Object.assign(blankRow('hotels'),{inDate:T.start||'',outDate:T.end||'',city:[T.dest,T.state].filter(Boolean).join(', ')}));save();drawHotels();drawLive();focusLast('#hotelList')});
+  $('addMile').addEventListener('click',()=>{const T=cur();T.drives.push(Object.assign(blankRow('drives'),{date:T.start||''}));save();drawMiles();drawLive();focusLast('#mileList')});
+  $('addOther').addEventListener('click',()=>{const T=cur();T.other.push(Object.assign(blankRow('other'),{date:T.start||''}));save();drawOther();drawLive();focusLast('#otherList')});
+  $('topSaveBtn').addEventListener('click',()=>{const ok=save(true);txt('topMsg',ok?'Saved in this browser at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'This browser isn’t keeping your work. Use Back Up to save a file.')});
+  $('newBtn').addEventListener('click',()=>{if(D.items.length>=MAX_TRIPS){txt('topMsg','You have '+MAX_TRIPS+' trips here, the most this app keeps. Back Up, then delete an old one.');return}
+    save(true);const T=blank();D.items.push(T);D.cur=T.id;save(true);drawAll();txt('topMsg','Started a new trip.');reveal($('tripForm'));const f=document.querySelector('#tripForm input');if(f)f.focus()});
+  $('exampleBtn').addEventListener('click',()=>{if(D.items.length>=MAX_TRIPS)return;save(true);const T=example();D.items.push(T);D.cur=T.id;save(true);drawAll();txt('topMsg','Opened a made-up example trip. It has no receipts, so the Policy Check asks for them.')});
+  $('topPacketBtn').addEventListener('click',()=>{const g=$('packetGroup');reveal($('paper'));g.open=true;g.scrollIntoView({block:'start'});$('packetBtn').focus()});
+  $('packetBtn').addEventListener('click',savePacket);
+  $('sumBtn').addEventListener('click',()=>saveFile(tripBase(cur())+'-summary.md',new Blob([summaryText(cur())],{type:'text/markdown'}),$('packetMsg')));
+  $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summaryText(cur()));txt('packetMsg','Copied the summary.')}catch(e){txt('packetMsg','This browser wouldn’t copy. Use Save Summary instead.')}});
+  $('printBtn').addEventListener('click',()=>{reveal($('paper'));window.print()});
+  $('savedList').addEventListener('click',ev=>{const b=ev.target.closest('[data-trip]');if(b&&b.dataset.trip!==D.cur)openTrip(b.dataset.trip)});
+  $('backupBtn').addEventListener('click',()=>backup('savedMsg'));
+  $('restoreBtn').addEventListener('click',()=>{$('restoreIn').value='';$('restoreIn').click()});
+  $('restoreIn').addEventListener('change',()=>{const f=$('restoreIn').files[0];if(f)restore(f)});
+  twoTap('delTripBtn','Tap again to delete',()=>{const T=cur();for(const r of allRecs(T))RDB.del(r.id);D.items=D.items.filter(x=>x.id!==T.id);
+    if(!D.items.length)D.items.push(blank());D.cur=D.items[0].id;save(true);drawAll();txt('savedMsg','Deleted the trip and its receipts.');say('Trip deleted.')});
+}
+
+APP.onStart=()=>{
+  ME=tidyMe(store.get(MEKEY));D=tidyData(store.get(TKEY));
+  wire();drawAll();RDB.open().then(db=>{if(!db)showKeep()});
+  if(!store.get(TKEY)&&!store.set(TKEY,{v:1,cur:D.cur,items:D.items}))txt('topMsg','This browser isn’t keeping your work (it may be private browsing). Use Back Up to save a file before you leave.');
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>

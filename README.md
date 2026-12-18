@@ -66,6 +66,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`handbook/`](https://david-i-schwartz.github.io/web-mobile-apps/handbook/): HBK, RIT Handbook Builder
 - [`rit-cv-guide/`](https://david-i-schwartz.github.io/web-mobile-apps/rit-cv-guide/): RCV, RIT CV Entry Guide
 - [`fead/`](https://david-i-schwartz.github.io/web-mobile-apps/fead/): FEAD, Proposal Generator
+- [`travel/`](https://david-i-schwartz.github.io/web-mobile-apps/travel/): TRAVEL, Travel Expense Packet
 
 ### General Apps
 
