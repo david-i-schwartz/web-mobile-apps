@@ -14,12 +14,12 @@
  "kind": "game",
  "code": "LASTCL",
  "name": "Saints & Winos: Last Call",
- "tagline": "The band's arcade maze brawler: Team Winos (Big Tim Studd, Mighty Ira, and Smokin' Joe) fights through five songs of monsters to rescue the Saints and bring world peace.",
- "version": "0.6",
- "date": "13 December 2026",
+ "tagline": "The band's arcade brawler: Team Winos (Big Tim Studd, Mighty Ira, and Smokin' Joe) fights room by room through five songs to free the Saints and bring world peace.",
+ "version": "0.7",
+ "date": "19 December 2026",
  "accent": "#C4161C",
- "story": "The goal is world peace. Team Winos is three fighters: you play one, and the other two follow you and help. Each song is a maze: Peacemaker, Secret Wars, RFI, Ballad of Frank Goodish, and No Gods, No Masters. Set the trapped Saints free (each one powers up the whole team and jumps into fights), smash blocks, find backstage passes for the locked gates, eat the food (your health drains away), beat t",
- "canvasLabel": "A maze seen from above. Your fighter is marked with a red arrow, and your two teammates follow. Saints wait in cages, monster nests send out monsters on the beat, and an arrow at the edge points to th",
+ "story": "The goal is world peace. Go right, hit the monsters, and hit the cages to free the Saints. That's the whole first song. Later songs add jumping, boosts, your instrument, and a boss.",
+ "canvasLabel": "A room seen from the side. Your fighter is marked with a red arrow, and your two teammates fight beside you. Monsters come in on the beat, Saints wait in cages, and the stage door is at the far right.",
  "playLabel": "Play",
  "orientation": "both",
  "layout": {
@@ -90,6 +90,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.7, 19 December 2026. Much less to learn up front. Every song is now a side-scrolling brawler; the top-down mazes are gone. The first song, Peacemaker, is stripped down to three things (go right, hit monsters, and hit cages to free the Saints), with a hint on screen that tells you what to do next, only the HIT button, no draining health, and no weaknesses. Play now starts the song straight away, with no team screen. JUMP and BOOST show up in the second song. How to Play is four lines, and the rest moved to a section called Everything Else. Secret Wars, RFI, and No Gods, No Masters have new rooms and backdrops. And the Boss Chick who follows Big Tim Studd now has a great big nose.",
   "Version 0.6, 13 December 2026. Trying a second style: Ballad of Frank Goodish is now a side-scrolling brawler. Fight room by room (the Locker Room, the Long Hallway, Backstage, and the Crowd) to the ring, with a crowd in the background that scrolls slower than the room. Clear each room to go on, break the cages to free the Saints, and face the crooked promoter in the ring. The other songs stay top-down, so you can compare. New: every Wino has a weakness. Big Tim Studd has the Boss Chick, a baby chicken who stalks him and makes him lose his buzz, his lunch, his jug, or his nerve. Mighty Ira has the Click Track, a metronome that holds him to one slow speed. Smokin' Joe has Feedback, a squealing amp that makes his mind waves zap his own team. Smash the click track and the amp. New monster in",
   "Version 0.5, 13 December 2026. A new level: Ballad of Frank Goodish, the band's tribute to Frank and his wrestling, in a wrestling-ring maze with steel chairs to smash. Frank is the level's Saint: free him and the crowd goes wild, and after that he jumps into fights with wrestling moves. Made-up shysters swipe your points (catch them to get the points back), and the boss is a made-up crooked promoter who throws contracts. It comes fourth, before No Gods, No Masters, which Mighty Ira now leads. Big Tim's name is fixed: he's Big Tim Studd. And now and then, random Stuff gets thrown at him (a rubber chicken, a tuba, somebody's lunch). Sometimes it's useful.",
   "Version 0.4, 13 December 2026. Three new levels after Peacemaker, each a band song with its own maze, look, monsters, boss, and Saints: Secret Wars (Agents who throw redacted files, and the Cover-Up of the Cover-Up), RFI (static wisps that fly through walls, and the Big Mast), and No Gods, No Masters (Harvester machines, and Big Strings). Their music is a stand-in beat for now. New in every maze: blocks to smash, locked VIP gates and backstage passes, records to collect, and three power-ups (the tinfoil hat, the truth shades, and the big wrench). The Saint tracker shows who is free and points to the closest locked-up Saint, trapped Saints call out where they are, and freed Saints now jump into fights with their own tricks. Three new Saints: St. Whistleblower, St. Tinfoil, and St. Unplug. S",
@@ -251,6 +252,8 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 .tb4{right:calc(36px + var(--sar));bottom:calc(142px + var(--sab));width:62px;height:62px;font-size:14px}
 #bPlay{background:rgba(212,175,55,.95);color:#111111}
 #bPlay.cool{filter:saturate(.3) brightness(.8)}
+/* the first song shows only the HIT button */
+body.lc-easy #bD,body.lc-easy #bJ,body.lc-easy #bPlay{display:none}
 /* ==== APP CSS END ==== */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -262,7 +265,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 </head>
 <body>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Saints &amp; Winos: Last Call can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/last-call/">https://david-i-schwartz.github.io/web-mobile-apps/last-call/</a></p></div>
-<canvas id="c" role="img" aria-label="A maze seen from above. Your fighter is marked with a red arrow, and your two teammates follow. Saints wait in cages, monster nests send out monsters on the beat, and an arrow at the edge points to th"></canvas>
+<canvas id="c" role="img" aria-label="A room seen from the side. Your fighter is marked with a red arrow, and your two teammates fight beside you. Monsters come in on the beat, Saints wait in cages, and the stage door is at the far right."></canvas>
 
 <div id="hud" class="hide">
   <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
@@ -294,7 +297,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* LASTCL: Saints & Winos: Last Call 0.6. Made with Manifest 1.15.1 (game core 0.6).
+/* LASTCL: Saints & Winos: Last Call 0.7. Made with Manifest 1.15.1 (game core 0.6).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -935,17 +938,13 @@ function boot(){
 /* ==== APP CODE START ==== */
 /* Peacemaker's beat times in seconds, measured from the recording (librosa beat tracking) */
 const PEACE_BEATS = [0.673,1.277,1.811,2.322,2.902,3.483,3.994,4.551,5.108,5.619,6.200,6.780,7.291,7.802,8.359,8.940,9.520,10.054,10.588,11.146,11.680,12.190,12.725,13.305,13.769,14.350,14.884,15.418,15.975,16.533,17.067,17.601,18.112,18.692,19.226,19.760,20.248,20.828,21.386,21.920,22.454,23.034,23.591,24.126,24.660,25.194,25.774,26.331,26.865,27.400,27.910,28.468,29.002,29.582,30.140,30.720,31.300,31.881,32.461,33.019,33.599,34.087,34.575,35.132,35.712,36.316,36.873,37.431,37.941,38.499,39.079,39.613,40.194,40.774,41.332,41.889,42.469,43.027,43.584,44.118,44.698,45.279,45.836,46.417,47.020,47.531,48.089,48.669,49.273,49.830,50.387,50.945,51.502,52.059,52.616,53.174,53.708,54.242,54.776,55.310,55.867,56.378,56.959,57.493,58.096,58.677,59.234,59.791,60.325,60.906,61.440,61.974,62.555,63.112,63.646,64.226,64.760,65.318,65.852,66.432,66.990,67.524,68.081,68.615,69.149,69.706,70.240,70.774,71.308,71.866,72.400,72.934,73.468,74.002,74.559,75.117,75.627,76.208,76.742,77.299,77.833,78.367,78.901,79.435,79.970,80.527,81.038,81.572,82.106,82.640,83.174,83.708,84.219,84.753,85.287,85.821,86.378,86.936,87.470,88.004,88.561,89.072,89.583,90.117,90.651,91.162,91.672,92.230,92.764,93.275,93.809,94.366,94.900,95.434,95.968,96.502,97.036,97.570,98.081,98.615,99.126,99.660,100.171,100.682,101.216,101.750,102.261,102.772,103.329,103.840,104.350,104.908,105.442,105.953,106.510,107.067,107.601,108.112,108.669,109.180,109.668,110.132,110.597,111.061,111.595,112.129,112.640,113.174,113.731,114.242,114.753,115.264,115.798,116.355,116.889,117.447,118.004,118.515,119.049,119.560,120.094,120.651,121.185,121.719,122.230,122.764,123.298,123.809,124.343,124.854,125.341,125.829,126.340,126.851,127.361,127.919,128.453,129.010,129.567,130.101,130.659,131.193,131.727,132.261,132.795,133.352,133.909,134.420,134.885,135.372,135.860,136.394,136.928,137.439,137.903,138.391,138.902,139.436,139.970,140.527,141.038,141.572,142.083,142.617,143.174,143.708,144.242,144.776,145.287,145.798,146.309,146.866,147.400,147.911,148.445,148.979,149.490,149.978,150.465,150.999,151.510,152.021,152.555,153.089,153.600,154.157,154.691,155.225,155.759,156.294,156.804,157.315,157.803,158.314,158.801,159.312,159.823,160.357,160.868,161.402,161.913,162.470,163.051,163.561,164.072,164.606,165.117,165.651,166.162,166.673,167.184,167.648,168.159,168.670,169.181,169.715,170.225,170.783,171.294,171.804,172.339,172.849,173.360,173.894,174.405,174.916,175.427,175.938,176.448,176.959,177.447,177.958,178.469,178.979,179.490,179.978,180.489,180.976,181.487,181.975,182.486,182.973,183.484,183.995,184.483,184.970,185.458,185.922,186.410,186.921,187.408,187.896,188.407,188.894,189.382];
-/* LASTCL: Saints & Winos: Last Call, a rough test build of the band's arcade brawler: a top-down co-op maze crawl.
-   Each level is one song and lasts as long as the song. Team Winos (Big Tim Studd, Mighty Ira, and Smokin' Joe) crawl a maze
-   together: you play one, and the other two are computer teammates. Who you play changes from song to song. Monster spawners
-   pump out monsters on the beat; your health drains slowly, food fills it back up, and in the song's last stretch the stage
-   door opens. Boosts fill each fighter's meter. Lyric words show up to grab, the drum fill is a bomb, the solo keeps you safe,
-   and Smokin' Joe's smoke break stops everything for 10 seconds. Nobody loses for good: at zero health you nap, then get up.
-   Song 1 is the band's Peacemaker (the first 3:10 of the 8 May 2026 rehearsal), built in, with its beats measured from the
-   recording; its fill and solo times are guesses, its words stand-ins. Song 2 is a placeholder beat with the boss.
-   No network: one player on one device. Every picture is drawn here; every name, maze, and monster is the band's own.
-   Hooks set here: start, update, draw, inPlay, layout, key, button, stick, clearInput, how, menuNotes, sections, panel,
-   action, toMenu, onPause, onResume, onMusic, onStart. */
+/* LASTCL: Saints & Winos: Last Call, a test build of the band's arcade brawler. Every level is one song, seen from the side:
+   Team Winos (Big Tim Studd, Mighty Ira, and Smokin' Joe) fight room by room to the stage door, freeing caged Saints on the
+   way. You play one Wino; the other two are computer teammates. The first song is kept very simple (move, hit, free a Saint)
+   with hints on screen; JUMP, BOOST, PLAY, weaknesses, and bosses come after it. Nobody loses for good: at zero health you nap.
+   No network: one player on one device. Every picture is drawn here. The older top-down maze code (makeMaze, drawMaze) is
+   still in this file but no song uses it now.
+   SONGS: each song's rooms (name, quota of monsters, kinds, props, cage: which Saint), fills, solo, words, and boss. */
 const g = cv.getContext('2d');
 const RED = '#c4161c';
 const T = 40;                                   /* one maze tile, in pixels */
@@ -955,28 +954,42 @@ const T = 40;                                   /* one maze tile, in pixels */
    seed: which maze; spawners: what kinds; fills: [start, end] (the bomb goes off at each end); solo; words: [time, word];
    boss: when Big Strings wakes (or null). */
 const SONGS = [
-  { name: 'Peacemaker', audio: 'lc-peacemaker', beats: PEACE_BEATS, len: 189.5, lead: 'bassist', seed: 7, cols: 31, rows: 23,
+  { name: 'Peacemaker', mode: 'side', easy: true, back: 'crowd', posters: ['LIVE MUSIC', 'TONIGHT!', 'SAINTS & WINOS', 'NO COVER'], audio: 'lc-peacemaker', beats: PEACE_BEATS, len: 189.5, lead: 'bassist', seed: 7, cols: 31, rows: 23,
+    rooms: [{ name: 'The Bar', quota: 3, kinds: ['clank'], props: 'posters' },
+      { name: 'The Back Hall', quota: 4, kinds: ['clank'], props: 'crates', cage: 'gravy' },
+      { name: 'The Kitchen', quota: 4, kinds: ['clank', 'lizard'], props: 'lockers', cage: 'fuzz' },
+      { name: 'The Alley', quota: 5, kinds: ['clank', 'lizard'], props: 'posters', cage: 'roadie' }],
     spawners: ['junk', 'board', 'junk', 'rumor', 'tower', 'board'], every: 2, saints: ['gravy', 'fuzz', 'roadie'], locked: 1, blocks: 10, powers: ['shades', 'wrench'],
     fills: [[53.5, 56.0], [105.5, 108.0]], solo: [72.0, 91.0],
     words: [[12, 'PEACE'], [20, 'MAKER'], [40, 'PEACE'], [46, 'MAKER'], [96, 'PEACE'], [120, 'MAKER'], [150, 'PEACE'], [170, 'LAST CALL']],
     boss: null, look: { a: '#ebe6db', b: '#e2dccf', ad: '#1b1b1b', bd: '#222222', lip: '#c4161c', deco: '' },
-    intro: 'This one’s Peacemaker. Find the Saints, grab the words, and wait for Ira’s fill!',
-    blurb: 'The warm-up: three Saints locked up in the back hallways of the bar.' },
-  { name: 'Secret Wars', bpm: 126, len: 150, root: 55, style: 'spy', inst: 'drums', lead: 'ira', seed: 31, cols: 33, rows: 25,
+    intro: 'Go right. Hit the monsters. Free the Saints.',
+    blurb: 'The warm-up: walk right, hit monsters, and free three Saints.' },
+  { name: 'Secret Wars', mode: 'side', back: 'city', posters: ['TRUST US', 'ALL IS WELL', 'NOTHING TO SEE', 'OBEY'],
+    rooms: [{ name: 'The Lobby', quota: 5, kinds: ['agent', 'lizard'], props: 'posters' },
+      { name: 'The File Room', quota: 6, kinds: ['agent', 'coverup', 'lizard'], props: 'lockers', cage: 'whistle' },
+      { name: 'The Board Room', quota: 6, kinds: ['lizard', 'agent', 'coverup'], props: 'crates', cage: 'encore' },
+      { name: 'The Sub-Basement', quota: 7, kinds: ['coverup', 'agent', 'lizard'], props: 'lockers', cage: 'gravy' },
+      { name: 'The Vault', quota: 0, boss: true, props: 'arena' }], bpm: 126, len: 150, root: 55, style: 'spy', inst: 'drums', lead: 'ira', seed: 31, cols: 33, rows: 25,
     spawners: ['files', 'board', 'rumor', 'files', 'board', 'rumor'], every: 2, saints: ['whistle', 'encore', 'gravy'], locked: 2, blocks: 16, powers: ['shades', 'shades', 'hat'],
     fills: [[38, 40], [94, 96]], solo: [62, 76],
     words: [[8, 'SECRET'], [14, 'WARS'], [30, 'WHO'], [36, 'KNEW'], [82, 'REDACTED'], [104, 'WAKE UP'], [124, 'TRUTH'], [140, 'LAST CALL']],
     boss: { at: 84, type: 'circle' }, look: { a: '#efe3c2', b: '#e6d6ad', ad: '#1e1c16', bd: '#27241b', lip: '#2f5d3a', deco: 'secret' },
-    intro: 'Secret Wars. Everything in here is hiding something, and the thing it’s hiding is hiding something too.',
-    blurb: 'Conspiracies hiding conspiracies. Agents throw redacted files, and the boss is a cover-up inside a cover-up.' },
-  { name: 'RFI', bpm: 150, len: 140, root: 61.7, style: 'static', inst: 'guitar', lead: 'joe', seed: 47, cols: 35, rows: 25,
+    intro: 'Secret Wars. New buttons: JUMP hops over trouble, and BOOST powers you up. Ira’s drums are hidden in here.',
+    blurb: 'Conspiracies hiding conspiracies. You get JUMP and BOOST now. Agents throw redacted files, and the boss is a cover-up inside a cover-up.' },
+  { name: 'RFI', mode: 'side', back: 'towers', posters: ['STAY TUNED', 'ON AIR', 'DO NOT ADJUST', 'BUY NOW'],
+    rooms: [{ name: 'The Parking Lot', quota: 5, kinds: ['clank', 'wisp'], props: 'posters' },
+      { name: 'The Control Room', quota: 6, kinds: ['wisp', 'clank', 'lizard'], props: 'lockers', cage: 'tinfoil' },
+      { name: 'The Dish Farm', quota: 7, kinds: ['wisp', 'clank'], props: 'crates', cage: 'fuzz' },
+      { name: 'The Stairwell', quota: 7, kinds: ['wisp', 'clank', 'lizard'], props: 'posters', cage: 'roadie' },
+      { name: 'The Big Mast', quota: 0, boss: true, props: 'arena' }], bpm: 150, len: 140, root: 61.7, style: 'static', inst: 'guitar', lead: 'joe', seed: 47, cols: 35, rows: 25,
     spawners: ['tower', 'junk', 'tower', 'rumor', 'tower', 'junk'], every: 2, saints: ['tinfoil', 'fuzz', 'roadie'], locked: 2, blocks: 14, powers: ['hat', 'hat', 'wrench'], wisps: true,
     fills: [[34, 36], [86, 88]], solo: [58, 72],
     words: [[7, 'SIGNAL'], [13, 'NOISE'], [28, 'TUNE'], [33, 'OUT'], [80, 'STATIC'], [100, 'FREQUENCY'], [118, 'CLEAR'], [132, 'LAST CALL']],
     boss: { at: 78, type: 'mast' }, look: { a: '#e6e3f0', b: '#dad5eb', ad: '#17151f', bd: '#201d2b', lip: '#5b3fa0', deco: 'waves' },
     intro: 'RFI. The air is full of signals trying to get into your head. Wear the hat.',
-    blurb: 'Radio waves that get into your brain. Static wisps fly right through walls, and the boss is the Big Mast.' },
-  { name: 'Ballad of Frank Goodish', mode: 'side', inst: 'bass', bpm: 116, len: 150, root: 49, style: 'anthem', lead: 'bassist', seed: 83, cols: 35, rows: 25,
+    blurb: 'Radio waves that get into your brain. Static wisps float after you, and the boss is the Big Mast.' },
+  { name: 'Ballad of Frank Goodish', mode: 'side', back: 'crowd', inst: 'bass', bpm: 116, len: 150, root: 49, style: 'anthem', lead: 'bassist', seed: 83, cols: 35, rows: 25,
     rooms: [{ name: 'The Locker Room', quota: 5, kinds: ['shyster', 'goon'], props: 'lockers' },
       { name: 'The Long Hallway', quota: 6, kinds: ['shyster', 'goon', 'lizard'], props: 'posters', cage: 'fuzz' },
       { name: 'Backstage', quota: 7, kinds: ['goon', 'lizard', 'shyster'], props: 'crates', cage: 'frank' },
@@ -987,8 +1000,13 @@ const SONGS = [
     words: [[8, 'BALLAD'], [14, 'FRANK'], [30, 'THE RING'], [44, 'KING'], [88, 'NEVER'], [92, 'QUIT'], [118, 'TRIBUTE'], [140, 'LAST CALL']],
     boss: { at: 82, type: 'promoter' }, look: { a: '#dde6f2', b: '#cfdcee', ad: '#141a24', bd: '#1b2330', lip: '#c4161c', deco: 'ring' },
     intro: 'Ballad of Frank Goodish. This one’s a tribute to Frank and his wrestling. Go get him, and give the people a show.',
-    blurb: 'A tribute to Frank Goodish and his wrestling, seen from the side: fight room by room to the ring. Shysters try to swindle your points, the boss is a crooked promoter, and Frank is this level’s Saint.' },
-  { name: 'No Gods, No Masters', bpm: 96, len: 160, root: 41.2, style: 'doom', lead: 'ira', seed: 59, cols: 37, rows: 27,
+    blurb: 'A tribute to Frank Goodish and his wrestling: fight room by room to the ring. Shysters try to swindle your points, the boss is a crooked promoter, and Frank is this level’s Saint.' },
+  { name: 'No Gods, No Masters', mode: 'side', back: 'ruins', posters: ['OBEY', 'NO HUMANS', 'WORK', 'REBOOT'],
+    rooms: [{ name: 'The Scrapyard', quota: 5, kinds: ['clank'], props: 'crates' },
+      { name: 'The Assembly Line', quota: 6, kinds: ['clank', 'harvester'], props: 'lockers', cage: 'unplug' },
+      { name: 'The Server Hall', quota: 6, kinds: ['clank', 'harvester', 'clank'], props: 'lockers', cage: 'encore' },
+      { name: 'The Empty City', quota: 7, kinds: ['clank', 'harvester', 'clank'], props: 'posters', cage: 'gravy' },
+      { name: 'The Throne Room', quota: 0, boss: true, props: 'arena' }], bpm: 96, len: 160, root: 41.2, style: 'doom', lead: 'ira', seed: 59, cols: 37, rows: 27,
     spawners: ['junk', 'factory', 'junk', 'factory', 'tower', 'junk'], every: 2, saints: ['unplug', 'encore', 'gravy'], locked: 2, blocks: 18, powers: ['wrench', 'wrench', 'shades'],
     fills: [[40, 42.5], [100, 102.5]], solo: [70, 85],
     words: [[8, 'NO GODS'], [16, 'NO MASTERS'], [34, 'RUST'], [48, 'RISE'], [90, 'UNPLUG'], [112, 'FREE'], [134, 'HUMAN'], [150, 'LAST CALL']],
@@ -1176,9 +1194,9 @@ GAME.onMusic = on => { if (audio) audio.muted = !on; };
 /* ---------- starting, levels, and ends ---------- */
 function hero(who, x, y, cpu) { const c = CHARS[who]; return { who, cpu, x, y, r: c.r, face: { x: 1, y: 0 }, cd: 0, swing: 0, spin: 0, dash: 0, inv: 0, stun: 0,
   hp: 600, drunk: 0, power: 0, nap: 0, scramble: 0, boosts: 1, passes: 0, jump: 0, jumpT: 0.5, playCd: 0, zip: null, bumpT: 0 }; }
-GAME.start = () => { G.lvl = 0; G.setScore = 0; G.setSaved = 0; G.insts = []; G.lead = null; G.state = 'team'; showPanel('team'); };
+GAME.start = () => { G.lvl = 0; G.setScore = 0; G.setSaved = 0; G.insts = []; G.lead = null; startLevel(0); };
 GAME.inPlay = () => G.state === 'run';
-GAME.toMenu = () => { stopAudio(); G.state = 'menu'; G.p = null; setProg(0, true); };
+GAME.toMenu = () => { document.body.classList.remove('lc-easy'); stopAudio(); G.state = 'menu'; G.p = null; setProg(0, true); };
 function startLevel(n, lead) {
   const s = SONGS[n]; G.lvl = n; G.maze = s.mode === 'side' ? makeSide(s) : makeMaze(s);
   const lw = lead || s.lead, mates = ORDER.filter(w => w !== lw);
@@ -1192,6 +1210,7 @@ function startLevel(n, lead) {
     gates: G.maze.gates, blocks: G.maze.blocks, bad: [], fx: [], stuff: [], nextStuff: 12, nextChick: 30, nextClick: 45, nextAmp: 55, hat: 0, shades: 0, wrench: 0, reveal: false, tinfoil: false, nextJump: 22, nextMsg: 9, msgI: 0, fullBand: false, noBoss: false });
   flow = null; flowT = 0;
   $('progLbl').textContent = 'Song ' + (n + 1) + ': ' + s.name;
+  document.body.classList.toggle('lc-easy', !!s.easy);
   setProg(0, true); showPanel(null); A.init(); startAudio(s);
   say('Song ' + (n + 1) + ': ' + s.name + '. You are ' + CHARS[lw].name + '. Go!');
 }
@@ -1243,7 +1262,7 @@ GAME.panel = name => {
 GAME.action = a => {
   if (a.startsWith('lead-') && CHARS[a.slice(5)]) { G.lead = a.slice(5); showPanel('team'); }
   else if (a === 'go') { const l = G.lead; G.lead = null; startLevel(G.lvl, l); }
-  else if (a === 'next') { G.lvl++; G.lead = null; G.state = 'team'; showPanel('team'); }
+  else if (a === 'next') { startLevel(G.lvl + 1); }
   else if (a === 'again') GAME.start();
   else if (a === 'zine') saveZine();
 };
@@ -1266,45 +1285,38 @@ function plainSave(blob, name) {
 }
 GAME.menuNotes = () => '<p class="muted">' + (best ? 'Best set score in this browser: <b>' + best + '</b>. ' : '')
   + (store.ok ? '' : 'This browser isn’t saving scores. ') + 'Test build: five songs. Peacemaker is the band’s real recording; the other four have stand-in beats for now.</p>';
-GAME.how = () => '<p><b>The goal: world peace.</b> The monsters keep the world at each other’s throats, and the Saints who could fix it are locked up. Team Winos goes in, song by song, to set them free.</p><ul>'
-  + '<li><b>Team Winos:</b> Big Tim Studd, Mighty Ira, and Smokin’ Joe crawl the maze together. You play one; the other two fight beside you. Who you play changes each song, or pick on the team screen.</li>'
-  + '<li><b>Move:</b> arrow keys or WASD, the thumb stick, or a game controller.</li>'
+GAME.how = () => '<p><b>The goal: world peace.</b> Team Winos frees the Saints, one song at a time.</p><ul>'
+  + '<li><b>Move:</b> the thumb stick, or the arrow keys. Go right.</li>'
+  + '<li><b>Hit:</b> the red HIT button, or Space. Hit monsters. Hit cages to free the Saints.</li>'
+  + '<li><b>Clear the room,</b> then keep going right to the stage door.</li>'
+  + '<li>That’s the whole first song. After it you get JUMP, BOOST, and PLAY, and the game tells you when.</li></ul>';
+const HOW_ALL = '<ul>'
+  + '<li><b>Team Winos:</b> Big Tim Studd, Mighty Ira, and Smokin’ Joe go in together. You play one; the other two fight beside you. Who you play changes each song.</li>'
+  + '<li><b>Move:</b> arrow keys or WASD, the thumb stick, or a game controller. Up and down move you toward the back or the front of the room.</li>'
   + '<li><b>Hit:</b> Space or J, or the red HIT button. Big Tim swings his bass, Ira drums on whatever’s close, and Joe sends a mind wave that stuns.</li>'
   + '<li><b>Jump:</b> L, or the JUMP button. Monsters can’t touch you in the air, and you stomp whatever’s under you when you land (Big Tim’s stomp is huge).</li>'
-  + '<li><b>Play:</b> P, or the gold PLAY button, once you’ve found your instrument. Big Tim’s bass rumbles everything near him, Ira’s drum solo freezes every monster on screen, and Joe’s power chord blasts a fan of waves. Then it needs 12 seconds to come back. Your teammates play theirs too.</li>'
-  + '<li><b>Boost:</b> K, or the BOOST button. Pick boosts up in the maze: a jug for Big Tim, coffee and cold pills for Ira, fuel for Joe. A boost doubles your hits for a while and adds a power: Big Tim’s drunken kung fu hits all around and smashes through monsters, Ira zips through them, and Joe rides his motorcycle right over them.</li>'
-  + '<li><b>Your meter:</b> every boost fills it. Past the line you weave about (for Big Tim, that weaving dodges hits). Full means a nap. It drains by itself.</li>'
-  + '<li><b>Health</b> drains a little every second, and monsters take more. Plates of good food fill it back up. At zero you nap, then get back up.</li>'
-  + '<li><b>Saints</b> are stuck in every maze. Touch one to set it free: the whole team gets its power-up, and it follows you. Every Saint you bring to the stage door is worth 300 more.</li>'
-  + '<li><b>Crusher:</b> when Smokin’ Joe fuels up, he builds a machine that pounds every monster near it flat for 12 seconds. When he’s your teammate he builds one now and then by himself.</li>'
-  + '<li><b>Side-on songs:</b> Ballad of Frank Goodish is seen from the side. Up and down moves you toward the back or the front of the room. Clear each room of monsters to go on, break the cages to free the Saints, and beat the boss in the ring.</li>'
-  + '<li><b>The Boss Chick:</b> Big Tim Studd’s weakness, a tiny baby chicken who stalks him. If she gets close, he loses something: his buzz, his lunch, his jug, or his nerve. You can’t hurt her. Keep him moving.</li>'
-  + '<li><b>The Click Track:</b> Mighty Ira’s weakness, a ticking metronome. Near it, he’s stuck at one slow, steady speed and can’t zip. Smash it.</li>'
-  + '<li><b>Feedback:</b> Smokin’ Joe’s weakness, a squealing amp. While it’s around, his mind waves stun his own teammates. Smash the amp.</li>'
-  + '<li><b>Missing instruments:</b> somebody swiped the band’s gear. Ira’s drums are hidden in Secret Wars, Joe’s guitar in RFI, and Tim’s bass in Ballad of Frank Goodish (look for the gold glow). The B, D, and G at the top light up as you find them. Only the full band can face the final boss, Big Strings, and when you do, your hits count double and the music itself fights beside you.</li>'
-  + '<li><b>Saint tracker:</b> the halos at the top show who’s free (gold) and who’s still locked up. A gold arrow points to the closest locked-up Saint, and now and then one of them calls out where they are.</li>'
-  + '<li><b>Freed Saints jump in:</b> every so often one of the Saints following you leaps into the fight with their own trick.</li>'
-  + '<li><b>Locked gates:</b> some Saints are behind a red VIP gate. Find a backstage pass and walk into the gate.</li>'
-  + '<li><b>Blocks:</b> crates and junk block the halls. Hit them to smash them (Big Tim breaks any block in one hit, and Ira’s zip goes right through). Some have goodies inside.</li>'
-  + '<li><b>Pickups:</b> records for points, plates of food, boosts, and backstage passes. Power-ups last 20 seconds: the <b>tinfoil hat</b> blocks brain static, the <b>truth shades</b> show every lizard and double your hits on lizards, cover-ups, and agents, and the <b>big wrench</b> triples your hits on machines, nests, and blocks.</li>'
-  + '<li><b>Spawners</b> pump out monsters on the beat. Knock them down.</li>'
-  + '<li><b>Words:</b> grab them when they show up near you.</li>'
-  + '<li><b>Drum fill:</b> at the end of each fill, every monster on screen goes boom.</li>'
-  + '<li><b>Solo:</b> while the solo plays, nothing can hurt you.</li>'
-  + '<li><b>Smoke break:</b> now and then Smokin’ Joe calls one, and everything stops for 10 seconds. The song keeps going.</li>'
-  + '<li><b>Stage door:</b> it opens near the end of the song. Get there for a big bonus.</li>'
-  + '<li><b>Music:</b> the Music button turns the band’s recording on or off.</li></ul>';
+  + '<li><b>Boost:</b> K, or the BOOST button. Pick boosts up as you go: a jug for Big Tim, coffee and cold pills for Ira, fuel for Joe. A boost doubles your hits for a while and adds a power: Big Tim’s drunken kung fu hits all around, Ira zips through monsters, and Joe rides his motorcycle over them and builds a Crusher machine. Too many boosts and you nap.</li>'
+  + '<li><b>Play:</b> P, or the gold PLAY button, once you’ve found your instrument. Big Tim’s bass rumbles everything near him, Ira’s drum solo freezes every monster on screen, and Joe’s power chord blasts a fan of waves. Then it needs 12 seconds.</li>'
+  + '<li><b>Missing instruments:</b> Ira’s drums are in Secret Wars, Joe’s guitar in RFI, and Tim’s bass in Ballad of Frank Goodish (look for the gold glow). Only the full band can face the final boss, Big Strings.</li>'
+  + '<li><b>Health</b> drains a little every second after the first song. Plates of good food fill it back up. At zero you nap, then get back up.</li>'
+  + '<li><b>Saints:</b> hit a cage to free one. The whole team gets its power-up, it follows you, and now and then it jumps into the fight. The halos at the top show who’s free. Every Saint at the stage door is worth 300 more.</li>'
+  + '<li><b>Weaknesses:</b> the Boss Chick, a tiny baby chicken with a great big nose, stalks Big Tim Studd and makes him lose his buzz, his lunch, his jug, or his nerve. The Click Track slows Mighty Ira down. Feedback makes Smokin’ Joe’s mind waves zap his own team. Smash the click track and the amp. Nobody can stop the chick.</li>'
+  + '<li><b>Power-ups</b> last 20 seconds: the tinfoil hat blocks brain static, the truth shades double your hits on lizards, cover-ups, and agents, and the big wrench triples your hits on machines.</li>'
+  + '<li><b>Words:</b> grab them when they show up. <b>Drum fill:</b> at the end of each fill, every monster on screen goes boom. <b>Solo:</b> while it plays, nothing can hurt you. <b>Smoke break:</b> Smokin’ Joe calls one now and then, and everything stops for 10 seconds.</li>'
+  + '<li><b>Stage door:</b> it opens when the last room is clear or the boss is beat, and near the end of the song either way.</li></ul>';
 GAME.sections = [
+  { id: 'all', title: 'Everything Else (You’ll Pick It Up)', html: HOW_ALL },
+  { id: 'band', title: 'Team Winos', html: '<ul>' + ORDER.map(w => '<li><b>' + esc(CHARS[w].name) + ':</b> ' + esc(BIO[w]) + '</li>').join('') + '</ul>' },
   { id: 'monsters', title: 'The Monsters', html: '<ul>'
-    + '<li><b>Junk Piles</b> spit out the <b>Clank Gang</b>, robots that only move on the beat. Hit them off the beat for double damage.</li>'
-    + '<li><b>Board Room doors</b> let out the <b>Lizard Board</b>: people in suits until you get close. Watch for the sunglasses.</li>'
-    + '<li><b>Rumor Mills</b> crank out the <b>Cover-Up</b>. Hit one and smaller ones pop out, until the tiny one in the middle.</li>'
-    + '<li><b>File Rooms</b> (Secret Wars) send out <b>Agents</b>, who keep their distance and throw redacted files at you.</li>'
-    + '<li><b>Brain Static</b> towers send out rings that steal your thoughts (a boost) and flip your controls for a bit. In RFI they also send <b>static wisps</b>, which fly straight through walls.</li>'
-    + '<li><b>Promoter’s Offices</b> (Ballad of Frank Goodish) send out <b>Shysters</b>, who swipe 50 of your points and run. Catch one before he gets away to get your points back.</li>'
-    + '<li><b>Factories</b> (No Gods, No Masters) roll out <b>Harvesters</b>: big, slow, tough machines that lurch forward on the beat.</li>'
-    + '<li><b>Bosses:</b> in Secret Wars, <b>the Cover-Up of the Cover-Up</b>, which keeps splitting until there’s nothing left to hide. In RFI, <b>the Big Mast</b>, which floods the maze with static. In Ballad of Frank Goodish, <b>the Crooked Promoter</b>, a made-up villain who throws contracts and calls in shysters. In No Gods, No Masters, <b>Big Strings</b> pulls three puppet gods on strings: hit each puppet to cut its string, then hit the god.</li></ul>' },
-  { id: 'saints', title: 'The Saints', html: '<p>The Saints are the good guys stuck in the mazes, and Team Winos is the crew that comes to get them. Each one powers up the whole team:</p><ul>'
+    + '<li><b>The Clank Gang:</b> robots that only move on the beat. Hit them off the beat for double damage.</li>'
+    + '<li><b>The Lizard Board:</b> people in suits until you get close. Watch for the sunglasses.</li>'
+    + '<li><b>The Cover-Up:</b> hit one and smaller ones pop out, until the tiny one in the middle.</li>'
+    + '<li><b>Agents</b> (Secret Wars) keep their distance and throw redacted files at you.</li>'
+    + '<li><b>Static wisps</b> (RFI) float after you and flip your controls for a bit.</li>'
+    + '<li><b>Shysters and Goons</b> (Ballad of Frank Goodish): shysters swipe 50 of your points and run (catch one to get them back), and goons just punch.</li>'
+    + '<li><b>Harvesters</b> (No Gods, No Masters): big, slow, tough machines that lurch forward on the beat.</li>'
+    + '<li><b>Bosses:</b> in Secret Wars, <b>the Cover-Up of the Cover-Up</b>, which keeps splitting until there’s nothing left to hide. In RFI, <b>the Big Mast</b>, which floods the room with static. In Ballad of Frank Goodish, <b>the Crooked Promoter</b>, a made-up villain who throws contracts and calls in shysters. In No Gods, No Masters, <b>Big Strings</b> pulls three puppet gods on strings: hit each puppet to cut its string, then hit the god.</li></ul>' },
+  { id: 'saints', title: 'The Saints', html: '<p>The Saints are the good guys locked in cages, and Team Winos is the crew that comes to get them. Each one powers up the whole team:</p><ul>'
     + Object.keys(SAINTS).map(k => '<li><b>' + esc(SAINTS[k].name) + ' ' + esc(SAINTS[k].of) + ':</b> ' + esc(SAINTS[k].gift.toLowerCase()) + '.</li>').join('') + '</ul>' },
   { id: 'zine', title: 'For the Band: the Kickoff Zine', html: '<p>The short zine that says what the game needs from the band: 3 to 5 songs, the lyrics, the MP3s, the set list order, the prize, and monster ideas, with a page to fill in for each song.</p>'
     + '<div class="row"><button class="b" data-a="zine">Get the Kickoff Zine (PDF)</button></div><p class="muted" id="zineMsg"></p>' },
@@ -1428,7 +1440,7 @@ function damage(m, n) {
   G.score += pts; pop(m.x, m.y - 10, '+' + pts, '#111');
   if (m.kind === 'lizard') pop(m.x, m.y - 28, 'SSSS!', RED);
   if (m.kind === 'coverup' && m.size > 1) {
-    for (let i = 0; i < 2; i++) G.mobs.push({ kind: 'coverup', boss: m.boss, x: m.x + (i ? 8 : -8), y: m.y + (i ? -6 : 6), r: m.r * 0.72, hp: Math.max(1, m.size - 1) + (m.boss ? 1 : 0), size: m.size - 1, speed: Math.max(45, 60 + (3 - m.size) * 25) });
+    for (let i = 0; i < 2; i++) G.mobs.push({ kind: 'coverup', boss: m.boss, room: m.room, x: m.x + (i ? 8 : -8), y: m.y + (i ? -6 : 6), r: m.r * 0.72, hp: Math.max(1, m.size - 1) + (m.boss ? 1 : 0), size: m.size - 1, speed: Math.max(45, 60 + (3 - m.size) * 25) });
     pop(m.x, m.y - 30, 'DEEPER...', RED);
   }
   if (m.kind === 'puppet') { pop(m.x, m.y - 30, 'FREE!', RED); A.tone(660, 990, 0.2, 'triangle', 0.2); }
@@ -1594,12 +1606,12 @@ function makeSide(s) {
   rooms.forEach((r, i) => {
     if (r.cage) { const st = { kind: r.cage, x: i * RW + RW * 0.7, y: DEPTH * 0.3, free: false, gate: null, room: i };
       saints.push(st); cages.push({ kind: 'cage', st, x: st.x, y: st.y, r: 22, hp: 3 }); }
-    if (i < rooms.length - 1) { items.push({ kind: 'food', x: i * RW + 300 + Math.random() * 400, y: 30 + Math.random() * 130 });
-      items.push({ kind: Math.random() < 0.5 ? 'boost' : 'vinyl', x: i * RW + 200 + Math.random() * 600, y: 30 + Math.random() * 130 });
+    if (i < rooms.length - 1 || !s.boss) { items.push({ kind: 'food', x: i * RW + 300 + Math.random() * 400, y: 30 + Math.random() * 130 });
+      items.push({ kind: !s.easy && Math.random() < 0.5 ? 'boost' : 'vinyl', x: i * RW + 200 + Math.random() * 600, y: 30 + Math.random() * 130 });
       items.push({ kind: 'vinyl', x: i * RW + 150 + Math.random() * 700, y: 30 + Math.random() * 130 }); }
   });
   if (s.inst) items.push({ kind: 'inst', x: 2 * RW + 820, y: DEPTH * 0.75 });
-  (s.powers || []).forEach((k, j) => items.push({ kind: k, x: (j + 1) * RW + 500, y: 40 + j * 40 }));
+  (s.easy ? [] : s.powers || []).forEach((k, j) => items.push({ kind: k, x: (j + 1) * RW + 500, y: 40 + j * 40 }));
   saints.sort((a, b) => s.saints.indexOf(a.kind) - s.saints.indexOf(b.kind));
   return { side: true, rooms, WL, wall: null, W: 0, H: 0, door: { x: WL - 70, y: DEPTH / 2 }, bossRoom: { x: WL - RW / 2, y: DEPTH / 2 }, spawners: [], items, saints, gates: [], blocks: cages, lockX: WL };
 }
@@ -1607,11 +1619,11 @@ function sideRoom() { return Math.max(0, Math.min(G.maze.rooms.length - 1, Math.
 function sideTick() {   /* locks, room clears, and the boss, once a frame */
   const M = G.maze, r = M.rooms[sideRoom()], p = G.p;
   if (!r.cleared && r.spawned >= r.quota && !G.mobs.some(m => m.room === r.i)) {
-    r.cleared = true; G.score += 200; pop(p.x, p.y - 70, r.i < M.rooms.length - 2 ? 'ROOM CLEAR! GO →' : 'ROOM CLEAR! TO THE RING →', RED); say('Room clear. Keep going right.');
+    r.cleared = true; G.score += 200; pop(p.x, p.y - 70, 'ROOM CLEAR! GO →', RED); say('Room clear. Keep going right.');
     A.tone(523, 784, 0.25, 'triangle', 0.18);
   }
-  if (r.boss && !G.bossOn && p.x > r.i * RW + 120) { wakeBoss(); G.mobs.forEach(m => { if (m.kind === 'promoter') { m.x = r.i * RW + RW * 0.6; m.y = DEPTH / 2; } }); }
-  if (r.boss && G.bossDone && !G.door) { G.door = true; talk('joe', 'The stage door’s right there. Let’s go!'); }
+  if (r.boss && !G.bossOn && p.x > r.i * RW + 120) { wakeBoss(); G.mobs.forEach(m => { m.room = r.i; if (m.kind === 'promoter') { m.x = r.i * RW + RW * 0.6; m.y = DEPTH / 2; } }); }
+  if (!G.door && ((r.boss && (G.bossDone || G.noBoss)) || (!song().boss && M.rooms.every(q => q.cleared)))) { G.door = true; talk('joe', 'The stage door’s right there. Let’s go!'); A.tone(523, 784, 0.4, 'triangle', 0.2); }
   let lock = M.WL - 20;
   if (G.door) lock = M.WL - 20;
   else if (!r.cleared) lock = (r.i + 1) * RW - 20;
@@ -1622,13 +1634,18 @@ function sideTick() {   /* locks, room clears, and the boss, once a frame */
 function sideSpawn(b) {
   const s = song(), r = G.maze.rooms[sideRoom()];
   if (r.cleared || r.spawned >= r.quota || G.chill > 0 || inFill() || b % s.every) return;
-  if (G.mobs.filter(m => m.room === r.i).length >= 4 || Math.random() > 0.7) return;
-  const kind = r.kinds[Math.floor(Math.random() * r.kinds.length)], left = Math.random() < 0.35;
+  if (G.mobs.filter(m => m.room === r.i).length >= (s.easy ? 2 : 4) || Math.random() > 0.7) return;
+  let kind = r.kinds[Math.floor(Math.random() * r.kinds.length)]; if (kind === 'harvester' && G.mobs.some(m => m.kind === 'harvester')) kind = 'clank';
+  const left = Math.random() < 0.35;
   const x = clamp(left ? cam.x - 20 : cam.x + V.w + 20, r.i * RW + 30, G.maze.lockX - 20), y = 20 + Math.random() * (DEPTH - 40);
   r.spawned++;
   if (kind === 'shyster') G.mobs.push({ kind, x, y, r: 12, hp: 1, speed: 115, loot: 0, flee: 0, room: r.i });
   else if (kind === 'goon') G.mobs.push({ kind, x, y, r: 16, hp: 3, speed: 70, room: r.i });
   else if (kind === 'lizard') G.mobs.push({ kind, x, y, r: 13, hp: 1, shown: false, speed: 35, room: r.i });
+  else if (kind === 'agent') G.mobs.push({ kind, x, y, r: 13, hp: 2, speed: 75, cd: rnd(1, 2.5), room: r.i });
+  else if (kind === 'coverup') G.mobs.push({ kind, x, y, r: 18, hp: 2, size: 3, speed: 50, room: r.i });
+  else if (kind === 'wisp') G.mobs.push({ kind, x, y, r: 9, hp: 1, speed: 70, life: 12, room: r.i });
+  else if (kind === 'harvester') G.mobs.push({ kind, x, y, r: 21, hp: 8, speed: 36, room: r.i });
   else G.mobs.push({ kind: 'clank', x, y, r: 14, hp: 2, hop: 0, speed: 0, room: r.i });
 }
 
@@ -1641,6 +1658,7 @@ const CHICK_LOSS = [
 ];
 const CHICK_SAYS = ['Not her. Anything but her.', 'She knows what she did.', 'Every master has a teacher. Mine is two inches tall.', 'Don’t look her in the eye.'];
 function chickTick(dt) {
+  if (song().easy) return;
   const tim = G.team.find(h => h.who === 'bassist'); if (!tim) return;
   if (G.t >= G.nextChick && G.chill <= 0 && !G.mobs.some(m => m.kind === 'chick')) {
     G.nextChick = G.t + rnd(40, 60);
@@ -1668,6 +1686,7 @@ function chickMove(m, dt) {
 const clickNear = h => h.who === 'ira' && G.mobs.some(m => m.kind === 'click' && !m.dead && Math.hypot(m.x - h.x, m.y - h.y) < 3.5 * T);
 const feedbackOn = () => G.mobs.some(m => m.kind === 'amp' && !m.dead);
 function weakTick() {
+  if (song().easy) return;
   for (const [who, kind, key, line] of [['ira', 'click', 'nextClick', 'A click track? No click track. On purpose!'], ['joe', 'amp', 'nextAmp', 'Who left that amp on? Smash it before I zap you guys!']]) {
     const h = G.team.find(q => q.who === who); if (!h || G.t < G[key] || G.chill > 0 || G.mobs.some(m => m.kind === kind)) continue;
     G[key] = G.t + rnd(45, 65);
@@ -1743,11 +1762,11 @@ GAME.update = dt => {
   if (G.talk > 0) G.talk -= dt;
   if (G.t >= G.nextMsg && G.talk <= 0) { saintMessage(); G.nextMsg = G.t + rnd(18, 26); }
   if (G.t >= G.nextJump && G.chill <= 0) { jumpIn(); G.nextJump = G.t + rnd(15, 22); }
-  if (G.t >= G.nextSay && G.talk <= 0) { const w = ORDER[G.sayI % 3]; talk(w, SAYS[w][Math.floor(G.sayI / 3) % SAYS[w].length]); G.sayI++; G.nextSay = G.t + rnd(20, 28); }
-  if (G.t >= G.nextChill && G.chill <= 0 && G.t < s.len - 30) { G.chill = 10; G.nextChill = G.t + rnd(60, 80); talk('joe', 'Smoke break. Everybody chill.'); say('Smoke break. Everything stops for 10 seconds.'); A.tone(220, 180, 0.8, 'sine', 0.15); }
+  if (!s.easy && G.t >= G.nextSay && G.talk <= 0) { const w = ORDER[G.sayI % 3]; talk(w, SAYS[w][Math.floor(G.sayI / 3) % SAYS[w].length]); G.sayI++; G.nextSay = G.t + rnd(20, 28); }
+  if (!s.easy && G.t >= G.nextChill && G.chill <= 0 && G.t < s.len - 30) { G.chill = 10; G.nextChill = G.t + rnd(60, 80); talk('joe', 'Smoke break. Everybody chill.'); say('Smoke break. Everything stops for 10 seconds.'); A.tone(220, 180, 0.8, 'sine', 0.15); }
   if (G.chill > 0) { G.chill -= dt; if (G.chill <= 0) { say('Break’s over.'); pop(p.x, p.y - 40, 'BREAK’S OVER!', RED); } }
   /* health drains */
-  if (G.chill <= 0 && p.nap <= 0) p.hp -= 1.2 * dt;
+  if (G.chill <= 0 && p.nap <= 0 && !s.easy) p.hp -= 1.2 * dt;
   if (p.hp <= 0) hurt(p, p, 0.01);
   /* the team */
   for (const h of G.team) {
@@ -1817,7 +1836,7 @@ GAME.update = dt => {
   });
   /* Stuff flies in at Big Tim Studd */
   const tim = G.team.find(h => h.who === 'bassist');
-  if (tim && G.t >= G.nextStuff && G.chill <= 0) { G.nextStuff = G.t + rnd(18, 30); const a = Math.random() * 6.283;
+  if (tim && !s.easy && G.t >= G.nextStuff && G.chill <= 0) { G.nextStuff = G.t + rnd(18, 30); const a = Math.random() * 6.283;
     G.stuff.push({ x: tim.x + Math.cos(a) * V.w * 0.6, y: tim.y + Math.sin(a) * V.h * 0.6, sx: 0, sy: 0, t: 0, what: STUFF[Math.floor(Math.random() * STUFF.length)] }); }
   G.stuff = G.stuff.filter(o => {
     if (!tim) return false;
@@ -2158,16 +2177,27 @@ const SY = (y, h) => { const f = FLOOR(); return f.top + y * f.k - (h || 0); };
 const SC = () => clamp(FLOOR().h / 210, 0.85, 1.35);
 function drawSideBack() {
   const M = G.maze, f = FLOOR(), ink = INK(), paper = PAPER();
-  /* far back: the crowd, moving slower than the room (parallax) */
+  /* far back, moving slower than the room (parallax): a crowd, or a skyline */
+  const back = song().back || 'crowd', px = cam.x * 0.35;
   g.fillStyle = dark ? '#151820' : '#d8dde6'; g.fillRect(V.x, V.y, V.w, f.top - V.y);
-  const px = cam.x * 0.35;
-  for (let row = 0; row < 3; row++) for (let i = -1; i < V.w / 22 + 2; i++) {
-    const wx = i * 22 - (px % 22) + row * 11, hy = V.y + 40 + row * 18 + Math.sin(G.t * 6 + i + row) * (beatPhase() < 0.2 ? 3 : 1);
-    g.fillStyle = dark ? 'rgba(244,241,234,' + (0.08 + row * 0.04) + ')' : 'rgba(17,17,17,' + (0.1 + row * 0.05) + ')'; g.beginPath(); g.arc(V.x + wx, hy, 8, 0, 7); g.fill();
+  if (back === 'crowd') {
+    for (let row = 0; row < 3; row++) for (let i = -1; i < V.w / 22 + 2; i++) {
+      const wx = i * 22 - (px % 22) + row * 11, hy = V.y + 40 + row * 18 + Math.sin(G.t * 6 + i + row) * (beatPhase() < 0.2 ? 3 : 1);
+      g.fillStyle = dark ? 'rgba(244,241,234,' + (0.08 + row * 0.04) + ')' : 'rgba(17,17,17,' + (0.1 + row * 0.05) + ')'; g.beginPath(); g.arc(V.x + wx, hy, 8, 0, 7); g.fill();
+    }
+    for (let i = 0; i < 3; i++) { const lx = V.x + V.w * (0.2 + i * 0.3) + Math.sin(G.t * 0.7 + i * 2) * 60;
+      g.fillStyle = 'rgba(255,240,180,' + (dark ? 0.06 : 0.12) + ')'; g.beginPath(); g.moveTo(lx - 8, V.y); g.lineTo(lx + 8, V.y); g.lineTo(lx + 90, f.top + f.h); g.lineTo(lx - 90, f.top + f.h); g.closePath(); g.fill(); }
+  } else {
+    const bw = 64, i0 = Math.floor(px / bw), sky = f.top - V.y;
+    for (let i = -1; i < V.w / bw + 2; i++) { const id = i0 + i, hh = hash(id * 13.7 + G.lvl), bx = V.x + i * bw - (px % bw);
+      let bh = sky * (0.25 + hh * 0.5); if (back === 'ruins' && hash(id * 3.3) < 0.4) bh *= 0.35;
+      g.fillStyle = dark ? 'rgba(244,241,234,.09)' : 'rgba(17,17,17,.16)'; g.fillRect(bx, f.top - bh, bw - 8, bh);
+      if (back === 'ruins') { g.fillStyle = dark ? '#151820' : '#d8dde6'; g.beginPath(); g.moveTo(bx, f.top - bh - 1); g.lineTo(bx + 18, f.top - bh - 1); g.lineTo(bx, f.top - bh + 16); g.fill(); }
+      else { g.fillStyle = dark ? 'rgba(255,240,180,.18)' : 'rgba(255,255,255,.5)'; for (let wy = 0; wy < 4; wy++) for (let wx = 0; wx < 3; wx++) if (hash(id * 7 + wy * 3 + wx) < 0.45) g.fillRect(bx + 8 + wx * 15, f.top - bh + 10 + wy * 16, 8, 8); }
+      if (back === 'towers' && hh > 0.5) { g.strokeStyle = dark ? 'rgba(244,241,234,.3)' : 'rgba(17,17,17,.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(bx + bw / 2 - 4, f.top - bh); g.lineTo(bx + bw / 2 - 4, f.top - bh - 34); g.stroke();
+        g.fillStyle = RED; g.globalAlpha = 0.4 + 0.6 * (Math.sin(G.t * 4 + id) > 0 ? 1 : 0); g.beginPath(); g.arc(bx + bw / 2 - 4, f.top - bh - 36, 3, 0, 7); g.fill(); g.globalAlpha = 1; }
+    }
   }
-  /* spotlights */
-  for (let i = 0; i < 3; i++) { const lx = V.x + V.w * (0.2 + i * 0.3) + Math.sin(G.t * 0.7 + i * 2) * 60;
-    g.fillStyle = 'rgba(255,240,180,' + (dark ? 0.06 : 0.12) + ')'; g.beginPath(); g.moveTo(lx - 8, V.y); g.lineTo(lx + 8, V.y); g.lineTo(lx + 90, f.top + f.h); g.lineTo(lx - 90, f.top + f.h); g.closePath(); g.fill(); }
   /* the floor */
   g.fillStyle = dark ? '#191919' : '#d9d2c3'; g.fillRect(V.x, f.top, V.w, f.h);
   g.strokeStyle = dark ? 'rgba(244,241,234,.08)' : 'rgba(17,17,17,.08)'; g.lineWidth = 1;
@@ -2181,7 +2211,7 @@ function drawSideBack() {
     const wh = f.top - wallTop;
     if (r.props === 'lockers') for (let k = 0; k < 12; k++) { const lx = x0 + 60 + k * 70; g.fillStyle = '#7d8a99'; g.fillRect(lx, wallTop + wh * 0.15, 60, wh * 0.85); g.strokeRect(lx, wallTop + wh * 0.15, 60, wh * 0.85); g.fillStyle = ink; for (let v = 0; v < 3; v++) g.fillRect(lx + 10, wallTop + wh * 0.25 + v * 6, 40, 2); }
     if (r.props === 'posters') for (let k = 0; k < 6; k++) { const lx = x0 + 80 + k * 160; g.fillStyle = k % 2 ? RED : '#1f4e9a'; g.fillRect(lx, wallTop + wh * 0.18, 90, wh * 0.6); g.strokeRect(lx, wallTop + wh * 0.18, 90, wh * 0.6);
-      txt(k % 2 ? 'MAIN EVENT' : 'TONIGHT!', lx + 45, wallTop + wh * 0.35, 11, '#fff'); txt(k % 3 ? 'WRESTLING' : 'NO RULES', lx + 45, wallTop + wh * 0.55, 10, '#fff'); }
+      const P = song().posters || ['MAIN EVENT', 'TONIGHT!', 'WRESTLING', 'NO RULES']; txt(P[k % 2], lx + 45, wallTop + wh * 0.35, 10, '#fff'); txt(P[2 + (k % 3 ? 0 : 1)], lx + 45, wallTop + wh * 0.55, 9, '#fff'); }
     if (r.props === 'crates') for (let k = 0; k < 9; k++) { const lx = x0 + 40 + k * 110, ch = wh * (k % 2 ? 0.5 : 0.75); g.fillStyle = '#8a6a4a'; g.fillRect(lx, f.top - ch, 80, ch); g.strokeRect(lx, f.top - ch, 80, ch); g.beginPath(); g.moveTo(lx, f.top - ch); g.lineTo(lx + 80, f.top); g.stroke(); txt('FRAGILE', lx + 40, f.top - ch + 12, 8, '#fff'); }
     if (r.props === 'bleachers') for (let k = 0; k < 4; k++) { g.fillStyle = dark ? '#2a2a2a' : '#b9b2a5'; g.fillRect(x0, wallTop + k * wh / 4, x1 - x0, 5);
       for (let i = 0; i < 30; i++) { g.fillStyle = ['#c4161c', '#1f4e9a', '#d4af37', '#555'][(i + k) % 4]; g.beginPath(); g.arc(x0 + 20 + i * 33 + (k % 2) * 15, wallTop + k * wh / 4 - 4 + Math.sin(G.t * 8 + i) * 2, 7, 0, 7); g.fill(); } }
@@ -2190,11 +2220,12 @@ function drawSideBack() {
       g.fillStyle = ink; for (const px2 of [rx0, rx1]) g.fillRect(px2 - 6, f.top - 70, 12, 70 + f.h * 0.85);
       ['#c4161c', '#fff', '#1f4e9a'].forEach((c, k) => { g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.moveTo(rx0, f.top - 60 + k * 18); g.lineTo(rx1, f.top - 60 + k * 18); g.stroke(); });
       txt('THE RING', (rx0 + rx1) / 2, wallTop + 22, 22, RED); }
-    if (r.props !== 'ring') txt(r.name.toUpperCase(), (x0 + x1) / 2, wallTop - 14, 14, ink);
+    if (r.props === 'arena') { g.fillStyle = dark ? '#2a1416' : '#f0d9d9'; g.fillRect(x0, wallTop, x1 - x0, f.top - wallTop); g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(x0 + 60, wallTop + 12, x1 - x0 - 280, f.top - wallTop - 12); txt(r.name.toUpperCase(), (x0 + x1) / 2 - 80, wallTop + 34, 22, RED); }
+    else if (r.props !== 'ring') txt(r.name.toUpperCase(), (x0 + x1) / 2, wallTop - 14, 14, ink);
   }
   /* the lock at the end of the room you're in */
   if (M.lockX < M.WL - 30) { const lx = SX(M.lockX + 10); g.strokeStyle = RED; g.lineWidth = 4; g.setLineDash([12, 8]); g.beginPath(); g.moveTo(lx, wallTop); g.lineTo(lx, f.top + f.h); g.stroke(); g.setLineDash([]);
-    if (lx < V.x + V.w + 10) { g.save(); g.translate(lx - 8, (f.top + wallTop) / 2); g.rotate(-Math.PI / 2); txt(G.maze.rooms[sideRoom()].boss && G.bossOn ? 'BEAT THE BOSS' : 'CLEAR THE ROOM', 0, 0, 12, RED); g.restore(); } }
+    if (lx < V.x + V.w + 10) { g.save(); g.translate(lx - 8, (f.top + wallTop) / 2); g.rotate(-Math.PI / 2); txt(G.maze.rooms[sideRoom()].boss ? 'BEAT THE BOSS' : 'CLEAR THE ROOM', 0, 0, 12, RED); g.restore(); } }
   /* the stage door at the far end */
   const dx = SX(M.door.x); if (dx > V.x - 60 && dx < V.x + V.w + 60) { g.fillStyle = G.door ? RED : '#777'; rr(dx - 26, wallTop + 10, 52, f.top - wallTop - 10, 4); g.fill(); g.strokeStyle = ink; g.lineWidth = 3; g.stroke(); txt(G.door ? 'STAGE' : 'SHUT', dx, wallTop + 34, 11, '#fff'); txt('DOOR', dx, wallTop + 48, 11, '#fff'); }
 }
@@ -2268,7 +2299,7 @@ function drawSideMob(m) {
     txt('THE CROOKED PROMOTER', 0, -112, 11, ink);
   } else if (m.kind === 'chick') { drawChickAt(0, -8, 1.3); }
   else if (m.kind === 'click' || m.kind === 'amp') drawWeakAt(m, 0, -16, 1.1);
-  else { g.fillStyle = paper; g.beginPath(); g.arc(0, -16, m.r, 0, 7); g.fill(); g.stroke(); g.fillStyle = RED; g.fillRect(-8, -20, 6, 5); g.fillRect(2, -20, 6, 5); }
+  else { g.restore(); g.save(); g.translate(SX(m.x) - m.x, SY(m.y) - m.y - (m.r + 4) * sc); drawMob(m); g.restore(); return; }
   g.restore();
   if (m.stun > 0 && m.kind !== 'chick') txt('@ @', SX(m.x), SY(m.y, 70 * sc), 11, CHARS.joe.body);
 }
@@ -2281,11 +2312,14 @@ function drawWeakAt(m, x, y, k) {   /* the click track (a metronome) and the fee
   for (let i = 0; i < m.hp; i++) { g.fillStyle = RED; g.fillRect(-9 + i * 6, 15, 4, 3); }
   g.restore();
 }
-function drawChickAt(x, y, k) {   /* the Boss Chick: a tiny yellow chick in a tiny crown */
-  g.save(); g.translate(x, y); g.scale(k, k);
+function drawChickAt(x, y, k) {   /* the Boss Chick: a tiny yellow chick in a tiny crown, with a great big nose */
+  g.save(); g.translate(x, y); g.scale(k * 1.35, k * 1.35);
   g.fillStyle = '#ffd23f'; g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill(); g.stroke();
-  g.beginPath(); g.arc(4, -6, 4.5, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ff8c00'; g.beginPath(); g.moveTo(8, -6); g.lineTo(12, -5); g.lineTo(8, -4); g.fill();
-  g.fillStyle = '#111'; g.beginPath(); g.arc(5, -7, 1, 0, 7); g.fill(); g.fillStyle = '#d4af37'; g.beginPath(); g.moveTo(1, -10); g.lineTo(2, -14); g.lineTo(4, -11); g.lineTo(6, -14); g.lineTo(7, -10); g.closePath(); g.fill();
+  g.beginPath(); g.arc(4, -6, 4.5, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#111'; g.beginPath(); g.arc(5, -8, 1, 0, 7); g.fill();
+  g.fillStyle = '#ff9a8a'; g.beginPath(); g.ellipse(11.5, -4.5, 6.5, 4.5, 0.25, 0, 7); g.fill(); g.stroke();   /* the nose */
+  g.fillStyle = '#111'; g.beginPath(); g.arc(14, -3.5, 0.9, 0, 7); g.arc(11.5, -2.6, 0.9, 0, 7); g.fill();
+  g.fillStyle = '#d4af37'; g.beginPath(); g.moveTo(1, -10); g.lineTo(2, -14); g.lineTo(4, -11); g.lineTo(6, -14); g.lineTo(7, -10); g.closePath(); g.fill();
   g.restore();
 }
 function drawSideSaint(st) {
@@ -2301,6 +2335,14 @@ function drawSideSaint(st) {
     g.strokeStyle = cage && cage.flash > 0 ? RED : '#7a4a2a'; g.lineWidth = 4; g.strokeRect(x - 26 * sc, y - 82 * sc, 52 * sc, 82 * sc); for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(x - 26 * sc + i * 13 * sc, y - 82 * sc); g.lineTo(x - 26 * sc + i * 13 * sc, y); g.stroke(); }
     txt('HELP! HIT THE CAGE', x, y - 92 * sc, 10, RED); txt(k.name.toUpperCase(), x, y + 12, 9, '#888'); }
 }
+function hintText() {
+  const M = G.maze, r = M.rooms[sideRoom()], p = G.p, touch = document.body.classList.contains('touch');
+  if (G.door) return 'GO RIGHT TO THE STAGE DOOR →';
+  if (G.mobs.some(m => m.room === r.i && Math.abs(m.x - p.x) < V.w)) return touch ? 'TAP HIT!' : 'PRESS SPACE TO HIT!';
+  if (G.blocks.some(b => b.st && b.st.room === r.i && !b.dead)) return 'HIT THE CAGE TO FREE THE SAINT';
+  if (r.cleared) return 'GO RIGHT →';
+  return G.t < 6 ? (touch ? 'MOVE WITH THE STICK' : 'MOVE WITH THE ARROW KEYS') : 'MONSTERS COME ON THE BEAT. GET READY!';
+}
 function sideWorld() {
   const M = G.maze, p = G.p, f = FLOOR();
   cam.x = clamp(p.x - V.w * 0.4, 0, Math.max(0, M.WL - V.w)); cam.y = 0;
@@ -2311,6 +2353,9 @@ function sideWorld() {
   const list = [];
   for (const o of G.items) list.push([o.y, () => { g.save(); g.translate(SX(o.x) - o.x, SY(o.y) - o.y - 10); drawItem(o); g.restore(); }]);
   for (const mc of G.machines) list.push([mc.y, () => { g.save(); g.translate(SX(mc.x) - mc.x, SY(mc.y) - mc.y - 20); drawMachine(mc); g.restore(); }]);
+  for (const w of G.waves) { g.strokeStyle = RED; g.globalAlpha = Math.max(0, 1 - w.r / 190); g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.ellipse(SX(w.x), SY(w.y), w.r, w.r * f.k * 0.9, 0, 0, 7); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  const god = G.mobs.find(m => m.kind === 'god'), lift = 30 * SC();
+  if (god) for (const m of G.mobs) if (m.kind === 'puppet') list.push([-1, () => { g.strokeStyle = INK(); g.lineWidth = 1; g.beginPath(); g.moveTo(SX(god.x), SY(god.y) - lift - 14); g.lineTo(SX(m.x), SY(m.y) - lift - 14); g.stroke(); }]);
   for (const st of G.saints) list.push([st.y, () => drawSideSaint(st)]);
   for (const m of G.mobs) list.push([m.y, () => drawSideMob(m)]);
   for (const h of G.team) list.push([h.y + (h === p ? 0.01 : 0), () => drawSideHero(h)]);
@@ -2401,21 +2446,26 @@ GAME.draw = () => {
   g.fillStyle = dark ? 'rgba(17,17,17,.82)' : 'rgba(244,241,234,.9)'; rr(V.x + 4, y0 - 12, V.w - 8, 50, 8); g.fill();
   g.fillStyle = RED; g.beginPath(); g.arc(x0 + 4, y0 + 4, 5, 0, 7); g.arc(x0 + 12, y0 + 4, 5, 0, 7); g.moveTo(x0 - 1, y0 + 6); g.lineTo(x0 + 8, y0 + 16); g.lineTo(x0 + 17, y0 + 6); g.fill();
   txt(String(Math.max(0, Math.ceil(p.hp))), x0 + 24, y0 + 6, 16, p.hp < 150 ? RED : ink, 'left');
-  txt(C().item + ' x' + p.boosts, x0 + 72, y0 + 6, 13, ink, 'left');
+  const ez = !!song().easy;   /* the first song shows only health, Saints, and score */
+  if (!ez) txt(C().item + ' x' + p.boosts, x0 + 72, y0 + 6, 13, ink, 'left');
   if (p.passes > 0) txt('PASS x' + p.passes, x0 + 132, y0 + 6, 11, RED, 'left');
   const mw = Math.min(170, V.w - 200), mx = V.x + V.w - mw - 12;
+  if (!ez) {
   g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(mx, y0 - 3, mw, 16);
   g.fillStyle = p.drunk >= 60 ? ink : RED; g.fillRect(mx, y0 - 3, mw * clamp(p.drunk / 100, 0, 1), 16);
   g.strokeStyle = ink; g.beginPath(); g.moveTo(mx + mw * 0.6, y0 - 6); g.lineTo(mx + mw * 0.6, y0 + 16); g.stroke();
   txt((mw > 140 ? C().meter + ': ' : '') + C().levels[p.drunk >= 60 ? 2 : p.drunk >= 30 ? 1 : 0], mx + mw / 2, y0 + 25, 10, ink);
+  } else txt('SAINTS FREE: ' + G.saved + ' OF ' + G.saints.length, V.x + V.w - 14, y0 + 6, 12, ink, 'right');
   G.saints.forEach((st, i) => { const hx = x0 + 6 + i * 16, hy = y0 + 27;   /* the Saint tracker: gold when free */
     g.strokeStyle = st.free ? '#d4af37' : '#888'; g.lineWidth = 2; g.beginPath(); g.ellipse(hx, hy - 6, 5, 2, 0, 0, 7); g.stroke();
     g.fillStyle = st.free ? '#d4af37' : 'rgba(136,136,136,.35)'; g.beginPath(); g.arc(hx, hy + 1, 4.5, 0, 7); g.fill(); });
-  const ix = x0 + 2 + G.saints.length * 16; INST_ORDER.forEach((k, i) => { const got = (G.insts || []).includes(k); g.fillStyle = got ? RED : 'rgba(136,136,136,.25)'; rr(ix + i * 15, y0 + 20, 13, 13, 3); g.fill(); txt(INST[k].letter, ix + i * 15 + 6.5, y0 + 27, 9, got ? '#fff' : '#888'); });
-  txt((V.w > 420 ? C().name.toUpperCase() + '  ·  ' : '') + 'SCORE ' + G.score, ix + 50, y0 + 26, 11, ink, 'left');
+  const ix = x0 + 2 + G.saints.length * 16; if (!ez) INST_ORDER.forEach((k, i) => { const got = (G.insts || []).includes(k); g.fillStyle = got ? RED : 'rgba(136,136,136,.25)'; rr(ix + i * 15, y0 + 20, 13, 13, 3); g.fill(); txt(INST[k].letter, ix + i * 15 + 6.5, y0 + 27, 9, got ? '#fff' : '#888'); });
+  txt((V.w > 420 ? C().name.toUpperCase() + '  ·  ' : '') + 'SCORE ' + G.score, ix + (ez ? 4 : 50), y0 + 26, 11, ink, 'left');
   const tag = G.chill > 0 ? 'SMOKE BREAK: ' + Math.ceil(G.chill) + '...' : p.nap > 0 ? 'NAP TIME' : inSolo() ? 'SOLO! CAN’T GET HURT' : inFill() ? 'DRUM FILL... BOMB COMING'
     : p.scramble > 0 ? 'BRAIN STATIC: CONTROLS FLIPPED' 
     : G.encore > 0 ? 'ENCORE: NOBODY GETS HURT ' + Math.ceil(G.encore) : G.fuzz > 0 ? 'FUZZ: TEAM HITS x2 ' + Math.ceil(G.fuzz) : G.hat > 0 ? 'TINFOIL HAT ' + Math.ceil(G.hat) : G.shades > 0 ? 'TRUTH SHADES ' + Math.ceil(G.shades) : G.wrench > 0 ? 'BIG WRENCH ' + Math.ceil(G.wrench) : p.power > 0 ? C().power : G.door && !G.exited ? 'STAGE DOOR OPEN' : '';
+  if (song().easy && isSide() && G.state === 'run') { const ht = hintText(); g.font = '900 17px system-ui, sans-serif'; const hw = Math.min(V.w - 16, g.measureText(ht).width + 26), hy = V.y + V.h - 34;
+    g.fillStyle = dark ? 'rgba(244,241,234,.95)' : 'rgba(17,17,17,.92)'; rr(V.x + V.w / 2 - hw / 2, hy - 17, hw, 34, 10); g.fill(); g.font = '900 17px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = dark ? '#111' : '#f4f1ea'; g.fillText(ht, V.x + V.w / 2, hy + 1, hw - 16); }
   if (tag) { g.font = '900 14px system-ui, sans-serif'; const tw = g.measureText(tag).width + 18; g.fillStyle = RED; rr(V.x + V.w / 2 - tw / 2, y0 + 44, tw, 24, 6); g.fill(); txt(tag, V.x + V.w / 2, y0 + 56, 14, '#fff'); }
 };
 /* ==== APP CODE END ==== */
