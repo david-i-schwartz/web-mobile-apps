@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8E1B2C">
+<meta name="generator" content="Manifest 1.15.1">
+<title>FRANK: Saints &amp; Winos Band Portal</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%238E1B2C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EFRAN%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "FRANK",
+ "name": "Saints & Winos Band Portal",
+ "tagline": "Search every Saints & Winos band link, file, and how-to, and see what the band needs from you.",
+ "version": "0.1",
+ "date": "19 Dec 2026",
+ "unit": {
+  "one": "cell",
+  "many": "cells"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#8E1B2C",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Editing the band website",
+   "links": [
+    {
+     "title": "Pages CMS documentation",
+     "url": "https://pagescms.org/docs/",
+     "source": "pagescms.org"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first version. Search, Do This Now, and everything the band shares, in one place."
+ ],
+ "credits": [
+  "Opens Google Drive, Pages CMS, Bandcamp, YouTube, and Facebook in your browser when you tap a link; FRANK doesn't contact them itself.",
+  "Website how-tos are shortened from the band's own website guide."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/frank/",
+ "oldCodes": [],
+ "key": "frank:",
+ "oldKeys": [],
+ "ext": ".frank.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- FRANK's accent colours (from the spec) ---- */
+:root{--accent:#8E1B2C;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#B66B76;--accent-ink:#1D1113}}
+:root[data-theme="dark"]{--accent:#B66B76;--accent-ink:#1D1113}
+/* ==== APP CSS START ==== */
+/* FRANK's own styles. */
+.fr-motto{margin:6px 0 0;font-weight:700;color:var(--ink)}
+.fr-find{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.fr-find input{flex:1;min-width:0;font-size:18px;min-height:52px;padding:10px 14px;border:2px solid var(--accent);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit}
+.fr-count{margin:8px 0 0;font-size:14px;color:var(--muted);min-height:1.4em}
+.fr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fr-chips .btn{min-height:44px}
+.fr-list{list-style:none;margin:10px 0 0!important;padding:0!important;display:grid;gap:10px}
+.fr-list>li{margin:0!important;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);min-width:0}
+.fr-t{font-weight:750;font-size:17px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.fr-d{margin:3px 0 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.fr-cat{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.fr-steps{margin:8px 0 0!important;padding-left:22px!important;font-size:15px}
+.fr-go{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:10px;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:750;font-size:16px;text-decoration:none;border:0;width:100%;font-family:inherit;cursor:pointer}
+.fr-go.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.fr-done{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:44px;font-size:16px;cursor:pointer}
+.fr-list>li.is-done .fr-t{text-decoration:line-through;color:var(--muted)}
+.fr-who{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fr-who .btn{flex:1 1 20%;min-height:48px;font-size:16px}
+.fr-msg{margin:8px 0 0;font-size:15px;min-height:1.4em}
+.fr-ask{width:100%;min-height:96px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:10px;margin-top:8px}
+.fr-miss{border:1px dashed var(--edge);border-radius:12px;padding:12px;margin-top:10px}
+.fr-miss h3{margin:0 0 4px;font-size:17px}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="FRANK">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../audio-video/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so FRANK can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/frank/">https://david-i-schwartz.github.io/web-mobile-apps/frank/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">FRANK: Saints &amp; Winos Band Portal</h1>
+  <p id="appTag">Search every Saints &amp; Winos band link, file, and how-to, and see what the band needs from you.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="findSec" data-ui="findSec" open>
+      <summary><h2>Find It</h2></summary>
+      <p class="fr-motto" id="frMotto"></p>
+      <p class="sub">Type what you need. FRANK looks through every band link, file, and how-to.</p>
+      <div class="fr-find">
+        <label class="sr" for="frQ">Search the band's stuff</label>
+        <input id="frQ" type="search" placeholder="Try: death star, add a show, merch" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      </div>
+      <p class="fr-count" id="frCount" role="status" aria-live="polite"></p>
+      <div class="fr-chips" id="frChips"></div>
+      <div id="frResults"></div>
+    </details>
+    <details class="group" id="doSec" data-ui="doSec" open>
+      <summary><h2>Do This Now</h2></summary>
+      <p class="sub">Tap your name. FRANK shows the few things the band needs from you.</p>
+      <div class="fr-who" id="frWho" role="group" aria-label="Who are you?"></div>
+      <p class="fr-count" id="frDoCount" role="status" aria-live="polite"></p>
+      <ul class="fr-list" id="frDo"></ul>
+    </details>
+    <details class="group" id="allSec" data-ui="allSec">
+      <summary><h2>Everything</h2></summary>
+      <p class="sub">All of it, sorted into piles. Tap a pile to open it.</p>
+      <div id="frAll"></div>
+    </details>
+    <details class="group" id="askSec" data-ui="askSec">
+      <summary><h2>Ask Dave</h2></summary>
+      <p class="sub">Can’t find it, or something is wrong? Type it here and send it to Dave as a text.</p>
+      <label class="sr" for="frAsk">Your message for Dave</label>
+      <textarea class="fr-ask" id="frAsk" placeholder="I need…"></textarea>
+      <div class="btns"><button type="button" class="btn primary" id="frAskBtn">Send to Dave</button></div>
+      <p class="fr-msg" id="frAskMsg" role="status" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">FRANK 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* FRANK: Saints & Winos Band Portal 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* FRANK's own code. Everything between the APP CODE markers is kept when the generator upgrades the core.
+   It runs once, before start-up, so read settings (st) inside functions and hooks, not at the top level.
+   Hooks (all optional):
+     APP.describe = (x, y, c) => ({name, where})   the readout for a tapped cell (c is a palette number, -1 if empty)
+     APP.cellSvg = cell => 'svg markup'            how one cell is drawn; cell.cx, cell.cy is its centre, 1 is one cell wide
+     APP.cellPaint = (g, cell, u) => {}            the same for Save picture, on a canvas with u pixels per cell
+     APP.lists.push({id, label, ext, make})        more lists under Export; make() returns the text
+     APP.onPattern = p => {}                       change the pattern after every rebuild (p.W, p.H, p.c = palette numbers)
+     APP.onSync, APP.onRefresh, APP.onStart        keep your controls in step, after each redraw, once at start-up
+     APP.projectOut = () => data, APP.projectIn = data => {}   your own data in project files (tidy what you read)
+   Your own settings: addSettings({mine:{on:false}}) here, then <input type="checkbox" data-k="mine.on"> in APP PANELS.
+   Your own sections fold up like the core's (house rule 10): in APP PANELS write each one as
+     <details class="group" id="mySec" data-ui="mySec" open><summary><h2>Title</h2></summary><button type="button" class="q fq"
+       aria-expanded="false" aria-controls="t-mine" aria-label="Help: title">?</button> … </details>
+   (the ? goes just after </summary>, never inside it: a button can't sit inside the summary, which is a button itself)
+   with its own data-ui name (letters and digits), so the app remembers whether it's open. Leave out "open" for a
+   reference section that should start closed. Before showing something in a section that may be folded, call reveal(el).
+   Helpers: $, esc, clamp, plural, units, txt, say, reveal, store (keys start with KEY), saveFile, csv, watch, rebuild, sync, refresh. */
+
+/* FRANK's own code: the band's list (ITEMS), what the band needs from each person (ASKS), search, and the sections.
+   To update FRANK, change ITEMS and ASKS, raise the version in the app spec, and set UPDATED. Nothing here calls out:
+   links open in the browser only when a person taps them. */
+const UPDATED='19 Dec 2026';
+const MOTTO='F***in’ Read And Act, Knuckleheads!';
+const D='https://drive.google.com/drive/folders/',APPS='https://david-i-schwartz.github.io/web-mobile-apps/',
+  SITE='https://david-i-schwartz.github.io/saintsandwinos/',CMS='https://app.pagescms.org';
+const CATS=['Out in the World','Songs and Recordings','Band Website','How To','Promo','Merch','The Game','Live Visuals','Band Apps'];
+/* t title, d one plain line, u link, c pile, k extra search words, b button words, s steps (how-tos) */
+const ITEMS=[
+ {t:'Band website',d:'The Saints and Winos site that fans see: shows, music, photos, gear, and contact.',u:SITE,c:'Out in the World',k:'site web page home saintsandwinos'},
+ {t:'Bandcamp',d:'The band’s Bandcamp page.',u:'https://saintsandwinos.bandcamp.com',c:'Out in the World',k:'music listen album buy stream'},
+ {t:'WE RISE on Bandcamp',d:'The album: Death Star, Great Wall, Queen Sapphire, We Rise, and Ass Mountain.',u:'https://saintsandwinos.bandcamp.com/album/we-rise-2',c:'Out in the World',k:'album release record ep tracks'},
+ {t:'Facebook page',d:'The band’s Facebook page.',u:'https://www.facebook.com/profile.php?id=61596873426803',c:'Out in the World',k:'fb social socials post'},
+ {t:'Halloween 2026 live video',d:'Live at Last Exit Live, on YouTube. Share this one.',u:'https://www.youtube.com/watch?v=73g-huP0xqQ',c:'Out in the World',k:'youtube video live last exit'},
+ {t:'Band email',d:'saintsandwinos@yahoo.com, the booking address on the website.',u:'mailto:saintsandwinos@yahoo.com',c:'Out in the World',k:'booking contact mail gig venue promoter',b:'Write an email'},
+
+ {t:'The band’s Drive folder',d:'The top folder. Everything the band keeps is inside it.',u:D+'1Ioh8NolPwmI91G4vQRGqb_Waz6qeaNrH',c:'Songs and Recordings',k:'google drive s&w files folder all'},
+ {t:'New Songs folder',d:'Practice cuts for every song we are working on, one folder per song.',u:D+'1WlioZpQvQzIcTaVFtxubHEcUXrYU9dbz',c:'Songs and Recordings',k:'practice recordings rehearsal mp3 ideas riffs'},
+ {t:'New Songs list',d:'The priority list: which ideas come first, with notes, keys, and time signatures.',u:'https://drive.google.com/file/d/1A1E11fjvIjGUIJbxVcldSxqR6eidwSx_/view',c:'Songs and Recordings',k:'priority spreadsheet jams notes key time signature what to work on'},
+ {t:'Song Titles',d:'A doc for song title ideas. Type yours in.',u:'https://docs.google.com/document/d/1rQgSMjnqO6z9piJFRy2f_9u1C1ETym6107oCDvfjIvI/edit',c:'Songs and Recordings',k:'names title ideas'},
+ {t:'Death Star (new version)',d:'Priority 1, in progress. Cuts from Oct 23, Nov 20, and Dec 4, with the suggested basslines.',u:D+'11GbRyd88bAiKx3r9GefOFCw1WDmB-WNv',c:'Songs and Recordings',k:'deathstar bassline middle eastern vox practice'},
+ {t:'September-Thing',d:'Priority 1. The Sep 10 cuts.',u:D+'16ndXiorbFwxtwLlS4T2yt9H-hKzgvjRQ',c:'Songs and Recordings',k:'sep-26 september sep 10 practice'},
+ {t:'Peacemaker',d:'The instrumental. Full and short versions, plus every part.',u:D+'14EKiG_CsL5ZIhEzicSbD2zXxUMXJ9pGu',c:'Songs and Recordings',k:'afghan wig instrumental parts'},
+ {t:'332',d:'Priority 2. The 3-3-2 song.',u:D+'1CZCHfaYR7pZqiu8l-JJdkcfGw3Edq2_Q',c:'Songs and Recordings',k:'three three two'},
+ {t:'Thing in 6',d:'Priority 2. Dave’s 6 beat with Tim’s 8 beat, a transition part.',u:D+'1BvsB6eLR8ZedulebZ40txJgR_DSqWpZK',c:'Songs and Recordings',k:'six eight 6/8 transition'},
+ {t:'7 and 8',d:'Tim’s 7/8 and the doom in 7.',u:D+'1H4yu5GBbRCyio-UqIOQqDBaSabkBZiKR',c:'Songs and Recordings',k:'seven eight 7/8 doom odd time'},
+ {t:'No Gods, No Masters',d:'Recordings of No Gods, No Masters.',u:D+'1HZJOnCm3C1cxW3zV1mpTRnaHPeEn-KJh',c:'Songs and Recordings',k:'machines'},
+ {t:'RF Interference (RFI)',d:'Recordings of RFI.',u:D+'1HZQS8q4bOOJID_YxkJCO1EeDO7fv9dlH',c:'Songs and Recordings',k:'rfi radio'},
+ {t:'Spacey',d:'Priority 3, for development.',u:D+'1nHGF0dzoOW52louMTMnk_x3qLoYSFCIM',c:'Songs and Recordings',k:'chilijam space'},
+ {t:'Jan 2 Joe Riffs',d:'Joe’s riffs from Jan 2.',u:D+'1YASoOod_KmRTXrug5eALrrIJl7H8EYRG',c:'Songs and Recordings',k:'joejan2 riff guitar'},
+ {t:'September 2026 jam',d:'Four parts from the September jam. Good intro.',u:D+'162SeUOHGJ3H1oWhyh6jMb7xGUC4p6ZEk',c:'Songs and Recordings',k:'9/15 jam intro'},
+ {t:'Misc song ideas',d:'Riding Beat, the spooky guitar bits, and other loose ideas.',u:D+'122SERHRVKaLiGH35RlJRAlgOyxCgDytS',c:'Songs and Recordings',k:'ridingbeat spooky gtr other'},
+ {t:'Jams',d:'Older jam recordings.',u:D+'1FmlBuSF8ToE_T2DLe4Bi-CO53DKgKIoi',c:'Songs and Recordings',k:'jam inbox'},
+ {t:'Rough Mixes',d:'Rough mixes of recorded songs.',u:D+'13sTh6FMNDcoX0BzvZR_a6aMsZy9MFByY',c:'Songs and Recordings',k:'mix mixes recording studio'},
+ {t:'Live recordings',d:'Recordings from shows.',u:D+'1oQsN_dXdKXD84VQlj_-oRee1kgj_wmys',c:'Songs and Recordings',k:'gig show live fna metal massacre'},
+ {t:'Albums',d:'Album files, including WE RISE.',u:D+'1HbGfIhTi_ZBYwDtFnA_UNJJpNfd4ITH0',c:'Songs and Recordings',k:'we rise album masters'},
+ {t:'Covers',d:'Cover songs.',u:D+'1ylOm5rKofhZhqsM0XrPsigvVqk0XeQYY',c:'Songs and Recordings',k:'cover'},
+ {t:'Videos folder',d:'Band video files.',u:D+'12liY8kF0TnPYBH4wX9_afWRkJAgzvu_I',c:'Songs and Recordings',k:'video footage clips'},
+ {t:'Images folder',d:'Logos, photos, and backgrounds.',u:D+'1dAPeEQ1rRdlfQiVMypXsrjA3EbURW68o',c:'Songs and Recordings',k:'logo photo picture art chalice background'},
+ {t:'Quotes',d:'The funny bits from practice.',u:D+'1eN9lIjING1oMGPx98nNdw9UJUaM7BxUf',c:'Songs and Recordings',k:'funny quote practice talk'},
+
+ {t:'Website editor (Pages CMS)',d:'Where you change the band site. Sign in with your email and a 6-digit code. No password.',u:CMS,c:'Band Website',k:'edit update cms pages change site sign in login',b:'Open the editor'},
+ {t:'Website guide (PDF)',d:'How to update the site, step by step, 14 pages. Written for Joe and Tim.',u:'https://drive.google.com/file/d/18O5Jv9FLvOkJ33JLS9bwOBIFEw2fpklI/view',c:'Band Website',k:'instructions manual help how to update site guide'},
+
+ {t:'Sign in to the website editor',c:'How To',u:CMS,b:'Open the editor',k:'login log in code password email cms',
+  s:['Go to app.pagescms.org. It is app, not apps.','Type your email and tap Continue with email. Skip the GitHub and Google buttons.','Open the email with the 6-digit code. It only works for 5 minutes.','Type the code and tap Verify code.','If you see a list, tap saintsandwinos.']},
+ {t:'Add a show to the website',c:'How To',u:CMS,b:'Open the editor',k:'gig date venue new show booking shows list',
+  s:['In the editor, open the menu and tap Shows.','Tap Add an entry.','Pick the date and type the venue. The rest is optional.','Tap Save. The site shows it in about 2 minutes.']},
+ {t:'Change or cancel a show',c:'How To',u:CMS,b:'Open the editor',k:'postpone delete move reschedule gig',
+  s:['Tap Shows, then tap the show.','To change it, fix the boxes and tap Save.','To cancel it, tap the three dots, then Delete, then Delete again.','Leave old shows alone. They make the Past shows list.']},
+ {t:'Add a video to the website',c:'How To',u:CMS,b:'Open the editor',k:'youtube video link music page',
+  s:['Put the video on YouTube first, then copy its link (Share, then Copy link).','In the editor, tap Videos (Music page).','Scroll down and tap Add item.','Type a title, paste the link, and pick the date.','Tap Save.']},
+ {t:'Add photos to the website',c:'How To',u:CMS,b:'Open the editor',k:'pictures photo upload gallery set',
+  s:['Tap Photos (Photos page).','Scroll down and tap Add item.','Type what and where, and pick the date.','Tap Upload and pick the photos. Wait for each little picture to show.','Tap Save. Uploading is not saving.']},
+ {t:'A photo is too big (error 413)',c:'How To',k:'3 mb shrink failed to upload size large photo',
+  s:['Each photo must be under 3 MB.','iPhone: in Photos, pick the photos, tap Share, then Mail, and send them to yourself. When it asks what size, tap Large.','Save the photos from that email and upload those copies.','On Android, or if that doesn’t work, ask Dave.']},
+ {t:'Fix your bio, photos, or gear',c:'How To',u:CMS,b:'Open the editor',k:'member page bio profile gear list rig influences one-liner',
+  s:['Tap Members, then tap your name.','Change what you like: photo, one-liner, gear, influences, and bio.','Tap Save.']},
+ {t:'Add a band link or the booking email',c:'How To',u:CMS,b:'Open the editor',k:'instagram facebook youtube tiktok spotify settings links email merch link',
+  s:['Copy the link from the app or website (Share, then Copy link).','In the editor, tap Settings (links, email, logo).','Paste it into its box.','Tap Save.']},
+ {t:'Add an album or EP',c:'How To',u:CMS,b:'Open the editor',k:'release bandcamp record tracks',
+  s:['Tap Releases (Music page), then Add item.','Type the title and year, and paste the Bandcamp link.','Add the track names, one per box.','Tap Save.']},
+ {t:'Check your change on the website',c:'How To',u:SITE,b:'Open the band site',k:'refresh not showing old version wait',
+  s:['Wait about 2 minutes after you tap Save.','Open the band site and refresh. On a phone, pull the page down.','Still old? Wait and refresh again. Give it 10 minutes before you worry.']},
+ {t:'Put FRANK on your Home Screen',c:'How To',k:'install app icon phone add to home screen',
+  s:['iPhone: open FRANK in Safari, tap Share (the square with an arrow), then Add to Home Screen, then Add.','Android: open FRANK in Chrome, tap the three dots, then Add to Home screen.','More help is under About, On Your Phone, at the bottom of FRANK.']},
+
+ {t:'Marketing: Start Here',d:'One page: where promo stands, what is decided, and the first week’s jobs.',u:'https://docs.google.com/document/d/1cjkD53eaxch24dfVYAuDPDj2JFKBXw0hvwCAjCrCtyU/edit',c:'Promo',k:'marketing handoff promotion plan social'},
+ {t:'30-Day Online Growth Plan',d:'The full promo plan, week by week. Built for 1 to 2 hours a week.',u:'https://docs.google.com/document/d/1uIWvSvkyngwfSd8JUUS81dXNq95TXarfDyMJq4z01q8/edit',c:'Promo',k:'marketing calendar posts instagram facebook youtube'},
+ {t:'Caption Bank (12 posts)',d:'Twelve captions ready to copy and paste into posts.',u:'https://docs.google.com/document/d/1e6igq9k7W4Tsk-nQNlTJAyWH5U0372D7h6GpRJy8MRs/edit',c:'Promo',k:'captions post text social copy paste'},
+ {t:'Marketing folder',d:'All the promo files.',u:D+'11ogoMSwgbmhdlhOJbpwzIyG4MnvLOYxX',c:'Promo',k:'marketing files'},
+
+ {t:'Merch Plan',d:'The merch table plan: items, budget, puns and signs, and the raffle rules.',u:'https://docs.google.com/spreadsheets/d/1pOPsdkAVqY5LJrEXwQKP_b0wu71JIcpZKf2DL4rQkM8/edit',c:'Merch',k:'merchandise table sell rocks flasks goblets toilet paper coupons paintings raffle stickers budget'},
+ {t:'Merch folder',d:'Merch files.',u:D+'1FK-HNhKEbkLqV1PCeDFO_UE58TytpPqi',c:'Merch',k:'merchandise'},
+
+ {t:'Play Last Call',d:'The band’s video game. Every level is one of our songs. Works on your phone.',u:APPS+'last-call/',c:'The Game',k:'game video game play saints winos last call big tim smokin joe mighty ira',b:'Play it'},
+ {t:'Last Call kickoff (PDF)',d:'The 12-page zine that explains the game, with a fill-in page per song.',u:'https://drive.google.com/file/d/1NcnSd4X1mMEv7VjNCl6wPYKYBY-zlrIw/view',c:'The Game',k:'game zine kickoff checklist'},
+ {t:'Game Suggestions',d:'A doc for game ideas. Just type below the line.',u:'https://docs.google.com/document/d/1Wr0jHvCWHuGrHAw4SlHxiR8EzFVStagp6s8UhYG2kq0/edit',c:'The Game',k:'game ideas suggest monsters levels'},
+ {t:'Games folder',d:'Game files.',u:D+'1PeL-BQut20tJKMUR5hBKzwRJo85jKbTK',c:'The Game',k:'game'},
+
+ {t:'Live Visualizer',d:'Turns the band’s sound into visuals for a projector. Runs in a browser.',u:APPS+'viz/',c:'Live Visuals',k:'viz projector visuals lights screen'},
+ {t:'Moto Z3 Projector page',d:'The install page for the phone projector app.',u:APPS+'z3/',c:'Live Visuals',k:'z3 phone projector android'},
+ {t:'Visualizer Trigger Ideas',d:'A sheet of ideas for what the visuals do, and when.',u:'https://docs.google.com/spreadsheets/d/1KhVy_aaw8H6c0gd2DEcUaOfK4qShknqeS5A3JbmQw3M/edit',c:'Live Visuals',k:'viz triggers shout ideas'},
+ {t:'Visualizer folder',d:'Visualizer files.',u:D+'18ykPLB8rVK5SOg0o2_UZtLaExQNhHoqM',c:'Live Visuals',k:'viz'},
+
+ {t:'Jam Cutter',d:'Cuts a long practice recording into parts.',u:APPS+'jam/',c:'Band Apps',k:'cut recording split practice mp3 app'},
+ {t:'Woodshed',d:'A practice player: loop a part and slow it down.',u:APPS+'shed/',c:'Band Apps',k:'practice loop slow player drum app'},
+ {t:'Help Joe App',d:'One simple list on your phone: what’s next, and the links you need.',u:APPS+'hja/',c:'Band Apps',k:'hja list reminders app'}
+];
+/* who: Joe, Tim, Dave, or All. u is optional. */
+const ASKS=[
+ {id:'lyrics',who:['Joe'],t:'Send Dave the lyrics',d:'The game needs the words for each song. A phone photo of a notebook page is fine.'},
+ {id:'paint',who:['Joe'],t:'Pick paintings for the merch table',d:'Which of your paintings could we sell at shows? Look at the Merch Plan, then tell Dave.',u:'https://docs.google.com/spreadsheets/d/1pOPsdkAVqY5LJrEXwQKP_b0wu71JIcpZKf2DL4rQkM8/edit',b:'Open the Merch Plan'},
+ {id:'emaillist',who:['Tim'],t:'Pick the email-list service',d:'The site has a Join the list button waiting. Is Bandsintown’s free signup form OK, or another one? Tell Dave.'},
+ {id:'promo',who:['Tim'],t:'Read Marketing: Start Here',d:'One page. It says what is decided and what the first week’s jobs are.',u:'https://docs.google.com/document/d/1cjkD53eaxch24dfVYAuDPDj2JFKBXw0hvwCAjCrCtyU/edit',b:'Open Start Here'},
+ {id:'play',who:['All'],t:'Play Last Call and say what you think',d:'Two minutes on your phone. Tell Dave what is fun and what is annoying.',u:APPS+'last-call/',b:'Play it'},
+ {id:'setorder',who:['All'],t:'Pick the set order and the prize for the game',d:'Which song is level 1, 2, 3? And what does a winner get at the merch table?'},
+ {id:'ideas',who:['All'],t:'Type your game ideas',d:'Monsters, jokes, power-ups. Just type below the line.',u:'https://docs.google.com/document/d/1Wr0jHvCWHuGrHAw4SlHxiR8EzFVStagp6s8UhYG2kq0/edit',b:'Open Game Suggestions'},
+ {id:'proof',who:['All'],t:'Proofread the band website',d:'Read your own page and the Shows page. Fix it yourself, or tell Dave what is wrong.',u:SITE,b:'Open the band site'}
+];
+const PEOPLE=['Joe','Tim','Dave'];
+const tidyMe=v=>PEOPLE.includes(v)?v:'';
+const low=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9/]+/g,' ').trim();
+const FIND=ITEMS.concat(ASKS.map(a=>({t:a.t,d:a.d,u:a.u,b:a.b,c:'Do This Now',k:a.who.join(' ').replace('All','everyone joe tim dave')+' to do todo job task'})));
+for(const it of FIND){it.lt=low(it.t);it.lk=low((it.k||'')+' '+it.c);it.ld=low((it.d||'')+' '+(it.s||[]).join(' '))}
+
+function frSearch(raw){
+  const words=low(raw).split(' ').filter(w=>w.length>1);
+  if(!words.length)return [];
+  const hits=[];
+  for(const it of FIND){
+    let score=0,all=true;
+    for(const w of words){
+      let s=0;
+      if(it.lt===w)s=100;else if(it.lt.startsWith(w))s=80;else if((' '+it.lt).includes(' '+w))s=65;else if(it.lt.includes(w))s=50;
+      else if((' '+it.lk).includes(' '+w))s=40;else if(it.lk.includes(w))s=30;else if(it.ld.includes(w))s=20;
+      if(!s){all=false;break}
+      score+=s;
+    }
+    if(all)hits.push({it,score});
+  }
+  hits.sort((a,b)=>b.score-a.score||a.it.t.length-b.it.t.length||a.it.t.localeCompare(b.it.t));
+  return hits.map(h=>h.it);
+}
+function frCard(it,showCat){
+  let h='<li>';
+  if(showCat)h+='<p class="fr-cat">'+esc(it.c)+'</p>';
+  h+='<p class="fr-t">'+esc(it.t)+'</p>';
+  if(it.d)h+='<p class="fr-d">'+esc(it.d)+'</p>';
+  if(it.s)h+='<ol class="fr-steps">'+it.s.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';
+  if(it.u){
+    const mail=it.u.startsWith('mailto:');
+    h+='<a class="fr-go" href="'+esc(it.u)+'"'+(mail?'':' target="_blank" rel="noopener noreferrer"')+'>'+esc(it.b||'Open it')+(mail?'':'<span class="sr"> (opens in a new tab)</span>')+'</a>';
+  }
+  return h+'</li>';
+}
+/* Sends words to Dave through the phone's own share sheet (texts, email, anything). FRANK itself sends nothing. */
+async function frTell(text,msgEl){
+  const set=t=>{if(msgEl)msgEl.textContent=t;say(t)};
+  try{if(navigator.share){await navigator.share({text});set('Pick Dave in the list that opened.');return}}
+  catch(e){if(e&&e.name==='AbortError'){set('Nothing was sent.');return}}
+  try{await navigator.clipboard.writeText(text);set('Copied. Now paste it into a text to Dave.')}
+  catch(e){set('Text this to Dave: '+text)}
+}
+function frFind(){
+  const q=$('frQ').value.trim(),box=$('frResults');
+  $('frChips').hidden=!!q;
+  if(low(q).length<2){txt('frCount','');box.innerHTML='';return}
+  const hits=frSearch(q);
+  if(!hits.length){
+    txt('frCount','No match in FRANK.');
+    box.innerHTML='<div class="fr-miss"><h3>FRANK doesn’t have “'+esc(q)+'”</h3><p class="fr-d">Try one short word. Or ask Dave for it.</p>'+
+      '<button type="button" class="fr-go" id="frMissBtn">Ask Dave for it</button><p class="fr-msg" id="frMissMsg" role="status"></p></div>';
+    $('frMissBtn').addEventListener('click',()=>frTell('FRANK doesn’t have “'+q+'”. Where is it?',$('frMissMsg')));
+    return;
+  }
+  const cap=hits.slice(0,30);
+  txt('frCount',plural(hits.length,'match','matches')+(hits.length>30?', showing the first 30':''));
+  box.innerHTML='<ul class="fr-list">'+cap.map(it=>frCard(it,true)).join('')+'</ul>';
+}
+function frMe(){return tidyMe(store.get(KEY+'me'))}
+function frDoneMap(){const v=store.get(KEY+'done');const o={};if(v&&typeof v==='object')for(const a of ASKS)if(v[a.id]===true)o[a.id]=true;return o}
+function frDo(){
+  const me=frMe(),done=frDoneMap(),who=$('frWho'),ul=$('frDo');
+  who.innerHTML=PEOPLE.map(p=>'<button type="button" class="btn" data-me="'+p+'" aria-pressed="'+(p===me)+'">'+(p===me?'I’m ':'')+p+'</button>').join('');
+  if(!me){txt('frDoCount','Tap your name first.');ul.innerHTML='';return}
+  const mine=ASKS.filter(a=>a.who.includes(me)||a.who.includes('All')||me==='Dave');
+  const left=mine.filter(a=>!done[a.id]).length;
+  txt('frDoCount',left?plural(left,'thing','things')+' to do.':'All done. Nice.');
+  mine.sort((a,b)=>(done[a.id]?1:0)-(done[b.id]?1:0));
+  ul.innerHTML=mine.map(a=>{
+    let h='<li class="'+(done[a.id]?'is-done':'')+'">';
+    if(me==='Dave')h+='<p class="fr-cat">For '+esc(a.who.join(' and ').replace('All','everyone'))+'</p>';
+    h+='<p class="fr-t">'+esc(a.t)+'</p><p class="fr-d">'+esc(a.d)+'</p>';
+    if(a.u&&!done[a.id])h+='<a class="fr-go" href="'+esc(a.u)+'" target="_blank" rel="noopener noreferrer">'+esc(a.b||'Open it')+'<span class="sr"> (opens in a new tab)</span></a>';
+    h+='<label class="fr-done"><input type="checkbox" data-ask="'+a.id+'"'+(done[a.id]?' checked':'')+'> Done</label>';
+    if(done[a.id]&&me!=='Dave')h+='<button type="button" class="fr-go alt" data-tell="'+a.id+'">Tell Dave it’s done</button><p class="fr-msg" role="status"></p>';
+    return h+'</li>';
+  }).join('');
+}
+function frAll(){
+  $('frAll').innerHTML=CATS.map((c,i)=>{
+    const list=ITEMS.filter(it=>it.c===c);
+    return '<details class="mini" data-ui="frCat'+i+'"><summary><h3>'+esc(c)+' <span>('+list.length+')</span></h3></summary><ul class="fr-list">'+list.map(it=>frCard(it,false)).join('')+'</ul></details>';
+  }).join('');
+}
+APP.onStart=()=>{
+  txt('frMotto',MOTTO);
+  try{const p=tidyMe(new URLSearchParams(location.search).get('me'));if(p)store.set(KEY+'me',p)}catch(e){}
+  const tag=$('appTag');if(tag)tag.textContent+=' Updated '+UPDATED+'.';
+  const chips=['death star','add a show','merch','the game','recordings','website','promo','photos'];
+  $('frChips').innerHTML=chips.map(c=>'<button type="button" class="btn" data-chip="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  $('frChips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;$('frQ').value=b.dataset.chip;frFind();$('frQ').focus()});
+  $('frQ').addEventListener('input',frFind);
+  $('frWho').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;store.set(KEY+'me',b.dataset.me===frMe()?'':b.dataset.me);frDo();say(frMe()?'Showing the list for '+frMe()+'.':'No name picked.')});
+  $('frDo').addEventListener('change',e=>{const c=e.target.closest('[data-ask]');if(!c)return;const d=frDoneMap();if(c.checked)d[c.dataset.ask]=true;else delete d[c.dataset.ask];store.set(KEY+'done',d);frDo();say(c.checked?'Marked done.':'Back on the list.')});
+  $('frDo').addEventListener('click',e=>{const b=e.target.closest('[data-tell]');if(!b)return;const a=ASKS.find(x=>x.id===b.dataset.tell);if(a)frTell(frMe()+' here. Done: '+a.t+'.',b.nextElementSibling)});
+  $('frAskBtn').addEventListener('click',()=>{const v=$('frAsk').value.trim();if(!v){txt('frAskMsg','Type something first.');return}frTell((frMe()?frMe()+' here. ':'')+v,$('frAskMsg'))});
+  frDo();frAll();frFind();
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
