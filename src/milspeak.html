@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Civilian's Guide to Milspeak (DV16)</title>
+    <title>The Civilian's Guide to Milspeak (DV17)</title>
     <style>
         :root {
             /* DV16: light by default, dark when the device asks for it (house rule 6), like SMILS */
@@ -64,6 +64,10 @@
         }
 
         header h1 { margin: 0; font-size: 2.5rem; font-weight: 800; color: var(--heading); }
+        /* DV17: where the launcher's Back button sits, so it never floats over the page (house rule 10).
+           Empty and hidden unless the guide was opened from Dave's Interesting Stuff. */
+        .hub-top { margin: 0 0 8px; text-align: left; }
+        .hub-top:empty { display: none; }
         header p { color: var(--text-secondary); font-size: 1.1rem; max-width: 900px; margin: 1rem auto 0 auto; }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
@@ -154,7 +158,8 @@ details.fold>summary:focus-visible{outline:3px solid currentColor;outline-offset
 <body>
 
     <header>
-        <h1>The Civilian's Guide to Milspeak (DV16)</h1>
+        <div class="hub-top" data-hub="back-icon"></div>
+        <h1>The Civilian's Guide to Milspeak (DV17)</h1>
         <p>THE FULL ACCUMULATIVE MASTER: Zero-Loss Restoration of Doctrine, Admin, Operations, Wargaming, Cyber Security, and Critical Infrastructure.</p>
     </header>
 
@@ -690,7 +695,7 @@ attached           attached            attached</pre>
         <details class="fold msec" id="radio" data-ui="radio" open>
             <summary><h2>10. Radio/Comms Procedures</h2></summary>
             <p>Voice procedure is designed to provide the fastest, most reliable transfer of information while minimizing misunderstandings.</p>
-            <table>
+            <table tabindex="0" aria-label="Radio pro-words, their meaning and protocol notes">
                 <tr><th>Pro-Word</th><th>Meaning</th><th>Protocol Note</th></tr>
                 <tr><td><strong>Authenticate</strong></td><td>A challenge issued to verify the identity of a radio caller using a code.</td><td>Essential for operational security (OPSEC).</td></tr>
                 <tr><td><strong>Break</strong></td><td>Used to indicate a pause in a long message or to separate different parts.</td><td>Prevents the transmission from timing out.</td></tr>
@@ -3602,6 +3607,8 @@ SKILL LEVELS       1 = Helper          3 = Apprentice
             </details>
             <details class="fold sub" data-ui="about-version">
                 <summary><h3>This Version</h3></summary>
+                <p data-hub="fresh"></p>
+                <p>DV17 (19 Dec 2026): on a phone, the radio pro-words table can now be scrolled sideways with the keyboard, and it carries a name screen readers announce. Opened from the Dave&rsquo;s Interesting Stuff launcher, the Back and Get the Newest Version buttons now sit in the page (in the header and in This Version) instead of floating over it. The words are unchanged.</p>
                 <p>DV16 (15 Dec 2026): the guide now opens in light mode, like SMILS, and switches to the dark look only when your phone or computer is set to dark mode. The words are unchanged.</p>
                 <p>DV15 (15 Dec 2026): this guide and SMILS now carry the same content. Added Sections 15 to 43 (civilian control, the two chains of command with their diagrams, the services, combatant commands, every rank E-1 to O-10 and the five-star grades, insignia, NATO rank codes, unit structures in every branch, a new Military Taxonomy section with echelon symbols and the unit ladder service by service, staff codes, occupational codes, doctrine, phonetic alphabet, alert states, education, labs, simulation and sources), and "More from SMILS" terms at the end of Sections 1 to 14. About now holds Learn the Ideas, On Your Phone, This Version and Credits.</p>
                 <p>DV14 (24 Nov 2026): on a phone, the wide tables scroll sideways inside their own box, so the page itself no longer scrolls sideways at 380 px. Two headings are now in Title Case.</p>

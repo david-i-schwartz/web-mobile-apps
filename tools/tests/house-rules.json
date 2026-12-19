@@ -11,12 +11,6 @@
   },
   "waivers": [
     {
-      "id": "milspeak/r7-scroll-keys",
-      "reason": "Found by the new keyboard-scroll check (Manifest 1.14, Kit request 15): the pro-words table scrolls sideways with nothing focusable in it. Fix in Milspeak's next version (tabindex=\"0\" and a label on its scroll box).",
-      "expires": "2027-03-15",
-      "max": 1
-    },
-    {
       "id": "hex-cubes/r7-summary",
       "reason": "Found by the new heading check (Manifest 1.14, Kit request 15): Progress's ? sits inside its <summary>. Fix in Hex Cubes' next version (move the ? after the </summary>, as Manifest 1.11.1 does).",
       "expires": "2027-03-15",
