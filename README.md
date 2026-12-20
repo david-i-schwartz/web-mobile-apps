@@ -68,6 +68,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`rit-cv-guide/`](https://david-i-schwartz.github.io/web-mobile-apps/rit-cv-guide/): RCV, RIT CV Entry Guide
 - [`fead/`](https://david-i-schwartz.github.io/web-mobile-apps/fead/): FEAD, Proposal Generator
 - [`travel/`](https://david-i-schwartz.github.io/web-mobile-apps/travel/): TRAVEL, Travel Expense Packet
+- [`semester-schedule/`](https://david-i-schwartz.github.io/web-mobile-apps/semester-schedule/): SCHED, Semester Schedule Dashboard
 
 ### General Apps
 
