@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6B3FA0">
+<meta name="generator" content="Manifest 1.15.1">
+<title>SCHED: Semester Schedule Dashboard</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236B3FA0%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESCHE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "SCHED",
+ "name": "Semester Schedule Dashboard",
+ "tagline": "Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.",
+ "version": "0.1",
+ "date": "20 Dec 2026",
+ "unit": {
+  "one": "section",
+  "many": "sections"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#6B3FA0",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Reading the files",
+   "links": [
+    {
+     "title": "RFC 4180: the CSV format",
+     "url": "https://www.rfc-editor.org/rfc/rfc4180",
+     "source": "IETF"
+    },
+    {
+     "title": "Office Open XML (how .xlsx files are built)",
+     "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+     "source": "Ecma International"
+    },
+    {
+     "title": "DecompressionStream (unpacking .xlsx in the browser)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream",
+     "source": "MDN"
+    }
+   ]
+  },
+  {
+   "topic": "Scheduling ideas",
+   "links": [
+    {
+     "title": "Interval scheduling (finding overlaps)",
+     "url": "https://en.wikipedia.org/wiki/Interval_scheduling",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "RIT academic calendars",
+     "url": "https://www.rit.edu/calendar/",
+     "source": "RIT"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first version. Open a semester’s schedule from a .csv or .xlsx file (or paste cells), match its columns, and see a Summary, a Week Grid by day and time, Rooms, Instructors, Courses, and Conflicts (room and instructor double-bookings, plus rows that need a look). Filter everything with one searc"
+ ],
+ "credits": [
+  "Written for SCHED by David I. Schwartz with Claude. The time shorthand rules come from the CLASS-GRID weekly grid formula. The .xlsx reader is written from the published Office Open XML standard. No outside code, fonts or pictures."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/semester-schedule/",
+ "oldCodes": [],
+ "key": "sched:",
+ "oldKeys": [],
+ "ext": ".sched.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- SCHED's accent colours (from the spec) ---- */
+:root{--accent:#6B3FA0;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9F82C1;--accent-ink:#19151F}}
+:root[data-theme="dark"]{--accent:#9F82C1;--accent-ink:#19151F}
+/* ==== APP CSS START ==== */
+/* SCHED's own styles: the open-a-file bar, the column matcher, the view buttons, summary tiles and heat table,
+   the week grid with coloured blocks, folding lists for rooms, instructors, and courses, and the conflict lists. */
+.controls.solo{max-width:1180px}
+.frm label,.frm .lbl{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.frm input[type=number]{width:100%;min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px}
+.status{margin:8px 0 0;font-size:15px}
+.status.bad{color:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .status.bad{color:#FF8A80}}
+:root[data-theme="dark"] .status.bad{color:#FF8A80}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--chip);border-radius:16px;padding:4px;margin:8px 0}
+@media (max-width:700px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.tabs button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:6px 8px;border-radius:12px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs .ct{font-variant-numeric:tabular-nums;font-size:13px;margin-left:4px;opacity:.85}
+.filt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;align-items:end}
+@media (max-width:700px){.filt{grid-template-columns:1fr 1fr}.filt .wide{grid-column:1/-1}}
+.filt label{font-weight:600;font-size:14px;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:14px;color:var(--muted)}
+.tile.warnt{border-color:#B26A00;box-shadow:inset 4px 0 0 #B26A00}
+.tile button{all:unset;cursor:pointer;display:block;min-height:44px}
+.tile button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+h3.vh{font-size:17px;margin:16px 0 6px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.heat{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-numeric:tabular-nums}
+table.heat th{font-weight:600;color:var(--muted);padding:2px 4px;text-align:center;white-space:nowrap}
+table.heat td{min-width:34px;height:30px;text-align:center;border-radius:6px;background:color-mix(in srgb,var(--accent) calc(var(--p,0)*100%),var(--chip));color:var(--ink)}
+table.heat td.hot{color:var(--accent-ink);font-weight:700}
+.bars{display:grid;gap:4px;margin:6px 0}
+.brow{display:grid;grid-template-columns:minmax(70px,150px) 1fr 54px;gap:8px;align-items:center;font-size:14px}
+.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .tr{height:14px;background:var(--chip);border-radius:99px;overflow:hidden}
+.brow .tr i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.brow .n{text-align:right;font-variant-numeric:tabular-nums}
+/* week grid */
+.wkwrap{overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:12px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.wk{display:grid;position:relative;min-width:100%}
+.wk .hd{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:1px solid var(--line);font-weight:700;text-align:center;padding:6px 2px;font-size:14px}
+.wk .hd.tm{left:0;z-index:4}
+.wk .tcol{position:sticky;left:0;z-index:2;background:var(--panel);border-right:1px solid var(--line)}
+.wk .tl{position:absolute;right:4px;font-size:11px;color:var(--muted);transform:translateY(-50%);white-space:nowrap}
+.wk .dcol{position:relative;border-right:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hr))}
+.blk{position:absolute;box-sizing:border-box;padding:2px 4px;border-radius:6px;overflow:hidden;font:inherit;font-size:12px;line-height:1.2;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;
+  border:1px solid hsl(var(--h) 45% 55%);border-left:4px solid hsl(var(--h) 60% 35%);background:hsl(var(--h) 70% 91%);color:#151515}
+.blk b{display:block;font-size:12px}
+.blk span{display:block;opacity:.85}
+.blk.clash{outline:2px dashed #C62828;outline-offset:-2px}
+.blk.guess{border-style:dashed}
+.blk[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);z-index:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blk{background:hsl(var(--h) 35% 26%);color:#F2F2F2;border-color:hsl(var(--h) 35% 45%);border-left-color:hsl(var(--h) 60% 65%)}}
+:root[data-theme="dark"] .blk{background:hsl(var(--h) 35% 26%);color:#F2F2F2;border-color:hsl(var(--h) 35% 45%);border-left-color:hsl(var(--h) 60% 65%)}
+.secpick{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.secpick h4{margin:0 0 4px;font-size:16px}
+.secpick p{margin:2px 0;font-size:15px}
+/* folding lists */
+.lst{list-style:none;margin:6px 0;padding:0}
+.lst>li{border-top:1px solid var(--line)}
+.lst>li:first-child{border-top:0}
+.lst details>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 4px;border-radius:10px}
+.lst details>summary::-webkit-details-marker{display:none}
+.lst details>summary::before{content:'▸';color:var(--muted);width:1em}
+.lst details[open]>summary::before{content:'▾'}
+.lst summary .nm{font-weight:700;flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.lst summary .meta{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lst .body{padding:0 4px 10px 22px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:#C62828;color:#fff}
+.badge.warn{background:#9A5B00}
+table.mt{border-collapse:collapse;width:100%;font-size:14px;margin:4px 0 8px}
+table.mt th,table.mt td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+table.mt th{color:var(--muted);font-weight:600}
+table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.free{font-size:14px;color:var(--muted);margin:4px 0}
+.btn.sm{min-height:44px;padding:0 12px;font-size:14px}
+.cl{list-style:none;margin:6px 0;padding:0}
+.cl li{margin:6px 0;padding:8px 12px;border-radius:10px;border-left:5px solid #C62828;background:var(--panel);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.cl li.soft{border-left-color:#B26A00}
+.cl li.info{border-left-color:var(--accent)}
+.cl li.fine{border-left-color:#2E7D32;opacity:.8}
+.cl li .tx{flex:1 1 260px;min-width:0;font-size:15px}
+.cl li .tx small{display:block;color:var(--muted);font-size:13px}
+.empty-v{padding:24px 10px;text-align:center;color:var(--muted)}
+.terms{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.terms>div{flex:1 1 200px}
+@media print{
+  body *{visibility:hidden}
+  #viewBox,#viewBox *{visibility:visible}
+  #viewBox{position:absolute;left:0;top:0;width:100%}
+  .wkwrap{max-height:none;overflow:visible}
+  #viewBox details{display:block}
+  #viewBox .btn{display:none}
+}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SCHED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../rit-stuff/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so SCHED can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/semester-schedule/">https://david-i-schwartz.github.io/web-mobile-apps/semester-schedule/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">SCHED: Semester Schedule Dashboard</h1>
+  <p id="appTag">Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="openGroup" data-ui="openSec" open>
+      <summary><h2>Open a Schedule</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-open" aria-label="Help: open a schedule">?</button>
+      <div class="sub tip" id="t-open" hidden>
+        <h4>What to open</h4>
+        <ul>
+          <li>Export the semester’s schedule from Google Sheets or Excel as a <b>.csv</b> file (File, Download, Comma-separated values), or save it as an <b>.xlsx</b> file. Then tap <b>Choose File</b>.</li>
+          <li>One row per class section works best. The columns can be in any order: SCHED looks for the course, section, instructor, days and times, room, and capacity, and you can fix its guesses under <b>Match the Columns</b>.</li>
+          <li>If the file picker won’t open, copy the cells in your spreadsheet and paste them into the box under <b>Or Paste Cells</b>.</li>
+        </ul>
+        <h4>Times it understands</h4>
+        <ul>
+          <li><b>MoWeFr 8:00AM - 9:50AM</b>, <b>TuTh 2-3:15</b>, <b>MWF 10-11:50</b>, <b>TR 3:30</b>, <b>MoWeFr 3p</b>, and several meetings in one cell, one per line.</li>
+          <li>A time with no end gets the length you set below, and it’s listed under Conflicts, Needs a Look, so you can check it.</li>
+          <li>Separate Days, Start, and End columns work too.</li>
+        </ul>
+        <h4>Privacy</h4>
+        <p>The schedule stays in this browser. Nothing is sent anywhere. <b>Forget This Term</b> removes it.</p>
+      </div>
+      <div class="frm">
+        <div class="terms">
+          <div><label for="termSel">Term</label><select id="termSel"></select></div>
+          <button type="button" class="btn" id="newTermBtn">New Term</button>
+          <button type="button" class="btn" id="exampleBtn">Load Example</button>
+        </div>
+        <label for="termName">Term name</label>
+        <input type="text" id="termName" maxlength="80" placeholder="For example, Spring 2261" autocomplete="off">
+        <div class="btns">
+          <button type="button" class="btn primary" id="fileBtn">Choose File</button>
+          <span class="sub">.csv, .xlsx, .tsv, or .txt</span>
+        </div>
+        <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Choose a schedule file">
+        <div id="sheetRow" hidden><label for="sheetSel">Sheet in this workbook</label><select id="sheetSel"></select></div>
+        <p class="status" id="openMsg" aria-live="polite"></p>
+        <details class="mini" id="pasteBox" data-ui="pasteSec">
+          <summary><h3>Or Paste Cells</h3></summary>
+          <label for="pasteIn" class="sr">Paste the schedule’s cells here</label>
+          <textarea id="pasteIn" placeholder="Copy the rows in your spreadsheet, header row included, and paste them here."></textarea>
+          <div class="btns"><button type="button" class="btn" id="pasteBtn">Read Pasted Cells</button></div>
+        </details>
+        <details class="mini" id="mapBox" data-ui="mapSec">
+          <summary><h3>Match the Columns</h3></summary>
+          <p class="sub">SCHED guessed which column holds what. Change any that are wrong. Columns you don’t pick still show in each section’s details.</p>
+          <div class="maps" id="mapForm"></div>
+          <div class="two">
+            <div><label for="durA">No end time, meets MoWeFr or MoWe: minutes</label><input type="number" id="durA" min="20" max="300" step="5"></div>
+            <div><label for="durB">No end time, any other days: minutes</label><input type="number" id="durB" min="20" max="300" step="5"></div>
+          </div>
+        </details>
+        <div class="btns">
+          <button type="button" class="btn" id="forgetBtn">Forget This Term</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="group" id="dashGroup" data-ui="dashSec" open>
+      <summary><h2>Dashboard</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-dash" aria-label="Help: dashboard">?</button>
+      <div class="sub tip" id="t-dash" hidden>
+        <ul>
+          <li><b>Summary</b>: counts, how busy each day and hour is, and the busiest rooms and instructors.</li>
+          <li><b>Week</b>: every meeting on a grid by day and time. Tap a block for its details. Dashed outlines are clashes; dashed borders are guessed end times.</li>
+          <li><b>Rooms</b>, <b>Instructors</b>, and <b>Courses</b>: tap a name to see its week, then <b>Show in Week</b> to see it on the grid.</li>
+          <li><b>Conflicts</b>: two sections in one room at once, an instructor in two places at once, and rows that need a look. Tap <b>It’s Fine</b> for one you’ve checked (a cross-listed pair, say).</li>
+          <li>The search box and the subject list filter every view.</li>
+        </ul>
+      </div>
+      <div class="filt">
+        <div class="wide"><label for="q">Search</label><input type="text" id="q" placeholder="Course, title, instructor, or room" autocomplete="off"></div>
+        <div><label for="subjSel">Subject</label><select id="subjSel"></select></div>
+        <div><label for="daySel">Days</label><select id="daySel">
+          <option value="all">Whole week</option><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option>
+        </select></div>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Views">
+        <button type="button" data-view="sum">Summary</button>
+        <button type="button" data-view="week">Week</button>
+        <button type="button" data-view="rooms">Rooms</button>
+        <button type="button" data-view="people">Instructors</button>
+        <button type="button" data-view="courses">Courses</button>
+        <button type="button" data-view="clash">Conflicts<span class="ct" id="clashCt"></span></button>
+      </div>
+      <p class="sub" id="filtMsg" aria-live="polite"></p>
+      <div id="viewBox"></div>
+    </details>
+
+    <details class="group" id="saveGroup" data-ui="saveSec">
+      <summary><h2>Save and Share</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-save" aria-label="Help: save and share">?</button>
+      <div class="sub tip" id="t-save" hidden>
+        <ul>
+          <li><b>Save Clean CSV</b> writes one row per meeting, with the days, start, and end split out and the rooms tidied, ready for a spreadsheet. It follows the search and subject filters.</li>
+          <li><b>Save Project</b> keeps this term, its column choices, and the clashes you marked fine in one file. <b>Open Project</b> reads it back, on this or another device.</li>
+          <li><b>Print This View</b> prints only the dashboard view that’s showing.</li>
+        </ul>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="csvBtn">Save Clean CSV</button>
+        <button type="button" class="btn" id="projBtn">Save Project</button>
+        <button type="button" class="btn" id="openProjBtn">Open Project</button>
+        <button type="button" class="btn" id="printBtn">Print This View</button>
+      </div>
+      <input type="file" id="projIn" accept=".json,application/json" hidden aria-label="Choose a SCHED project file">
+      <p class="sub" id="saveOut" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">SCHED 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* SCHED: Semester Schedule Dashboard 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* SCHED's own code: read a semester's schedule (CSV, TSV, pasted cells, or an .xlsx workbook), match its columns,
+   turn each row into a section with its meetings (days, start, end, room) and instructors, then draw six views:
+   Summary, Week, Rooms, Instructors, Courses, and Conflicts. Terms are kept under sched:terms ({v:1, cur, items});
+   each term keeps its raw rows, column choices, guessed lengths, and the clashes marked fine. Nothing is sent anywhere. */
+const TKEY=KEY+'terms',MAX_TERMS=20,MAX_ROWS=6000,MAX_COLS=60,MAX_CELL=400,MAX_FILE=25*1024*1024;
+const DAYN=['Mo','Tu','We','Th','Fr','Sa','Su'],DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const FIELDS=[
+  ['course','Course (subject, number, title)'],['title','Title, if in its own column'],['section','Section'],
+  ['instr','Instructor(s)'],['when','Days and times'],['days','Days, if in its own column'],
+  ['start','Start time, if in its own column'],['end','End time, if in its own column'],['room','Room'],['cap','Capacity'],['enrl','Enrolled']];
+const GUESS={
+  course:/class desc|course|topic|^class$|catalog/i, title:/^(course )?title$|^descr/i, section:/sect|class n(br|um)/i,
+  instr:/instruct|faculty|teacher|professor/i, when:/days?\s*(&|and)?\s*times?|meeting|pattern|^when$|schedule/i,
+  days:/^days?$/i, start:/start|begin/i, end:/^end|end time|stop/i, room:/room|location|facility|bldg|building/i,
+  cap:/cap|limit|seats|max/i, enrl:/enrol|enrl|tot.*enr/i};
+addSettings({view:'sum'},{view:['sum','week','rooms','people','courses','clash']});
+
+/* ---------- tidy helpers (house rule 8) ---------- */
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||MAX_CELL);
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blankTerm=()=>({id:newId(),name:'',head:[],rows:[],map:{},durA:110,durB:75,ok:[],file:''});
+function tidyTerm(t){
+  t=t&&typeof t==='object'?t:{};const o=blankTerm();
+  if(typeof t.id==='string'&&/^[\w-]{1,40}$/.test(t.id))o.id=t.id;
+  o.name=clean(t.name,80);o.file=clean(t.file,120);
+  o.head=Array.isArray(t.head)?t.head.slice(0,MAX_COLS).map(c=>clean(c,120)):[];
+  o.rows=Array.isArray(t.rows)?t.rows.slice(0,MAX_ROWS).filter(Array.isArray).map(r=>r.slice(0,MAX_COLS).map(c=>clean(c))):[];
+  if(t.map&&typeof t.map==='object')for(const[k]of FIELDS){const v=t.map[k];if(Number.isInteger(v)&&v>=-1&&v<MAX_COLS)o.map[k]=v}
+  for(const k of['durA','durB']){const v=Number(t[k]);if(Number.isFinite(v))o[k]=clamp(Math.round(v),20,300)}
+  o.ok=Array.isArray(t.ok)?[...new Set(t.ok.filter(s=>typeof s==='string').map(s=>s.slice(0,300)))].slice(0,2000):[];
+  return o;
+}
+function tidyData(d){
+  const o={v:1,cur:'',items:[]};
+  if(d&&typeof d==='object'&&Array.isArray(d.items))o.items=d.items.slice(0,MAX_TERMS).map(tidyTerm);
+  const seen=new Set();o.items=o.items.filter(t=>!seen.has(t.id)&&seen.add(t.id));
+  if(!o.items.length)o.items.push(blankTerm());
+  o.cur=d&&o.items.some(t=>t.id===d.cur)?d.cur:o.items[0].id;
+  return o;
+}
+let D=null,M=null,PICK=null,BOOK=null;
+const cur=()=>D.items.find(t=>t.id===D.cur)||D.items[0];
+function save(){const ok=store.set(TKEY,D);if(!ok)txt('openMsg','This browser isn’t keeping the schedule (it may be private browsing, or the schedule is too big). Use Save Project before you leave.');return ok}
+
+/* ---------- reading files: CSV/TSV text and .xlsx workbooks ---------- */
+function parseDelimited(text){
+  text=String(text).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const first=text.split('\n',1)[0];
+  const cnt=ch=>{let n=0,q=false;for(const c of first){if(c==='"')q=!q;else if(!q&&c===ch)n++}return n};
+  const tabs=cnt('\t'),commas=cnt(','),semis=cnt(';');
+  const dl=tabs>=commas&&tabs>=semis&&tabs>0?'\t':semis>commas?';':',';
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c;continue}
+    if(c==='"'&&cell==='')q=true;
+    else if(c===dl){row.push(cell);cell=''}
+    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';if(rows.length>MAX_ROWS+20)break}
+    else cell+=c}
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows;
+}
+async function inflate(bytes){
+  if(typeof DecompressionStream!=='function')throw new Error('This browser can’t unpack .xlsx files. Save the sheet as .csv instead.');
+  const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function unzip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),files={};
+  let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('This doesn’t look like an .xlsx file.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let k=0;k<n&&p+46<=u.length;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.(xml|rels)$/i.test(name))continue;
+    const ln=dv.getUint16(off+26,true),lx=dv.getUint16(off+28,true),st0=off+30+ln+lx,data=u.subarray(st0,st0+csize);
+    files[name]=()=>meth===0?Promise.resolve(data):meth===8?inflate(data):Promise.reject(new Error('Unknown packing in the .xlsx file.'));
+  }
+  return files;
+}
+const xmlOf=async(files,name)=>{const f=files[name];if(!f)return null;const b=await f();return new DOMParser().parseFromString(new TextDecoder().decode(b),'application/xml')};
+const tags=(node,name)=>node?Array.from(node.getElementsByTagNameNS('*',name)):[];
+const textOf=node=>tags(node,'t').map(t=>t.textContent).join('');
+function colIdx(ref){const m=/^([A-Z]+)/.exec(ref||'');if(!m)return -1;let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1}
+async function readXlsx(buf){
+  const files=await unzip(buf);
+  const wb=await xmlOf(files,'xl/workbook.xml');if(!wb)throw new Error('This workbook has no sheets SCHED can read.');
+  const rels=await xmlOf(files,'xl/_rels/workbook.xml.rels'),target={};
+  for(const r of tags(rels,'Relationship')){let t=r.getAttribute('Target')||'';t=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');target[r.getAttribute('Id')]=t}
+  const ss=await xmlOf(files,'xl/sharedStrings.xml'),shared=tags(ss,'si').map(textOf);
+  const sheets=[];
+  for(const s of tags(wb,'sheet')){
+    const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    const path=target[rid];if(!path)continue;
+    sheets.push({name:clean(s.getAttribute('name'),60)||'Sheet',load:async()=>{
+      const x=await xmlOf(files,path);const rows=[];
+      for(const r of tags(x,'row')){if(rows.length>MAX_ROWS+20)break;
+        const ri=Number(r.getAttribute('r'))-1,row=[];
+        for(const c of tags(r,'c')){const ci=colIdx(c.getAttribute('r'));if(ci<0||ci>=MAX_COLS)continue;
+          const t=c.getAttribute('t'),v=tags(c,'v')[0];let val='';
+          if(t==='s')val=shared[Number(v&&v.textContent)]||'';
+          else if(t==='inlineStr')val=textOf(tags(c,'is')[0]);
+          else if(t==='b')val=v&&v.textContent==='1'?'TRUE':'FALSE';
+          else val=v?v.textContent:'';
+          row[ci]=val}
+        for(let i=0;i<row.length;i++)if(row[i]==null)row[i]='';
+        if(Number.isInteger(ri)&&ri>=0){while(rows.length<ri)rows.push([]);rows[ri]=row}else rows.push(row)}
+      return rows}});
+  }
+  if(!sheets.length)throw new Error('This workbook has no sheets SCHED can read.');
+  return sheets;
+}
+
+/* ---------- from raw rows to a header and column choices ---------- */
+function useRows(rows,fileName){
+  rows=rows.map(r=>(r||[]).slice(0,MAX_COLS).map(c=>clean(c).trim()));
+  let h=0,best=-1;
+  for(let i=0;i<Math.min(15,rows.length);i++){let sc=0;for(const c of rows[i])for(const k in GUESS)if(c&&c.length<60&&GUESS[k].test(c)){sc++;break}
+    if(sc>best){best=sc;h=i}}
+  const head=rows[h]||[];const body=rows.slice(h+1).filter(r=>r.some(c=>c));
+  if(!body.length){txt('openMsg','That had no rows SCHED could read.');$('openMsg').classList.add('bad');return}
+  const T=cur();T.head=head.map(c=>c||'');T.rows=body.slice(0,MAX_ROWS);T.file=clean(fileName,120);T.map=guessMap(T.head,T.rows);
+  if(!T.name)T.name=clean(fileName.replace(/\.[^.]+$/,''),80);
+  save();analyse();drawAll();
+  const n=M.sections.length;$('openMsg').classList.remove('bad');
+  txt('openMsg','Read '+plural(n,'section')+' from '+(fileName||'the pasted cells')+(body.length>MAX_ROWS?' (only the first '+MAX_ROWS+' rows).':'.')+(M.issues.length?' '+plural(M.issues.length,'row')+(M.issues.length===1?' needs':' need')+' a look (see Conflicts).':''));
+  say('Schedule read: '+plural(n,'section')+'.');
+}
+function guessMap(head,rows){
+  const map={},used=new Set();
+  const order=['when','days','start','end','instr','section','course','title','room','enrl','cap'];
+  for(const k of order){const i=head.findIndex((c,j)=>!used.has(j)&&c&&GUESS[k].test(c));if(i>=0){map[k]=i;used.add(i)}else map[k]=-1}
+  if(map.when>=0&&(map.days>=0||map.start>=0)){map.days=-1;map.start=-1;map.end=-1}
+  if(map.when<0&&map.days<0){/* no header names: look for a column that reads like days and times */
+    for(let j=0;j<head.length;j++){if(used.has(j))continue;const hits=rows.slice(0,30).filter(r=>parseWhen(r[j]||'',110,75).meets.length).length;if(hits>=Math.min(5,rows.length)/2){map.when=j;used.add(j);break}}}
+  if(map.course<0)for(let j=0;j<head.length;j++)if(!used.has(j)&&rows.slice(0,20).some(r=>/^[A-Z]{2,5}[\s(-]*\d{2,4}/.test(r[j]||''))){map.course=j;break}
+  return map;
+}
+
+/* ---------- reading one row ---------- */
+function toMin(h,m,ap){h=Number(h);m=Number(m||0);if(!(h>=0&&h<=24&&m>=0&&m<60))return null;
+  if(ap){ap=ap[0].toLowerCase();if(h===12)h=ap==='a'?0:12;else if(ap==='p')h+=12}return h*60+m}
+const TIME_RE=/(\d{1,2})(?:[:.](\d{2}))?\s*([ap])?\.?\s*m?\.?/i;
+function readTime(s){s=String(s||'').trim();if(!s)return null;
+  if(/^0?\.\d+$/.test(s)||/^\d+\.\d+$/.test(s)&&Number(s)<1){const f=Number(s)%1;return{m:Math.round(f*1440),ap:true}}
+  const m=TIME_RE.exec(s);if(!m)return null;return{h:+m[1],mm:+(m[2]||0),ap:m[3]||'',raw:m[0]}}
+function resolve(a,b){
+  /* a, b: {h, mm, ap}; b may be null. Fill in a.m.p. the way people write class times: 8-11 a.m., 12-6 p.m. */
+  const fix=(t,hint)=>{if(t.m!=null)return t.m;if(t.h>12)return t.h*60+t.mm;if(t.ap)return toMin(t.h,t.mm,t.ap);
+    if(hint)return toMin(t.h,t.mm,hint);return toMin(t.h,t.mm,t.h>=7&&t.h<=11?'a':'p')};
+  let s,e=null;
+  if(b){e=fix(b,null);
+    if(!a.ap&&a.m==null&&a.h<=12&&b.ap){s=fix(a,b.ap);if(s>e)s=fix(a,b.ap.toLowerCase()==='p'?'a':'p')}
+    else s=fix(a,null);
+    if(!b.ap&&b.m==null&&b.h<=12&&e<=s){if(e+720>s&&e+720<=1440)e+=720}
+  }else s=fix(a,null);
+  return[s,e];
+}
+const DAYWORDS=[[/monday|mon\b/gi,'Mo'],[/tuesday|tues?\b/gi,'Tu'],[/wednesday|wed\b/gi,'We'],[/thursday|thurs?\b|thu\b/gi,'Th'],[/friday|fri\b/gi,'Fr'],[/saturday|sat\b/gi,'Sa'],[/sunday|sun\b/gi,'Su']];
+function readDays(tok){
+  tok=tok.replace(/[\s,./]/g,'');if(!tok||tok.length>21)return null;const out=new Set();let i=0;
+  while(i<tok.length){const two=tok.slice(i,i+2).toLowerCase(),k=['mo','tu','we','th','fr','sa','su'].indexOf(two);
+    if(k>=0){out.add(k);i+=2;continue}
+    const one='MTWRFSU'.indexOf(tok[i].toUpperCase());
+    if(one<0)return null;out.add(one);i++}
+  return out.size?[...out].sort((a,b)=>a-b):null;
+}
+const MEET_RE=/([A-Za-z](?:[A-Za-z,/ ]{0,20}[A-Za-z])?)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:[ap]\.?m?\.?)?)\s*(?:(?:-|–|—|to)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:[ap]\.?m?\.?)?))?/gi;
+function parseWhen(text,durA,durB){
+  let s=String(text||'').replace(/(\d{1,2}:\d{2}):\d{2}/g,'$1');for(const[re,r]of DAYWORDS)s=s.replace(re,r);
+  const meets=[],notes=[];
+  if(!s.trim())return{meets,notes,none:'blank'};
+  if(/\b(tba|tbd|arr|by arrangement|online|asynch?|remote)\b/i.test(s)&&!/\d/.test(s))return{meets,notes,none:'tba'};
+  let m;MEET_RE.lastIndex=0;
+  while((m=MEET_RE.exec(s))){
+    const days=readDays(m[1]);if(!days)continue;
+    const a=readTime(m[2]),b=m[3]?readTime(m[3]):null;if(!a)continue;
+    let[st0,en]=resolve(a,b);if(st0==null)continue;let guessed=false;
+    if(en==null||en<=st0){const mwf=days.every(d=>d===0||d===2||d===4)&&days.length>=2;en=st0+(mwf?durA:durB);guessed=true}
+    if(en>1440)en=1440;
+    meets.push({days,s:st0,e:en,guessed});
+  }
+  return{meets,notes,none:meets.length?'':'unread'};
+}
+function parseCourse(s){
+  s=String(s||'').trim();const m=/^([A-Za-z]{2,5})\s*[(\-\s]?\s*(\d{1,4}[A-Za-z]?)\s*\)?\s*[-–:]?\s*(.*)$/.exec(s);
+  if(m)return{subj:m[1].toUpperCase(),num:m[2],title:m[3].trim(),key:m[1].toUpperCase()+' '+m[2]};
+  return{subj:'',num:'',title:s,key:s.slice(0,60)||'(no course)'};
+}
+function parseSection(s){
+  s=String(s||'').trim();const m=/^(\w{1,4})\s*(?:\(([A-Za-z]{2,4})\))?\s*(\d{4,6})?/.exec(s);
+  return m?{num:m[1],comp:(m[2]||'').toUpperCase(),cls:m[3]||''}:{num:s.slice(0,10),comp:'',cls:''};
+}
+function parseInstr(s){
+  const names=[],notes=[];
+  for(let p of String(s||'').split(/\s*(?:;|\/|&|\n|\band\b|\+)\s*/i)){
+    p=p.replace(/\(([^)]*)\)?/g,(x,n)=>{if(n.trim())notes.push(n.trim());return''}).trim().replace(/[,\s]+$/,'');
+    if(!p||/^(tba|tbd|staff|-+|n\/?a|none|\?+)$/i.test(p))continue;names.push(p.slice(0,60))}
+  return{names,notes};
+}
+function parseRoom(s){
+  s=String(s||'').trim();if(!s||/^(tba|tbd|-+|none|n\/?a)$/i.test(s))return null;
+  if(/^(online|remote|virtual|zoom|async)/i.test(s))return{label:'Online',bldg:'Online',full:s,online:true};
+  const m=/^(.*?)\s*\(([A-Za-z0-9]{2,6})\)\s*[-–]?\s*([\w.-]+)$/.exec(s);
+  if(m)return{label:m[2].toUpperCase()+'-'+m[3],bldg:m[1].trim()||m[2].toUpperCase(),code:m[2].toUpperCase(),full:s};
+  const n=/^([A-Za-z]{2,6}|\d{2,3})[\s-]+([A-Za-z]?\d[\w.]*)$/.exec(s);
+  if(n)return{label:n[1].toUpperCase()+'-'+n[2],bldg:n[1].toUpperCase(),code:n[1].toUpperCase(),full:s};
+  return{label:s.slice(0,40),bldg:s.slice(0,40),full:s};
+}
+const nameKey=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+
+/* ---------- the model: sections, meetings, rooms, people, courses, clashes ---------- */
+function analyse(){
+  const T=cur(),mp=T.map,get=(r,k)=>mp[k]>=0?String(r[mp[k]]||''):'';
+  const sections=[],issues=[];let last=null;
+  const headLower=T.head.map(c=>c.toLowerCase());
+  T.rows.forEach((r,ri)=>{
+    if(r.length&&r.every((c,j)=>!c||c.toLowerCase()===headLower[j]))return;   /* a repeated header row */
+    let when=get(r,'when');
+    if(mp.when<0&&(mp.days>=0||mp.start>=0)){const st0=readTime(get(r,'start')),en=readTime(get(r,'end'));
+      const tm=t=>t&&t.m!=null?fmt(t.m):null;
+      when=(get(r,'days')+' '+(tm(st0)||get(r,'start'))+(get(r,'end')?' - '+(tm(en)||get(r,'end')):'')).trim()}
+    const cText=get(r,'course'),sText=get(r,'section');
+    const w=parseWhen(when,T.durA,T.durB),rooms=get(r,'room').split(/\n|;/).map(parseRoom).filter(Boolean);
+    const ins=parseInstr(get(r,'instr'));
+    if(!cText&&!sText&&last&&(w.meets.length||rooms.length)){   /* a second meeting line under the section above */
+      w.meets.forEach((m,i)=>{m.room=rooms[i]||rooms[0]||null;last.meets.push(m)});
+      for(const n of ins.names)if(!last.instr.includes(n))last.instr.push(n);
+      return}
+    if(!cText&&!sText&&!when)return;
+    const c=parseCourse(cText),sc=parseSection(sText);if(mp.title>=0&&get(r,'title'))c.title=get(r,'title');
+    w.meets.forEach((m,i)=>{m.room=rooms.length===w.meets.length?rooms[i]:rooms[0]||null});
+    const other=[];T.head.forEach((h,j)=>{if(!Object.values(mp).includes(j)&&r[j])other.push([h||'Column '+(j+1),r[j]])});
+    const S={i:sections.length,row:ri,course:c,sec:sc,label:c.key+(sc.num?'-'+sc.num:''),cap:parseInt(get(r,'cap'),10)||0,enrl:parseInt(get(r,'enrl'),10)||0,
+      instr:ins.names,inotes:ins.notes,meets:w.meets,none:w.none,when,roomText:get(r,'room'),other,issues:[]};
+    sections.push(S);last=S;
+  });
+  /* per-section problems */
+  for(const S of sections){
+    if(S.none==='unread')S.issues.push(['Couldn’t read the days and times: “'+S.when+'”','bad']);
+    else if(S.none==='tba')S.issues.push(['No meeting time (TBA or online): “'+S.when+'”','info']);
+    else if(S.none==='blank')S.issues.push(['No days or times','info']);
+    for(const m of S.meets)if(m.guessed)S.issues.push(['No end time in “'+S.when+'”; assumed '+fmt(m.s)+' to '+fmt(m.e),'soft']);
+    if(S.meets.length&&!S.meets.some(m=>m.room))S.issues.push(['No room','soft']);
+    if(!S.instr.length)S.issues.push(['No instructor','info']);
+    if(S.inotes.length)S.issues.push(['Instructor note: '+S.inotes.join('; '),'info']);
+  }
+  for(const S of sections)for(const[t,lv]of S.issues)issues.push({S,t,lv,key:'N|'+S.label+'|'+S.row+'|'+t});
+  const subjects=[...new Set(sections.map(S=>S.course.subj).filter(Boolean))].sort();
+  M={sections,issues,subjects};
+}
+/* which sections pass the search, subject, and day filters */
+function view(){
+  const q=($('q').value||'').trim().toLowerCase(),subj=$('subjSel').value,day=$('daySel').value;
+  const dayN=day==='all'?-1:+day;
+  const secs=M.sections.filter(S=>(!subj||S.course.subj===subj)&&(!q||[S.label,S.course.title,S.instr.join(' '),S.meets.map(m=>m.room?m.room.label+' '+m.room.full:'').join(' '),S.sec.cls,S.when].join(' ').toLowerCase().includes(q)));
+  const meets=[];for(const S of secs)for(const m of S.meets)for(const d of m.days)if(dayN<0||d===dayN)meets.push({S,m,d,s:m.s,e:m.e,room:m.room});
+  return{secs,meets,dayN,filtered:!!(q||subj||dayN>=0)};
+}
+function clashes(meets){
+  const T=cur(),ok=new Set(T.ok),out=[],seen=new Map();
+  const add=(kind,who,a,b,d)=>{const pair=[a.S.label+'#'+a.S.row,b.S.label+'#'+b.S.row].sort(),key=kind+'|'+who+'|'+pair.join('|');
+    let c=seen.get(key);if(!c){c={kind,who,a:a.S,b:b.S,days:new Set(),s:Math.max(a.s,b.s),e:Math.min(a.e,b.e),key,fine:ok.has(key),
+      same:a.s===b.s&&a.e===b.e,sameRoom:!!(a.room&&b.room&&a.room.label===b.room.label),
+      shared:a.S.instr.some(n=>b.S.instr.map(nameKey).includes(nameKey(n)))||!a.S.instr.length&&!b.S.instr.length};seen.set(key,c);out.push(c)}c.days.add(d)};
+  const by=(keyFn,kind)=>{const g=new Map();for(const x of meets){const k=keyFn(x);if(!k)continue;for(const kk of[].concat(k)){const id=kk+'@'+x.d;if(!g.has(id))g.set(id,[]);g.get(id).push(x)}}
+    for(const[id,list]of g){list.sort((a,b)=>a.s-b.s);const who=id.slice(0,id.lastIndexOf('@'));
+      for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length&&list[j].s<list[i].e;j++)if(list[j].S!==list[i].S)add(kind,who,list[i],list[j],list[i].d)}};
+  by(x=>x.room&&!x.room.online?x.room.label:null,'room');
+  by(x=>x.S.instr.map(n=>nameKey(n)),'instr');
+  for(const c of out){if(c.kind==='instr'){const n=c.a.instr.find(n=>nameKey(n)===c.who);c.whoName=n||c.who}else c.whoName=c.who;
+    c.soft=c.same&&c.sameRoom&&c.shared}   /* same time and room: probably cross-listed or combined */
+  return out;
+}
+
+/* ---------- small formatting helpers ---------- */
+function fmt(m){if(m==null)return'';const h=Math.floor(m/60)%24,mm=m%60,ap=h<12?'AM':'PM',h12=h%12||12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+const fmtShort=m=>{const h=Math.floor(m/60)%24,mm=m%60;return(h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'a':'p')};
+const dayStr=ds=>ds.map(d=>DAYN[d]).join('');
+const hrs=m=>(Math.round(m/6)/10).toLocaleString()+' h';
+const hue=s=>parseInt(hashStr(s||'x'),36)%360;
+function meetText(S){return S.meets.length?S.meets.map(m=>dayStr(m.days)+' '+fmt(m.s)+'–'+fmt(m.e)+(m.guessed?' (end guessed)':'')+(m.room?' · '+m.room.label:'')).join('; '):(S.when||'No time')}
+function secLine(S){return`<b>${esc(S.label)}</b>${S.sec.comp?' ('+esc(S.sec.comp)+')':''} ${esc(S.course.title)}`}
+const showBtn=(kind,val)=>`<button type="button" class="btn sm" data-show="${esc(kind)}" data-val="${esc(val)}">Show in Week</button>`;
+function meetTable(list,cols){
+  list=list.slice().sort((a,b)=>a.d-b.d||a.s-b.s);
+  if(!list.length)return'<p class="sub">No meetings.</p>';
+  return`<div class="tblwrap"><table class="mt"><thead><tr><th>Day</th><th>Time</th><th>Section</th>${cols.room?'<th>Room</th>':''}${cols.instr?'<th>Instructor</th>':''}</tr></thead><tbody>`+
+    list.map(x=>`<tr><td class="n">${DAYN[x.d]}</td><td class="n">${fmt(x.s)}–${fmt(x.e)}${x.m.guessed?' *':''}</td><td>${secLine(x.S)}</td>${cols.room?`<td>${esc(x.room?x.room.label:'—')}</td>`:''}${cols.instr?`<td>${esc(x.S.instr.join(', ')||'—')}</td>`:''}</tr>`).join('')+
+    '</tbody></table></div>'+(list.some(x=>x.m.guessed)?'<p class="sub">* end time guessed</p>':'');
+}
+function freeTimes(list){
+  const days=new Map();for(const x of list){if(!days.has(x.d))days.set(x.d,[]);days.get(x.d).push([x.s,x.e])}
+  const out=[];for(let d=0;d<5;d++){const iv=(days.get(d)||[]).sort((a,b)=>a[0]-b[0]);let t=480;const gaps=[];
+    for(const[a,b]of iv){if(a-t>=60)gaps.push(fmtShort(t)+'–'+fmtShort(a));t=Math.max(t,b)}if(1320-t>=60)gaps.push(fmtShort(t)+'–'+fmtShort(1320));
+    out.push(DAYN[d]+': '+(gaps.join(', ')||'none'))}
+  return'<p class="free"><b>Free an hour or more, 8a to 10p.</b> '+esc(out.join(' · '))+'</p>';
+}
+
+/* ---------- the views ---------- */
+function drawSummary(V,C){
+  const secs=V.secs,meets=V.meets;
+  const courses=new Set(secs.map(S=>S.course.key)),people=new Set(secs.flatMap(S=>S.instr.map(nameKey))),rooms=new Set(meets.filter(x=>x.room&&!x.room.online).map(x=>x.room.label));
+  const mins=meets.reduce((a,x)=>a+(x.e-x.s),0),open=C.filter(c=>!c.fine&&!c.soft).length,look=M.issues.filter(i=>i.lv!=='info'&&!cur().ok.includes(i.key)&&secs.includes(i.S)).length;
+  const seats=secs.reduce((a,S)=>a+S.cap,0);
+  let h=`<div class="tiles">
+    <div class="tile"><b>${secs.length.toLocaleString()}</b><span>sections</span></div>
+    <div class="tile"><b>${courses.size.toLocaleString()}</b><span>courses</span></div>
+    <div class="tile"><b>${people.size.toLocaleString()}</b><span>instructors</span></div>
+    <div class="tile"><b>${rooms.size.toLocaleString()}</b><span>rooms</span></div>
+    <div class="tile"><b>${hrs(mins)}</b><span>class time a week</span></div>
+    ${seats?`<div class="tile"><b>${seats.toLocaleString()}</b><span>seats (capacity)</span></div>`:''}
+    <div class="tile${open?' warnt':''}"><button type="button" data-go="clash"><b>${open}</b><span>clashes to check</span></button></div>
+    <div class="tile${look?' warnt':''}"><button type="button" data-go="clash"><b>${look}</b><span>rows that need a look</span></button></div></div>`;
+  /* heat table: meetings in progress by day and hour */
+  const days=[0,1,2,3,4].concat([5,6].filter(d=>meets.some(x=>x.d===d)));
+  let lo=480,hi=1260;for(const x of meets){lo=Math.min(lo,Math.floor(x.s/60)*60);hi=Math.max(hi,Math.ceil(x.e/60)*60)}
+  const hours=[];for(let t=lo;t<hi;t+=60)hours.push(t);
+  const cnt=(d,t)=>meets.filter(x=>x.d===d&&x.s<t+60&&x.e>t).length;
+  let max=1;const grid=days.map(d=>hours.map(t=>{const n=cnt(d,t);max=Math.max(max,n);return n}));
+  h+=`<h3 class="vh">How Busy Each Hour Is</h3><p class="sub">Meetings under way in each hour. Darker is busier.</p><div class="tblwrap"><table class="heat"><thead><tr><th></th>${hours.map(t=>`<th scope="col">${fmtShort(t)}</th>`).join('')}</tr></thead><tbody>`+
+    days.map((d,i)=>`<tr><th scope="row">${DAYN[d]}</th>${grid[i].map((n,j)=>`<td style="--p:${(n/max).toFixed(2)}"${n/max>.55?' class="hot"':''} aria-label="${DAYFULL[d]} ${fmt(hours[j])}: ${n}">${n||''}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>';
+  const barList=(title,pairs,unit)=>{pairs=pairs.sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=Math.max(1,...pairs.map(p=>p[1]));
+    return`<h3 class="vh">${title}</h3><div class="bars">`+pairs.map(([n,v])=>`<div class="brow"><span class="nm" title="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="n">${unit(v)}</span></div>`).join('')+'</div>'};
+  const perDay=days.map(d=>[DAYFULL[d],meets.filter(x=>x.d===d).length]);
+  h+=`<h3 class="vh">Meetings by Day</h3><div class="bars">`+perDay.map(([n,v])=>`<div class="brow"><span class="nm">${n}</span><span class="tr"><i style="width:${(v/Math.max(1,...perDay.map(p=>p[1]))*100).toFixed(1)}%"></i></span><span class="n">${v}</span></div>`).join('')+'</div>';
+  const rm=new Map();for(const x of meets)if(x.room&&!x.room.online)rm.set(x.room.label,(rm.get(x.room.label)||0)+x.e-x.s);
+  if(rm.size)h+=barList('Busiest Rooms',[...rm],hrs);
+  const pm=new Map();for(const x of meets)for(const n of x.S.instr)pm.set(n,(pm.get(n)||0)+x.e-x.s);
+  if(pm.size)h+=barList('Most Class Time (Instructors)',[...pm],hrs);
+  if(M.subjects.length>1){const sm=new Map();for(const S of secs)sm.set(S.course.subj||'Other',(sm.get(S.course.subj||'Other')||0)+1);h+=barList('Sections by Subject',[...sm],v=>String(v))}
+  return h;
+}
+function drawWeek(V,C){
+  const meets=V.meets;if(!meets.length)return'<p class="empty-v">No meetings to show. Clear the search, or open a schedule.</p>';
+  const days=V.dayN>=0?[V.dayN]:[0,1,2,3,4].concat([5,6].filter(d=>meets.some(x=>x.d===d)));
+  let lo=480,hi=1200;for(const x of meets){lo=Math.min(lo,Math.floor(x.s/60)*60);hi=Math.max(hi,Math.ceil(x.e/60)*60)}
+  const px=1.3,H=(hi-lo)*px,clash=new Set();for(const c of C)if(!c.fine&&!c.soft){clash.add(c.a.i);clash.add(c.b.i)}
+  let lanesMax=1;const cols=days.map(d=>{
+    const list=meets.filter(x=>x.d===d).sort((a,b)=>a.s-b.s||b.e-a.e);const out=[];let group=[],gEnd=-1;
+    const flush=()=>{const lanes=[];for(const x of group){let l=lanes.findIndex(e=>e<=x.s);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=x.e;x.lane=l}
+      for(const x of group)x.n=lanes.length;lanesMax=Math.max(lanesMax,lanes.length);out.push(...group);group=[]};
+    for(const x of list){if(x.s>=gEnd&&group.length)flush();group.push(x);gEnd=Math.max(gEnd,x.e)}if(group.length)flush();
+    return[d,out]});
+  const colW=V.dayN>=0?Math.max(320,lanesMax*96):Math.max(120,Math.min(lanesMax,6)*64);
+  let h=`<div class="wkwrap" tabindex="0" aria-label="Week grid"><div class="wk" style="grid-template-columns:52px repeat(${days.length},minmax(${colW}px,1fr))">`;
+  h+='<div class="hd tm"></div>'+days.map(d=>`<div class="hd">${V.dayN>=0?DAYFULL[d]:DAYN[d]}</div>`).join('');
+  h+=`<div class="tcol" style="height:${H}px;position:sticky">`;for(let t=lo;t<=hi;t+=60)h+=`<span class="tl" style="top:${(t-lo)*px}px">${fmtShort(t)}</span>`;h+='</div>';
+  for(const[d,list]of cols){h+=`<div class="dcol" style="height:${H}px;--hr:${30*px}px">`;
+    for(const x of list){const S=x.S,w=100/x.n,lbl=`${S.label}, ${DAYFULL[d]} ${fmt(x.s)} to ${fmt(x.e)}${x.room?', '+x.room.label:''}${S.instr.length?', '+S.instr.join(', '):''}${clash.has(S.i)?', clash':''}${x.m.guessed?', end time guessed':''}`;
+      h+=`<button type="button" class="blk${clash.has(S.i)?' clash':''}${x.m.guessed?' guess':''}" data-sec="${S.i}" aria-pressed="${PICK===S.i}" aria-label="${esc(lbl)}" title="${esc(lbl)}" style="--h:${hue(S.course.key)};top:${(x.s-lo)*px}px;height:${Math.max(18,(x.e-x.s)*px-2)}px;left:calc(${(x.lane*w).toFixed(3)}% + 2px);width:calc(${w.toFixed(3)}% - 4px)"><b>${esc(S.label)}</b><span>${esc(fmtShort(x.s)+'–'+fmtShort(x.e))}</span><span>${esc(x.room?x.room.label:'')}</span><span>${esc(S.instr.join(', '))}</span></button>`}
+    h+='</div>'}
+  h+='</div></div><div class="secpick" id="pickBox" aria-live="polite">'+pickHtml()+'</div>';
+  return h;
+}
+function pickHtml(){
+  const S=PICK!=null&&M.sections[PICK];if(!S)return'<p class="sub">Tap a block to see its section here.</p>';
+  const iss=S.issues.map(i=>esc(i[0])).join('<br>');
+  return`<h4>${secLine(S)}</h4><p>${esc(meetText(S))}</p><p><b>Instructor:</b> ${esc(S.instr.join(', ')||'none listed')}${S.inotes.length?' ('+esc(S.inotes.join('; '))+')':''}</p>`+
+    (S.sec.cls?`<p><b>Class number:</b> ${esc(S.sec.cls)}</p>`:'')+(S.cap?`<p><b>Capacity:</b> ${S.cap}${S.enrl?', enrolled '+S.enrl:''}</p>`:'')+
+    S.other.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(iss?`<p class="sub">${iss}</p>`:'')+`<p class="sub">Row ${S.row+1} under the header row.</p>`;
+}
+function groupView(V,C,kind){
+  const groups=new Map(),bad=new Map();
+  for(const c of C)if(!c.fine&&!c.soft&&c.kind===(kind==='rooms'?'room':'instr'))bad.set(c.who,(bad.get(c.who)||0)+1);
+  if(kind==='rooms'){for(const x of V.meets){const k=x.room?x.room.label:'(no room)';if(!groups.has(k))groups.set(k,{name:k,sub:x.room&&x.room.bldg!==k?x.room.bldg:'',list:[],key:x.room?x.room.label:''});groups.get(k).list.push(x)}}
+  else{for(const x of V.meets){const ns=x.S.instr.length?x.S.instr:['(no instructor)'];for(const n of ns){const k=n==='(no instructor)'?n:nameKey(n);if(!groups.has(k))groups.set(k,{name:n,list:[],key:n==='(no instructor)'?'':k});groups.get(k).list.push(x)}}
+    for(const S of V.secs)if(!S.meets.length)for(const n of S.instr){const k=nameKey(n);if(!groups.has(k))groups.set(k,{name:n,list:[],key:k});(groups.get(k).tba=groups.get(k).tba||[]).push(S)}}
+  const arr=[...groups.values()].sort((a,b)=>(a.key?0:1)-(b.key?0:1)||a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(!arr.length)return'<p class="empty-v">Nothing to show.</p>';
+  return`<p class="sub">${arr.length} ${kind==='rooms'?'rooms':'instructors'}. Tap one to see its week.</p><ul class="lst">`+arr.map(g=>{
+    const mins=g.list.reduce((a,x)=>a+x.e-x.s,0),secs=new Set(g.list.map(x=>x.S.i)),dset=[...new Set(g.list.map(x=>x.d))].sort();
+    const n=bad.get(kind==='rooms'?g.key:g.key)||0;
+    const span=g.list.length?fmtShort(Math.min(...g.list.map(x=>x.s)))+'–'+fmtShort(Math.max(...g.list.map(x=>x.e))):'';
+    return`<li><details><summary><span class="nm">${esc(g.name)}${g.sub?` <span class="sub">${esc(g.sub)}</span>`:''}</span><span class="meta">${plural(secs.size+(g.tba?g.tba.length:0),'section')} · ${hrs(mins)} · ${esc(dayStr(dset)||'—')}${span?' · '+span:''}</span>${n?` <span class="badge">${n} clash${n>1?'es':''}</span>`:''}</summary><div class="body">`+
+      meetTable(g.list,{room:kind!=='rooms',instr:kind==='rooms'})+(g.tba?`<p class="sub">Also: ${g.tba.map(S=>esc(S.label)+' (no time)').join(', ')}</p>`:'')+
+      (kind==='rooms'&&g.key?freeTimes(g.list):'')+(g.key?showBtn(kind==='rooms'?'room':'instr',g.name):'')+'</div></details></li>'}).join('')+'</ul>';
+}
+function drawCourses(V){
+  const g=new Map();for(const S of V.secs){if(!g.has(S.course.key))g.set(S.course.key,{c:S.course,list:[]});g.get(S.course.key).list.push(S)}
+  const arr=[...g.values()].sort((a,b)=>a.c.key.localeCompare(b.c.key,undefined,{numeric:true}));
+  if(!arr.length)return'<p class="empty-v">Nothing to show.</p>';
+  return`<p class="sub">${arr.length} courses. Tap one to see its sections.</p><ul class="lst">`+arr.map(({c,list})=>{
+    const cap=list.reduce((a,S)=>a+S.cap,0),ppl=[...new Set(list.flatMap(S=>S.instr))];
+    return`<li><details><summary><span class="nm">${esc(c.key)} <span class="sub">${esc(c.title)}</span></span><span class="meta">${plural(list.length,'section')}${cap?' · '+cap+' seats':''} · ${ppl.length} instructor${ppl.length===1?'':'s'}</span></summary><div class="body"><div class="tblwrap"><table class="mt"><thead><tr><th>Section</th><th>Meets</th><th>Instructor</th>${cap?'<th>Cap</th>':''}</tr></thead><tbody>`+
+      list.map(S=>`<tr><td class="n">${esc(S.sec.num||'—')}${S.sec.comp?' '+esc(S.sec.comp):''}${S.sec.cls?`<br><span class="sub">${esc(S.sec.cls)}</span>`:''}</td><td>${esc(meetText(S))}</td><td>${esc(S.instr.join(', ')||'—')}</td>${cap?`<td class="n">${S.cap||''}</td>`:''}</tr>`).join('')+
+      `</tbody></table></div>${showBtn('course',c.key)}</div></details></li>`}).join('')+'</ul>';
+}
+function drawClash(V,C){
+  const ok=new Set(cur().ok),inView=new Set(V.secs);
+  const row=(cls,key,main,small,fine)=>`<li class="${cls}"><span class="tx">${main}<small>${small}</small></span><button type="button" class="btn sm" data-fine="${esc(key)}" aria-pressed="${fine}">${fine?'Undo It’s Fine':'It’s Fine'}</button></li>`;
+  const cl=c=>row(c.fine?'fine':c.soft?'soft':'',c.key,`${c.kind==='room'?'Room':'Instructor'} <b>${esc(c.whoName)}</b>: ${secLine(c.a)} and ${secLine(c.b)}`,
+    esc(dayStr([...c.days].sort())+' '+fmt(c.s)+'–'+fmt(c.e)+' overlap')+(c.soft?' · same time, room, and instructor: probably cross-listed or combined':''),c.fine);
+  const live=C.filter(c=>!c.fine),soft=live.filter(c=>c.soft),hard=live.filter(c=>!c.soft),fine=C.filter(c=>c.fine);
+  const iss=M.issues.filter(i=>inView.has(i.S)),liveIss=iss.filter(i=>!ok.has(i.key)),fineIss=iss.filter(i=>ok.has(i.key));
+  const isRow=i=>row(ok.has(i.key)?'fine':i.lv==='bad'?'':i.lv==='soft'?'soft':'info',i.key,secLine(i.S),esc(i.t)+' · row '+(i.S.row+1)+' under the header',ok.has(i.key));
+  let h=`<h3 class="vh">Clashes (${hard.length})</h3>`+(hard.length?`<ul class="cl">${hard.map(cl).join('')}</ul>`:'<p class="sub">No room or instructor is booked twice at once.</p>');
+  if(soft.length)h+=`<h3 class="vh">Same Time, Same Room (${soft.length})</h3><p class="sub">Usually a cross-listed or combined pair. Mark the ones that are on purpose.</p><ul class="cl">${soft.map(cl).join('')}</ul>`;
+  const order={bad:0,soft:1,info:2},sorted=liveIss.sort((a,b)=>order[a.lv]-order[b.lv]);
+  h+=`<h3 class="vh">Needs a Look (${liveIss.filter(i=>i.lv!=='info').length})</h3>`+(sorted.length?`<ul class="cl">${sorted.map(isRow).join('')}</ul>`:'<p class="sub">Every row read cleanly.</p>');
+  if(fine.length||fineIss.length)h+=`<details class="mini"><summary><h3>Marked Fine (${fine.length+fineIss.length})</h3></summary><ul class="cl">${fine.map(cl).join('')}${fineIss.map(isRow).join('')}</ul></details>`;
+  return h;
+}
+function drawView(){
+  const box=$('viewBox');
+  if(!M||!M.sections.length){box.innerHTML='<p class="empty-v">No schedule yet. Choose a file above, paste cells, or tap <b>Load Example</b> to try a made-up term.</p>';txt('clashCt','');txt('filtMsg','');return}
+  const V=view(),C=clashes(V.meets),hard=C.filter(c=>!c.fine&&!c.soft).length;
+  txt('clashCt',hard?String(hard):'');
+  txt('filtMsg',V.filtered?'Showing '+plural(V.secs.length,'section')+' of '+M.sections.length.toLocaleString()+'.':'');
+  const v=st.view;
+  box.innerHTML=v==='week'?drawWeek(V,C):v==='rooms'?groupView(V,C,'rooms'):v==='people'?groupView(V,C,'people'):v==='courses'?drawCourses(V):v==='clash'?drawClash(V,C):drawSummary(V,C);
+}
+
+/* ---------- the open panel: terms, column choices ---------- */
+function drawTerms(){
+  const T=cur();
+  $('termSel').innerHTML=D.items.map(t=>`<option value="${esc(t.id)}"${t.id===D.cur?' selected':''}>${esc(t.name||'(unnamed term)')}${t.rows.length?'':' (empty)'}</option>`).join('');
+  $('termName').value=T.name;$('durA').value=T.durA;$('durB').value=T.durB;
+  const opts=['<option value="-1">(none)</option>'].concat(T.head.map((h,j)=>`<option value="${j}">${esc(h||'Column '+(j+1))}</option>`)).join('');
+  $('mapForm').innerHTML=T.head.length?FIELDS.map(([k,l])=>`<div><label for="map-${k}">${esc(l)}</label><select id="map-${k}" data-map="${k}">${opts}</select></div>`).join(''):'<p class="sub">Open a schedule first.</p>';
+  for(const[k]of FIELDS){const s=$('map-'+k);if(s)s.value=String(T.map[k]!=null?T.map[k]:-1)}
+  const subj=$('subjSel').value;
+  $('subjSel').innerHTML='<option value="">All subjects</option>'+(M?M.subjects:[]).map(s=>`<option${s===subj?' selected':''}>${esc(s)}</option>`).join('');
+}
+function drawAll(){if(!M)analyse();drawTerms();drawView()}
+function showIn(kind,val){
+  $('q').value=kind==='course'?val:val;$('subjSel').value='';st.view='week';saveSettings();sync();drawView();
+  txt('filtMsg','Showing '+val+' on the week grid. Clear the search to see everything.');
+  $('viewBox').scrollIntoView({block:'start'});
+}
+
+/* ---------- saving ---------- */
+function cleanCsv(){
+  const V=view(),head=['Course','Title','Section','Component','Class number','Capacity','Enrolled','Instructors','Days','Start','End','End guessed','Room','Building','Days and times as written'];
+  const lines=[head.map(csv).join(',')];
+  for(const S of V.secs){const ms=S.meets.length?S.meets:[null];
+    for(const m of ms)lines.push([S.course.key,S.course.title,S.sec.num,S.sec.comp,S.sec.cls,S.cap||'',S.enrl||'',S.instr.join('; '),m?dayStr(m.days):'',m?fmt(m.s):'',m?fmt(m.e):'',m&&m.guessed?'yes':'',m&&m.room?m.room.label:'',m&&m.room?m.room.bldg:'',S.when].map(csv).join(','))}
+  return lines.join('\r\n')+'\r\n';
+}
+const termBase=()=>slug(cur().name||'schedule')||'schedule';
+async function openProject(f){
+  try{if(f.size>MAX_FILE)throw new Error('big');const d=JSON.parse(await f.text());
+    const t=tidyTerm(d&&d.term?d.term:d);if(!t.rows.length)throw new Error('empty');
+    if(D.items.some(x=>x.id===t.id))t.id=newId();
+    const T=cur();if(!T.rows.length&&!T.name)D.items=D.items.filter(x=>x!==T);
+    D.items.push(t);if(D.items.length>MAX_TERMS)D.items.shift();D.cur=t.id;save();analyse();drawAll();txt('saveOut','Opened '+(t.name||f.name)+'.')}
+  catch(e){txt('saveOut','That file isn’t a SCHED project SCHED can read.')}
+}
+
+/* ---------- a made-up example term (no real people, rooms, or sections) ---------- */
+function exampleRows(){
+  const h=['Class Description / Topic','Section','Capacity','Requesting Instructor(s)','Days & Time','Room'];
+  const r=[
+    ['DEMO( 101)-Intro to Interactive Media','01(LEC)10001','90','Avery','TuTh 9:30AM - 10:45AM','Example Hall (EXH)-1400'],
+    ['DEMO( 101)-Intro to Interactive Media','02(LEC)10002','90','Blake','TuTh 2:00PM - 3:15PM','Example Hall (EXH)-1400'],
+    ['DEMO( 110)-Programming Studio I','01(LEL)10003','30','Casey','MoWeFr 8:00AM - 9:50AM','Sample Center (SMP)-2150'],
+    ['DEMO( 110)-Programming Studio I','02(LEL)10004','30','Devon','MoWeFr 3p','Sample Center (SMP)-2150'],
+    ['DEMO( 110)-Programming Studio I','03(LEL)10005','30','Casey (wants mornings)','MoWeFr 10:00AM - 11:50AM','Sample Center (SMP)-2150'],
+    ['DEMO( 120)-Game Design Studio','01(LEL)10006','30','Emery','MoWeFr 9:00AM - 10:50AM','Sample Center (SMP)-2150'],
+    ['DEMO( 120)-Game Design Studio','02(LEL)10007','30','Finley','MoWeFr 1:00PM - 2:50PM','Model Building (MOD)-1380'],
+    ['DEMO( 210)-Data Structures for Games','01(LEC)10008','40','Harper','MoWe 12:00PM - 1:15PM','Model Building (MOD)-1370'],
+    ['DEMO( 230)-Web Design','01(LEC)10009','35','Jordan','TR 3:30','Model Building (MOD)-1380'],
+    ['DEMO( 230)-Web Design','02(LEC)10010','35','Jordan','TuTh 3:30PM - 4:45PM','Model Building (MOD)-1370'],
+    ['DEMO( 310)-Physics for Games','01(LEC)10011','35','Kai','MoWe 2:00PM - 3:15PM','Example Hall (EXH)-2210'],
+    ['DEMO( 320)-Sound Design','01(LEC)10012','25','Emery','TuTh 11:00AM - 12:15PM','Sample Center (SMP)-1120'],
+    ['DEMO( 330)-3D Animation','01(LEL)10013','24','Logan / Morgan','TuTh 5:00PM - 6:50PM','Sample Center (SMP)-3110'],
+    ['DEMO( 410)-Senior Capstone','01(STU)10014','20','Avery','Fr 12:00PM - 2:50PM','Example Hall (EXH)-2210'],
+    ['DEMO( 450)-Topics: Accessible Games','01(LEC)10015','25','Blake','TuTh 2:00PM - 3:15PM','Model Building (MOD)-1380'],
+    ['DEMO( 650)-Topics: Accessible Games (grad)','01(LEC)10016','10','Blake','TuTh 2:00PM - 3:15PM','Model Building (MOD)-1380'],
+    ['DEMO( 499)-Co-op Seminar','01(SEM)10017','60','Harper','Online',''],
+    ['DEMO( 620)-Research Methods','01(LEC)10018','15','','We 6:00PM - 8:50PM','Example Hall (EXH)-2210'],
+    ['DEMO( 140)-Visual Design','01(LEC)10019','30','Quinn','TuTh 8:00AM - 9:15AM\nFr 9:00AM - 9:50AM','Model Building (MOD)-1370\nSample Center (SMP)-1120'],
+    ['DEMO( 140)-Visual Design','02(LEC)10020','30','Quinn','TuTh 9-10:15','Model Building (MOD)-1370'],
+    ['DEMO( 150)-Writing for Games','01(LEC)10021','30','Riley','Mo We 4-5:15pm','Example Hall (EXH)-1400']
+  ];
+  return[h,...r];
+}
+
+/* ---------- wiring ---------- */
+function wire(){
+  $('fileBtn').addEventListener('click',()=>{$('fileIn').value='';$('fileIn').click()});
+  $('fileIn').addEventListener('change',async()=>{const f=$('fileIn').files[0];if(!f)return;const m=$('openMsg');m.classList.remove('bad');
+    if(f.size>MAX_FILE){m.classList.add('bad');txt('openMsg','That file is over 25 MB. Save just the schedule’s sheet as .csv.');return}
+    txt('openMsg','Reading '+f.name+'…');
+    try{
+      if(/\.xlsx$/i.test(f.name)||/spreadsheetml/.test(f.type)){
+        const sheets=await readXlsx(await f.arrayBuffer());BOOK={sheets,name:f.name};
+        let k=sheets.findIndex(s=>/sched/i.test(s.name));if(k<0)k=0;
+        $('sheetSel').innerHTML=sheets.map((s,i)=>`<option value="${i}"${i===k?' selected':''}>${esc(s.name)}</option>`).join('');$('sheetRow').hidden=sheets.length<2;
+        useRows(await sheets[k].load(),f.name+(sheets.length>1?' ('+sheets[k].name+')':''));
+      }else if(/\.xls$/i.test(f.name)){m.classList.add('bad');txt('openMsg','Older .xls files can’t be read. Save the sheet as .xlsx or .csv and try again.')}
+      else{$('sheetRow').hidden=true;BOOK=null;useRows(parseDelimited(await f.text()),f.name)}
+    }catch(e){m.classList.add('bad');txt('openMsg',(e&&e.message&&/xlsx|sheets|browser|packing/.test(e.message)?e.message:'SCHED couldn’t read that file. Try saving it as .csv.'))}});
+  $('sheetSel').addEventListener('change',async()=>{if(!BOOK)return;const s=BOOK.sheets[+$('sheetSel').value];if(s)useRows(await s.load(),BOOK.name+' ('+s.name+')')});
+  $('pasteBtn').addEventListener('click',()=>{const t=$('pasteIn').value;if(!t.trim()){txt('openMsg','Paste some cells into the box first.');return}useRows(parseDelimited(t),'');$('pasteIn').value=''});
+  $('termName').addEventListener('input',()=>{cur().name=clean($('termName').value,80);save();const o=$('termSel').selectedOptions[0];if(o)o.textContent=cur().name||'(unnamed term)'});
+  $('mapForm').addEventListener('change',ev=>{const s=ev.target.closest('[data-map]');if(!s)return;cur().map[s.dataset.map]=+s.value;save();analyse();drawAll()});
+  for(const id of['durA','durB'])$(id).addEventListener('change',()=>{const v=Number($(id).value);if(Number.isFinite(v)){cur()[id]=clamp(Math.round(v),20,300);save();analyse();drawView()}$(id).value=cur()[id]});
+  $('termSel').addEventListener('change',()=>{D.cur=$('termSel').value;PICK=null;save();analyse();drawAll();txt('openMsg','')});
+  $('newTermBtn').addEventListener('click',()=>{if(D.items.length>=MAX_TERMS){txt('openMsg','That’s the most terms SCHED keeps. Forget one first.');return}
+    const t=blankTerm();D.items.push(t);D.cur=t.id;PICK=null;save();analyse();drawAll();txt('openMsg','New term. Give it a name, then choose its file.');$('termName').focus()});
+  $('exampleBtn').addEventListener('click',()=>{let T=cur();if(T.rows.length){if(D.items.length>=MAX_TERMS)return;T=blankTerm();D.items.push(T);D.cur=T.id}
+    T.name='Example term (made up)';PICK=null;useRows(exampleRows(),'the made-up example');});
+  twoTap('forgetBtn','Tap again to forget it',()=>{const T=cur();D.items=D.items.filter(x=>x!==T);if(!D.items.length)D.items.push(blankTerm());D.cur=D.items[0].id;PICK=null;save();analyse();drawAll();txt('openMsg','Forgot that term. It’s gone from this browser.');say('Term forgotten.')});
+  let qt=0;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(drawView,180)});
+  $('subjSel').addEventListener('change',drawView);$('daySel').addEventListener('change',drawView);
+  $('tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;saveSettings();sync();drawView()});
+  $('viewBox').addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-sec]');
+    if(b){PICK=+b.dataset.sec;document.querySelectorAll('.blk[aria-pressed="true"]').forEach(x=>x.setAttribute('aria-pressed','false'));
+      document.querySelectorAll('.blk[data-sec="'+PICK+'"]').forEach(x=>x.setAttribute('aria-pressed','true'));$('pickBox').innerHTML=pickHtml();return}
+    const s=ev.target.closest('[data-show]');if(s){showIn(s.dataset.show,s.dataset.val);return}
+    const g=ev.target.closest('[data-go]');if(g){st.view=g.dataset.go;saveSettings();sync();drawView();return}
+    const f=ev.target.closest('[data-fine]');if(f){const T=cur(),k=f.dataset.fine,i=T.ok.indexOf(k);if(i>=0)T.ok.splice(i,1);else T.ok.push(k);save();drawView();say(i>=0?'Marked as a problem again.':'Marked fine.')}
+  });
+  $('csvBtn').addEventListener('click',()=>{if(!M.sections.length){txt('saveOut','Open a schedule first.');return}saveFile(termBase()+'-clean.csv',new Blob([cleanCsv()],{type:'text/csv'}),$('saveOut'))});
+  $('projBtn').addEventListener('click',()=>{if(!cur().rows.length){txt('saveOut','Open a schedule first.');return}
+    saveFile(termBase()+SPEC.ext,new Blob([JSON.stringify({app:'SCHED',version:VERSION,saved:new Date().toISOString(),term:cur()})],{type:'application/json'}),$('saveOut'))});
+  $('openProjBtn').addEventListener('click',()=>{$('projIn').value='';$('projIn').click()});
+  $('projIn').addEventListener('change',()=>{const f=$('projIn').files[0];if(f)openProject(f)});
+  $('printBtn').addEventListener('click',()=>{window.print()});
+}
+
+APP.onSync=()=>{document.querySelectorAll('#tabs [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===st.view)))};
+APP.onStart=()=>{
+  D=tidyData(store.get(TKEY));analyse();wire();drawAll();
+  if(!store.get(TKEY)&&!store.set(TKEY,D))txt('openMsg','This browser isn’t keeping your work (it may be private browsing). Use Save Project before you leave.');
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
