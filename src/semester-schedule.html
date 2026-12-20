@@ -13,7 +13,7 @@
  "code": "SCHED",
  "name": "Semester Schedule Dashboard",
  "tagline": "Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.",
- "version": "0.2.1",
+ "version": "0.3",
  "date": "20 Dec 2026",
  "unit": {
   "one": "section",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "0.3: Which Term Is This? asks for the semester, year, and students (undergraduate or graduate) after a file opens, since SIS exports don’t say, and the term heads every view, printout, saved CSV, and file name. Each file opens as its own term instead of replacing the one showing. Graduate exports re",
   "0.2.1: checked against the fall SIS export, which has a Room column. “Instructor Provided” and similar room values are listed but not counted as campus rooms or checked for clashes.",
   "0.2: reads RIT’s SIS class search export (.xlsx) cleanly: “Fit Schedule” is no longer taken for the meeting times, a file with no Room column skips the room checks and says so, Enrollment shows seats filled and full sections, and course attributes read tidily.",
   "0.1: first version. Open a semester’s schedule from a .csv or .xlsx file (or paste cells), match its columns, and see a Summary, a Week Grid by day and time, Rooms, Instructors, Courses, and Conflicts (room and instructor double-bookings, plus rows that need a look). Filter everything with one searc"
@@ -451,6 +452,16 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
   #viewBox details{display:block}
   #viewBox .btn{display:none}
 }
+fieldset.termbox{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:12px 0 4px}
+fieldset.termbox legend{font-weight:700;font-size:16px;padding:0 6px}
+fieldset.termbox.need{border:2px solid #B26A00;box-shadow:inset 4px 0 0 #B26A00}
+.three{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+@media (max-width:560px){.three{grid-template-columns:1fr 1fr}.three>div:last-child{grid-column:1/-1}}
+.termhead{font-size:18px;margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.termhead .sub{font-size:14px}
+.termhead.need{color:#9A5B00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .termhead.need{color:#F0B45A}}
+:root[data-theme="dark"] .termhead.need{color:#F0B45A}
 /* ==== APP CSS END ==== */
 </style>
 </head>
@@ -470,7 +481,9 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="sub tip" id="t-open" hidden>
         <h4>What to open</h4>
         <ul>
-          <li>Export the semester’s schedule from Google Sheets or Excel as a <b>.csv</b> file (File, Download, Comma-separated values), or save it as an <b>.xlsx</b> file. Then tap <b>Choose File</b>.</li>
+          <li>From SIS, run a class search and use its download button to save an .xlsx file. Fall, spring, undergraduate, and graduate exports all work. After it opens, pick the term under <b>Which Term Is This?</b>, since the export doesn’t say.</li>
+          <li>Each file you open becomes its own term in the <b>Term</b> list, so a fall file doesn’t replace a spring one.</li>
+          <li>Or export the semester’s schedule from Google Sheets or Excel as a <b>.csv</b> file (File, Download, Comma-separated values), or save it as an <b>.xlsx</b> file. Then tap <b>Choose File</b>.</li>
           <li>One row per class section works best. The columns can be in any order: SCHED looks for the course, section, instructor, days and times, room, and capacity, and you can fix its guesses under <b>Match the Columns</b>.</li>
           <li>If the file picker won’t open, copy the cells in your spreadsheet and paste them into the box under <b>Or Paste Cells</b>.</li>
         </ul>
@@ -489,8 +502,6 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
           <button type="button" class="btn" id="newTermBtn">New Term</button>
           <button type="button" class="btn" id="exampleBtn">Load Example</button>
         </div>
-        <label for="termName">Term name</label>
-        <input type="text" id="termName" maxlength="80" placeholder="For example, Spring 2261" autocomplete="off">
         <div class="btns">
           <button type="button" class="btn primary" id="fileBtn">Choose File</button>
           <span class="sub">.csv, .xlsx, .tsv, or .txt</span>
@@ -498,6 +509,17 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
         <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Choose a schedule file">
         <div id="sheetRow" hidden><label for="sheetSel">Sheet in this workbook</label><select id="sheetSel"></select></div>
         <p class="status" id="openMsg" aria-live="polite"></p>
+        <fieldset class="termbox" id="termBox">
+          <legend>Which Term Is This?</legend>
+          <p class="sub">SIS exports don’t say which term they’re from, so pick it here. It shows at the top of every view, in printouts, and in saved files.</p>
+          <div class="three">
+            <div><label for="tSeason">Semester</label><select id="tSeason"><option value="">Pick one</option><option>Fall</option><option>Spring</option><option>Summer</option><option>Intersession</option></select></div>
+            <div><label for="tYear">Year</label><input type="number" id="tYear" min="2000" max="2100" step="1" inputmode="numeric" placeholder="2027"></div>
+            <div><label for="tLevel">Students</label><select id="tLevel"><option value="">Not saying</option><option>Undergraduate</option><option>Graduate</option><option>Undergraduate and Graduate</option></select></div>
+          </div>
+          <label for="termName">Note (optional)</label>
+          <input type="text" id="termName" maxlength="80" placeholder="For example, IGME only, or draft 2" autocomplete="off">
+        </fieldset>
         <details class="mini" id="pasteBox" data-ui="pasteSec">
           <summary><h3>Or Paste Cells</h3></summary>
           <label for="pasteIn" class="sr">Paste the schedule’s cells here</label>
@@ -589,10 +611,10 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     </details>
   </div>
 </main>
-<p class="foot">SCHED 0.2.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SCHED 0.3, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SCHED: Semester Schedule Dashboard 0.2.1. Made with Manifest 1.15.1 (core 1.7.3).
+/* SCHED: Semester Schedule Dashboard 0.3. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -947,11 +969,16 @@ addSettings({view:'sum'},{view:['sum','week','rooms','people','courses','clash']
 /* ---------- tidy helpers (house rule 8) ---------- */
 const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||MAX_CELL);
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const blankTerm=()=>({id:newId(),name:'',head:[],rows:[],map:{},durA:110,durB:75,ok:[],file:''});
+const SEASONS=['Fall','Spring','Summer','Intersession'],LEVELS=['Undergraduate','Graduate','Undergraduate and Graduate'];
+const blankTerm=()=>({id:newId(),name:'',season:'',year:0,level:'',head:[],rows:[],map:{},durA:110,durB:75,ok:[],file:''});
+const termSet=t=>!!(t.season&&t.year);
+function termLabel(t){const a=[t.season&&t.year?t.season+' '+t.year:t.season||(t.year?String(t.year):''),t.level,t.name].filter(Boolean).join(' · ');return a||(t.rows.length?'Term not set':'(empty)')}
 function tidyTerm(t){
   t=t&&typeof t==='object'?t:{};const o=blankTerm();
   if(typeof t.id==='string'&&/^[\w-]{1,40}$/.test(t.id))o.id=t.id;
   o.name=clean(t.name,80);o.file=clean(t.file,120);
+  if(SEASONS.includes(t.season))o.season=t.season;if(LEVELS.includes(t.level))o.level=t.level;
+  {const y=Number(t.year);if(Number.isInteger(y)&&y>=2000&&y<=2100)o.year=y}
   o.head=Array.isArray(t.head)?t.head.slice(0,MAX_COLS).map(c=>clean(c,120)):[];
   o.rows=Array.isArray(t.rows)?t.rows.slice(0,MAX_ROWS).filter(Array.isArray).map(r=>r.slice(0,MAX_COLS).map(c=>clean(c))):[];
   if(t.map&&typeof t.map==='object')for(const[k]of FIELDS){const v=t.map[k];if(Number.isInteger(v)&&v>=-1&&v<MAX_COLS)o.map[k]=v}
@@ -1050,12 +1077,13 @@ function useRows(rows,fileName){
   const head=rows[h]||[];const body=rows.slice(h+1).filter(r=>r.some(c=>c));
   if(!body.length){txt('openMsg','That had no rows SCHED could read.');$('openMsg').classList.add('bad');return}
   const T=cur();T.head=head.map(c=>c||'');T.rows=body.slice(0,MAX_ROWS);T.file=clean(fileName,120);T.map=guessMap(T.head,T.rows);
-  if(!T.name)T.name=clean(fileName.replace(/\.[^.]+$/,''),80);
   save();analyse();drawAll();
   const n=M.sections.length;$('openMsg').classList.remove('bad');
   txt('openMsg','Read '+plural(n,'section')+' from '+(fileName||'the pasted cells')+(body.length>MAX_ROWS?' (only the first '+MAX_ROWS+' rows).':'.')+(()=>{const bad=new Set(M.issues.filter(i=>i.lv!=='info').map(i=>i.S)).size,tba=M.sections.filter(S=>S.none==='tba').length;return(bad?' '+plural(bad,'row')+(bad===1?' needs':' need')+' a look (see Conflicts).':'')+(tba?' '+plural(tba,'section')+(tba===1?' has':' have')+' no set time (TBA).':'')})());
+  if(!termSet(T)){const b=$('termBox');b.classList.add('need');reveal(b);$('openMsg').textContent+=' Now pick the term below: the file doesn’t say which one it is.';setTimeout(()=>$('tSeason').focus(),50)}
   say('Schedule read: '+plural(n,'section')+'.');
 }
+function freshTerm(){const T=cur();if(T.rows.length&&D.items.length<MAX_TERMS){const t=blankTerm();D.items.push(t);D.cur=t.id;PICK=null;return true}return false}
 function guessMap(head,rows){
   const map={},used=new Set();
   const order=['when','days','start','end','instr','section','course','title','room','enrl','cap'];
@@ -1125,7 +1153,7 @@ function parseInstr(s){
   const names=[],notes=[];
   for(let p of String(s||'').split(/\s*(?:;|\/|&|\n|\band\b|\+)\s*/i)){
     p=p.replace(/\(([^)]*)\)?/g,(x,n)=>{if(n.trim())notes.push(n.trim());return''}).trim().replace(/[,\s]+$/,'');
-    p=p.replace(/^[-–\s]+/,'');if(!p||/^(tba|tbd|staff|n\/?a|none|\?+|to be (determined|announced|assigned))$/i.test(p))continue;names.push(p.slice(0,60))}
+    p=p.replace(/^[-–\s]+/,'');if(!p||/^(tba|tbd|staff|n\/?a|none|\?+|to be (determined|announced|assigned))$/i.test(p))continue;p=p.slice(0,60);if(!names.some(n=>nameKey(n)===nameKey(p)))names.push(p)}
   return{names,notes};
 }
 function parseRoom(s){
@@ -1160,7 +1188,7 @@ function analyse(){
       return}
     if(!cText&&!sText&&!when)return;
     const c=parseCourse(cText),sc=parseSection(sText);if(mp.title>=0&&get(r,'title'))c.title=get(r,'title');
-    w.meets.forEach((m,i)=>{m.room=rooms.length===w.meets.length?rooms[i]:rooms[0]||null});
+    w.meets.forEach((m,i)=>{m.room=rooms.length===w.meets.length?rooms[i]:rooms[0]||null;m.dup=w.meets.slice(0,i).some(o=>o.s===m.s&&o.e===m.e&&o.days.join()===m.days.join())});
     const other=[];T.head.forEach((h,j)=>{const v=String(r[j]||'').trim().replace(/\s*\n\s*/g,', ');if(!Object.values(mp).includes(j)&&v)other.push([h||'Column '+(j+1),v])});
     const S={i:sections.length,row:ri,course:c,sec:sc,label:c.key+(sc.num?'-'+sc.num:''),cap:parseInt(get(r,'cap'),10)||0,enrl:parseInt(get(r,'enrl'),10)||0,
       instr:ins.names,inotes:ins.notes,meets:w.meets,none:w.none,when,roomText:get(r,'room'),other,issues:[]};
@@ -1185,7 +1213,7 @@ function view(){
   const q=($('q').value||'').trim().toLowerCase(),subj=$('subjSel').value,day=$('daySel').value;
   const dayN=day==='all'?-1:+day;
   const secs=M.sections.filter(S=>(!subj||S.course.subj===subj)&&(!q||[S.label,S.course.title,S.instr.join(' '),S.meets.map(m=>m.room?m.room.label+' '+m.room.full:'').join(' '),S.sec.cls,S.when].join(' ').toLowerCase().includes(q)));
-  const meets=[];for(const S of secs)for(const m of S.meets)for(const d of m.days)if(dayN<0||d===dayN)meets.push({S,m,d,s:m.s,e:m.e,room:m.room});
+  const meets=[];for(const S of secs)for(const m of S.meets)for(const d of m.days)if(dayN<0||d===dayN)meets.push({S,m,d,s:m.s,e:m.e,room:m.room,dup:!!m.dup});
   return{secs,meets,dayN,filtered:!!(q||subj||dayN>=0)};
 }
 function clashes(meets){
@@ -1198,7 +1226,7 @@ function clashes(meets){
     for(const[id,list]of g){list.sort((a,b)=>a.s-b.s);const who=id.slice(0,id.lastIndexOf('@'));
       for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length&&list[j].s<list[i].e;j++)if(list[j].S!==list[i].S)add(kind,who,list[i],list[j],list[i].d)}};
   by(x=>x.room&&!x.room.online?x.room.label:null,'room');
-  by(x=>x.S.instr.map(n=>nameKey(n)),'instr');
+  by(x=>x.dup?null:x.S.instr.map(n=>nameKey(n)),'instr');
   for(const c of out){if(c.kind==='instr'){const n=c.a.instr.find(n=>nameKey(n)===c.who);c.whoName=n||c.who}else c.whoName=c.who;
     c.soft=c.same&&c.sameRoom&&c.shared}   /* same time and room: probably cross-listed or combined */
   return out;
@@ -1230,8 +1258,8 @@ function freeTimes(list){
 
 /* ---------- the views ---------- */
 function drawSummary(V,C){
-  const secs=V.secs,meets=V.meets;
-  const courses=new Set(secs.map(S=>S.course.key)),people=new Set(secs.flatMap(S=>S.instr.map(nameKey))),rooms=new Set(meets.filter(x=>x.room&&!x.room.online).map(x=>x.room.label));
+  const secs=V.secs,allMeets=V.meets,meets=allMeets.filter(x=>!x.dup);
+  const courses=new Set(secs.map(S=>S.course.key)),people=new Set(secs.flatMap(S=>S.instr.map(nameKey))),rooms=new Set(allMeets.filter(x=>x.room&&!x.room.online).map(x=>x.room.label));
   const mins=meets.reduce((a,x)=>a+(x.e-x.s),0),open=C.filter(c=>!c.fine&&!c.soft).length,look=M.issues.filter(i=>i.lv!=='info'&&!cur().ok.includes(i.key)&&secs.includes(i.S)).length;
   const seats=secs.reduce((a,S)=>a+S.cap,0),enrl=secs.reduce((a,S)=>a+S.enrl,0),full=secs.filter(S=>S.cap&&S.enrl>=S.cap).length;
   let h=`<div class="tiles">
@@ -1256,7 +1284,7 @@ function drawSummary(V,C){
     return`<h3 class="vh">${title}</h3><div class="bars">`+pairs.map(([n,v])=>`<div class="brow"><span class="nm" title="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="n">${unit(v)}</span></div>`).join('')+'</div>'};
   const perDay=days.map(d=>[DAYFULL[d],meets.filter(x=>x.d===d).length]);
   h+=`<h3 class="vh">Meetings by Day</h3><div class="bars">`+perDay.map(([n,v])=>`<div class="brow"><span class="nm">${n}</span><span class="tr"><i style="width:${(v/Math.max(1,...perDay.map(p=>p[1]))*100).toFixed(1)}%"></i></span><span class="n">${v}</span></div>`).join('')+'</div>';
-  const rm=new Map();for(const x of meets)if(x.room&&!x.room.online)rm.set(x.room.label,(rm.get(x.room.label)||0)+x.e-x.s);
+  const rm=new Map();for(const x of allMeets)if(x.room&&!x.room.online)rm.set(x.room.label,(rm.get(x.room.label)||0)+x.e-x.s);
   if(rm.size)h+=barList('Busiest Rooms',[...rm],hrs);
   const pm=new Map();for(const x of meets)for(const n of x.S.instr)pm.set(n,(pm.get(n)||0)+x.e-x.s);
   if(pm.size)h+=barList('Most Class Time (Instructors)',[...pm],hrs);
@@ -1297,7 +1325,7 @@ function groupView(V,C,kind){
   const groups=new Map(),bad=new Map();
   for(const c of C)if(!c.fine&&!c.soft&&c.kind===(kind==='rooms'?'room':'instr'))bad.set(c.who,(bad.get(c.who)||0)+1);
   if(kind==='rooms'){for(const x of V.meets){const k=x.room?x.room.label:'(no room)';if(!groups.has(k))groups.set(k,{name:k,sub:x.room&&x.room.bldg!==k?x.room.bldg:'',list:[],key:x.room?x.room.label:''});groups.get(k).list.push(x)}}
-  else{for(const x of V.meets){const ns=x.S.instr.length?x.S.instr:['(no instructor)'];for(const n of ns){const k=n==='(no instructor)'?n:nameKey(n);if(!groups.has(k))groups.set(k,{name:n,list:[],key:n==='(no instructor)'?'':k});groups.get(k).list.push(x)}}
+  else{for(const x of V.meets.filter(x=>!x.dup)){const ns=x.S.instr.length?x.S.instr:['(no instructor)'];for(const n of ns){const k=n==='(no instructor)'?n:nameKey(n);if(!groups.has(k))groups.set(k,{name:n,list:[],key:n==='(no instructor)'?'':k});groups.get(k).list.push(x)}}
     for(const S of V.secs)if(!S.meets.length)for(const n of S.instr){const k=nameKey(n);if(!groups.has(k))groups.set(k,{name:n,list:[],key:k});(groups.get(k).tba=groups.get(k).tba||[]).push(S)}}
   const arr=[...groups.values()].sort((a,b)=>(a.key?0:1)-(b.key?0:1)||a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(!arr.length)return'<p class="empty-v">Nothing to show.</p>';
@@ -1340,15 +1368,16 @@ function drawView(){
   const V=view(),C=clashes(V.meets),hard=C.filter(c=>!c.fine&&!c.soft).length;
   txt('clashCt',hard?String(hard):'');
   txt('filtMsg',V.filtered?'Showing '+plural(V.secs.length,'section')+' of '+M.sections.length.toLocaleString()+'.':'');
+  const T=cur(),th=termSet(T)?`<p class="termhead"><b>${esc(termLabel(T))}</b>${T.file?`<span class="sub">from ${esc(T.file)}</span>`:''}</p>`:`<p class="termhead need"><b>${T.name?esc(T.name)+': ':''}Term not set.</b> <button type="button" class="btn sm" data-term="1">Pick the Term</button></p>`;
   const v=st.view;
-  box.innerHTML=v==='week'?drawWeek(V,C):v==='rooms'?groupView(V,C,'rooms'):v==='people'?groupView(V,C,'people'):v==='courses'?drawCourses(V):v==='clash'?drawClash(V,C):drawSummary(V,C);
+  box.innerHTML=th+(v==='week'?drawWeek(V,C):v==='rooms'?groupView(V,C,'rooms'):v==='people'?groupView(V,C,'people'):v==='courses'?drawCourses(V):v==='clash'?drawClash(V,C):drawSummary(V,C));
 }
 
 /* ---------- the open panel: terms, column choices ---------- */
 function drawTerms(){
   const T=cur();
-  $('termSel').innerHTML=D.items.map(t=>`<option value="${esc(t.id)}"${t.id===D.cur?' selected':''}>${esc(t.name||'(unnamed term)')}${t.rows.length?'':' (empty)'}</option>`).join('');
-  $('termName').value=T.name;$('durA').value=T.durA;$('durB').value=T.durB;
+  $('termSel').innerHTML=D.items.map(t=>`<option value="${esc(t.id)}"${t.id===D.cur?' selected':''}>${esc(termLabel(t))}</option>`).join('');
+  $('termName').value=T.name;$('tSeason').value=T.season;$('tYear').value=T.year||'';$('tLevel').value=T.level;$('termBox').classList.toggle('need',!!T.rows.length&&!termSet(T));$('durA').value=T.durA;$('durB').value=T.durB;
   const opts=['<option value="-1">(none)</option>'].concat(T.head.map((h,j)=>`<option value="${j}">${esc(h||'Column '+(j+1))}</option>`)).join('');
   $('mapForm').innerHTML=T.head.length?FIELDS.map(([k,l])=>`<div><label for="map-${k}">${esc(l)}</label><select id="map-${k}" data-map="${k}">${opts}</select></div>`).join(''):'<p class="sub">Open a schedule first.</p>';
   for(const[k]of FIELDS){const s=$('map-'+k);if(s)s.value=String(T.map[k]!=null?T.map[k]:-1)}
@@ -1364,19 +1393,19 @@ function showIn(kind,val){
 
 /* ---------- saving ---------- */
 function cleanCsv(){
-  const V=view(),head=['Course','Title','Section','Component','Class number','Capacity','Enrolled','Instructors','Days','Start','End','End guessed','Room','Building','Days and times as written'];
+  const V=view(),TL=termSet(cur())?termLabel(cur()):cur().name,head=['Term','Course','Title','Section','Component','Class number','Capacity','Enrolled','Instructors','Days','Start','End','End guessed','Room','Building','Days and times as written'];
   const lines=[head.map(csv).join(',')];
   for(const S of V.secs){const ms=S.meets.length?S.meets:[null];
-    for(const m of ms)lines.push([S.course.key,S.course.title,S.sec.num,S.sec.comp,S.sec.cls,S.cap||'',S.enrl||'',S.instr.join('; '),m?dayStr(m.days):'',m?fmt(m.s):'',m?fmt(m.e):'',m&&m.guessed?'yes':'',m&&m.room?m.room.label:'',m&&m.room?m.room.bldg:'',S.when].map(csv).join(','))}
+    for(const m of ms)lines.push([TL,S.course.key,S.course.title,S.sec.num,S.sec.comp,S.sec.cls,S.cap||'',S.enrl||'',S.instr.join('; '),m?dayStr(m.days):'',m?fmt(m.s):'',m?fmt(m.e):'',m&&m.guessed?'yes':'',m&&m.room?m.room.label:'',m&&m.room?m.room.bldg:'',S.when].map(csv).join(','))}
   return lines.join('\r\n')+'\r\n';
 }
-const termBase=()=>slug(cur().name||'schedule')||'schedule';
+const termBase=()=>{const T=cur();return slug(termSet(T)||T.name?termLabel(T):'schedule')||'schedule'};
 async function openProject(f){
   try{if(f.size>MAX_FILE)throw new Error('big');const d=JSON.parse(await f.text());
     const t=tidyTerm(d&&d.term?d.term:d);if(!t.rows.length)throw new Error('empty');
     if(D.items.some(x=>x.id===t.id))t.id=newId();
-    const T=cur();if(!T.rows.length&&!T.name)D.items=D.items.filter(x=>x!==T);
-    D.items.push(t);if(D.items.length>MAX_TERMS)D.items.shift();D.cur=t.id;save();analyse();drawAll();txt('saveOut','Opened '+(t.name||f.name)+'.')}
+    const T=cur();if(!T.rows.length&&!T.name&&!termSet(T))D.items=D.items.filter(x=>x!==T);
+    D.items.push(t);if(D.items.length>MAX_TERMS)D.items.shift();D.cur=t.id;save();analyse();drawAll();txt('saveOut','Opened '+(termSet(t)||t.name?termLabel(t):f.name)+'.')}
   catch(e){txt('saveOut','That file isn’t a SCHED project SCHED can read.')}
 }
 
@@ -1414,7 +1443,7 @@ function wire(){
   $('fileBtn').addEventListener('click',()=>{$('fileIn').value='';$('fileIn').click()});
   $('fileIn').addEventListener('change',async()=>{const f=$('fileIn').files[0];if(!f)return;const m=$('openMsg');m.classList.remove('bad');
     if(f.size>MAX_FILE){m.classList.add('bad');txt('openMsg','That file is over 25 MB. Save just the schedule’s sheet as .csv.');return}
-    txt('openMsg','Reading '+f.name+'…');
+    freshTerm();txt('openMsg','Reading '+f.name+'…');
     try{
       if(/\.xlsx$/i.test(f.name)||/spreadsheetml/.test(f.type)){
         const sheets=await readXlsx(await f.arrayBuffer());BOOK={sheets,name:f.name};
@@ -1425,15 +1454,18 @@ function wire(){
       else{$('sheetRow').hidden=true;BOOK=null;useRows(parseDelimited(await f.text()),f.name)}
     }catch(e){m.classList.add('bad');txt('openMsg',(e&&e.message&&/xlsx|sheets|browser|packing/.test(e.message)?e.message:'SCHED couldn’t read that file. Try saving it as .csv.'))}});
   $('sheetSel').addEventListener('change',async()=>{if(!BOOK)return;const s=BOOK.sheets[+$('sheetSel').value];if(s)useRows(await s.load(),BOOK.name+' ('+s.name+')')});
-  $('pasteBtn').addEventListener('click',()=>{const t=$('pasteIn').value;if(!t.trim()){txt('openMsg','Paste some cells into the box first.');return}useRows(parseDelimited(t),'');$('pasteIn').value=''});
-  $('termName').addEventListener('input',()=>{cur().name=clean($('termName').value,80);save();const o=$('termSel').selectedOptions[0];if(o)o.textContent=cur().name||'(unnamed term)'});
+  $('pasteBtn').addEventListener('click',()=>{const t=$('pasteIn').value;if(!t.trim()){txt('openMsg','Paste some cells into the box first.');return}freshTerm();useRows(parseDelimited(t),'');$('pasteIn').value=''});
+  const termChanged=()=>{const T=cur();T.name=clean($('termName').value,80);T.season=SEASONS.includes($('tSeason').value)?$('tSeason').value:'';T.level=LEVELS.includes($('tLevel').value)?$('tLevel').value:'';
+    const y=Number($('tYear').value);T.year=Number.isInteger(y)&&y>=2000&&y<=2100?y:0;save();
+    const o=$('termSel').selectedOptions[0];if(o)o.textContent=termLabel(T);$('termBox').classList.toggle('need',!!T.rows.length&&!termSet(T));if(termSet(T)){const m=$('openMsg');m.textContent=m.textContent.replace(/ Now pick the term below:.*$/,'')}drawView()};
+  $('termName').addEventListener('input',termChanged);for(const id of['tSeason','tLevel','tYear'])$(id).addEventListener('change',termChanged);
   $('mapForm').addEventListener('change',ev=>{const s=ev.target.closest('[data-map]');if(!s)return;cur().map[s.dataset.map]=+s.value;save();analyse();drawAll()});
   for(const id of['durA','durB'])$(id).addEventListener('change',()=>{const v=Number($(id).value);if(Number.isFinite(v)){cur()[id]=clamp(Math.round(v),20,300);save();analyse();drawView()}$(id).value=cur()[id]});
   $('termSel').addEventListener('change',()=>{D.cur=$('termSel').value;PICK=null;save();analyse();drawAll();txt('openMsg','')});
   $('newTermBtn').addEventListener('click',()=>{if(D.items.length>=MAX_TERMS){txt('openMsg','That’s the most terms SCHED keeps. Forget one first.');return}
-    const t=blankTerm();D.items.push(t);D.cur=t.id;PICK=null;save();analyse();drawAll();txt('openMsg','New term. Give it a name, then choose its file.');$('termName').focus()});
+    const t=blankTerm();D.items.push(t);D.cur=t.id;PICK=null;save();analyse();drawAll();txt('openMsg','New term. Choose its file, then pick the term.');$('fileBtn').focus()});
   $('exampleBtn').addEventListener('click',()=>{let T=cur();if(T.rows.length){if(D.items.length>=MAX_TERMS)return;T=blankTerm();D.items.push(T);D.cur=T.id}
-    T.name='Example term (made up)';PICK=null;useRows(exampleRows(),'the made-up example');});
+    Object.assign(T,{name:'Example (made up)',season:'Spring',year:2099,level:''});PICK=null;useRows(exampleRows(),'the made-up example');});
   twoTap('forgetBtn','Tap again to forget it',()=>{const T=cur();D.items=D.items.filter(x=>x!==T);if(!D.items.length)D.items.push(blankTerm());D.cur=D.items[0].id;PICK=null;save();analyse();drawAll();txt('openMsg','Forgot that term. It’s gone from this browser.');say('Term forgotten.')});
   let qt=0;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(drawView,180)});
   $('subjSel').addEventListener('change',drawView);$('daySel').addEventListener('change',drawView);
@@ -1443,6 +1475,7 @@ function wire(){
     if(b){PICK=+b.dataset.sec;document.querySelectorAll('.blk[aria-pressed="true"]').forEach(x=>x.setAttribute('aria-pressed','false'));
       document.querySelectorAll('.blk[data-sec="'+PICK+'"]').forEach(x=>x.setAttribute('aria-pressed','true'));$('pickBox').innerHTML=pickHtml();return}
     const s=ev.target.closest('[data-show]');if(s){showIn(s.dataset.show,s.dataset.val);return}
+    if(ev.target.closest('[data-term]')){const b=$('termBox');reveal(b);b.scrollIntoView({block:'center'});$('tSeason').focus();return}
     const g=ev.target.closest('[data-go]');if(g){st.view=g.dataset.go;saveSettings();sync();drawView();return}
     const f=ev.target.closest('[data-fine]');if(f){const T=cur(),k=f.dataset.fine,i=T.ok.indexOf(k);if(i>=0)T.ok.splice(i,1);else T.ok.push(k);save();drawView();say(i>=0?'Marked as a problem again.':'Marked fine.')}
   });
