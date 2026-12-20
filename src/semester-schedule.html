@@ -13,7 +13,7 @@
  "code": "SCHED",
  "name": "Semester Schedule Dashboard",
  "tagline": "Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.",
- "version": "0.2",
+ "version": "0.2.1",
  "date": "20 Dec 2026",
  "unit": {
   "one": "section",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "0.2.1: checked against the fall SIS export, which has a Room column. “Instructor Provided” and similar room values are listed but not counted as campus rooms or checked for clashes.",
   "0.2: reads RIT’s SIS class search export (.xlsx) cleanly: “Fit Schedule” is no longer taken for the meeting times, a file with no Room column skips the room checks and says so, Enrollment shows seats filled and full sections, and course attributes read tidily.",
   "0.1: first version. Open a semester’s schedule from a .csv or .xlsx file (or paste cells), match its columns, and see a Summary, a Week Grid by day and time, Rooms, Instructors, Courses, and Conflicts (room and instructor double-bookings, plus rows that need a look). Filter everything with one searc"
  ],
@@ -588,10 +589,10 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     </details>
   </div>
 </main>
-<p class="foot">SCHED 0.2, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SCHED 0.2.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SCHED: Semester Schedule Dashboard 0.2. Made with Manifest 1.15.1 (core 1.7.3).
+/* SCHED: Semester Schedule Dashboard 0.2.1. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1130,6 +1131,7 @@ function parseInstr(s){
 function parseRoom(s){
   s=String(s||'').trim();if(!s||/^(tba|tbd|-+|none|n\/?a)$/i.test(s))return null;
   if(/^(online|remote|virtual|zoom|async)/i.test(s))return{label:'Online',bldg:'Online',full:s,online:true};
+  if(/^(instructor provided|off.?campus|to be (determined|announced)|see (instructor|notes))/i.test(s))return{label:s.slice(0,40),bldg:'Not a campus room',full:s,online:true};
   const m=/^(.*?)\s*\(([A-Za-z0-9]{2,6})\)\s*[-–]?\s*([\w.-]+)$/.exec(s);
   if(m)return{label:m[2].toUpperCase()+'-'+m[3],bldg:m[1].trim()||m[2].toUpperCase(),code:m[2].toUpperCase(),full:s};
   const n=/^([A-Za-z]{2,6}|\d{2,3})[\s-]+([A-Za-z]?\d[\w.]*)$/.exec(s);
