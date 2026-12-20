@@ -13,7 +13,7 @@
  "code": "SCHED",
  "name": "Semester Schedule Dashboard",
  "tagline": "Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.",
- "version": "0.1",
+ "version": "0.2",
  "date": "20 Dec 2026",
  "unit": {
   "one": "section",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "0.2: reads RIT’s SIS class search export (.xlsx) cleanly: “Fit Schedule” is no longer taken for the meeting times, a file with no Room column skips the room checks and says so, Enrollment shows seats filled and full sections, and course attributes read tidily.",
   "0.1: first version. Open a semester’s schedule from a .csv or .xlsx file (or paste cells), match its columns, and see a Summary, a Week Grid by day and time, Rooms, Instructors, Courses, and Conflicts (room and instructor double-bookings, plus rows that need a look). Filter everything with one searc"
  ],
  "credits": [
@@ -593,10 +594,10 @@ table.mt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     </details>
   </div>
 </main>
-<p class="foot">SCHED 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SCHED 0.2, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SCHED: Semester Schedule Dashboard 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+/* SCHED: Semester Schedule Dashboard 0.2. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -943,7 +944,7 @@ const FIELDS=[
   ['start','Start time, if in its own column'],['end','End time, if in its own column'],['room','Room'],['cap','Capacity'],['enrl','Enrolled']];
 const GUESS={
   course:/class desc|course|topic|^class$|catalog/i, title:/^(course )?title$|^descr/i, section:/sect|class n(br|um)/i,
-  instr:/instruct|faculty|teacher|professor/i, when:/days?\s*(&|and)?\s*times?|meeting|pattern|^when$|schedule/i,
+  instr:/instruct|faculty|teacher|professor/i, when:/days?\s*(&|and)?\s*times?|meeting|pattern|^when$|^schedule$/i,
   days:/^days?$/i, start:/start|begin/i, end:/^end|end time|stop/i, room:/room|location|facility|bldg|building/i,
   cap:/cap|limit|seats|max/i, enrl:/enrol|enrl|tot.*enr/i};
 addSettings({view:'sum'},{view:['sum','week','rooms','people','courses','clash']});
@@ -1057,7 +1058,7 @@ function useRows(rows,fileName){
   if(!T.name)T.name=clean(fileName.replace(/\.[^.]+$/,''),80);
   save();analyse();drawAll();
   const n=M.sections.length;$('openMsg').classList.remove('bad');
-  txt('openMsg','Read '+plural(n,'section')+' from '+(fileName||'the pasted cells')+(body.length>MAX_ROWS?' (only the first '+MAX_ROWS+' rows).':'.')+(M.issues.length?' '+plural(M.issues.length,'row')+(M.issues.length===1?' needs':' need')+' a look (see Conflicts).':''));
+  txt('openMsg','Read '+plural(n,'section')+' from '+(fileName||'the pasted cells')+(body.length>MAX_ROWS?' (only the first '+MAX_ROWS+' rows).':'.')+(()=>{const bad=new Set(M.issues.filter(i=>i.lv!=='info').map(i=>i.S)).size,tba=M.sections.filter(S=>S.none==='tba').length;return(bad?' '+plural(bad,'row')+(bad===1?' needs':' need')+' a look (see Conflicts).':'')+(tba?' '+plural(tba,'section')+(tba===1?' has':' have')+' no set time (TBA).':'')})());
   say('Schedule read: '+plural(n,'section')+'.');
 }
 function guessMap(head,rows){
@@ -1129,7 +1130,7 @@ function parseInstr(s){
   const names=[],notes=[];
   for(let p of String(s||'').split(/\s*(?:;|\/|&|\n|\band\b|\+)\s*/i)){
     p=p.replace(/\(([^)]*)\)?/g,(x,n)=>{if(n.trim())notes.push(n.trim());return''}).trim().replace(/[,\s]+$/,'');
-    if(!p||/^(tba|tbd|staff|-+|n\/?a|none|\?+)$/i.test(p))continue;names.push(p.slice(0,60))}
+    p=p.replace(/^[-–\s]+/,'');if(!p||/^(tba|tbd|staff|n\/?a|none|\?+|to be (determined|announced|assigned))$/i.test(p))continue;names.push(p.slice(0,60))}
   return{names,notes};
 }
 function parseRoom(s){
@@ -1164,7 +1165,7 @@ function analyse(){
     if(!cText&&!sText&&!when)return;
     const c=parseCourse(cText),sc=parseSection(sText);if(mp.title>=0&&get(r,'title'))c.title=get(r,'title');
     w.meets.forEach((m,i)=>{m.room=rooms.length===w.meets.length?rooms[i]:rooms[0]||null});
-    const other=[];T.head.forEach((h,j)=>{if(!Object.values(mp).includes(j)&&r[j])other.push([h||'Column '+(j+1),r[j]])});
+    const other=[];T.head.forEach((h,j)=>{const v=String(r[j]||'').trim().replace(/\s*\n\s*/g,', ');if(!Object.values(mp).includes(j)&&v)other.push([h||'Column '+(j+1),v])});
     const S={i:sections.length,row:ri,course:c,sec:sc,label:c.key+(sc.num?'-'+sc.num:''),cap:parseInt(get(r,'cap'),10)||0,enrl:parseInt(get(r,'enrl'),10)||0,
       instr:ins.names,inotes:ins.notes,meets:w.meets,none:w.none,when,roomText:get(r,'room'),other,issues:[]};
     sections.push(S);last=S;
@@ -1175,13 +1176,13 @@ function analyse(){
     else if(S.none==='tba')S.issues.push(['No meeting time (TBA or online): “'+S.when+'”','info']);
     else if(S.none==='blank')S.issues.push(['No days or times','info']);
     for(const m of S.meets)if(m.guessed)S.issues.push(['No end time in “'+S.when+'”; assumed '+fmt(m.s)+' to '+fmt(m.e),'soft']);
-    if(S.meets.length&&!S.meets.some(m=>m.room))S.issues.push(['No room','soft']);
+    if(T.map.room>=0&&S.meets.length&&!S.meets.some(m=>m.room))S.issues.push(['No room','soft']);
     if(!S.instr.length)S.issues.push(['No instructor','info']);
     if(S.inotes.length)S.issues.push(['Instructor note: '+S.inotes.join('; '),'info']);
   }
   for(const S of sections)for(const[t,lv]of S.issues)issues.push({S,t,lv,key:'N|'+S.label+'|'+S.row+'|'+t});
   const subjects=[...new Set(sections.map(S=>S.course.subj).filter(Boolean))].sort();
-  M={sections,issues,subjects};
+  M={sections,issues,subjects,noRoom:!(T.map.room>=0),hasEnrl:T.map.enrl>=0};
 }
 /* which sections pass the search, subject, and day filters */
 function view(){
@@ -1236,14 +1237,15 @@ function drawSummary(V,C){
   const secs=V.secs,meets=V.meets;
   const courses=new Set(secs.map(S=>S.course.key)),people=new Set(secs.flatMap(S=>S.instr.map(nameKey))),rooms=new Set(meets.filter(x=>x.room&&!x.room.online).map(x=>x.room.label));
   const mins=meets.reduce((a,x)=>a+(x.e-x.s),0),open=C.filter(c=>!c.fine&&!c.soft).length,look=M.issues.filter(i=>i.lv!=='info'&&!cur().ok.includes(i.key)&&secs.includes(i.S)).length;
-  const seats=secs.reduce((a,S)=>a+S.cap,0);
+  const seats=secs.reduce((a,S)=>a+S.cap,0),enrl=secs.reduce((a,S)=>a+S.enrl,0),full=secs.filter(S=>S.cap&&S.enrl>=S.cap).length;
   let h=`<div class="tiles">
     <div class="tile"><b>${secs.length.toLocaleString()}</b><span>sections</span></div>
     <div class="tile"><b>${courses.size.toLocaleString()}</b><span>courses</span></div>
     <div class="tile"><b>${people.size.toLocaleString()}</b><span>instructors</span></div>
-    <div class="tile"><b>${rooms.size.toLocaleString()}</b><span>rooms</span></div>
+    <div class="tile"><b>${M.noRoom?'—':rooms.size.toLocaleString()}</b><span>${M.noRoom?'rooms (none in this file)':'rooms'}</span></div>
     <div class="tile"><b>${hrs(mins)}</b><span>class time a week</span></div>
     ${seats?`<div class="tile"><b>${seats.toLocaleString()}</b><span>seats (capacity)</span></div>`:''}
+    ${seats&&M.hasEnrl?`<div class="tile"><b>${Math.round(enrl/seats*100)}%</b><span>seats filled (${enrl.toLocaleString()} enrolled)</span></div><div class="tile"><b>${full}</b><span>sections full</span></div>`:''}
     <div class="tile${open?' warnt':''}"><button type="button" data-go="clash"><b>${open}</b><span>clashes to check</span></button></div>
     <div class="tile${look?' warnt':''}"><button type="button" data-go="clash"><b>${look}</b><span>rows that need a look</span></button></div></div>`;
   /* heat table: meetings in progress by day and hour */
@@ -1276,8 +1278,8 @@ function drawWeek(V,C){
       for(const x of group)x.n=lanes.length;lanesMax=Math.max(lanesMax,lanes.length);out.push(...group);group=[]};
     for(const x of list){if(x.s>=gEnd&&group.length)flush();group.push(x);gEnd=Math.max(gEnd,x.e)}if(group.length)flush();
     return[d,out]});
-  const colW=V.dayN>=0?Math.max(320,lanesMax*96):Math.max(120,Math.min(lanesMax,6)*64);
-  let h=`<div class="wkwrap" tabindex="0" aria-label="Week grid"><div class="wk" style="grid-template-columns:52px repeat(${days.length},minmax(${colW}px,1fr))">`;
+  const colW=V.dayN>=0?Math.max(320,lanesMax*96):Math.max(120,Math.min(lanesMax,12)*60);
+  let h=(lanesMax>4&&V.dayN<0?'<p class="sub">Busy week: scroll sideways, or pick one day under <b>Days</b> for wider blocks.</p>':'')+`<div class="wkwrap" tabindex="0" aria-label="Week grid"><div class="wk" style="grid-template-columns:52px repeat(${days.length},minmax(${colW}px,1fr))">`;
   h+='<div class="hd tm"></div>'+days.map(d=>`<div class="hd">${V.dayN>=0?DAYFULL[d]:DAYN[d]}</div>`).join('');
   h+=`<div class="tcol" style="height:${H}px;position:sticky">`;for(let t=lo;t<=hi;t+=60)h+=`<span class="tl" style="top:${(t-lo)*px}px">${fmtShort(t)}</span>`;h+='</div>';
   for(const[d,list]of cols){h+=`<div class="dcol" style="height:${H}px;--hr:${30*px}px">`;
@@ -1295,6 +1297,7 @@ function pickHtml(){
     S.other.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(iss?`<p class="sub">${iss}</p>`:'')+`<p class="sub">Row ${S.row+1} under the header row.</p>`;
 }
 function groupView(V,C,kind){
+  if(kind==='rooms'&&M.noRoom)return'<p class="empty-v">This schedule has no Room column, so there are no rooms to show and no room clashes to check. SIS class search exports leave rooms out. If another column holds the rooms, pick it under <b>Match the Columns</b>.</p>';
   const groups=new Map(),bad=new Map();
   for(const c of C)if(!c.fine&&!c.soft&&c.kind===(kind==='rooms'?'room':'instr'))bad.set(c.who,(bad.get(c.who)||0)+1);
   if(kind==='rooms'){for(const x of V.meets){const k=x.room?x.room.label:'(no room)';if(!groups.has(k))groups.set(k,{name:k,sub:x.room&&x.room.bldg!==k?x.room.bldg:'',list:[],key:x.room?x.room.label:''});groups.get(k).list.push(x)}}
@@ -1307,7 +1310,7 @@ function groupView(V,C,kind){
     const n=bad.get(kind==='rooms'?g.key:g.key)||0;
     const span=g.list.length?fmtShort(Math.min(...g.list.map(x=>x.s)))+'–'+fmtShort(Math.max(...g.list.map(x=>x.e))):'';
     return`<li><details><summary><span class="nm">${esc(g.name)}${g.sub?` <span class="sub">${esc(g.sub)}</span>`:''}</span><span class="meta">${plural(secs.size+(g.tba?g.tba.length:0),'section')} · ${hrs(mins)} · ${esc(dayStr(dset)||'—')}${span?' · '+span:''}</span>${n?` <span class="badge">${n} clash${n>1?'es':''}</span>`:''}</summary><div class="body">`+
-      meetTable(g.list,{room:kind!=='rooms',instr:kind==='rooms'})+(g.tba?`<p class="sub">Also: ${g.tba.map(S=>esc(S.label)+' (no time)').join(', ')}</p>`:'')+
+      meetTable(g.list,{room:kind!=='rooms'&&!M.noRoom,instr:kind==='rooms'})+(g.tba?`<p class="sub">Also: ${g.tba.map(S=>esc(S.label)+' (no time)').join(', ')}</p>`:'')+
       (kind==='rooms'&&g.key?freeTimes(g.list):'')+(g.key?showBtn(kind==='rooms'?'room':'instr',g.name):'')+'</div></details></li>'}).join('')+'</ul>';
 }
 function drawCourses(V){
@@ -1315,9 +1318,9 @@ function drawCourses(V){
   const arr=[...g.values()].sort((a,b)=>a.c.key.localeCompare(b.c.key,undefined,{numeric:true}));
   if(!arr.length)return'<p class="empty-v">Nothing to show.</p>';
   return`<p class="sub">${arr.length} courses. Tap one to see its sections.</p><ul class="lst">`+arr.map(({c,list})=>{
-    const cap=list.reduce((a,S)=>a+S.cap,0),ppl=[...new Set(list.flatMap(S=>S.instr))];
-    return`<li><details><summary><span class="nm">${esc(c.key)} <span class="sub">${esc(c.title)}</span></span><span class="meta">${plural(list.length,'section')}${cap?' · '+cap+' seats':''} · ${ppl.length} instructor${ppl.length===1?'':'s'}</span></summary><div class="body"><div class="tblwrap"><table class="mt"><thead><tr><th>Section</th><th>Meets</th><th>Instructor</th>${cap?'<th>Cap</th>':''}</tr></thead><tbody>`+
-      list.map(S=>`<tr><td class="n">${esc(S.sec.num||'—')}${S.sec.comp?' '+esc(S.sec.comp):''}${S.sec.cls?`<br><span class="sub">${esc(S.sec.cls)}</span>`:''}</td><td>${esc(meetText(S))}</td><td>${esc(S.instr.join(', ')||'—')}</td>${cap?`<td class="n">${S.cap||''}</td>`:''}</tr>`).join('')+
+    const cap=list.reduce((a,S)=>a+S.cap,0),en=list.reduce((a,S)=>a+S.enrl,0),ppl=[...new Set(list.flatMap(S=>S.instr))];
+    return`<li><details><summary><span class="nm">${esc(c.key)} <span class="sub">${esc(c.title)}</span></span><span class="meta">${plural(list.length,'section')}${cap?' · '+(M.hasEnrl?en+' of ':'')+cap+' seats':''} · ${ppl.length} instructor${ppl.length===1?'':'s'}</span></summary><div class="body"><div class="tblwrap"><table class="mt"><thead><tr><th>Section</th><th>Meets</th><th>Instructor</th>${cap?(M.hasEnrl?'<th>Enrolled</th>':'<th>Cap</th>'):''}</tr></thead><tbody>`+
+      list.map(S=>`<tr><td class="n">${esc(S.sec.num||'—')}${S.sec.comp?' '+esc(S.sec.comp):''}${S.sec.cls?`<br><span class="sub">${esc(S.sec.cls)}</span>`:''}</td><td>${esc(meetText(S))}</td><td>${esc(S.instr.join(', ')||'—')}</td>${cap?`<td class="n">${M.hasEnrl?S.enrl+' / '+(S.cap||'?')+(S.cap&&S.enrl>=S.cap?' <span class="badge warn">full</span>':''):S.cap||''}</td>`:''}</tr>`).join('')+
       `</tbody></table></div>${showBtn('course',c.key)}</div></details></li>`}).join('')+'</ul>';
 }
 function drawClash(V,C){
