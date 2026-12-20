@@ -13,7 +13,7 @@
  "code": "SCHED",
  "name": "Semester Schedule Dashboard",
  "tagline": "Open a whole semester’s course schedule (a .csv or Excel file) and see it by day and time, by room, by instructor, and by course, with room and instructor clashes flagged. Everything stays in this browser.",
- "version": "0.3",
+ "version": "0.3.1",
  "date": "20 Dec 2026",
  "unit": {
   "one": "section",
@@ -144,6 +144,7 @@
   }
  ],
  "changes": [
+  "0.3.1: Choose File works on Android: the picker no longer filters by file type (it could leave an SIS download untappable), and SCHED tells .xlsx from .csv by the file’s contents instead of its name.",
   "0.3: Which Term Is This? asks for the semester, year, and students (undergraduate or graduate) after a file opens, since SIS exports don’t say, and the term heads every view, printout, saved CSV, and file name. Each file opens as its own term instead of replacing the one showing. Graduate exports re",
   "0.2.1: checked against the fall SIS export, which has a Room column. “Instructor Provided” and similar room values are listed but not counted as campus rooms or checked for clashes.",
   "0.2: reads RIT’s SIS class search export (.xlsx) cleanly: “Fit Schedule” is no longer taken for the meeting times, a file with no Room column skips the room checks and says so, Enrollment shows seats filled and full sections, and course attributes read tidily.",
@@ -504,9 +505,9 @@ fieldset.termbox.need{border:2px solid #B26A00;box-shadow:inset 4px 0 0 #B26A00}
         </div>
         <div class="btns">
           <button type="button" class="btn primary" id="fileBtn">Choose File</button>
-          <span class="sub">.csv, .xlsx, .tsv, or .txt</span>
+          <span class="sub">.xlsx (from SIS), .csv, .tsv, or .txt</span>
         </div>
-        <input type="file" id="fileIn" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Choose a schedule file">
+        <input type="file" id="fileIn" hidden aria-label="Choose a schedule file">
         <div id="sheetRow" hidden><label for="sheetSel">Sheet in this workbook</label><select id="sheetSel"></select></div>
         <p class="status" id="openMsg" aria-live="polite"></p>
         <fieldset class="termbox" id="termBox">
@@ -611,10 +612,10 @@ fieldset.termbox.need{border:2px solid #B26A00;box-shadow:inset 4px 0 0 #B26A00}
     </details>
   </div>
 </main>
-<p class="foot">SCHED 0.3, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SCHED 0.3.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SCHED: Semester Schedule Dashboard 0.3. Made with Manifest 1.15.1 (core 1.7.3).
+/* SCHED: Semester Schedule Dashboard 0.3.1. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1079,6 +1080,7 @@ function useRows(rows,fileName){
   const T=cur();T.head=head.map(c=>c||'');T.rows=body.slice(0,MAX_ROWS);T.file=clean(fileName,120);T.map=guessMap(T.head,T.rows);
   save();analyse();drawAll();
   const n=M.sections.length;$('openMsg').classList.remove('bad');
+  if(!n){T.head=[];T.rows=[];T.file='';save();analyse();drawAll();$('openMsg').classList.add('bad');txt('openMsg','SCHED found no class sections in '+(fileName||'the pasted cells')+'. Choose the .xlsx file that SIS downloads, or a .csv of the schedule.');return}
   txt('openMsg','Read '+plural(n,'section')+' from '+(fileName||'the pasted cells')+(body.length>MAX_ROWS?' (only the first '+MAX_ROWS+' rows).':'.')+(()=>{const bad=new Set(M.issues.filter(i=>i.lv!=='info').map(i=>i.S)).size,tba=M.sections.filter(S=>S.none==='tba').length;return(bad?' '+plural(bad,'row')+(bad===1?' needs':' need')+' a look (see Conflicts).':'')+(tba?' '+plural(tba,'section')+(tba===1?' has':' have')+' no set time (TBA).':'')})());
   if(!termSet(T)){const b=$('termBox');b.classList.add('need');reveal(b);$('openMsg').textContent+=' Now pick the term below: the file doesn’t say which one it is.';setTimeout(()=>$('tSeason').focus(),50)}
   say('Schedule read: '+plural(n,'section')+'.');
@@ -1445,13 +1447,19 @@ function wire(){
     if(f.size>MAX_FILE){m.classList.add('bad');txt('openMsg','That file is over 25 MB. Save just the schedule’s sheet as .csv.');return}
     freshTerm();txt('openMsg','Reading '+f.name+'…');
     try{
-      if(/\.xlsx$/i.test(f.name)||/spreadsheetml/.test(f.type)){
-        const sheets=await readXlsx(await f.arrayBuffer());BOOK={sheets,name:f.name};
+      /* Go by the file's first bytes, not its name or type: Android's picker often hands over SIS downloads with no
+         type, and a type filter there can leave the file untappable. PK = a zip, so .xlsx; D0 CF 11 E0 = old .xls. */
+      const buf=await f.arrayBuffer(),u8=new Uint8Array(buf,0,Math.min(8,buf.byteLength));
+      const isZip=u8[0]===0x50&&u8[1]===0x4B&&u8[2]===3&&u8[3]===4,isOle=u8[0]===0xD0&&u8[1]===0xCF&&u8[2]===0x11&&u8[3]===0xE0;
+      if(isZip){
+        const sheets=await readXlsx(buf);BOOK={sheets,name:f.name};
         let k=sheets.findIndex(s=>/sched/i.test(s.name));if(k<0)k=0;
         $('sheetSel').innerHTML=sheets.map((s,i)=>`<option value="${i}"${i===k?' selected':''}>${esc(s.name)}</option>`).join('');$('sheetRow').hidden=sheets.length<2;
         useRows(await sheets[k].load(),f.name+(sheets.length>1?' ('+sheets[k].name+')':''));
-      }else if(/\.xls$/i.test(f.name)){m.classList.add('bad');txt('openMsg','Older .xls files can’t be read. Save the sheet as .xlsx or .csv and try again.')}
-      else{$('sheetRow').hidden=true;BOOK=null;useRows(parseDelimited(await f.text()),f.name)}
+      }else if(isOle){m.classList.add('bad');txt('openMsg','Older .xls files can’t be read. Save the sheet as .xlsx or .csv and try again.')}
+      else{const text=new TextDecoder().decode(buf);
+        if(/[\u0000-\u0008]/.test(text.slice(0,2000))){m.classList.add('bad');txt('openMsg','That file isn’t a spreadsheet SCHED can read. Choose a .csv or .xlsx file.');return}
+        $('sheetRow').hidden=true;BOOK=null;useRows(parseDelimited(text),f.name)}
     }catch(e){m.classList.add('bad');txt('openMsg',(e&&e.message&&/xlsx|sheets|browser|packing/.test(e.message)?e.message:'SCHED couldn’t read that file. Try saving it as .csv.'))}});
   $('sheetSel').addEventListener('change',async()=>{if(!BOOK)return;const s=BOOK.sheets[+$('sheetSel').value];if(s)useRows(await s.load(),BOOK.name+' ('+s.name+')')});
   $('pasteBtn').addEventListener('click',()=>{const t=$('pasteIn').value;if(!t.trim()){txt('openMsg','Paste some cells into the box first.');return}freshTerm();useRows(parseDelimited(t),'');$('pasteIn').value=''});
