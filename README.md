@@ -77,6 +77,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`rec/`](https://david-i-schwartz.github.io/web-mobile-apps/rec/): REC, Letter Writer
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
 - [`todoify/`](https://david-i-schwartz.github.io/web-mobile-apps/todoify/): TODO, ToDoIfy
+- [`honeydo/`](https://david-i-schwartz.github.io/web-mobile-apps/honeydo/): HONEY, HoneyDo
 
 ### Band Helpers
 
