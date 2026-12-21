@@ -144,7 +144,7 @@
   }
  ],
  "changes": [
-  "0.2, 21 Dec 2026: after Send, a note says the Gmail or mail window can be closed once sent, with a Done button that clears the note and starts a fresh to-do.",
+  "0.2, 21 Dec 2026: after Send, a note says “Sent? You can close the email window,” since some mail apps such as Gmail leave it open, with a Done button that clears the note and starts a fresh to-do.",
   "0.1, 21 Dec 2026: the first version, made with Manifest 1.15.1.",
   "Write a to-do (what, optional details, and when: Now, Next, Later, Eventually, or Maybe, with an optional date), then Send opens your mail app with the email ready to go.",
   "Baxter adds HoneyDo emails to Dave’s Home to-dos. It trusts the sender’s address, and an optional household code, never the page.",
@@ -414,7 +414,7 @@ details.group>.q.fq{top:4px;right:6px}
           <li><b>Details</b> is for anything else: sizes, colours, a link, or why it matters.</li>
           <li><b>When</b> uses Baxter’s own words: <b>Now</b> (today or as soon as possible), <b>Next</b> (after the Now ones), <b>Later</b> (sometime soon), <b>Eventually</b>, and <b>Maybe</b> (only if there’s time). Add a date too if there’s a real deadline.</li>
           <li>HoneyDo itself sends nothing over the internet. The email goes from your own mail app, so Dave’s Baxter knows it came from you.</li>
-          <li>If Send opens Gmail, its window stays open after you send. That’s normal: the email has gone. Close it, then tap <b>Done</b> here.</li>
+          <li>If the email window stays open after you send (Gmail does this), that’s normal: the email has gone. Close it, then tap <b>Done</b> here.</li>
           <li>No mail app on this device? Tap <b>Copy Instead</b> and paste the text into an email to Dave.</li>
         </ul>
       </div>
@@ -893,7 +893,7 @@ function send(ev){
   if(ev)ev.preventDefault();const it=readForm();if(!check(it))return;
   it.id=newId();it.at=Date.now();SENT.unshift(it);SENT=SENT.slice(0,SENT_MAX);saveSent();
   openMail(mailtoOf(it));
-  const ok=$('sentOk');ok.innerHTML='<p><b>Your mail app (or Gmail) should be open with “'+esc(emailOf(it).subject)+'”.</b> Tap Send there to finish.</p><p><b>Sent? You can close the Gmail window.</b> Gmail leaves it open after sending, but the email has gone. Then tap <b>Done</b> to start a new to-do.</p><p class="sub">Didn’t open? Use <b>Copy Instead</b>, or tap <b>Again</b> under Sent From This Phone.</p><div class="btns"><button type="button" class="btn primary" id="sentDone">Done</button></div>';ok.hidden=false;
+  const ok=$('sentOk');ok.innerHTML='<p><b>Your mail app should be open with “'+esc(emailOf(it).subject)+'”.</b> Tap Send there to finish.</p><p><b>Sent? You can close the email window.</b> Some mail apps, like Gmail, leave it open after sending, but the email has gone. Then tap <b>Done</b> to start a new to-do.</p><p class="sub">Didn’t open? Use <b>Copy Instead</b>, or tap <b>Again</b> under Sent From This Phone.</p><div class="btns"><button type="button" class="btn primary" id="sentDone">Done</button></div>';ok.hidden=false;
   $('sentDone').addEventListener('click',done);
   $('copyBox').hidden=true;msg('');say('Email ready in your mail app. Tap Send there, then close that window and tap Done here.');clearForm();drawSent();
 }
