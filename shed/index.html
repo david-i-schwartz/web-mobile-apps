@@ -13,8 +13,8 @@
  "code": "SHED",
  "name": "Woodshed",
  "tagline": "A drum practice player for your own MP3 and WAV files: build timed sets that go slow, medium, fast and back, save named playlists, and let it play song to song. Works offline; your music never leaves this device.",
- "version": "0.1",
- "date": "13 Dec 2026",
+ "version": "0.1.1",
+ "date": "20 Dec 2026",
  "unit": {
   "one": "song",
   "many": "songs"
@@ -164,6 +164,7 @@
   }
  ],
  "changes": [
+  "0.1.1: the bar that shows your place in a song is now tall enough (44 px) to tap easily on a phone. Light and dark mode were checked on a phone screen with songs loaded: Woodshed follows your phone's light or dark setting by itself, with no button to press.",
   "0.1: first try-out version, on Manifest. Choose your music folder, tag songs Slow, Medium or Fast (or let folder names do it), build a timed set that follows a tempo shape, save named playlists, add a rudiments warm-up with a click, and play it all song to song. A Saints and Winos library keeps the"
  ],
  "credits": [
@@ -412,7 +413,7 @@ details.group>.q.fq{top:4px;right:6px}
 .npCtl .btn{min-height:56px;min-width:56px;font-size:18px}
 .npCtl .btn.primary{min-width:120px}
 .timeRow{display:flex;justify-content:space-between;font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
-#npBarWrap{cursor:pointer;padding:6px 0}
+#npBarWrap{cursor:pointer;padding:15px 0;min-height:44px;box-sizing:border-box}
 #npBarWrap .bar{height:14px;margin:0}
 .npNext{margin:8px 0 0;font-size:15px}
 .mins .seg button,.seg.wrap button{flex:1 1 auto}
@@ -627,10 +628,10 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px;
     </details>
   </div>
 </main>
-<p class="foot">SHED 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SHED 0.1.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SHED: Woodshed 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+/* SHED: Woodshed 0.1.1. Made with Manifest 1.15.1 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
