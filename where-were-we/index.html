@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4A9E">
+<meta name="generator" content="Manifest 1.15.1">
+<title>WERE: Where Were We?</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%235B4A9E%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EWERE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "WERE",
+ "name": "Where Were We?",
+ "tagline": "A family timeline: where each of you lived, worked, and what was going on, side by side, by year or by decade. It stays in this browser until you share it.",
+ "version": "0.1",
+ "date": "21 Dec 2026",
+ "unit": {
+  "one": "entry",
+  "many": "entries"
+ },
+ "shape": "rounded",
+ "pitch": 0,
+ "accent": "#5B4A9E",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Timelines and Gantt charts",
+   "links": [
+    {
+     "title": "Gantt chart",
+     "url": "https://en.wikipedia.org/wiki/Gantt_chart",
+     "source": "Wikipedia"
+    },
+    {
+     "title": "Timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "How a whole timeline fits in a link",
+   "links": [
+    {
+     "title": "Compression Streams API",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API",
+     "source": "MDN"
+    },
+    {
+     "title": "URI fragment",
+     "url": "https://en.wikipedia.org/wiki/URI_fragment",
+     "source": "Wikipedia"
+    }
+   ]
+  },
+  {
+   "topic": "How the family code locks it",
+   "links": [
+    {
+     "title": "SubtleCrypto",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto",
+     "source": "MDN"
+    },
+    {
+     "title": "PBKDF2",
+     "url": "https://en.wikipedia.org/wiki/PBKDF2",
+     "source": "Wikipedia"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1, 21 Dec 2026: the first version, made with Manifest 1.15.1.",
+  "Three views: a Timeline that runs across or down and groups by person or by kind, Decades, and One Year.",
+  "Share by link, code, or file, with an optional family code that locks it. Combine two people’s copies, and mark entries private to leave them out."
+ ],
+ "credits": [
+  "Written for WERE by Dave Schwartz with Claude. No outside code, fonts or pictures.",
+  "Alex and Sam, the example family, are made up."
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/",
+ "oldCodes": [],
+ "key": "were:",
+ "oldKeys": [],
+ "ext": ".were.json",
+ "core": "1.7.3",
+ "generator": "1.15.1"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.15.1 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- WERE's accent colours (from the spec) ---- */
+:root{--accent:#5B4A9E;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9489C0;--accent-ink:#18161F}}
+:root[data-theme="dark"]{--accent:#9489C0;--accent-ink:#18161F}
+/* ==== APP CSS START ==== */
+/* WERE's own styles: the timeline (across or down), the decade cards, one year, and the dialogs. */
+.controls.solo{max-width:1180px}
+.seg.v3 button{padding:7px 8px}
+.wbar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.wbar .seg{flex:1 1 230px;max-width:420px}
+@media (max-width:560px){.wbar .seg{flex:1 1 150px}.wbar .seg:last-child{flex-basis:100%}.wbar .seg button{padding:7px 4px}.chips.one{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -16px;padding:3px 16px}.chips.one .chip{flex:none}}
+.wbar .seg{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 13px 4px 10px;border-radius:22px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:4px;flex:none}
+.chip[aria-pressed="false"]{border-style:dashed;color:var(--muted);text-decoration:line-through}
+.chip[aria-pressed="false"] i{opacity:.35}
+.note{border-left:4px solid var(--accent);background:var(--chip);border-radius:4px;padding:8px 12px;margin:0 0 12px}
+.note p{margin:0}
+.note .btn{background:var(--panel)}
+.note .btn.primary{background:var(--accent)}
+#tl{position:relative;overflow:auto;max-height:74vh;border:1px solid var(--line);border-radius:12px;background:var(--vp);outline:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tl:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#tlIn{position:relative}
+#tlIn .dec{position:absolute;background:var(--chip);opacity:.55}
+#tlIn .ln{position:absolute;background:var(--line)}
+#tlIn .now{position:absolute;background:var(--accent);opacity:.75}
+#ax{position:sticky;z-index:4;background:var(--panel)}
+#ax.h{top:0;height:44px;border-bottom:1px solid var(--line)}
+#ax.v{left:0;width:58px;border-right:1px solid var(--line)}
+#ax button{position:absolute;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;padding:0 5px;text-align:left}
+#ax button.d{font-weight:800}
+#ax.v button{width:58px;text-align:center;transform:translateY(-22px)}
+.gh{position:absolute;z-index:2;pointer-events:none}
+.gh b{position:sticky;left:10px;display:inline-block;font-size:15px;line-height:30px;white-space:nowrap}
+.gv{position:sticky;top:0;z-index:5;height:40px;background:var(--panel);border-bottom:1px solid var(--line)}
+.gv b{position:absolute;top:0;line-height:40px;font-size:14px;padding:0 6px;white-space:nowrap;border-left:1px solid var(--line)}
+.gv .corner{position:sticky;left:0;display:block;width:58px;height:39px;background:var(--panel);z-index:1}
+.gn{position:sticky;left:64px;display:inline-block;overflow:hidden;text-overflow:ellipsis}
+.gsep{position:absolute;background:var(--edge);opacity:.5}
+.bar1{position:absolute;border:0;background:none;padding:0;margin:0;font:inherit;font-size:14px;line-height:1.2;color:var(--ink);text-align:left;cursor:pointer;border-radius:7px}
+.bar1 .mk{position:absolute;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.bar1 .mk.dot1{border-radius:50%}
+.bar1.ap .mk{outline:2px dashed var(--edge);outline-offset:1px}
+.bar1 .lb{position:sticky;display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.bar1 .lb.in{color:#fff;font-weight:600}
+.bar1.vv .lb{position:absolute;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;hyphens:auto;font-size:13.5px;line-height:17px}
+.bar1.vv .stk{position:absolute;inset:0}
+.bar1.vv .stk .lb{position:sticky;display:-webkit-box;top:46px}
+.bar1:focus-visible{outline:3px solid var(--accent);outline-offset:1px;z-index:3}
+.same{position:absolute;border-radius:5px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;line-height:22px;padding-left:6px;overflow:hidden;white-space:nowrap}
+.key{font-size:14px;color:var(--muted);margin:8px 2px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--vp)}
+.tile b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--muted)}
+.dcard{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;overflow:hidden}
+.dcard>h3{margin:0;padding:10px 14px;background:var(--chip);font-size:20px}
+.yrs{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px 0}
+.yrs button{flex:1 0 50px;max-width:110px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 18px;padding:8px 14px 12px}
+.pcol h4{margin:8px 0 2px;font-size:16px;padding-left:10px;border-left:6px solid var(--pc,var(--accent))}
+.pcol h4 small{font-weight:400;color:var(--muted);font-size:14px}
+.ent{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;text-align:left;padding:7px 0 7px 26px;cursor:pointer;position:relative;overflow-wrap:anywhere}
+.pcol h4+.ent{border-top:0}
+.ent>i{position:absolute;left:4px;top:11px;width:13px;height:13px;border-radius:4px}
+.ent small{display:block;font-size:14px;color:var(--muted)}
+.none{color:var(--muted);font-size:14px;margin:6px 0}
+.yhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center}
+.yhead b{font-size:clamp(44px,14vw,72px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.yhead .ib{background:var(--chip)}
+dialog{border:1px solid var(--edge);border-radius:18px;background:var(--panel);color:var(--ink);padding:16px;width:min(560px,calc(100vw - 16px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(10,12,18,.55)}
+dialog h2{padding-right:48px}
+dialog .x{position:absolute;right:8px;top:8px;background:none;border:0;font-size:26px}
+.fl{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
+.fl small{font-weight:400;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.seg.wrap3{flex-wrap:wrap;border-radius:26px}
+.seg.wrap3 button{flex:1 1 28%}
+dialog textarea,#manyIn,#codeIn{font-family:inherit;font-size:15px;height:92px;margin-top:0}
+#manyIn{height:150px}
+#codeOut{font-size:12px;height:90px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px 44px;gap:8px;align-items:center;margin:8px 0}
+.prow button.sw{width:44px;height:44px;border-radius:50%;border:8px solid var(--panel);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);cursor:pointer;padding:0}
+.plab{font-size:14px;color:var(--muted);margin:10px 0 -4px}
+.err{color:var(--ink);font-weight:600}
+.gap1{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
+.gap1:first-child{border-top:0}
+.gap1 .btn{flex:none}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="WERE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../general-apps/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so WERE can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/">https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">WERE: Where Were We?</h1>
+  <p id="appTag">A family timeline: where each of you lived, worked, and what was going on, side by side, by year or by decade. It stays in this browser until you share it.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <div class="note" id="modeBox" hidden><p id="modeTxt"></p><div class="btns" id="modeBtns"></div></div>
+    <details class="group" id="viewGroup" data-ui="viewSec" open>
+      <summary><h2>Our Timeline</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-view" aria-label="Help: our timeline">?</button>
+      <div class="sub tip" id="t-view" hidden>
+        <p>Your lives side by side, so you can see where each of you was and what was going on at the same moment.</p>
+        <h4>Three Views</h4>
+        <ul>
+          <li><b>Timeline</b> draws every entry as a bar. <b>Across</b> runs left to right; <b>Down</b> runs top to bottom, with each of you in a column.</li>
+          <li><b>Decades</b> sums up each ten years.</li>
+          <li><b>One Year</b> answers “Where were we in 1998?”</li>
+        </ul>
+        <h4>Reading the Timeline</h4>
+        <ul>
+          <li><b>By Person</b> gives each of you a band, coloured by kind. <b>By Kind</b> puts your homes together, your jobs together, and so on, coloured by person.</li>
+          <li>Tap a bar to read it or change it. Tap a year on the scale to open that year.</li>
+          <li>The <b>Same Place</b> strip marks when everyone shown lived in the same town, going by the Place you typed.</li>
+          <li>A dashed outline means the dates are a best guess. Tap the coloured names to hide or show them.</li>
+        </ul>
+      </div>
+      <div class="seg v3" role="group" aria-label="View">
+        <button type="button" data-k="view" data-v="time">Timeline</button><button type="button" data-k="view" data-v="decades">Decades</button><button type="button" data-k="view" data-v="year">One Year</button>
+      </div>
+      <div id="vTime">
+        <div class="wbar">
+          <div class="seg" role="group" aria-label="Direction"><button type="button" data-k="dir" data-v="h">Across</button><button type="button" data-k="dir" data-v="v">Down</button></div>
+          <div class="seg" role="group" aria-label="Group by"><button type="button" data-k="by" data-v="person">By Person</button><button type="button" data-k="by" data-v="kind">By Kind</button></div>
+          <div class="seg" role="group" aria-label="Zoom"><button type="button" data-k="zoom" data-v="all">Whole Life</button><button type="button" data-k="zoom" data-v="decade">Decades</button><button type="button" data-k="zoom" data-v="year">Years</button></div>
+        </div>
+      </div>
+      <div class="chips one" id="pChips" role="group" aria-label="People shown"></div>
+      <div class="chips one" id="kChips" role="group" aria-label="Kinds shown"></div>
+      <div id="tl" tabindex="0" role="region" aria-label="Timeline, scrolls"><div id="tlIn"></div></div>
+      <p class="key" id="tlKey"></p>
+      <div id="vDec"></div>
+      <div id="vYear">
+        <div class="yhead"><button type="button" class="ib" id="yPrev" aria-label="Year before">‹</button><b id="yBig" aria-live="polite"></b><button type="button" class="ib" id="yNext" aria-label="Year after">›</button></div>
+        <input type="range" id="yRange" aria-label="Year">
+        <div class="btns" style="justify-content:center;margin-top:0"><button type="button" class="btn" id="yRand">Surprise Me</button></div>
+        <div id="yBody"></div>
+      </div>
+      <div class="btns"><button type="button" class="btn primary" id="addBtn">+ Add an Entry</button><button type="button" class="btn" id="undoBtn" hidden>Undo</button><button type="button" class="btn" id="picBtn">Save as a Picture</button></div>
+      <p class="sub" id="viewMsg" aria-live="polite"></p>
+    </details>
+    <details class="group" id="gapGroup" data-ui="gapSec" open>
+      <summary><h2>Gaps to Fill</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-gap" aria-label="Help: gaps to fill">?</button>
+      <div class="sub tip" id="t-gap" hidden><p>Stretches of a year or more with no Home entry for someone, counted from their birth year, or from their first entry if you didn’t give one. Tap <b>Fill In</b> to start an entry with those years.</p></div>
+      <div id="gapList"></div>
+    </details>
+    <details class="group" id="pplGroup" data-ui="pplSec" open>
+      <summary><h2>People</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-ppl" aria-label="Help: people">?</button>
+      <div class="sub tip" id="t-ppl" hidden><p>Who is on the timeline: two of you, or up to eight. The birth year is optional; with it, the app shows how old each person was. Tap the coloured dot to change a colour. Removing someone also removes entries that are only theirs.</p></div>
+      <div id="pplList"></div>
+      <div class="btns"><button type="button" class="btn" id="pplAdd">Add a Person</button></div>
+      <p class="sub" id="pplMsg" aria-live="polite"></p>
+    </details>
+    <details class="group" id="manyGroup" data-ui="manySec">
+      <summary><h2>Add Many at Once</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-many" aria-label="Help: add many at once">?</button>
+      <div class="sub tip" id="t-many" hidden>
+        <p>The quick way to get a life in. Type or paste one entry per line, with commas between the parts:</p>
+        <p><b>years, who, kind, what, place</b></p>
+        <ul>
+          <li><b>Years:</b> 1998, or 1998-2003, or 2015-now. Months work too: 1998-06 to 2003-08.</li>
+          <li><b>Who:</b> a name from People, or <b>both</b> for everyone.</li>
+          <li><b>Kind:</b> Home, Work, School, Family, Travel, or Going On.</li>
+          <li><b>Place</b> can be left off, and can have a comma in it.</li>
+        </ul>
+      </div>
+      <p class="sub">One per line: years, who, kind, what, place.</p>
+      <textarea id="manyIn" aria-label="Entries, one per line" spellcheck="false" placeholder="1996-2001, Alex, Work, Bike mechanic, Portland&#10;2004, both, Family, Got married, Albany&#10;2015-now, both, Home, The blue house, Albany"></textarea>
+      <div class="btns"><button type="button" class="btn primary" id="manyBtn">Add These</button></div>
+      <p class="sub" id="manyMsg" aria-live="polite"></p>
+    </details>
+    <details class="group" id="shareGroup" data-ui="shareSec" open>
+      <summary><h2>Share and Save</h2></summary>
+      <button type="button" class="q fq" aria-expanded="false" aria-controls="t-share" aria-label="Help: share and save">?</button>
+      <div class="sub tip" id="t-share" hidden>
+        <p>The whole timeline travels inside the link or code itself. Nothing is uploaded, and this site never sees it.</p>
+        <ul>
+          <li><b>Family code</b> locks the link, so only someone who knows the code can open it. Tell them the code some other way than the link. There is no way to recover a forgotten one.</li>
+          <li><b>Without a family code</b>, anyone who gets the link can read it.</li>
+          <li><b>To fill it in together,</b> send your link, let the other person add theirs, then have them send a link back. Choose <b>Combine With Mine</b>: where you both changed the same entry, the newer change wins.</li>
+          <li>A link is a snapshot. Later changes need a new link.</li>
+          <li>Entries marked <b>Keep private</b> are left out of links, codes, and pictures. <b>Save a Backup File</b> keeps everything, private ones too.</li>
+          <li>On an iPhone, a link opens in Safari, not in the Home Screen app. To get it into the app, copy the link and paste it below.</li>
+        </ul>
+      </div>
+      <label class="fl" for="famIn">Family code <small>(optional; locks what you share)</small></label>
+      <input type="text" id="famIn" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="btns"><button type="button" class="btn primary" id="shLink">Share a Link</button><button type="button" class="btn" id="shCopy">Copy the Link</button><button type="button" class="btn" id="shFile">Save a Backup File</button></div>
+      <p class="sub" id="shMsg" aria-live="polite"></p>
+      <textarea id="codeOut" readonly aria-label="Link to copy" hidden></textarea>
+      <label class="fl" for="codeIn">Open one you were sent</label>
+      <textarea id="codeIn" placeholder="Paste a link or code here" spellcheck="false" autocapitalize="none"></textarea>
+      <div class="btns"><button type="button" class="btn" id="codeOpen">Open It</button><label class="btn pick">Open a File<input type="file" id="fileIn" accept=".json,application/json" aria-label="Open a file"></label></div>
+      <p class="sub" id="inMsg" aria-live="polite"></p>
+      <div class="btns"><button type="button" class="btn" id="wipeBtn">Clear My Timeline</button></div>
+    </details>
+    <dialog id="dSee" aria-labelledby="seeT"><button type="button" class="ib x" data-close aria-label="Close">×</button><h2 id="seeT"></h2><div id="seeB"></div><div class="btns" id="seeBtns"></div></dialog>
+    <dialog id="dEdit" aria-labelledby="edT"><button type="button" class="ib x" data-close aria-label="Close">×</button><h2 id="edT">Add an Entry</h2>
+      <form id="edForm" autocomplete="off" novalidate>
+        <span class="fl" id="edWhoL">Who</span><div class="chips" id="edWho" role="group" aria-labelledby="edWhoL" style="margin:0"></div>
+        <span class="fl" id="edKindL">Kind</span><div class="seg wrap3" id="edKind" role="group" aria-labelledby="edKindL"></div>
+        <label class="fl" for="edTitle">What</label><input type="text" id="edTitle" maxlength="120">
+        <label class="fl" for="edPlace">Place <small>(town, like “Albany, NY”)</small></label><input type="text" id="edPlace" maxlength="80">
+        <span class="fl">From</span><div class="two"><input type="text" id="edSY" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="From year"><select id="edSM" aria-label="From month"></select></div>
+        <div class="seg" id="edEnd" role="group" aria-label="How long" style="margin-top:12px"><button type="button" data-e="until">Until</button><button type="button" data-e="now">Still Going</button><button type="button" data-e="">One Moment</button></div>
+        <div class="two" id="edUntil"><input type="text" id="edEY" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Until year"><select id="edEM" aria-label="Until month"></select></div>
+        <label class="fl" for="edNote">Notes <small>(optional)</small></label><textarea id="edNote" maxlength="1000"></textarea>
+        <div class="checks" style="margin-top:4px"><label><input type="checkbox" id="edGuess">Dates are a best guess</label><label><input type="checkbox" id="edPriv">Keep private (never shared)</label></div>
+        <p class="sub err" id="edMsg" aria-live="polite"></p>
+        <div class="btns"><button type="submit" class="btn primary">Save Entry</button><button type="button" class="btn" id="edDel">Delete</button></div>
+      </form></dialog>
+    <dialog id="dIn" aria-labelledby="inT"><button type="button" class="ib x" data-close aria-label="Close">×</button><h2 id="inT"></h2><div id="inB"></div></dialog>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">WERE 0.1, made with Manifest 1.15.1. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* WERE: Where Were We? 0.1. Made with Manifest 1.15.1 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* WERE's own code. One document, {people, items, gone}, is kept under were:data; settings under were:settings.
+   An item: id, p (people ids), k (kind), t (what), w (place), n (notes), s (start: YYYY or YYYY-MM), e (end: the same,
+   'now', or '' for one moment), g (dates are a guess), x (private), u (when it last changed, for combining copies).
+   gone holds the ids of deleted entries and people, so a deleted one doesn't come back when two copies are combined. */
+const KINDS=[['home','Home','#1F6FB2'],['work','Work','#9A4B00'],['school','School','#6B46B8'],['family','Family','#B8284F'],['travel','Travel','#0B7A5A'],['on','Going On','#5A6270']];
+const KIND=Object.fromEntries(KINDS.map(k=>[k[0],{id:k[0],name:k[1],c:k[2]}]));
+const PCOL=['#2457B8','#B34A00','#0B7A5A','#8A2F9E','#A3262E','#6A5400','#0E7490','#4B5563'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const NOWD=new Date(),NOW=NOWD.getFullYear()+NOWD.getMonth()/12,THIS=NOWD.getFullYear();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+addSettings({view:'time',dir:'h',by:'person',zoom:'all',year:0,hideP:[],hideK:[]},{view:['time','decades','year'],dir:['h','v'],by:['person','kind'],zoom:['all','decade','year']},{year:[0,2200]},
+  o=>{o.hideP=o.hideP.filter(x=>typeof x==='string').slice(0,20);o.hideK=o.hideK.filter(x=>KIND[x])});
+
+/* ---------- the document ---------- */
+const DRE=/^(\d{4})(?:-(0[1-9]|1[0-2]))?$/;
+const okDate=s=>{const m=DRE.exec(s);return!!m&&+m[1]>=1800&&+m[1]<=2200};
+const str=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').trim().slice(0,n):'';
+const okId=v=>typeof v==='string'&&/^[\w-]{1,40}$/.test(v)&&v!=='__proto__';
+const stamp=v=>Number.isFinite(v)&&v>0?Math.min(v,Date.now()+864e5):0;
+const yOf=s=>+s.slice(0,4),mOf=s=>s.length>4?+s.slice(5):0;
+/* anything from storage, a file or a link becomes a valid document */
+function tidyDoc(d){
+  const o={v:1,people:[],items:[],gone:{}},seen=new Set();if(!d||typeof d!=='object')return o;
+  for(const p of Array.isArray(d.people)?d.people.slice(0,8):[]){if(!p||!okId(p.id)||seen.has(p.id))continue;seen.add(p.id);
+    o.people.push({id:p.id,n:str(p.n,40)||'Someone',b:Number.isInteger(p.b)&&p.b>=1800&&p.b<=2200?p.b:0,c:clamp(Number.isInteger(p.c)?p.c:0,0,PCOL.length-1),u:stamp(p.u)})}
+  const ids=new Set(o.people.map(p=>p.id));
+  for(const i of Array.isArray(d.items)?d.items.slice(0,3000):[]){if(!i||!okId(i.id)||seen.has(i.id)||!okDate(i.s))continue;
+    const p=[...new Set(Array.isArray(i.p)?i.p:[])].filter(x=>ids.has(x));if(!p.length)continue;seen.add(i.id);
+    let e=i.e==='now'||okDate(i.e)?i.e:'';if(e&&e!=='now'&&endOf(e)<posOf(i.s))e='';
+    o.items.push({id:i.id,p,k:Object.hasOwn(KIND,i.k)?i.k:'on',t:str(i.t,120)||'Untitled',w:str(i.w,80),n:str(i.n,1000),s:i.s,e,g:!!i.g,x:!!i.x,u:stamp(i.u)})}
+  if(d.gone&&typeof d.gone==='object')for(const k of Object.keys(d.gone).slice(0,5000))if(okId(k)&&!seen.has(k))o.gone[k]=stamp(d.gone[k]);
+  return o;
+}
+/* where a date sits on the scale. A bare year sits in its middle, so a job that ended in 2003 and one that began in 2003 meet. */
+function posOf(s){const m=mOf(s);return yOf(s)+(m?(m-.5)/12:.5)}
+function endOf(s){return posOf(s)}
+function span(i){
+  if(!i.e){const a=posOf(i.s);return[a,a]}
+  let a=posOf(i.s),b=i.e==='now'?NOW:posOf(i.e);
+  if(b-a<1/12){if(!mOf(i.s)){a=yOf(i.s);b=a+1}else b=a+1/12}
+  return[a,Math.max(a,b)];
+}
+const lastYear=i=>i.e===''?yOf(i.s):i.e==='now'?Math.max(THIS,yOf(i.s)):yOf(i.e);
+const inYear=(i,y)=>yOf(i.s)<=y&&lastYear(i)>=y;
+const dTxt=s=>mOf(s)?MON[mOf(s)-1].slice(0,3)+' '+yOf(s):String(yOf(s));
+const when=i=>(i.g?'about ':'')+(i.e===''?dTxt(i.s):i.e==='now'?dTxt(i.s)+' to now':i.e===i.s?dTxt(i.s):dTxt(i.s)+' to '+dTxt(i.e));
+
+let mine=null,look=null,undo=null;   /* look: a timeline being looked at, not kept ({doc, kind:'example'|'sent'}) */
+const cur=()=>look?look.doc:mine;
+const person=id=>cur().people.find(p=>p.id===id);
+const all=i=>i.p.length>1&&i.p.length===cur().people.length;
+const who=i=>all(i)?(i.p.length===2?'Both':'Everyone'):i.p.map(p=>person(p).n).join(' and ');
+const kept=()=>!!(mine&&mine.people.length);
+function save(){mine=tidyDoc(mine);store.set(KEY+'data',mine)}
+const snap=what=>{undo={doc:clone(mine),what}};
+const shown=()=>cur().items.filter(i=>!st.hideK.includes(i.k)&&i.p.some(p=>!st.hideP.includes(p)));
+const showP=()=>cur().people.filter(p=>!st.hideP.includes(p.id));
+function range(){const c=cur(),a=c.items.map(i=>yOf(i.s)).concat(c.people.filter(p=>p.b).map(p=>p.b)),b=c.items.map(lastYear);
+  return[a.length?Math.min(...a):THIS-10,Math.max(THIS,...b)]}
+
+/* the made-up family people see first */
+function example(){
+  const L=`1969-1987|a|home|The house on Elm Street|Dayton, OH
+1987-1991|a|school|College, geology|Columbus, OH
+1987-1991|a|home|Dorms, then Fourth Avenue|Columbus, OH
+1991-1996|a|work|Map maker|Denver, CO
+1991-1996|a|home|Apartment by the tracks|Denver, CO
+1994|a|on|Ran a first marathon|Chicago, IL
+1996-1999|a|home|Rented room on Lark Street|Albany, NY
+1996-2008|a|work|Geologist for the state|Albany, NY
+2008-now|a|work|Teaches earth science|Troy, NY
+2012-2016|a|on|Fiddle in a contra dance band|Troy, NY
+1971-1989|b|home|Over the bakery|Portland, ME
+1989-1993|b|school|College, music|Boston, MA
+1989-1997|b|home|Five apartments in eight years|Boston, MA
+1993-1997|b|work|Record shop, then a radio station|Boston, MA
+1995|b|travel|Three months in Portugal|Lisbon
+1997-1999|b|home|Upstairs on Lark Street|Albany, NY
+1997-2010|b|work|Radio producer|Albany, NY
+2003-2005|b|school|Library science, at night|Albany, NY
+2010-now|b|work|Town librarian|Troy, NY
+1998-06|ab|family|Met on the front steps|Albany, NY
+1999-2006|ab|home|First place together|Albany, NY
+2001-09|ab|family|Got married|Lake George, NY
+2004-03|ab|family|Juno was born|Albany, NY
+2006-now|ab|home|The yellow house|Troy, NY
+2009|ab|travel|Drove across the country|
+2011-2022|ab|on|Biscuit the dog|Troy, NY
+2020-2021|ab|on|Everyone home at once|Troy, NY
+2022|ab|family|Juno left for college|Burlington, VT`;
+  return tidyDoc({people:[{id:'a',n:'Alex',b:1969,c:0},{id:'b',n:'Sam',b:1971,c:1}],items:L.split('\n').map((l,n)=>{const[d,p,k,t,w]=l.split('|'),r=dates(d);return{id:'x'+n,p:[...p],k,t,w,s:r[0],e:r[1]}})});
+}
+/* "1998", "1998-2003", "1998-06 to 2003-08", "2015-now" => [start, end], or null */
+function dates(s){
+  s=String(s).trim().toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');
+  const D='(\\d{4}(?:-(?:0[1-9]|1[0-2]))?)',one=new RegExp('^'+D+'$').exec(s);
+  if(one)return okDate(one[1])?[one[1],'']:null;
+  const m=new RegExp('^'+D+' ?(?:-|to|until) ?(\\d{4}(?:-(?:0[1-9]|1[0-2]))?|now|present|today)?$').exec(s);
+  if(!m||!okDate(m[1]))return null;
+  const e=!m[2]||/^[npt]/.test(m[2])?'now':m[2];
+  return e==='now'||(okDate(e)&&posOf(e)>=posOf(m[1]))?[m[1],e]:null;
+}
+
+/* ---------- laying out the timeline: the screen and the picture both draw from this ---------- */
+const mctx=document.createElement('canvas').getContext('2d');
+const FONT='14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const tw=t=>{mctx.font='600 '+FONT;return mctx.measureText(t).width};
+const AXH=44,AXV=58,ROW=46;
+function fillOf(i,by){
+  if(by==='person')return[KIND[i.k].c];
+  return i.p.map(p=>PCOL[person(p).c]);
+}
+const bg=c=>c.length===1?c[0]:`linear-gradient(90deg,${c.map((x,n)=>`${x} ${n*100/c.length}% ${(n+1)*100/c.length}%`).join(',')})`;
+function groups(items,by){
+  if(by==='kind')return KINDS.map(([k,name])=>({name,subs:cur().people.map(p=>items.filter(i=>i.k===k&&i.p.length===1&&i.p[0]===p.id)).concat([items.filter(i=>i.k===k&&i.p.length>1)])})).filter(g=>g.subs.some(s=>s.length));
+  const byK=l=>KINDS.map(([k])=>l.filter(i=>i.k===k)),out=showP().map(p=>({name:p.n,c:PCOL[p.c],subs:byK(items.filter(i=>i.p.includes(p.id)&&!all(i)))}));
+  const tog=items.filter(all);if(tog.length)out.splice(1,0,{name:'Together',subs:byK(tog)});
+  return out;
+}
+/* stretches when everyone shown lived in the same town */
+const town=i=>{const a=(i.w||i.t).toLowerCase().split(',').map(x=>x.replace(/[^\p{L}\p{N} ]/gu,'').trim());return{c:a[0],r:a[1]||''}};
+function samePlace(){
+  const P=showP();if(P.length<2)return[];
+  const h=P.map(p=>cur().items.filter(i=>i.k==='home'&&i.e!==''&&i.p.includes(p.id)).map(i=>({a:span(i)[0],b:span(i)[1],...town(i),name:(i.w||i.t).split(',')[0]})));
+  let run=h[0];
+  for(const o of h.slice(1)){const nx=[];for(const x of run)for(const y of o)if(x.c&&x.c===y.c&&(!x.r||!y.r||x.r===y.r)){const a=Math.max(x.a,y.a),b=Math.min(x.b,y.b);if(b>a)nx.push({...x,a,b,r:x.r||y.r})}run=nx}
+  run.sort((x,y)=>x.a-y.a);const out=[];
+  for(const x of run){const l=out[out.length-1];if(l&&l.c===x.c&&x.a<=l.b+.01)l.b=Math.max(l.b,x.b);else out.push({...x})}
+  return out;
+}
+function layout(items,o){   /* o: dir, by, zoom, vw (width to fit) */
+  const[y0,yl]=range(),y1=yl+1,n=y1-y0,H=o.dir==='h';
+  const scale=H?{all:Math.max(5,(o.vw-24)/n),decade:Math.max(34,o.vw/16),year:Math.max(110,o.vw/6)}[o.zoom]:{all:Math.max(20,640/n),decade:54,year:150}[o.zoom];
+  const step=[1,2,5,10,20,50].find(s=>s*scale>=(H?50:44))||50;
+  const L={y0,y1,scale,step,H,bars:[],heads:[],same:[],ticks:[],decs:[]},gs=groups(items,o.by),same=samePlace();
+  const label=i=>(o.by==='kind'?who(i)+': ':'')+i.t+(i.e==='now'?' →':'');
+  const pack=(list,ext,cols,from)=>{   /* first row or column with room, starting at `from` */
+    for(const b of list.sort((p,q)=>p.a-q.a||q.b-p.b)){let c=from;while(cols[c]!==undefined&&cols[c]>b[ext]+.5)c++;cols[c]=b.z;b.row=c}};
+  if(H){
+    const X=y=>12+(y-y0)*scale;let y=AXH+4;L.w=X(y1)+12;
+    if(same.length){L.heads.push({name:'Same Place',x:0,y,w:0,h:30});y+=30;for(const s of same)L.same.push({x:X(s.a),y,w:Math.max(4,(s.b-s.a)*scale-1),h:22,name:s.name,s});y+=28}
+    for(const g of gs){
+      L.heads.push({name:g.name,c:g.c,x:0,y,w:0,h:30});y+=30;
+      for(const sub of g.subs){if(!sub.length)continue;const cols=[];
+        const bs=sub.map(i=>{const[a,b]=span(i),mw=Math.max(i.e?8:14,(b-a)*scale),x=i.e?X(a):X(a)-7,t=label(i),need=tw(t)+18,inside=mw>=Math.min(need,110)&&mw>=70,lw=Math.min(need,190);
+          return{i,a:x,x,mw,t,inside,lw,b:x+mw,z:x+(inside?mw:Math.max(44,mw+lw)+4)}});
+        pack(bs,'a',cols,0);
+        for(const b of bs){const w=b.inside?b.mw-1:b.z-4-b.x;L.bars.push({i:b.i,x:b.x,y:y+b.row*ROW,w,h:44,m:{x:0,y:b.i.e?7:15,w:b.i.e?b.mw-1:b.mw,h:b.i.e?30:14},t:b.t,inside:b.inside,lx:b.inside?8:b.mw+5,lw:b.inside?b.mw-14:b.lw-4,dot:!b.i.e});L.w=Math.max(L.w,b.x+w+12)}
+        y+=cols.length*ROW}
+      y+=10;L.heads.push({sep:1,y:y-6});
+    }
+    L.h=y+4;for(let t=Math.ceil(y0/step)*step;t<y1;t+=step)L.ticks.push({y:t,at:X(t),d:t%10===0});
+    for(let d=Math.floor(y0/10)*10;d<y1;d+=20){const a=X(Math.max(d,y0)),b=X(Math.min(d+10,y1));if(b>a)L.decs.push([a,b])}
+    L.now=X(Math.min(NOW,y1));
+  }else{
+    const Y=y=>40+24+(y-y0)*scale;L.h=Y(y1)+30;let col=0;const all=[];
+    if(same.length){L.sameCol=1}
+    for(const g of gs){const cols=[],base=col;for(const sub of o.by==='person'?[g.subs.flat()]:g.subs){const bs=sub.map(i=>{const[a,b]=span(i),mh=Math.max(i.e?8:14,(b-a)*scale),y=i.e?Y(a):Y(a)-7;return{i,a:y,mh,b:y+mh,z:y+Math.max(45,mh)}});pack(bs,'a',cols,0);for(const b of bs)all.push({...b,c:base+b.row})}
+      const nc=Math.max(1,cols.length);g.base=base;g.n=nc;col+=nc}
+    const sx=AXV+(L.sameCol?26:4),cw=Math.max(o.by==='kind'?96:80,Math.min(230,(o.vw-sx-6)/Math.max(1,col)));
+    L.w=Math.max(o.vw,sx+col*cw+6);
+    for(const s of same)L.same.push({x:AXV+6,y:Y(s.a),w:14,h:Math.max(4,(s.b-s.a)*scale),name:s.name,s});
+    for(const g of gs)L.heads.push({name:g.name,c:g.c,x:sx+g.base*cw,y:0,w:g.n*cw,h:40});
+    for(const b of all){const big=b.mh>=44,w=cw-5,h=Math.max(44,b.mh-1);L.bars.push({i:b.i,x:sx+b.c*cw+2,y:b.a,w,h,m:big?{x:0,y:0,w,h}:{x:0,y:0,w:b.i.e?10:14,h:b.mh},t:label(b.i),inside:big,lx:big?6:19,lw:w-(big?11:21),dot:!b.i.e})}
+    for(let t=Math.ceil(y0/step)*step;t<y1;t+=step)L.ticks.push({y:t,at:Y(t),d:t%10===0});
+    for(let d=Math.floor(y0/10)*10;d<y1;d+=20){const a=Y(Math.max(d,y0)),b=Y(Math.min(d+10,y1));if(b>a)L.decs.push([a,b])}
+    L.now=Y(Math.min(NOW,y1));
+  }
+  return L;
+}
+const px=o=>Object.entries(o).map(([k,v])=>k+':'+(typeof v==='number'?Math.round(v*10)/10+'px':v)).join(';');
+let lay=null,laySig='',wantYear=null;
+function drawTimeline(){
+  const box=$('tl'),vw=Math.max(300,box.clientWidth||$('viewGroup').clientWidth-34);
+  const sig=[st.dir,st.by,st.zoom].join();
+  let keep=wantYear;const y0was=lay&&lay.y0;
+  if(keep==null&&lay&&sig!==laySig)keep=y0was+((lay.H?box.scrollLeft+box.clientWidth/2-12:box.scrollTop+box.clientHeight/2-64)/lay.scale);
+  const L=layout(shown(),{dir:st.dir,by:st.by,zoom:st.zoom,vw});
+  let h='';
+  for(const[a,b]of L.decs)h+=`<div class="dec" style="${px(L.H?{left:a,width:b-a,top:0,height:L.h}:{top:a,height:b-a,left:0,width:L.w})}"></div>`;
+  for(const t of L.ticks)h+=`<div class="ln" style="${px(L.H?{left:t.at,width:1,top:AXH,height:L.h-AXH}:{top:t.at,height:1,left:AXV,width:L.w-AXV})}"></div>`;
+  h+=`<div class="now" style="${px(L.H?{left:L.now,width:2,top:AXH,height:L.h-AXH}:{top:L.now,height:2,left:AXV,width:L.w-AXV})}"></div>`;
+  const ax=`<div id="ax" class="${L.H?'h':'v'}" style="${L.H?px({width:L.w}):px({height:L.h})+';margin-top:-40px'}">`+L.ticks.map(t=>`<button type="button" data-y="${t.y}" class="${t.d?'d':''}" aria-label="Open the year ${t.y}" style="${L.H?'left':'top'}:${Math.round(t.at)}px">${t.y}</button>`).join('')+'</div>';
+  if(L.H){h+=ax;for(const g of L.heads)h+=g.sep?`<div class="gsep" style="${px({left:0,width:L.w,top:g.y,height:1})}"></div>`:`<div class="gh" style="${px({left:0,width:L.w,top:g.y,height:30})}"><b>${g.c?`<span style="color:${g.c}" aria-hidden="true">■</span> `:''}${esc(g.name)}</b></div>`}
+  else{h+=`<div class="gv" style="${px({width:L.w})}"><span class="corner"></span>`+L.heads.map(g=>`<b style="${px({left:g.x,width:g.w})}"><span class="gn" style="max-width:${Math.round(g.w-10)}px">${g.c?`<span style="color:${g.c}" aria-hidden="true">■</span> `:''}${esc(g.name)}</span></b>`).join('')+'</div>'+ax;
+    for(const g of L.heads)h+=`<div class="gsep" style="${px({left:g.x-1,width:1,top:40,height:L.h-40})}"></div>`}
+  for(const s of L.same)h+=`<div class="same" title="Same place: ${esc(s.name)}" style="${px({left:s.x,top:s.y,width:s.w,height:s.h})}">${L.H&&tw(s.name)<s.w-8?esc(s.name):''}</div>`;
+  for(const b of L.bars){
+    const m=`<span class="mk${b.dot?' dot1':''}" style="${px({left:b.m.x,top:b.m.y,width:b.m.w,height:b.m.h})};background:${bg(fillOf(b.i,st.by))}"></span>`;
+    const al=esc(`${b.i.t}, ${who(b.i)}, ${KIND[b.i.k].name}, ${when(b.i)}`);
+    let lb;
+    if(L.H)lb=b.inside?`<span class="lb in" style="${px({left:8,'margin-left':8,'max-width':b.lw})}">${esc(b.t)}</span>`:`<span class="lb" style="${px({position:'relative','margin-left':b.lx,'max-width':b.lw})}">${esc(b.t)}</span>`;
+    else lb=b.inside?`<span class="stk"><span class="lb in" style="${px({margin:'5px 6px'})};-webkit-line-clamp:${Math.max(1,Math.floor((b.h-7)/17))}">${esc(b.t)}</span></span>`:`<span class="lb" style="${px({left:b.lx,top:0,width:b.lw})};-webkit-line-clamp:2">${esc(b.t)}</span>`;
+    h+=`<button type="button" class="bar1${L.H?'':' vv'}${b.i.g?' ap':''}" data-i="${esc(b.i.id)}" aria-label="${al}" style="${px({left:b.x,top:b.y,width:b.w,height:b.h})}">${m}${lb}</button>`;
+  }
+  const inn=$('tlIn');inn.style.width=L.w+'px';inn.style.height=L.h+'px';inn.innerHTML=h;
+  if(keep!=null){if(L.H)box.scrollLeft=12+(keep-L.y0)*L.scale-box.clientWidth/2;else box.scrollTop=64+(keep-L.y0)*L.scale-box.clientHeight/2}
+  lay=L;laySig=sig;wantYear=null;
+  const sp=samePlace();
+  txt('tlKey',shown().length?(st.by==='person'?'Colours show the kind. ':'Colours show the person; a split bar is shared. ')+(sp.length?'Living in the same place: '+sp.map(s=>s.name+', '+Math.floor(s.a)+' to '+(s.b>=NOW-.01?'now':Math.floor(s.b))).join('; ')+'.':''):'Nothing to show yet. Add an entry, or turn a name back on above.');
+}
+
+/* ---------- decades and one year ---------- */
+const entry=(i,sub)=>`<button type="button" class="ent" data-i="${esc(i.id)}"><i style="background:${KIND[i.k].c}"></i>${esc(i.t)}${i.w&&!i.t.toLowerCase().includes(i.w.toLowerCase())?', '+esc(i.w):''}<small>${esc(sub)}</small></button>`;
+const order=(a,b)=>KINDS.findIndex(k=>k[0]===a.k)-KINDS.findIndex(k=>k[0]===b.k)||posOf(a.s)-posOf(b.s);
+function columns(items,head,sub){
+  const g=showP().map(p=>({p,l:items.filter(i=>i.p.includes(p.id)&&!all(i))})),tog=items.filter(all);
+  const one=(name,extra,c,l)=>`<div class="pcol" style="--pc:${c}"><h4>${esc(name)} <small>${esc(extra)}</small></h4>${l.length?l.sort(order).map(i=>entry(i,sub(i))).join(''):'<p class="none">Nothing here yet.</p>'}</div>`;
+  const out=g.filter(x=>x.l.length||!tog.length).map(x=>one(x.p.n,head(x.p),PCOL[x.p.c],x.l));
+  if(tog.length)out.push(one('Together',g.filter(x=>!x.l.length&&head(x.p)).map(x=>x.p.n+' '+head(x.p)).join(', '),'var(--accent)',tog));
+  return`<div class="cols">${out.join('')}</div>`;
+}
+function drawDecades(){
+  const it=shown(),[y0,yl]=range(),sp=samePlace(),homes=cur().items.filter(i=>i.k==='home'&&i.p.some(p=>!st.hideP.includes(p)));
+  const towns=new Set(homes.map(i=>town(i).c)),same=sp.reduce((s,x)=>s+x.b-x.a,0),jobs=cur().items.filter(i=>i.k==='work'&&i.p.some(p=>!st.hideP.includes(p))).length;
+  const T=[[yl-y0+1,'years on the timeline'],[towns.size,towns.size===1?'place lived':'places lived'],[jobs,jobs===1?'job':'jobs']];
+  if(showP().length>1)T.push([Math.round(same),'years living in the same place']);
+  let h=`<div class="tiles">${T.map(([n,l])=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+  for(let d=Math.floor(y0/10)*10;d<=yl;d+=10){
+    const l=it.filter(i=>yOf(i.s)<=d+9&&lastYear(i)>=d);if(!l.length)continue;
+    const ages=p=>{if(!p.b||p.b>d+9)return'';const a=Math.max(0,d-p.b),b=Math.min(d+9,THIS)-p.b;return b<0?'':'age '+a+(b>a?' to '+b:'')};
+    let ys='';for(let y=Math.max(d,y0);y<=Math.min(d+9,yl);y++)ys+=`<button type="button" data-y="${y}" aria-label="Open the year ${y}">${y}</button>`;
+    h+=`<section class="dcard"><h3>${d}s</h3><div class="yrs">${ys}</div>${columns(l,ages,when)}</section>`;
+  }
+  $('vDec').innerHTML=h;
+}
+const theYear=()=>{const[a,b]=range();return clamp(st.year||Math.round((a+b)/2),a,b)};
+function drawYear(){
+  const y=theYear(),[a,b]=range(),r=$('yRange');r.min=a;r.max=b;r.value=y;txt('yBig',String(y));$('yPrev').disabled=y<=a;$('yNext').disabled=y>=b;
+  const sub=i=>{const bits=[KIND[i.k].name];const s=yOf(i.s)===y,e=i.e&&i.e!=='now'&&yOf(i.e)===y,m=d=>mOf(d)?' in '+MON[mOf(d)-1]:' this year';
+    if(!i.e)bits.push(mOf(i.s)?MON[mOf(i.s)-1]:'this year');else if(s&&e)bits.push(when(i));else if(s)bits.push('began'+m(i.s));else if(e)bits.push('ended'+m(i.e));else bits.push(when(i));return bits.join(', ')};
+  const age=p=>!p.b?'':p.b===y?'born this year':p.b<y?'turned '+(y-p.b):'not born yet';
+  const l=shown().filter(i=>inYear(i,y)),sp=samePlace().find(s=>s.a<y+1&&s.b>y);
+  $('yBody').innerHTML=(sp?`<p class="note">Living in the same place: <b>${esc(sp.name)}</b>.</p>`:'')+columns(l,age,sub);
+}
+
+/* ---------- chips, people, gaps, and what the page says about whose timeline this is ---------- */
+function drawChips(){
+  $('pChips').innerHTML=cur().people.map(p=>`<button type="button" class="chip" data-p="${esc(p.id)}" aria-pressed="${!st.hideP.includes(p.id)}"><i style="background:${PCOL[p.c]}"></i>${esc(p.n)}</button>`).join('');
+  $('kChips').innerHTML=KINDS.map(([k,n,c])=>`<button type="button" class="chip" data-kk="${k}" aria-pressed="${!st.hideK.includes(k)}"><i style="background:${c}"></i>${n}</button>`).join('');
+}
+function drawMode(){
+  const b=$('modeBox');b.hidden=!look;if(!look)return;
+  const ex=look.kind==='example';
+  $('modeTxt').innerHTML=ex?'<b>This is a made-up family,</b> so you can see how it works. Yours starts empty, and stays in this browser.':'<b>You’re looking at a timeline someone sent you.</b> It isn’t kept unless you choose to.';
+  $('modeBtns').innerHTML=ex?`<button type="button" class="btn primary" data-m="start">${kept()?'Back to Ours':'Start Ours'}</button>`:`<button type="button" class="btn primary" data-m="combine">${kept()?'Combine With Mine':'Keep It'}</button><button type="button" class="btn" data-m="start">${kept()?'Back to Mine':'Close It'}</button>`;
+}
+function drawPeople(){
+  const P=mine.people;
+  $('pplList').innerHTML=(P.length?'<p class="plab">Name, birth year, and colour</p>':'<p class="sub">No one yet. Add yourself first.</p>')+P.map(p=>`<div class="prow" data-id="${esc(p.id)}"><input type="text" data-f="n" value="${esc(p.n)}" maxlength="40" aria-label="Name"><input type="text" data-f="b" value="${p.b||''}" inputmode="numeric" maxlength="4" placeholder="Born" aria-label="Birth year of ${esc(p.n)}"><button type="button" class="sw" data-f="c" style="background:${PCOL[p.c]}" aria-label="Change the colour of ${esc(p.n)}"></button><button type="button" class="ib" data-f="x" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
+  $('pplAdd').disabled=P.length>=8;
+}
+function gaps(){
+  const out=[];for(const p of mine.people){
+    const its=mine.items.filter(i=>i.p.includes(p.id)),from=p.b||Math.min(...its.map(i=>yOf(i.s)));if(!Number.isFinite(from))continue;
+    let at=from;for(const[a,b]of its.filter(i=>i.k==='home'&&i.e).map(i=>[yOf(i.s),lastYear(i)]).sort((x,y)=>x[0]-y[0]).concat([[THIS,THIS]])){if(a-at>=1)out.push({p,a:at,b:a});at=Math.max(at,b)}
+  }return out;
+}
+function drawGaps(){
+  const g=gaps();$('gapGroup').hidden=!!look||!mine.people.length;
+  $('gapList').innerHTML=g.length?g.slice(0,12).map((x,n)=>`<div class="gap1"><span>Where did ${esc(x.p.n)} live from ${x.a} to ${x.b>=THIS?'now':x.b}?</span><button type="button" class="btn" data-g="${n}" aria-label="Fill in ${esc(x.p.n)}, ${x.a} to ${x.b}">Fill In</button></div>`).join(''):'<p class="sub">No gaps: every year has a home for everyone.</p>';
+}
+function draw(){
+  const v=st.view;$('vTime').hidden=$('tl').hidden=$('tlKey').hidden=v!=='time';$('vDec').hidden=v!=='decades';$('vYear').hidden=v!=='year';$('picBtn').hidden=v!=='time';
+  drawChips();drawMode();if(v==='time')drawTimeline();else if(v==='decades')drawDecades();else drawYear();
+  $('addBtn').hidden=!!look;$('undoBtn').hidden=!undo||!!look;if(undo)txt('undoBtn','Undo '+undo.what);
+  $('pplGroup').hidden=$('manyGroup').hidden=!!look;drawPeople();drawGaps();
+  for(const id of['shLink','shCopy','shFile','wipeBtn'])$(id).disabled=!kept();
+}
+APP.onRefresh=draw;
+const redraw=()=>rebuild();
+function showYear(y){st.view='year';st.year=y;redraw();say('The year '+y);$('viewGroup').scrollIntoView({block:'start'})}
+function toMine(){look=null;st.hideP=[];wantYear=null;lay=null;redraw()}
+
+/* ---------- reading and editing one entry ---------- */
+const byId=id=>cur().items.find(i=>i.id===id);
+let editing=null,ed={};
+function see(id){
+  const i=byId(id);if(!i)return;txt('seeT',i.t);
+  $('seeB').innerHTML=`<p><b>${esc(who(i))}</b> · ${KIND[i.k].name}<br>${esc(when(i))}${i.w?'<br>'+esc(i.w):''}</p>${i.n?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(i.n)}</p>`:''}${i.x?'<p class="sub">Private: left out of links and pictures.</p>':''}`;
+  $('seeBtns').innerHTML=(look?'':`<button type="button" class="btn primary" data-s="edit">Edit</button>`)+`<button type="button" class="btn" data-s="year">Open ${yOf(i.s)}</button>`;
+  $('seeBtns').onclick=ev=>{const s=ev.target.dataset.s;if(!s)return;$('dSee').close();s==='edit'?edit(i):showYear(yOf(i.s))};
+  $('dSee').showModal();
+}
+function edit(i,pre){
+  if(!mine.people.length){reveal($('pplList'));$('pplGroup').scrollIntoView({block:'center'});txt('pplMsg','Add a person first, then their entries.');return}
+  editing=i?i.id:null;const d=i||{p:mine.people.length===1?[mine.people[0].id]:[],k:'home',t:'',w:'',n:'',s:'',e:'now',...pre};
+  ed={p:[...d.p],k:d.k,e:d.e===''||d.e==='now'?d.e:'until'};
+  txt('edT',i?'Edit This Entry':'Add an Entry');$('edTitle').value=d.t;$('edPlace').value=d.w;$('edNote').value=d.n;$('edGuess').checked=!!d.g;$('edPriv').checked=!!d.x;
+  $('edSY').value=d.s.slice(0,4);$('edSM').value=d.s.slice(5);const u=ed.e==='until'?d.e:'';$('edEY').value=u.slice(0,4);$('edEM').value=u.slice(5);
+  txt('edMsg','');$('edDel').hidden=!i;paintEd();$('dEdit').showModal();
+}
+const PH={home:'The yellow house',work:'Teacher',school:'College, music',family:'Got married',travel:'Drove across the country',on:'Played in a band'};
+function paintEd(){
+  $('edWho').innerHTML=mine.people.map(p=>`<button type="button" class="chip" data-p="${esc(p.id)}" aria-pressed="${ed.p.includes(p.id)}" style="text-decoration:none"><i style="background:${PCOL[p.c]}"></i>${esc(p.n)}</button>`).join('');
+  $('edKind').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kk===ed.k)));
+  $('edEnd').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.e===ed.e)));
+  $('edUntil').hidden=ed.e!=='until';$('edTitle').placeholder=PH[ed.k];
+}
+function saveEdit(ev){
+  ev.preventDefault();
+  const bad=(t,f)=>{txt('edMsg',t);if(f)$(f).focus()},get=(y,m)=>{const a=$(y).value.trim();return a+($(m).value?'-'+$(m).value:'')};
+  if(!ed.p.length)return bad('Tap who this is about.');
+  const s=get('edSY','edSM'),e=ed.e==='until'?get('edEY','edEM'):ed.e,w=str($('edPlace').value,80),t=str($('edTitle').value,120)||w;
+  if(!t)return bad('Say what it was, or give a place.','edTitle');
+  if(!okDate(s))return bad('Give a From year, such as 1998.','edSY');
+  if(ed.e==='until'&&!okDate(e))return bad('Give an Until year, or choose Still Going or One Moment.','edEY');
+  if(ed.e==='until'&&(yOf(e)<yOf(s)||(yOf(e)===yOf(s)&&mOf(e)&&mOf(s)&&mOf(e)<mOf(s))))return bad('It ends before it begins. Check the years.','edEY');
+  if(ed.e==='now'&&posOf(s)>NOW+1)return bad('That starts in the future, so it can’t be still going.','edSY');
+  if(!editing&&mine.items.length>=3000)return bad('This timeline is full (3,000 entries).');
+  const it={id:editing||uid(),p:mine.people.filter(p=>ed.p.includes(p.id)).map(p=>p.id),k:ed.k,t,w,n:str($('edNote').value,1000),s,e,g:$('edGuess').checked,x:$('edPriv').checked,u:Date.now()};
+  const at=mine.items.findIndex(i=>i.id===it.id);if(at<0)mine.items.push(it);else mine.items[at]=it;
+  st.hideK=st.hideK.filter(k=>k!==it.k);st.hideP=st.hideP.filter(p=>!it.p.includes(p));
+  undo=null;save();$('dEdit').close();wantYear=span(it)[0];redraw();txt('viewMsg','Saved: '+it.t+'.');
+}
+function removeItem(id){const i=mine.items.find(x=>x.id===id);if(!i)return;snap('Delete');mine.items=mine.items.filter(x=>x.id!==id);mine.gone[id]=Date.now();save();redraw();txt('viewMsg','Deleted: '+i.t+'.')}
+
+/* ---------- many at once ---------- */
+function addMany(){
+  if(!mine.people.length){txt('manyMsg','Add the people first, under People.');return}
+  const left=[],add=[];
+  for(const raw of $('manyIn').value.split('\n')){const l=raw.trim();if(!l)continue;
+    const c=l.split(/\s*[,|\t]\s*/),d=dates(c[0]),w=(c[1]||'').toLowerCase(),kn=(c[2]||'').toLowerCase().replace(/\s+/g,' ');
+    const p=/^(both|all|everyone|together|us)$/.test(w)?mine.people.map(x=>x.id):mine.people.filter(x=>x.n.toLowerCase()===w||w.split(/ and | & |\+/).map(z=>z.trim()).includes(x.n.toLowerCase())).map(x=>x.id);
+    const k=KINDS.find(x=>x[1].toLowerCase()===kn||x[0]===kn),t=str(c[3],120)||str(c.slice(4).join(', '),80);
+    const why=!d?'the years':!p.length?'who':!k?'the kind':!t?'what it was':mine.items.length+add.length>=3000?'room for more (3,000 is the most)':'';
+    if(why)left.push([raw,why]);else add.push({id:uid(),p,k:k[0],t,w:str(c.slice(4).join(', '),80),n:'',s:d[0],e:d[1],g:false,x:false,u:Date.now()});
+  }
+  if(add.length){snap('Add');mine.items.push(...add);save()}
+  $('manyIn').value=left.map(x=>x[0]).join('\n');redraw();
+  txt('manyMsg',(add.length?'Added '+units(add.length)+'. ':'')+(left.length?`Couldn’t read ${left.length===1?'the line':'the '+left.length+' lines'} still in the box. The first needs ${left[0][1]}.`:add.length?'':'Type at least one line first.'));
+}
+
+/* ---------- sharing: the timeline, squeezed and perhaps locked, as text ----------
+   WERE1.<data>: squeezed (deflate) JSON. WERE0.<data>: plain JSON, for browsers that can't squeeze.
+   WERE2.<salt><iv><data>: WERE1's bytes, locked with AES-GCM and a key made from the family code (PBKDF2, 600,000 rounds). */
+const ROUNDS=600000,MAXIN=6e6,TOO=()=>new Error('That timeline is too big to open.');
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function pipe(u,t){const r=new Blob([u]).stream().pipeThrough(t).getReader(),parts=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>MAXIN){r.cancel().catch(()=>{});throw TOO()}parts.push(value)}
+  const o=new Uint8Array(n);let a=0;for(const p of parts){o.set(p,a);a+=p.length}return o}
+async function keyFrom(code,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ROUNDS},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+/* what goes in a link: no private entries, not even that they exist */
+function outDoc(){const d=clone(mine);d.items=d.items.filter(i=>!i.x);return d}
+async function pack(doc,code){
+  const u=new TextEncoder().encode(JSON.stringify(doc)),can=typeof CompressionStream==='function';
+  const z=can?await pipe(u,new CompressionStream('deflate-raw')):u;
+  if(!code)return(can?'WERE1.':'WERE0.')+b64(z);
+  if(!(window.crypto&&crypto.subtle))throw new Error('This browser can’t lock a link here. Open the app from its web address, or clear the family code.');
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await keyFrom(code,salt);
+  const inner=new Uint8Array(z.length+1);inner[0]=can?1:0;inner.set(z,1);
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,inner)),o=new Uint8Array(28+c.length);o.set(salt);o.set(iv,16);o.set(c,28);
+  return'WERE2.'+b64(o);
+}
+const findCode=s=>(/WERE[012]\.[\w-]+/.exec(String(s).replace(/\s+/g,''))||[''])[0];
+async function unpack(s,code){
+  const v=s[4];let u;try{u=un64(s.slice(6))}catch(e){throw new Error('That link is damaged or cut short. Ask for it again, or for a file.')}
+  let z=v==='1';
+  if(v==='2'){
+    if(!(window.crypto&&crypto.subtle))throw new Error('This browser can’t open a locked link here. Open the app from its web address.');
+    try{const k=await keyFrom(code,u.slice(0,16));u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},k,u.slice(28)))}catch(e){throw new Error('That code didn’t open it. Check the family code, and that the whole link was copied.')}
+    z=u[0]===1;u=u.slice(1);
+  }
+  let doc;
+  try{if(z){if(typeof DecompressionStream!=='function')throw 0;u=await pipe(u,new DecompressionStream('deflate-raw'))}doc=JSON.parse(new TextDecoder().decode(u))}
+  catch(e){throw e instanceof Error&&/too big/.test(e.message)?e:new Error('That link is damaged or cut short, or this browser is too old to open it. Ask for it again, or for a file.')}
+  return doc;
+}
+/* combine two copies: people match by id, then by name; the newer change to an entry wins */
+function combine(a,b){
+  const o=clone(a),map={};let full=0;
+  for(const p of b.people){
+    let q=o.people.find(x=>x.id===p.id)||o.people.find(x=>x.n.toLowerCase()===p.n.toLowerCase());
+    if(!q){if((o.gone[p.id]||0)>=p.u&&o.gone[p.id])continue;if(o.people.length>=8){full++;continue}
+      q={...p};const used=o.people.map(x=>x.c);if(used.includes(q.c)){const f=PCOL.findIndex((_,n)=>!used.includes(n));if(f>=0)q.c=f}o.people.push(q);delete o.gone[p.id]}
+    else if(p.u>q.u){q.n=p.n;q.b=p.b||q.b;q.u=p.u}else if(!q.b)q.b=p.b;
+    map[p.id]=q.id}
+  let add=0,upd=0;const at=new Map(o.items.map((i,n)=>[i.id,n]));
+  const key=i=>[i.k,i.t.toLowerCase(),i.s,i.e,[...i.p].sort()].join('|'),have=new Set(o.items.map(key));
+  for(const i of b.items){const p=[...new Set(i.p.map(x=>map[x]).filter(Boolean))];if(!p.length)continue;const j={...i,p};
+    if(at.has(i.id)){const n=at.get(i.id),m=o.items[n];if(i.u>m.u){j.x=m.x||j.x;o.items[n]=j;upd++}}
+    else if(!(o.gone[i.id]&&o.gone[i.id]>=i.u)&&!have.has(key(j))){delete o.gone[i.id];o.items.push(j);add++}}
+  let del=0;for(const k in b.gone){const i=o.items.find(x=>x.id===k);if(i&&b.gone[k]>=i.u){o.items=o.items.filter(x=>x!==i);o.gone[k]=b.gone[k];del++}else if(!i&&!o.people.some(p=>p.id===k))o.gone[k]=Math.max(o.gone[k]||0,b.gone[k])}
+  return{doc:tidyDoc(o),add,upd,del,full};
+}
+const home=()=>/^https?:$/.test(location.protocol)&&window.self===window.top?location.href.split(/[?#]/)[0]:SPEC.homeUrl;
+async function makeLink(){
+  const code=$('famIn').value.trim(),priv=mine.items.filter(i=>i.x).length;txt('shMsg','Making the link…');
+  const url=home()+'#t='+await pack(outDoc(),code);
+  const note=(code?'It’s locked: tell them the family code separately. ':'It isn’t locked: anyone with the link can read it. ')+(priv?units(priv)+' marked private left out. ':'')+(url.length>8000?'It’s a long link ('+url.length.toLocaleString()+' characters), and some apps cut long links. Email is safest, or send a backup file. ':'');
+  return{url,note};
+}
+function showLink(url){const o=$('codeOut');o.hidden=false;o.value=url;o.focus();o.select()}
+async function shareLink(copyOnly){
+  try{const{url,note}=await makeLink();
+    if(!copyOnly&&navigator.share){try{await navigator.share({title:'Where Were We?',text:'Our timeline',url});txt('shMsg','Shared. '+note);return}catch(e){if(e&&e.name==='AbortError'){txt('shMsg','Not shared.');return}}}
+    try{await navigator.clipboard.writeText(url);$('codeOut').hidden=true;txt('shMsg','Link copied. Paste it into a message. '+note)}catch(e){showLink(url);txt('shMsg','Copy the link below. '+note)}
+  }catch(e){txt('shMsg',e.message)}
+}
+/* something arrived: ask for the family code if it's locked, then what to do with it */
+function openCode(s,msg){
+  const c=findCode(s);if(!c){txt(msg,'That doesn’t look like a timeline link or code.');reveal($(msg));return}
+  if(c[4]!=='2'){unpack(c).then(d=>offer(d,msg)).catch(e=>{txt(msg,e.message);reveal($(msg)).scrollIntoView({block:'center'})});return}
+  txt('inT','Family Code Needed');
+  $('inB').innerHTML='<p>This timeline is locked. Type the family code you were given.</p><form id="ulForm"><label class="fl" for="ulIn">Family code</label><input type="text" id="ulIn" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="sub err" id="ulMsg" aria-live="polite"></p><div class="btns"><button type="submit" class="btn primary">Open It</button></div></form>';
+  $('ulForm').onsubmit=async ev=>{ev.preventDefault();txt('ulMsg','Opening…');try{const code=$('ulIn').value,d=await unpack(c,code);$('dIn').close();if(!$('famIn').value)$('famIn').value=code.trim();offer(d,msg)}catch(e){txt('ulMsg',e.message)}};
+  if(!$('dIn').open)$('dIn').showModal();
+}
+function offer(raw,msg){
+  const d=tidyDoc(raw);if(!d.people.length){txt(msg,'There is no timeline in that.');reveal($(msg)).scrollIntoView({block:'center'});return}
+  txt('inT','A Timeline Arrived');
+  $('inB').innerHTML=`<p><b>${esc(d.people.map(p=>p.n).join(', '))}</b><br>${units(d.items.length)}</p><div class="btns" style="flex-direction:column;align-items:stretch"><button type="button" class="btn primary" data-a="look">Just Look</button><button type="button" class="btn" data-a="combine">${kept()?'Combine With Mine':'Keep It as Mine'}</button>${kept()?'<button type="button" class="btn" data-a="replace">Replace Mine</button>':''}</div><p class="sub gap">Just Look changes nothing. You can undo the ${kept()?'others':'other'} until you make another change or close the page.</p>`;
+  $('inB').onclick=ev=>{const a=ev.target.dataset.a;if(!a)return;$('dIn').close();$('codeIn').value='';txt(msg,'');
+    if(a==='look'){look={doc:d,kind:'sent'};st.hideP=[];lay=null;redraw();$('modeBox').scrollIntoView({block:'start'});say('Showing the timeline you were sent.')}
+    else take(d,a==='replace')};
+  if(!$('dIn').open)$('dIn').showModal();
+}
+function take(d,replace){
+  const had=kept();snap(replace?'Replace':'Combine');let m;
+  if(replace||!had){mine=d;m='Kept: '+units(d.items.length)+'.'}
+  else{const r=combine(mine,d);mine=r.doc;m=`Combined: ${r.add} added, ${r.upd} updated, ${r.del} deleted.`+(r.full?' Only eight people fit, so some were left out.':'')}
+  save();toMine();txt('viewMsg',m);$('viewGroup').scrollIntoView({block:'start'});
+}
+function fromHash(){const m=/#t=(WERE[012]\..+)$/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openCode(m[1],'inMsg')}
+
+/* ---------- the picture ---------- */
+async function picture(){
+  const L=layout(shown().filter(i=>!i.x),{dir:st.dir,by:st.by,zoom:st.zoom,vw:st.dir==='h'?1400:900}),top=64,W=L.w+16,H=L.h+top+16;
+  const k=Math.min(2,8000/W,8000/H),cv=document.createElement('canvas');cv.width=Math.ceil(W*k);cv.height=Math.ceil(H*k);const c=cv.getContext('2d');c.scale(k,k);
+  const R=(x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));else c.rect(x,y,w,h);c.fill()};
+  const clip=(t,w)=>{if(c.measureText(t).width<=w)return t;while(t&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1D2230';c.textBaseline='middle';c.font='800 26px system-ui,sans-serif';
+  c.fillText(clip('Where Were We? '+showP().map(p=>p.n).join(' and '),W-28),14,34);c.translate(8,top);
+  c.fillStyle='#EEF1F5';for(const[a,b]of L.decs)L.H?c.fillRect(a,0,b-a,L.h):c.fillRect(0,a,L.w,b-a);
+  for(const t of L.ticks){c.fillStyle='#D5DAE3';L.H?c.fillRect(t.at,AXH,1,L.h-AXH):c.fillRect(AXV,t.at,L.w-AXV,1);c.fillStyle='#1D2230';c.font=(t.d?'800 ':'')+FONT;c.fillText(t.y,L.H?t.at+4:10,L.H?22:t.at)}
+  for(const g of L.heads){if(g.sep){c.fillStyle='#B9C0CC';c.fillRect(0,g.y,L.w,1);continue}c.fillStyle=g.c||'#1D2230';c.font='800 15px system-ui,sans-serif';c.fillText(clip(g.name,g.w?g.w-8:400),L.H?10:g.x+6,g.y+(L.H?15:20))}
+  c.fillStyle='#5B4A9E';c.globalAlpha=.8;for(const s of L.same)R(s.x,s.y,s.w,s.h,5);c.globalAlpha=1;c.fillStyle='#fff';c.font='600 13px system-ui,sans-serif';if(L.H)for(const s of L.same)if(c.measureText(s.name).width<s.w-10)c.fillText(s.name,s.x+6,s.y+11);
+  for(const b of L.bars){const f=fillOf(b.i,st.by),x=b.x+b.m.x,y=b.y+b.m.y;
+    if(f.length>1){const g=c.createLinearGradient(x,0,x+b.m.w,0);f.forEach((z,n)=>{g.addColorStop(n/f.length,z);g.addColorStop((n+1)/f.length,z)});c.fillStyle=g}else c.fillStyle=f[0];
+    R(x,y,b.m.w,b.m.h,b.dot?7:6);c.fillStyle=b.inside?'#fff':'#1D2230';c.font=(b.inside?'600 ':'')+FONT;
+    if(L.H)c.fillText(clip(b.t,b.lw),b.x+b.lx,b.y+22);
+    else{const ws=b.t.split(' '),ls=[''];for(const w of ws){const l=ls.length-1,t=ls[l]?ls[l]+' '+w:w;if(!ls[l]||c.measureText(t).width<=b.lw)ls[l]=t;else ls.push(w)}
+      const max=Math.max(1,Math.floor((b.h-4)/17));ls.slice(0,max).forEach((t,n)=>c.fillText(clip(t+(n===max-1&&ls.length>max?'…':''),b.lw),b.x+b.lx,b.y+(b.inside?14:9)+n*17))}}
+  c.setTransform(k,0,0,k,0,0);
+  const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(!bl){txt('viewMsg','The picture didn’t work. Try Whole Life zoom.');return}
+  await saveFile('where-were-we.png',bl,$('viewMsg'));
+}
+
+/* ---------- wiring ---------- */
+APP.onStart=()=>{
+  mine=tidyDoc(store.get(KEY+'data'));if(!kept())look={doc:example(),kind:'example'};
+  const mo='<option value="">Month (optional)</option>'+MON.map((m,n)=>`<option value="${String(n+1).padStart(2,'0')}">${m}</option>`).join('');$('edSM').innerHTML=$('edEM').innerHTML=mo;
+  $('edKind').innerHTML=KINDS.map(([k,n])=>`<button type="button" data-kk="${k}">${n}</button>`).join('');
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+  $('viewGroup').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.i)see(d.i);else if(d.y)showYear(+d.y);
+    else if(d.p||d.kk){const l=d.p?'hideP':'hideK',v=d.p||d.kk;st[l]=st[l].includes(v)?st[l].filter(x=>x!==v):st[l].concat(v);redraw();const f=document.querySelector(d.p?`#pChips [data-p="${v}"]`:`#kChips [data-kk="${v}"]`);if(f)f.focus()}});
+  const go=y=>{const[a,b]=range();st.year=clamp(y,a,b);redraw()};
+  $('yPrev').onclick=()=>go(theYear()-1);$('yNext').onclick=()=>go(theYear()+1);$('yRange').addEventListener('input',e=>go(+e.target.value));
+  $('yRand').onclick=()=>{const[a,b]=range(),l=[];for(let y=a;y<=b;y++)if(y!==theYear()&&shown().some(i=>inYear(i,y)))l.push(y);if(l.length)go(l[Math.floor(Math.random()*l.length)])};
+  $('addBtn').onclick=()=>edit(null,st.view==='year'?{s:String(theYear())}:null);$('picBtn').onclick=picture;
+  $('undoBtn').onclick=()=>{if(!undo)return;mine=undo.doc;undo=null;save();if(!kept())look={doc:example(),kind:'example'};redraw();txt('viewMsg','Undone.')};
+  $('modeBtns').addEventListener('click',ev=>{const m=ev.target.dataset.m;if(!m)return;if(m==='combine')return take(look.doc,false);
+    const was=look.kind;if(kept()){toMine();return}
+    if(was==='sent'){look={doc:example(),kind:'example'};lay=null;redraw();return}
+    toMine();reveal($('pplList'));if(!mine.people.length)addPerson();$('pplGroup').scrollIntoView({block:'center'});txt('pplMsg','Put in your name and birth year, then add your wife, husband, partner, or anyone else.')});
+  function addPerson(){const used=mine.people.map(p=>p.c);mine.people.push({id:uid(),n:'Person '+(mine.people.length+1),b:0,c:Math.max(0,PCOL.findIndex((_,n)=>!used.includes(n))),u:Date.now()});save();redraw();const r=$('pplList').querySelectorAll('.prow input[data-f="n"]');const e=r[r.length-1];e.focus();e.select()}
+  $('pplAdd').onclick=()=>{undo=null;addPerson()};
+  $('pplList').addEventListener('change',ev=>{const r=ev.target.closest('.prow'),p=r&&mine.people.find(x=>x.id===r.dataset.id);if(!p)return;const v=ev.target.value.trim();txt('pplMsg','');
+    if(ev.target.dataset.f==='n'){if(v)p.n=str(v,40)}else if(!v)p.b=0;else if(/^\d{4}$/.test(v)&&+v>=1800&&+v<=THIS)p.b=+v;else txt('pplMsg','Type the birth year as four digits, such as 1970.');
+    p.u=Date.now();undo=null;save();const next=document.activeElement&&document.activeElement.closest('.prow')?[document.activeElement.closest('.prow').dataset.id,document.activeElement.dataset.f]:null;
+    /* wait for a tap that caused this change to land before redrawing the row under it */
+    setTimeout(()=>{redraw();if(next){const e=$('pplList').querySelector(`[data-id="${next[0]}"] [data-f="${next[1]}"]`);if(e){e.focus();if(e.select)e.select()}}},180)});
+  let arm=null;
+  $('pplList').addEventListener('click',ev=>{const b=ev.target.closest('button'),r=b&&b.closest('.prow'),p=r&&mine.people.find(x=>x.id===r.dataset.id);if(!p)return;
+    if(b.dataset.f==='c'){p.c=(p.c+1)%PCOL.length;p.u=Date.now();save();redraw();$('pplList').querySelector(`[data-id="${p.id}"] .sw`).focus();return}
+    const only=mine.items.filter(i=>i.p.length===1&&i.p[0]===p.id);
+    if(arm!==p.id){arm=p.id;txt('pplMsg',`Tap × again to remove ${p.n}${only.length?' and '+units(only.length)+' that '+(only.length===1?'is':'are')+' only theirs':''}.`);setTimeout(()=>{arm=null},5000);return}
+    arm=null;snap('Remove');const t=Date.now();mine.gone[p.id]=t;for(const i of only)mine.gone[i.id]=t;mine.people=mine.people.filter(x=>x!==p);for(const i of mine.items)if(i.p.includes(p.id)){i.p=i.p.filter(x=>x!==p.id);i.u=t}save();redraw();txt('pplMsg','Removed '+p.n+'. Undo is under the timeline.')});
+  $('gapList').addEventListener('click',ev=>{const n=ev.target.dataset.g;if(n==null)return;const g=gaps()[+n];if(g)edit(null,{p:[g.p.id],k:'home',s:String(g.a),e:g.b>=THIS?'now':String(g.b)})});
+  $('edWho').addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;ed.p=ed.p.includes(v)?ed.p.filter(x=>x!==v):ed.p.concat(v);paintEd();$('edWho').querySelector(`[data-p="${v}"]`).focus()});
+  $('edKind').addEventListener('click',ev=>{const k=ev.target.dataset.kk;if(!k)return;ed.k=k;if(!editing&&k!=='home'&&k!=='work'&&k!=='school'&&ed.e==='now'&&!$('edTitle').value)ed.e='';paintEd()});
+  $('edEnd').addEventListener('click',ev=>{const e=ev.target.dataset.e;if(e==null)return;ed.e=e;paintEd()});
+  $('edForm').addEventListener('submit',saveEdit);$('edDel').onclick=()=>{const id=editing;$('dEdit').close();removeItem(id)};
+  $('manyBtn').onclick=addMany;
+  $('shLink').onclick=()=>shareLink(false);$('shCopy').onclick=()=>shareLink(true);
+  $('shFile').onclick=()=>saveFile('where-were-we'+SPEC.ext,new Blob([JSON.stringify({app:'WERE',version:VERSION,...mine})],{type:'application/json'}),$('shMsg'));
+  $('codeOpen').onclick=()=>openCode($('codeIn').value,'inMsg');
+  $('fileIn').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;if(f.size>MAXIN){txt('inMsg','That file is too big to be a timeline.');return}
+    let d;try{d=JSON.parse(await f.text())}catch(e){txt('inMsg','That file isn’t a timeline.');return}offer(d,'inMsg')});
+  twoTap('wipeBtn','Tap Again to Clear',()=>{snap('Clear');mine=tidyDoc(null);save();look={doc:example(),kind:'example'};lay=null;redraw();
+    /* the example has no Undo button of its own, so offer it here */
+    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Undo Clear';b.onclick=()=>{if(undo){mine=undo.doc;undo=null;save();toMine()}};$('modeBtns').appendChild(b);$('modeBox').scrollIntoView({block:'start'})});
+  let rt=0,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(st.view==='time')drawTimeline()},150)});
+  $('viewGroup').addEventListener('toggle',()=>{if($('viewGroup').open&&st.view==='time')drawTimeline()});
+  addEventListener('hashchange',fromHash);setTimeout(fromHash,0);
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

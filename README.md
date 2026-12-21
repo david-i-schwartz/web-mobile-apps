@@ -78,6 +78,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
 - [`todoify/`](https://david-i-schwartz.github.io/web-mobile-apps/todoify/): TODO, ToDoIfy
 - [`honeydo/`](https://david-i-schwartz.github.io/web-mobile-apps/honeydo/): HONEY, HoneyDo
+- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
 
 ### Band Helpers
 

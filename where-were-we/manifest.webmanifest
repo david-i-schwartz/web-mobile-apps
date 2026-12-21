@@ -1,0 +1,28 @@
+{
+  "name": "WERE: Where Were We?",
+  "short_name": "WERE",
+  "description": "A family timeline: where each of you lived, worked, and what was going on, side by side, by year or by decade. It stays in this browser until you share it.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#5B4A9E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
