@@ -19,6 +19,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
 - [`tfg/`](https://david-i-schwartz.github.io/web-mobile-apps/tfg/): TFG, The Family Grapevine
+- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
 
 ### Spiritual Games
 
