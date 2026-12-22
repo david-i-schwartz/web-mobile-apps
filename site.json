@@ -4,9 +4,9 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.8",
-    "date": "20 Dec 2026",
-    "changes": "SCHED: Semester Schedule Dashboard joins RIT Stuff: open a semester’s course schedule from a .csv or Excel file and see it by day and time, room, instructor, and course, with clashes flagged."
+    "version": "0.2.9",
+    "date": "22 Dec 2026",
+    "changes": "Teaching now lists both editions of Mechanics Overlay Lab, which open on the Engineeringification site."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
@@ -219,6 +219,24 @@
       "name": "Torah Tutor Teacher",
       "tagline": "Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.",
       "accent": "#6B3FA0",
+      "section": "Teaching",
+      "category": "Teaching"
+    },
+    {
+      "link": "https://david-i-schwartz.github.io/engineeringification/mechanics-lab/",
+      "code": "MOL",
+      "name": "Mechanics Overlay Lab",
+      "tagline": "Statics and dynamics on a deterministic physics core, with a Build mode and an optional AI tutor you set up yourself.",
+      "accent": "#0E7C7B",
+      "section": "Teaching",
+      "category": "Teaching"
+    },
+    {
+      "link": "https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/",
+      "code": "MOLE",
+      "name": "Mechanics Overlay Lab, Engines Edition",
+      "tagline": "The same lab with a physics engine picker: run a build on MuJoCo or Rapier beside the exact solution. About 12 MB.",
+      "accent": "#0E7C7B",
       "section": "Teaching",
       "category": "Teaching"
     },

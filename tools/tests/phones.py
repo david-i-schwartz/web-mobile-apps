@@ -65,7 +65,8 @@ def BACK(folder):   # where an app's ‹ button goes: its first category's page 
 print('== links on the front page' + (' and the category pages' if HUBS else ''))
 for page in ['index.html', 'install/index.html'] + [h + '/index.html' for h in HUBS]:
     if os.path.isfile(os.path.join(SITE, page)): check_front_links(page)
-FOLDERS = [a.get('folder') or a.get('code', '').lower() for a in json.load(open(CFG))['apps']] if os.path.exists(CFG) else ['fig', 'big', 'tig', 'generator']
+AWAY = [a for a in json.load(open(CFG))['apps'] if a.get('link')] if os.path.exists(CFG) else []   # 1.16: apps listed here that live on another site
+FOLDERS = [a.get('folder') or a.get('code', '').lower() for a in json.load(open(CFG))['apps'] if not a.get('link')] if os.path.exists(CFG) else ['fig', 'big', 'tig', 'generator']
 # 1.15.1: every app page names a tab icon, so browsers don't ask the site for a missing /favicon.ico
 print('== a tab icon on every app page')
 for f in FOLDERS:
@@ -96,9 +97,13 @@ with sync_playwright() as p:
     br = p.chromium.launch()
     print('== the front page')
     ctx, pg, errs = open_as(br, 'iphone', '')
-    hrefs = pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href").replace(/\\/$/, ""))')
+    hrefs = pg.eval_on_selector_all('.app:not(.ext)', 'els => els.map(e => e.getAttribute("href").replace(/\\/$/, ""))')
     TITLE = (json.load(open(CFG)).get('app') or {}).get('name') or 'Web & Mobile Apps' if os.path.exists(CFG) else 'Web & Mobile Apps'
     check(pg.title() == TITLE and sorted(set(hrefs)) == sorted(FOLDERS), f'front page lists the {len(FOLDERS)} apps')
+    ext = pg.eval_on_selector_all('.app.ext', 'els => els.map(e => [e.getAttribute("href"), e.textContent.includes("Opens another site"), e.querySelector("img").src.startsWith("data:image/png")])')
+    check(sorted(set(e[0] for e in ext)) == sorted(a['link'] for a in AWAY) and all(e[1] and e[2] for e in ext), f'it lists the {len(AWAY)} on another site, each saying so')
+    P = (json.load(open(CFG)).get('parent') or None) if os.path.exists(CFG) else None
+    check(pg.locator('.back a').count() == (1 if P else 0) and (not P or pg.locator('.back a').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
     icons = pg.eval_on_selector_all('link[rel~="icon"], link[rel="apple-touch-icon"]', 'els => els.map(e => e.getAttribute("href"))')
     check(sorted(icons) == ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] and all(open(os.path.join(SITE, f), 'rb').read(4) == b'\x89PNG' for f in icons),
           'the front page has its own Home Screen icon, not an app\'s')
@@ -113,7 +118,7 @@ with sync_playwright() as p:
         check(pg.locator('.sec').count() == 0 and not pg.locator('#found').is_visible() and pg.locator('#tiles').is_visible(), 'the front page shows tiles, not the long list')
         check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'nothing sticks out sideways at phone width')
         pg.screenshot(path=os.path.join(OUT, 'site-iphone-front.png'), full_page=True)
-        a0 = APPS[0]; code0 = (a0.get('code') or a0.get('folder')).lower()
+        LOCALS = [a for a in APPS if not a.get('link')]; a0 = LOCALS[0]; code0 = (a0.get('code') or a0.get('folder')).lower()
         pg.fill('#find', code0); pg.wait_for_timeout(200)
         vis = pg.eval_on_selector_all('#found .app', 'els => els.filter(e => !e.hidden).map(e => e.getAttribute("href"))')
         check(pg.locator('#found').is_visible() and not pg.locator('#tiles').is_visible() and (a0['folder'] + '/') in vis, f'Find an App: typing "{code0}" lists {a0["folder"]} and hides the tiles')
@@ -123,14 +128,14 @@ with sync_playwright() as p:
         check(pg.locator('#tiles').is_visible() and not pg.locator('#found').is_visible(), 'clearing the box brings the tiles back')
         for c in CATS:
             if c.get('link'): continue
-            mine = sorted(a['folder'] for a in APPS if c['name'] in catof(a))
+            mine = sorted(a.get('link') or a['folder'] for a in APPS if c['name'] in catof(a))
             f = os.path.join(SITE, c['folder'], 'index.html')
             if not mine: check(not os.path.exists(f), f'{c["folder"]}/: no page for an empty category'); continue
             pg.goto(BASE + c['folder'] + '/'); pg.wait_for_timeout(300)
-            got = sorted(h.strip('/').split('/')[-1] for h in pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href"))'))
+            got = sorted(h if h.startswith('https://') else h.strip('/').split('/')[-1] for h in pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href"))'))
             check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.back a').get_attribute('href') == '../'
                   and pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{c["folder"]}/: lists its {len(mine)} app{"s" if len(mine) != 1 else ""}, with a way back')
-            for a in APPS:
+            for a in LOCALS:
                 if catof(a) and catof(a)[0] == c['name']:
                     t = open(os.path.join(SITE, a['folder'], 'index.html'), encoding='utf-8').read()
                     if 'window.HOME_HUB=' in t: check('"back":"../' + c['folder'] + '/"' in t, f'{a["folder"]}: its ‹ button goes to {c["folder"]}/')
@@ -162,8 +167,8 @@ with sync_playwright() as p:
         check(m['display'] == 'standalone' and m['start_url'] == './' and len(m['icons']) == 3, f'{f}: manifest ' + m['name'])
     if CATS:   # a tile, then an app on its page
         pg.goto(BASE + HUBS[0] + '/'); pg.wait_for_timeout(300)
-        first = pg.locator('.app').first.get_attribute('href').strip('/').split('/')[-1]
-    pg.locator('.app').first.click(); pg.wait_for_timeout(600)
+        first = pg.locator('.app:not(.ext)').first.get_attribute('href').strip('/').split('/')[-1]
+    pg.locator('.app:not(.ext)').first.click(); pg.wait_for_timeout(600)
     check(pg.url.endswith('/' + first + '/'), 'tapping an app opens it')
     pg.screenshot(path=os.path.join(OUT, 'site-iphone-fig.png')); ctx.close()
 

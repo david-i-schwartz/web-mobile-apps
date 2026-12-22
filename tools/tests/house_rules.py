@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 CFG = json.load(open(os.path.join(HERE, 'house-rules.json'), encoding='utf-8'))
-APPS = {(a.get('folder') or a.get('code', '').lower()): a for a in json.load(open(os.path.join(SITE, 'site.json'), encoding='utf-8'))['apps']}
+APPS = {(a.get('folder') or a.get('code', '').lower()): a for a in json.load(open(os.path.join(SITE, 'site.json'), encoding='utf-8'))['apps'] if not a.get('link')}   # an app with a link lives on another site (Manifest 1.16)
 TARGETS = sys.argv[2:] or list(APPS)
 TODAY = datetime.date.today().isoformat()
 WAIVERS = {w['id']: w for w in CFG.get('waivers', [])}

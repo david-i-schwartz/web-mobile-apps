@@ -10,7 +10,9 @@
                                                     make a web folder for hosting: index.html, Home Screen icons, offline helper
      node cli.js site site.json folder              make a whole site: a front page plus a web folder for each app in site.json
                                                     (with "sections" in site.json and a "section" on each app, the front page groups them;
-                                                    1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page) */
+                                                    1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page;
+                                                    1.16: an entry with "link", "code" and "name" and no "file" lists an app that lives on another site,
+                                                    and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to) */
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),G=require('./generate.js'),W=require('./web.js');
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
@@ -47,8 +49,19 @@ function site(cfg,dir,out){
     if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules','install'].includes(f))fail(`Category "${c.name}" needs a "folder" of lowercase letters, digits and hyphens (not src, tools, tests or install).`);
     if(cfg.apps.some(a=>((a.folder||'').trim()||'')===f))fail(`Category "${c.name}" and an app both want the folder "${f}". Give one a different folder.`);
   }
-  if(catList.length)for(const a of cfg.apps)for(const n of W.catsOf(a))if(!catList.some(c=>String(c.name).trim()===n))fail(`${a.file}: its category "${n}" isn't in the "categories" list in site.json.`);
+  if(catList.length)for(const a of cfg.apps)for(const n of W.catsOf(a))if(!catList.some(c=>String(c.name).trim()===n))fail(`${a.file||a.name||a.link}: its category "${n}" isn't in the "categories" list in site.json.`);
+  /* 1.16: an entry with a "link" and no "file" is an app that lives on another site: listed here, opened there, no folder made */
+  for(const a of cfg.apps)if(a.link){const who=a.name||a.code||a.link;
+    if(a.file||a.folder)fail(`"${who}": an entry has a "file" and a "folder" (an app built here) or a "link" (an app on another site), not both.`);
+    if(!/^https:\/\//.test(String(a.link)))fail(`"${who}": its "link" must start with https://.`);
+    if(base&&base!=='/'&&String(a.link).startsWith(base))fail(`"${who}": its "link" is on this site. Give the app one entry with a "file", and a list in "category" to show it under more than one tile.`);
+    if(!a.code||!a.name)fail(`"${who}": an app on another site needs a "code" and a "name", since there is no file to read them from.`);
+    if(a.accent&&!/^#[0-9a-f]{6}$/i.test(a.accent))fail(`"${who}": its "accent" must be a colour like #0E7C7B.`)}
+  if(cfg.parent&&!(cfg.parent.short&&/^https:\/\//.test(String(cfg.parent.url||''))))fail('"parent" needs a "short" name and a "url" that starts with https://.');
   for(const a of cfg.apps){
+    if(a.link){const accent=(a.accent||'#0E7C7B').toUpperCase(),px=W.pngFrom(W.iconPixels(128,a.code,accent),128,b=>zlib.deflateSync(b,{level:9}));
+      apps.push({code:a.code,name:a.name,tagline:a.tagline||'',accent,link:String(a.link),icon:'data:image/png;base64,'+Buffer.from(px).toString('base64'),section:a.section,category:a.category});
+      console.log(`  (link)  ${a.code}: ${a.name}, on another site`);continue}
     let html=read(path.resolve(dir,a.file));const folder=(a.folder||'').trim()||null;
     const r0=G.readApp(html);
     /* 1.10.4: an app made here whose sections are damaged stops the build, so it isn't served as if it were hand-made */
@@ -65,12 +78,12 @@ function site(cfg,dir,out){
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
   }
   const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
-  for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
-  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app};
+  for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder||x.code).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
+  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent};
   fs.writeFileSync(path.join(out,'index.html'),W.siteIndex(siteInfo,apps,files));
   /* 1.12: one hub page per category, in its own folder */
   for(const c of cats){if(c.link)continue;
-    if(c.id==='more-apps')console.error(`Note: ${c.apps.map(x=>x.folder).join(', ')} ${c.apps.length===1?'has':'have'} no "category" from the "categories" list in site.json, so ${c.apps.length===1?'it goes':'they go'} under More Apps.`);
+    if(c.id==='more-apps')console.error(`Note: ${c.apps.map(x=>x.folder||x.code).join(', ')} ${c.apps.length===1?'has':'have'} no "category" from the "categories" list in site.json, so ${c.apps.length===1?'it goes':'they go'} under More Apps.`);
     fs.mkdirSync(path.join(out,c.folder),{recursive:true});fs.writeFileSync(path.join(out,c.folder,'index.html'),W.siteIndex(siteInfo,apps,files,c));
     console.log(`  ${c.folder}/  hub: ${c.name} (${c.apps.length} app${c.apps.length===1?'':'s'})`)}
   /* the front page's own Home Screen icons, so it doesn't use the first app's */
@@ -84,11 +97,12 @@ function site(cfg,dir,out){
     console.log(`  ./  ${cfg.app.short}: ${cfg.app.name} (front page, manifest${fs.existsSync(how)?', install/':''})`);
   }
   /* the README's app list follows site.json: a line "__APPS__" becomes one line per app, under a heading per section if there are sections */
-  const line=x=>`- [\`${x.folder}/\`](${base?base+x.folder+'/':x.folder+'/'}): ${x.code}, ${x.name}`;
+  const line=x=>x.link?`- [${x.code}](${x.link}): ${x.name}, on another site`:`- [\`${x.folder}/\`](${base?base+x.folder+'/':x.folder+'/'}): ${x.code}, ${x.name}`;
   const byCat=cats.length?cats.map(c=>`### ${c.name}\n\n${c.link?`- [${c.name}](${c.link}): another site`:c.apps.map(line).join('\n')}`).join('\n\n'):'';
   const list=byCat||(groups.length?groups.map(g=>`### ${g.name}\n\n${g.apps.map(line).join('\n')}`).join('\n\n'):apps.map(line).join('\n'));
   if(cfg.readme)fs.writeFileSync(path.join(out,'README.md'),cfg.readme.map(l=>l==='__APPS__'?list:l).join('\n')+'\n');
-  console.log(`Made the site in ${out}: a front page and ${apps.length} app${apps.length===1?'':'s'}.`);
+  const made=apps.filter(x=>!x.link).length,far=apps.length-made;
+  console.log(`Made the site in ${out}: a front page and ${made} app${made===1?'':'s'}${far?`, and ${far} listed from another site`:''}.`);
 }
 try{
 if(cmd==='new'&&a&&b)write(b,G.generate(specFrom(a),files));

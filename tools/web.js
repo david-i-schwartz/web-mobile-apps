@@ -220,7 +220,7 @@ function groupCats(categories,apps){
    under dis: keys, and a saves file is made and read in the browser. */
 function device(app,apps){
   const play=apps.some(a=>[].concat(a.section||[],a.category||[]).some(x=>/game/i.test(String(x))));   /* a site with games talks about playing */
-  const opts=apps.map(a=>`<option value="${esc(a.folder)}">${esc(a.code)}: ${esc(a.name)}</option>`).join('');
+  const opts=apps.filter(a=>!a.link).map(a=>`<option value="${esc(a.folder)}">${esc(a.code)}: ${esc(a.name)}</option>`).join('');
   return`  <section class="dis" aria-label="On this device">
     <details class="group" id="dis-device" data-ui="device">
       <summary><h2>Your Saves and Settings</h2></summary>
@@ -250,7 +250,7 @@ const LAUNCHER_JS=String.raw`
   var standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches}catch(x){}
   var get=function(k){try{return localStorage.getItem(k)}catch(x){return null}},put=function(k,v){try{localStorage.setItem(k,v);return true}catch(x){return false}};
   if(standalone)try{sessionStorage.setItem('dis:in','1')}catch(x){}
-  var folders=[].map.call(document.querySelectorAll('.app'),function(a){return a.getAttribute('href').replace(/\/$/,'')});
+  var folders=[].map.call(document.querySelectorAll('.app:not(.ext)'),function(a){return a.getAttribute('href').replace(/\/$/,'')});
   /* Start Straight In: only when opened from the Home Screen, once per launch, and never when ?stay is in the address */
   var start=get('dis:start');
   if(standalone&&start&&folders.indexOf(start)>=0&&!/[?&]stay\b/.test(location.search)){
@@ -346,9 +346,9 @@ const FIND_JS=String.raw`
 function siteIndex(site,apps,files,hub){
   /* 1.12: with hub (one of groupCats' groups) this is that category's hub page, one folder down: links start with ../ */
   const css=files['core/core.css'],app=site.app&&site.app.name&&site.app.short?site.app:null,up=hub?'../':'';
-  const cardsOf=list=>list.map(a=>`      <a class="app" href="${up}${esc(a.folder)}/" data-find="${esc((a.code+' '+a.name+' '+(a.tagline||'')).toLowerCase())}">
-        <img src="${up}${esc(a.folder)}/icon-192.png" alt="" width="64" height="64">
-        <span><b>${esc(a.code)}: ${esc(a.name)}</b><span class="sub">${esc(a.tagline||'')}</span></span>
+  const cardsOf=list=>list.map(a=>`      <a class="app${a.link?' ext':''}" href="${a.link?esc(a.link):up+esc(a.folder)+'/'}" data-find="${esc((a.code+' '+a.name+' '+(a.tagline||'')).toLowerCase())}">
+        <img src="${a.link?a.icon:up+esc(a.folder)+'/icon-192.png'}" alt="" width="64" height="64">
+        <span><b>${esc(a.code)}: ${esc(a.name)}</b><span class="sub">${esc(a.tagline||'')}</span>${a.link?'<span class="sub away">Opens another site ↗</span>':''}</span>
       </a>`).join('\n');
   const cats=hub?[]:groupCats(site.categories,apps),list=hub?hub.apps:apps;
   const groups=hub?[]:groupApps(site.sections,list);
@@ -444,6 +444,7 @@ ${css.trim()}
 .list{display:grid;gap:12px;max-width:760px;margin:0 auto;padding:0 16px}
 .app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:44px}
 .app img{border-radius:14px}.app b{display:block;font-size:17px;margin-bottom:2px}
+.app .away{display:block;margin-top:4px;font-size:13px}
 .app:hover,.app:focus-visible{border-color:var(--accent)}
 .app:focus-visible,.jump a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:6px auto 4px;padding:0 16px}
@@ -491,6 +492,7 @@ header,.foot{max-width:760px}
 </head>
 <body>
 ${hub?`<nav class="back" aria-label="Back"><a href="../">‹ ${esc(app?app.short:site.title)}</a></nav>
+`:site.parent?`<nav class="back" aria-label="Back"><a href="${esc(site.parent.url)}">‹ ${esc(site.parent.short)}</a></nav>
 `:''}<header>
   <h1>${esc(hub?hub.name:app?app.name:site.title)}</h1>
   <p>${esc(hub?hub.blurb:site.tagline)}</p>

@@ -51,11 +51,32 @@ t = read(d, 'out', 'tig', 'index.html')
 check('"url":"../"' in t and '"back":"../bead-craft/"' in t, 'TIG\'s ‹ goes to bead-craft/, and the launcher is still the front page')
 check('### Bead & Craft' in read(d, 'out', 'README.md') and '### Elsewhere' in read(d, 'out', 'README.md'), 'the README lists apps by category')
 
+print('== an app on another site, and a site that belongs to another (1.16)')
+away = {'link': 'https://example.org/lab/', 'code': 'FAR', 'name': 'Far Away Lab', 'tagline': 'Lives elsewhere.', 'accent': '#0E7C7B', 'section': 'Crafts', 'category': 'Bead & Craft'}
+tig = {'file': 'tig.html', 'folder': 'tig', 'section': 'Crafts', 'category': 'Bead & Craft'}
+d, r = build({**base, 'categories': cats, 'parent': {'short': 'TOP', 'url': 'https://example.org/top/'}, 'apps': [tig, away]}, 'away')
+check(r.returncode == 0, 'it builds' + ('' if r.returncode == 0 else ': ' + r.stderr.strip()))
+idx, hub, rd = read(d, 'out', 'index.html'), read(d, 'out', 'bead-craft', 'index.html'), read(d, 'out', 'README.md')
+card = re.search(r'<a class="app ext" href="https://example.org/lab/".*?</a>', hub, re.S)
+check(card is not None and 'FAR: Far Away Lab' in card.group(0) and 'Opens another site' in card.group(0) and 'src="data:image/png;base64,' in card.group(0),
+      'the category page lists it, with its own icon, and says it opens another site')
+check('class="app ext"' in idx and 'data-find="far far away lab' in idx, 'Find an App finds it')
+check('>2 apps<' in idx, 'the tile counts it')
+check(sorted(x for x in os.listdir(os.path.join(d, 'out')) if os.path.isdir(os.path.join(d, 'out', x))) == ['bead-craft', 'install', 'tig'], 'no folder is made for it')
+check('<option value="tig">' in idx and 'FAR: Far Away Lab</option>' not in idx, 'Start Straight In offers only apps on this site')
+check('[FAR](https://example.org/lab/): Far Away Lab, on another site' in rd, 'the README says it is on another site')
+check('<a href="https://example.org/top/">‹ TOP</a>' in idx and '‹ TOP' not in hub and '<a href="../">‹ EXL</a>' in hub, 'the front page links back to the site it belongs to; category pages still go to the front page')
+
 print('== mistakes stop the build with a plain message')
 for name, cfg, want in [
     ('unknown', {**base, 'categories': cats, 'apps': [{'file': 'tig.html', 'folder': 'tig', 'category': 'Nope'}]}, 'isn\'t in the "categories" list'),
     ('nofolder', {**base, 'categories': [{'name': 'No Folder'}], 'apps': [{'file': 'tig.html', 'folder': 'tig', 'category': 'No Folder'}]}, 'needs a "folder"'),
     ('clash', {**base, 'categories': [{'name': 'Crafts', 'folder': 'tig'}], 'apps': [{'file': 'tig.html', 'folder': 'tig', 'category': 'Crafts'}]}, 'both want the folder "tig"'),
+    ('both', {**base, 'apps': [{**away, 'file': 'tig.html'}]}, 'not both'),
+    ('awayhttp', {**base, 'apps': [tig, {**away, 'link': 'http://example.org/lab/'}]}, 'must start with https://'),
+    ('noname', {**base, 'apps': [tig, {'link': 'https://example.org/lab/', 'code': 'FAR'}]}, 'needs a "code" and a "name"'),
+    ('ownsite', {**base, 'base': 'https://example.org/', 'apps': [tig, away]}, 'is on this site'),
+    ('parent', {**base, 'parent': {'short': 'TOP'}, 'apps': [tig]}, '"parent" needs'),
     ('http', {**base, 'categories': [{'name': 'Old', 'link': 'http://example.org/'}], 'apps': [{'file': 'tig.html', 'folder': 'tig'}]}, 'must start with https://')]:
     d, r = build(cfg, name)
     check(r.returncode == 1 and want in r.stderr and 'at ' not in r.stderr.split('\n')[0][:3] and not os.path.exists(os.path.join(d, 'out', 'index.html')),

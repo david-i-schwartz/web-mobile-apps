@@ -60,6 +60,8 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
+- [MOL](https://david-i-schwartz.github.io/engineeringification/mechanics-lab/): Mechanics Overlay Lab, on another site
+- [MOLE](https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/): Mechanics Overlay Lab, Engines Edition, on another site
 
 ### RIT Stuff
 
