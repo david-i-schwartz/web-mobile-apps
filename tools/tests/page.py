@@ -142,9 +142,13 @@ with sync_playwright() as p:
         before = (pg.input_value('#f-code'), pg.input_value('#f-name'), pg.input_value('#f-version'))
         for f, want in [*[(os.path.join(OUT, 'bad-spec-%s.html' % n), 'damaged') for n in ('null', 'a-list', 'a-string', 'a-number', 'empty', 'broken-JSON')],
                         (os.path.join(OUT, 'bad-p-code.html'), 'APP CODE'), (os.path.join(OUT, 'bad-p-css.html'), 'APP CSS'), (plainhtml, 'made by Manifest')]:
-            n0 = len(errs); pg.set_input_files('#appIn', f); pg.wait_for_timeout(350)
+            n0 = len(errs); pg.evaluate('for (const id of ["startMsg", "sr"]) document.getElementById(id).textContent = ""')
+            pg.set_input_files('#appIn', f)   # 1.16: wait for the message to be read out (up to 5 s), not a fixed time, which a slow computer can miss
+            try: pg.wait_for_function('() => { const m = document.getElementById("startMsg").textContent; return m && document.getElementById("sr").textContent === m }', timeout=5000)
+            except Exception: pass   # the check below then says what is missing
             msg = pg.inner_text('#startMsg'); now = (pg.input_value('#f-code'), pg.input_value('#f-name'), pg.input_value('#f-version'))
-            check(want in msg and now == before and pg.inner_text('#sr') == msg and len(errs) == n0, f'{os.path.basename(f)}: refused, read out, form unchanged, no page error: {msg[:70]}')
+            check(want in msg and now == before and pg.inner_text('#sr') == msg and len(errs) == n0, f'{os.path.basename(f)}: refused, read out, form unchanged, no page error: {msg[:70]}'
+                  + ('' if pg.inner_text('#sr') == msg else ' (read out: ' + repr(pg.inner_text('#sr')[:70]) + ')') + ('' if now == before else f' (form: {before} became {now})') + ''.join(' (page error: ' + e[:120] + ')' for e in errs[n0:]))
         # 1.10.4 (ChatGPT D2): opening an app and downloading it straight away gives back the same spec
         pg.set_input_files('#appIn', id_app); pg.wait_for_timeout(900)
         with pg.expect_download() as d: pg.click('#getApp')
