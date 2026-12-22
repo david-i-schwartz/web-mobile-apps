@@ -60,7 +60,6 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 - [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
-- [`year-planner/`](https://david-i-schwartz.github.io/web-mobile-apps/year-planner/): YRP, RIT Department Year Planner
 
 ### RIT Stuff
 
