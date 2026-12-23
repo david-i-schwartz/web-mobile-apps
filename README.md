@@ -72,6 +72,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`travel/`](https://david-i-schwartz.github.io/web-mobile-apps/travel/): TRAVEL, Travel Expense Packet
 - [`semester-schedule/`](https://david-i-schwartz.github.io/web-mobile-apps/semester-schedule/): SCHED, Semester Schedule Dashboard
 - [`semester-setup/`](https://david-i-schwartz.github.io/web-mobile-apps/semester-setup/): SEM, Semester Setup
+- [`gccis-seed-grant/`](https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/): GSG, GCCIS Seed Grant Helper
 
 ### General Apps
 
