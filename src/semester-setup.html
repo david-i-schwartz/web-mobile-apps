@@ -435,6 +435,9 @@ h3.vh{font-size:17px;margin:18px 0 4px}
 .selbox{position:absolute;left:1px;right:1px;box-sizing:border-box;border:3px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 30%,transparent);font-size:12px;font-weight:700;padding:1px 4px;overflow:hidden;pointer-events:none;z-index:1}
 .selbar{position:sticky;bottom:6px;z-index:6;background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:4px 12px 12px;margin:8px 0;box-shadow:0 4px 18px #0004}
 .selbar .g3 label{margin-top:6px}
+/* fields may shrink below their natural width, so wider system fonts still fit a 380 px phone */
+.g2>*,.g3>*{min-width:0}
+.frm input,.frm select{min-width:0;max-width:100%}
 /* ==== APP CSS END ==== */
 </style>
 </head>
