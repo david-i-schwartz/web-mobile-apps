@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B3470B">
+<meta name="generator" content="Manifest 1.16">
+<title>SEM: Semester Setup</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B3470B%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESEM%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "SEM",
+ "name": "Semester Setup",
+ "tagline": "Put in your classes, meetings, lunch, and office hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.",
+ "version": "0.2.1",
+ "date": "22 Dec 2026",
+ "unit": {
+  "one": "event",
+  "many": "events"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#B3470B",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Calendar files",
+   "links": [
+    {
+     "title": "RFC 5545: the iCalendar format",
+     "url": "https://www.rfc-editor.org/rfc/rfc5545",
+     "source": "IETF"
+    },
+    {
+     "title": "Import a calendar in Outlook on the web",
+     "url": "https://support.microsoft.com/en-us/office/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web-cff1429c-5af6-41ec-a5b4-74f2c278e98c",
+     "source": "Microsoft"
+    },
+    {
+     "title": "Set up and share Bookings with me",
+     "url": "https://support.microsoft.com/office/bookings-with-me-setup-and-sharing-ad2e28c4-4abd-45c7-9439-27a789d254a2",
+     "source": "Microsoft"
+    }
+   ]
+  },
+  {
+   "topic": "Where the dates come from",
+   "links": [
+    {
+     "title": "RIT academic calendar",
+     "url": "https://www.rit.edu/calendar",
+     "source": "RIT"
+    },
+    {
+     "title": "RIT future calendar chart",
+     "url": "https://www.rit.edu/calendar/future-chart",
+     "source": "RIT"
+    },
+    {
+     "title": "Jewish holidays",
+     "url": "https://www.hebcal.com/holidays/2027",
+     "source": "Hebcal"
+    },
+    {
+     "title": "Interfaith Calendar, 2026 to 2030",
+     "url": "https://www.uvm.edu/d10-files/documents/2026-08/UVM-INTERFAITH-CALENDAR-Multiyear-2026-30.pdf",
+     "source": "University of Vermont"
+    },
+    {
+     "title": "Religious observances at RIT",
+     "url": "https://www.rit.edu/campuslife/spirituality-and-religious-life",
+     "source": "RIT"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.2.1: first public version, on Web & Mobile Apps.",
+  "0.2: semesters through spring 2029. Your name comes first when you add classes. Repeating items can have a first and a last date. RIT dates, holidays, and your own dates each have their own step: holidays autocomplete as you type, and your own dates can repeat. Drag or tap on the week to block off t",
+  "0.1: first version. Semester dates from RIT, Jewish holidays worked out in the browser, classes from an SIS download, repeating items with their dates, another calendar to work around, clashes, long open blocks, an Outlook calendar file, a changes-only file, and the hours to type into Bookings."
+ ],
+ "credits": [
+  "Written for SEM by David I. Schwartz with Claude. The class schedule reader comes from SCHED, the Semester Schedule Dashboard. RIT dates are from rit.edu, read on 22 Dec 2026. Jewish holidays are worked out with the browser’s own Hebrew calendar and were checked against Hebcal for 2027. Muslim, Hind"
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/semester-setup/",
+ "oldCodes": [],
+ "key": "sem:",
+ "oldKeys": [],
+ "ext": ".sem.json",
+ "core": "1.7.3",
+ "generator": "1.16"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.16 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- SEM's accent colours (from the spec) ---- */
+:root{--accent:#B3470B;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#CE8760;--accent-ink:#21160F}}
+:root[data-theme="dark"]{--accent:#CE8760;--accent-ink:#21160F}
+/* ==== APP CSS START ==== */
+/* SEM's own styles: the item list and its form, date chips, the week grid, clash and suggestion lists, and numbered steps. */
+.controls.solo{max-width:1100px}
+.frm label,.frm .lbl{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.frm input[type=date],.frm input[type=time],.frm input[type=number]{width:100%;min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+.frm label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;margin-top:4px}
+.frm label.ck input{width:22px;height:22px;flex:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 12px}
+@media (max-width:620px){.g3{grid-template-columns:1fr 1fr}.g3>.wide,.g2>.wide{grid-column:1/-1}}
+.status{margin:8px 0 0;font-size:15px}
+.rows{list-style:none;margin:8px 0;padding:0}
+.rows>li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.rows>li:first-child{border-top:0}
+.rows .tx{flex:1 1 240px;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.rows .tx small{display:block;color:var(--muted);font-size:13.5px}
+.rows select{width:auto;min-width:150px}
+.rows li.bad{border-left:5px solid #C62828;padding-left:10px;margin:6px 0}
+.rows li.fine{border-left:5px solid #2E7D32;padding-left:10px;opacity:.8}
+.rows li.tip2{border-left:5px solid var(--accent);padding-left:10px;margin:6px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:hsl(var(--h) 60% 45%);margin-right:6px;vertical-align:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.formbox{border:2px solid var(--accent);border-radius:14px;padding:4px 14px 14px;margin:12px 0}
+.formbox h3{margin:10px 0 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.sum b{display:block;font-size:24px;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.wknav{display:flex;gap:8px;align-items:center;margin:8px 0}
+.wknav select{flex:1 1 auto;min-width:0}
+.wkwrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.wk{display:grid;min-width:100%}
+.wk .hd{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:1px solid var(--line);font-weight:700;text-align:center;padding:6px 2px;font-size:14px}
+.wk .hd.tm{left:0;z-index:4}
+.wk .ad{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:3px;font-size:12px;min-height:8px}
+.wk .ad span{display:block;border-radius:5px;background:var(--chip);padding:2px 5px;margin:2px 0}
+.wk .ad span.busy{background:#8A1C1C;color:#fff}
+.wk .ad span.ovr{border:1px dashed var(--muted);background:transparent}
+.wk .tcol{position:sticky;left:0;z-index:2;background:var(--panel);border-right:1px solid var(--line)}
+.wk .tl{position:absolute;right:4px;font-size:11px;color:var(--muted);transform:translateY(-50%);white-space:nowrap}
+.wk .tl:first-child{transform:none}
+.wk .dcol{position:relative;border-right:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hr))}
+.blk{position:absolute;box-sizing:border-box;padding:2px 4px;border-radius:6px;overflow:hidden;font:inherit;font-size:12px;line-height:1.2;text-align:left;border:1px solid hsl(var(--h) 45% 55%);border-left:4px solid hsl(var(--h) 60% 35%);background:hsl(var(--h) 70% 91%);color:#151515}
+.blk b,.blk span{display:block}
+.blk.free{border-style:dashed}
+.blk.ovr{background:transparent;color:var(--ink);border:2px dashed var(--muted)}
+.blk.clash{outline:3px solid #C62828;outline-offset:-2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blk:not(.ovr){background:hsl(var(--h) 35% 26%);color:#F2F2F2;border-color:hsl(var(--h) 35% 45%);border-left-color:hsl(var(--h) 60% 65%)}}
+:root[data-theme="dark"] .blk:not(.ovr){background:hsl(var(--h) 35% 26%);color:#F2F2F2;border-color:hsl(var(--h) 35% 45%);border-left-color:hsl(var(--h) 60% 65%)}
+.steps{padding-left:1.4em;font-size:15px}
+.steps li{margin:8px 0}
+h3.vh{font-size:17px;margin:18px 0 4px}
+.copybox{background:var(--chip);border-radius:12px;padding:10px 14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.wknav .btn{min-width:44px;flex:none}
+
+.hits{display:grid;gap:6px;margin:6px 0}
+.hits button{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.hits button:disabled{opacity:.6;cursor:default}
+.hits small{color:var(--muted)}
+.wk .dcol{cursor:crosshair;user-select:none;-webkit-user-select:none}
+.fing .dcol{touch-action:none}
+.blk[data-blk]{cursor:pointer}
+.selbox{position:absolute;left:1px;right:1px;box-sizing:border-box;border:3px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 30%,transparent);font-size:12px;font-weight:700;padding:1px 4px;overflow:hidden;pointer-events:none;z-index:1}
+.selbar{position:sticky;bottom:6px;z-index:6;background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:4px 12px 12px;margin:8px 0;box-shadow:0 4px 18px #0004}
+.selbar .g3 label{margin-top:6px}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so SEM can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/semester-setup/">https://david-i-schwartz.github.io/web-mobile-apps/semester-setup/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">SEM: Semester Setup</h1>
+  <p id="appTag">Put in your classes, meetings, lunch, and office hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="termGroup" data-ui="termSec" open>
+      <summary><h2>1. Pick the Semester</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-term" aria-label="Help: pick the semester">?</button>
+      <div class="sub tip" id="t-term" hidden>
+        <h4>What this does</h4>
+        <p>Sets the first and last days everything else repeats between, and loads RIT’s dates for that semester.</p>
+        <ul>
+          <li>Classes and office hours stop on the <b>last day of classes</b>. Meetings, lunch, and focus time run through the <b>last day of finals</b>.</li>
+          <li><b>Load Example</b> fills in a made-up week, so you can see how the app works.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <label for="termSel">Semester</label><select id="termSel"></select>
+        <div class="g3">
+          <div><label for="tStart">First day of classes</label><input type="date" id="tStart"></div>
+          <div><label for="tEnd">Last day of classes</label><input type="date" id="tEnd"></div>
+          <div class="wide"><label for="tFin">Last day of finals</label><input type="date" id="tFin"></div>
+        </div>
+        <div class="btns"><button type="button" class="btn" id="exBtn">Load Example</button><button type="button" class="btn" id="clearBtn">Start Over</button></div>
+        <p class="status" id="termMsg" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="clsGroup" data-ui="clsSec" open>
+      <summary><h2>2. Add Your Classes</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-cls" aria-label="Help: add your classes">?</button>
+      <div class="sub tip" id="t-cls" hidden>
+        <h4>What this does</h4>
+        <p>Reads a class search downloaded from SIS and adds only the sections you teach.</p>
+        <ul>
+          <li>In SIS, run a class search and use its download button to save an .xlsx file. A .csv file works too.</li>
+          <li>Type your name, choose the file, look over the sections it finds, and tap <b>Add These Classes</b>. A section that only matches your last name starts unchecked.</li>
+          <li>Adding a section again replaces the old copy, so you can load a newer download later.</li>
+          <li>No file? Add each class by hand in step 3.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <label for="clsName">Your name</label><input type="text" id="clsName" autocomplete="name" maxlength="60" placeholder="First and last">
+        <div class="btns"><button type="button" class="btn primary" id="clsBtn">Choose SIS File</button><span class="sub">.xlsx or .csv</span></div>
+        <input type="file" id="clsIn" hidden aria-label="Choose a class schedule file">
+        <div id="clsFind" hidden>
+          <div id="clsList"></div>
+          <div class="btns"><button type="button" class="btn primary" id="clsAdd">Add These Classes</button></div>
+        </div>
+        <p class="status" id="clsMsg" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="itGroup" data-ui="itSec" open>
+      <summary><h2>3. Add Everything Else</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-it" aria-label="Help: add everything else">?</button>
+      <div class="sub tip" id="t-it" hidden>
+        <h4>What this does</h4>
+        <p>Holds everything that repeats: classes, meetings, lunch, office hours, and focus time.</p>
+        <h4>Show as</h4>
+        <ul>
+          <li><b>Busy</b> blocks the time, so Bookings won’t offer it.</li>
+          <li><b>Free</b> puts it on the calendar without blocking. Office hours start as Free, so people can book them.</li>
+        </ul>
+        <h4>Dates</h4>
+        <ul>
+          <li>Give a repeating item a <b>last date</b> if it stops before the semester does.</li>
+          <li>Pick how it repeats, then tap any date to take it off or put it back. For a meeting with no pattern, choose <b>Only the dates I tap</b>.</li>
+          <li><b>Give way</b> drops a lunch or focus block on dates when something else needs that time.</li>
+        </ul>
+      </div>
+      <div class="btns" id="addBtns">
+        <button type="button" class="btn" data-add="meeting">Add a Meeting</button>
+        <button type="button" class="btn" data-add="office">Add Office Hours</button>
+        <button type="button" class="btn" data-add="lunch">Add Lunch</button>
+        <button type="button" class="btn" data-add="focus">Add Focus Time</button>
+        <button type="button" class="btn" data-add="class">Add a Class</button>
+      </div>
+      <div id="formSlot"></div>
+      <p class="status" id="itMsg" aria-live="polite"></p>
+      <ul class="rows" id="itList"></ul>
+    </details>
+
+    <details class="group" id="dayGroup" data-ui="daySec">
+      <summary><h2>4. Check the RIT Dates</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-day" aria-label="Help: RIT dates">?</button>
+      <div class="sub tip" id="t-day" hidden>
+        <h4>What this does</h4>
+        <p>Lists RIT’s all-day dates, and lets you choose whether each one blocks the day.</p>
+        <ul>
+          <li><b>Busy</b> blocks the whole day, so Bookings won’t offer it. <b>Note only</b> shows it without blocking. <b>Leave out</b> keeps it off the calendar.</li>
+          <li>Repeating items already skip days marked “no classes”, whatever you choose here.</li>
+          <li>RIT publishes only the main dates for later years, so check <a href="https://www.rit.edu/calendar" target="_blank" rel="noopener">rit.edu/calendar</a> closer to the time.</li>
+        </ul>
+      </div>
+      <ul class="rows" id="ritList"></ul>
+    </details>
+
+    <details class="group" id="holGroup" data-ui="holSec" open>
+      <summary><h2>5. Add Holidays</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-hol" aria-label="Help: add holidays">?</button>
+      <div class="sub tip" id="t-hol" hidden>
+        <h4>What this does</h4>
+        <p>Finds a holiday’s date as you type its name, and puts it on your calendar.</p>
+        <h4>Where the dates come from</h4>
+        <ul>
+          <li>No one source is official for every faith. Jewish dates come from the browser’s Hebrew calendar. U.S. and Christian dates follow fixed rules. The rest come from the <a href="https://www.uvm.edu/d10-files/documents/2026-08/UVM-INTERFAITH-CALENDAR-Multiyear-2026-30.pdf" target="_blank" rel="noopener">University of Vermont’s Interfaith Calendar</a>.</li>
+          <li>Muslim dates, and some Hindu and Buddhist ones, can shift by a day with the moon or local custom. Check with your community.</li>
+          <li>RIT’s own list is on its <a href="https://www.rit.edu/campuslife/spirituality-and-religious-life" target="_blank" rel="noopener">Spirituality and Religious Life</a> page.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <label for="holIn">Holiday name</label><input type="text" id="holIn" maxlength="60" autocomplete="off" placeholder="Start typing, such as pass or eid" aria-describedby="holMsg">
+        <div class="hits" id="holHits"></div>
+        <p class="status" id="holMsg" aria-live="polite"></p>
+        <span class="lbl" id="holSetL">Or add a whole group</span><div class="chips" id="holSets" role="group" aria-labelledby="holSetL"></div>
+      </div>
+      <ul class="rows" id="holList"></ul>
+    </details>
+
+    <details class="group" id="ownGroup" data-ui="ownSec">
+      <summary><h2>6. Add Your Own Dates</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-own" aria-label="Help: add your own dates">?</button>
+      <div class="sub tip" id="t-own" hidden>
+        <h4>What this does</h4>
+        <p>Adds all-day dates, such as a conference, a deadline, or a monthly reminder. They can repeat. For something at a set time, use step 3 or draw it on the week in step 8.</p>
+      </div>
+      <div class="frm">
+        <label for="ownT">Name</label><input type="text" id="ownT" maxlength="100" autocomplete="off">
+        <div class="g2"><div><label for="ownA">First day</label><input type="date" id="ownA"></div><div><label for="ownB">Last day (optional)</label><input type="date" id="ownB"></div>
+          <div class="wide"><label for="ownRep">Repeats</label><select id="ownRep"></select></div><div class="wide" id="ownToBox" hidden><label for="ownTo">Stop repeating after (optional)</label><input type="date" id="ownTo"></div></div>
+        <div class="btns"><button type="button" class="btn primary" id="ownAdd">Add This Date</button><button type="button" class="btn" id="ownNo" hidden>Cancel</button></div>
+        <p class="status" id="ownMsg" aria-live="polite"></p>
+      </div>
+      <ul class="rows" id="ownList"></ul>
+    </details>
+
+    <details class="group" id="ovGroup" data-ui="ovSec">
+      <summary><h2>7. Work Around Another Calendar</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-ov" aria-label="Help: work around another calendar">?</button>
+      <div class="sub tip" id="t-ov" hidden>
+        <h4>What this does</h4>
+        <p>Shows someone else’s calendar as dashed outlines and flags anything of yours that overlaps it. Their events never go into your calendar file.</p>
+        <ul>
+          <li>Save their calendar as an .ics file from Outlook, Google Calendar, or Apple Calendar, then choose it here.</li>
+          <li>It stays in this browser, and it’s left out of <b>Save Project</b>.</li>
+        </ul>
+      </div>
+      <div class="frm">
+        <div class="btns"><button type="button" class="btn" id="ovBtn">Choose .ics File</button><button type="button" class="btn" id="ovDel" hidden>Remove This Calendar</button></div>
+        <input type="file" id="ovIn" hidden aria-label="Choose a calendar file to work around">
+        <label for="ovName">Whose calendar is it?</label><input type="text" id="ovName" maxlength="40" autocomplete="off" placeholder="For example, Family">
+        <p class="status" id="ovMsg" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="wkGroup" data-ui="wkSec" open>
+      <summary><h2>8. Check the Week and Block Off Time</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-wk" aria-label="Help: check the week">?</button>
+      <div class="sub tip" id="t-wk" hidden>
+        <h4>What this does</h4>
+        <p>Shows any week of the semester, lists clashes, and suggests open time to protect.</p>
+        <ul>
+          <li>Solid borders are Busy, dashed borders are Free, and red outlines are clashes.</li>
+          <li><b>Protect This</b> adds a focus block. It gives way to meetings that need the time.</li>
+        </ul>
+      </div>
+      <p><b>To block off time, right on the week:</b></p>
+      <ol class="steps">
+        <li><b>With a mouse:</b> press on an empty spot and drag down to the end time.</li>
+        <li><b>With a finger:</b> tap the start, then tap the end on the same day. To drag instead, turn on <b>Drag with a finger</b>.</li>
+        <li>Say what it is and whether it repeats, then tap <b>Add It</b>. Tap anything already on the week to change it.</li>
+      </ol>
+      <div class="sum" id="sumBox"></div>
+      <div class="wknav"><button type="button" class="btn" id="wkPrev" aria-label="Previous week">‹</button><select id="wkSel" aria-label="Week"></select><button type="button" class="btn" id="wkNext" aria-label="Next week">›</button></div>
+      <div class="frm"><label class="ck"><input type="checkbox" id="fing"> Drag with a finger (the week won’t scroll while this is on)</label></div>
+      <div id="wkBox"></div>
+      <div class="selbar frm" id="selBar" role="group" aria-label="Block off this time" hidden>
+        <div class="g3">
+          <div><label for="selDay">Day</label><select id="selDay"></select></div><div><label for="selRep">Repeats</label><select id="selRep"><option value="once">Just this date</option><option value="week">Every week</option></select></div>
+          <div class="wide"><label for="selType">What is it?</label><select id="selType"><option value="block">Blocked time</option><option value="focus">Focus time</option><option value="meeting">Meeting</option><option value="office">Office hours</option><option value="lunch">Lunch</option><option value="class">Class</option></select></div>
+          <div><label for="selS">Starts</label><input type="time" id="selS"></div><div><label for="selE">Ends</label><input type="time" id="selE"></div>
+          <div class="wide"><label for="selName">Name (optional)</label><input type="text" id="selName" maxlength="100" autocomplete="off"></div>
+        </div>
+        <div class="btns"><button type="button" class="btn primary" id="selAdd">Add It</button><button type="button" class="btn" id="selNo">Cancel</button></div>
+        <p class="status" id="selMsg" aria-live="polite"></p>
+      </div>
+      <div class="btns"><button type="button" class="btn" id="selHand">Type a Time Instead</button></div>
+      <p class="status" id="wkMsg" aria-live="polite"></p>
+      <h3 class="vh">Clashes</h3><ul class="rows" id="clList" aria-live="polite"></ul>
+      <h3 class="vh">Long Open Blocks to Protect</h3>
+      <div class="frm g3">
+        <div><label for="wS">Day starts</label><input type="time" id="wS"></div>
+        <div><label for="wE">Day ends</label><input type="time" id="wE"></div>
+        <div class="wide"><label for="wM">Shortest block</label><select id="wM"><option value="120">2 hours</option><option value="150">2½ hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select></div>
+      </div>
+      <ul class="rows" id="fcList"></ul>
+      <h3 class="vh">Office Hour Ideas</h3>
+      <p class="sub">Times next to your classes, when you’re already on campus.</p>
+      <ul class="rows" id="ofList"></ul>
+    </details>
+
+    <details class="group" id="outGroup" data-ui="outSec" open>
+      <summary><h2>9. Put It in Outlook</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-out" aria-label="Help: put it in Outlook">?</button>
+      <div class="sub tip" id="t-out" hidden>
+        <h4>What this does</h4>
+        <p>Makes one .ics file with everything in it, and a smaller file when something changes later.</p>
+        <ul>
+          <li>Every event gets the category <b>Semester Setup</b>, so you can find them all later.</li>
+          <li>Importing the whole file twice can leave two copies of everything. After the first time, use <b>Save Changes File</b>.</li>
+        </ul>
+      </div>
+      <p id="outSum"></p>
+      <div class="btns"><button type="button" class="btn primary" id="icsBtn">Save Calendar File</button></div>
+      <p class="status" id="outMsg" aria-live="polite"></p>
+      <ol class="steps">
+        <li>Open Outlook on the web or the new Outlook, and go to <b>Calendar</b>.</li>
+        <li><b>Try it first.</b> Choose <b>Add calendar</b>, make a blank calendar called “Semester Test”, then choose <b>Add calendar</b>, <b>Upload from file</b>, pick the .ics file, and import it there.</li>
+        <li>Look at a few weeks. If anything is off, delete the test calendar, fix it here, and save the file again.</li>
+        <li>When it looks right, delete the test calendar and import the same file into your <b>main calendar</b>. Bookings may not see any other calendar.</li>
+      </ol>
+      <div id="chgBox" hidden>
+        <h3 class="vh">What Changed Since the Last File</h3>
+        <ul class="rows" id="chgList"></ul>
+        <div class="btns"><button type="button" class="btn" id="chgBtn">Save Changes File</button></div>
+        <p class="status" id="chgMsg" aria-live="polite"></p>
+      </div>
+      <h3 class="vh">Set Up Bookings Once</h3>
+      <ol class="steps">
+        <li>Open your Bookings page and make a meeting type called <b>Office Hours</b>.</li>
+        <li>Under its meeting hours, choose custom availability instead of your regular hours, and enter these times:
+          <div class="copybox" id="bkBox"></div><button type="button" class="btn" id="bkCopy">Copy These Hours</button> <span class="sub" id="bkMsg" aria-live="polite"></span></li>
+        <li>Set a minimum lead time, so nobody books you five minutes ahead.</li>
+        <li>Bookings starts with public 15 and 30 minute meeting types that can use your regular hours. Change or remove them if people should only book office hours.</li>
+      </ol>
+    </details>
+
+    <details class="group" id="saveGroup" data-ui="saveSec">
+      <summary><h2>Save and Open</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-save" aria-label="Help: save and open">?</button>
+      <div class="sub tip" id="t-save" hidden>
+        <h4>What this does</h4>
+        <p><b>Save Project</b> keeps the whole setup in one file, for a backup or another device. <b>Open Project</b> reads it back and replaces what’s here. The calendar you’re working around isn’t saved in it.</p>
+      </div>
+      <div class="btns"><button type="button" class="btn primary" id="projBtn">Save Project</button><button type="button" class="btn" id="openBtn">Open Project</button></div>
+      <input type="file" id="projIn" hidden aria-label="Choose a SEM project file">
+      <p class="status" id="projMsg" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">SEM 0.2.1, made with Manifest 1.16. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* SEM: Semester Setup 0.2.1. Made with Manifest 1.16 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* SEM's own code: one semester's repeating items and all-day dates, turned into a week view, clash and open-time lists,
+   and an iCalendar file. Kept under sem:data ({v:1, ...}); the calendar to work around is kept apart under sem:overlay.
+   Dates are whole-day numbers (days since 1 Jan 1970, UTC), times are minutes after midnight, always Rochester local time. */
+const DKEY=KEY+'data',OKEY=KEY+'overlay',MAX_ROWS=6000,MAX_COLS=60,MAX_CELL=400,MAX_FILE=25*1024*1024,ZONE='America/New_York';
+const DAYN=['Mo','Tu','We','Th','Fr','Sa','Su'],DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TYPES={class:{n:'Class',h:215,show:'busy'},meeting:{n:'Meeting',h:275,show:'busy'},office:{n:'Office hours',h:130,show:'free'},lunch:{n:'Lunch',h:40,show:'busy',give:true},focus:{n:'Focus time',h:180,show:'busy',give:true},block:{n:'Blocked time',h:330,show:'busy'}};
+const REPS={week:'Every week',alt:'Every other week',n13:'1st and 3rd of the month',n24:'2nd and 4th of the month',pick:'Only the dates I tap'};
+
+/* ---------- RIT's published dates (rit.edu/calendar and its future chart, read 22 Dec 2026) ----------
+   [key, first day, last day, title, how it starts out, 1 if there are no classes] */
+const TERMS={
+ '2027S':{name:'Spring 2027',start:'2027-01-11',end:'2027-04-26',fin:'2027-05-05',days:[
+  ['begin','2027-01-11','2027-01-11','Classes begin','free'],['mlk','2027-01-18','2027-01-18','Martin Luther King Jr. Day (no classes)','busy',1],
+  ['adddrop','2027-01-19','2027-01-19','Last day of Add/Drop','free'],['break','2027-03-07','2027-03-14','Spring Break (no classes)','free',1],
+  ['w','2027-04-02','2027-04-02','Last day to drop with a W','free'],['last','2027-04-26','2027-04-26','Last day of classes','free'],
+  ['read','2027-04-27','2027-04-27','Reading Day','free'],['fin1','2027-04-28','2027-04-30','Final exams','free'],['fin2','2027-05-03','2027-05-05','Final exams','free'],
+  ['grades','2027-05-07','2027-05-07','Final grades due','free'],['comm','2027-05-07','2027-05-08','Convocation and Commencement','busy']]},
+ '2027F':{name:'Fall 2027',start:'2027-08-23',end:'2027-12-06',fin:'2027-12-15',days:[
+  ['welcome','2027-08-16','2027-08-17','Welcome Days','free'],['begin','2027-08-23','2027-08-23','Classes begin','free'],['labor','2027-09-06','2027-09-06','Labor Day (no classes)','busy',1],
+  ['break','2027-10-11','2027-10-12','October Break (no classes)','free',1],['thanks','2027-11-24','2027-11-26','Thanksgiving Break (no classes)','busy',1],
+  ['last','2027-12-06','2027-12-06','Last day of classes','free'],['read','2027-12-07','2027-12-07','Reading Day','free'],['fin1','2027-12-08','2027-12-10','Final exams','free'],['fin2','2027-12-13','2027-12-15','Final exams','free']]},
+ '2028S':{name:'Spring 2028',start:'2028-01-18',end:'2028-05-01',fin:'2028-05-10',days:[
+  ['begin','2028-01-18','2028-01-18','Classes begin','free'],['break','2028-03-12','2028-03-19','Spring Break (no classes)','free',1],['last','2028-05-01','2028-05-01','Last day of classes','free'],
+  ['read','2028-05-02','2028-05-02','Reading Day','free'],['fin1','2028-05-03','2028-05-05','Final exams','free'],['fin2','2028-05-08','2028-05-10','Final exams','free'],['comm','2028-05-12','2028-05-13','Commencement','busy']]},
+ '2028F':{name:'Fall 2028',start:'2028-08-28',end:'2028-12-11',fin:'2028-12-20',days:[
+  ['welcome','2028-08-21','2028-08-22','Welcome Days','free'],['begin','2028-08-28','2028-08-28','Classes begin','free'],['labor','2028-09-04','2028-09-04','Labor Day (no classes)','busy',1],
+  ['break','2028-10-09','2028-10-10','October Break (no classes)','free',1],['thanks','2028-11-22','2028-11-24','Thanksgiving Break (no classes)','busy',1],
+  ['last','2028-12-11','2028-12-11','Last day of classes','free'],['read','2028-12-12','2028-12-12','Reading Day','free'],['fin1','2028-12-13','2028-12-15','Final exams','free'],['fin2','2028-12-18','2028-12-20','Final exams','free']]},
+ '2029S':{name:'Spring 2029',start:'2029-01-16',end:'2029-04-30',fin:'2029-05-09',days:[
+  ['begin','2029-01-16','2029-01-16','Classes begin','free'],['break','2029-03-11','2029-03-18','Spring Break (no classes)','free',1],['last','2029-04-30','2029-04-30','Last day of classes','free'],
+  ['read','2029-05-01','2029-05-01','Reading Day','free'],['fin1','2029-05-02','2029-05-04','Final exams','free'],['fin2','2029-05-07','2029-05-09','Final exams','free'],['comm','2029-05-11','2029-05-12','Commencement','busy']]}
+};
+
+/* ---------- dates and times ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const dn=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(t).toISOString().slice(0,10)===s?t/864e5:null};
+const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+const dow=d=>((d+3)%7+7)%7;
+const dtxt=(d,y)=>{const x=new Date(d*864e5);return DAYFULL[dow(d)].slice(0,3)+' '+MON[x.getUTCMonth()]+' '+x.getUTCDate()+(y?', '+x.getUTCFullYear():'')};
+const range=(a,b)=>a===b?dtxt(a):dtxt(a)+' to '+dtxt(b);
+const nth=d=>Math.ceil(new Date(d*864e5).getUTCDate()/7);
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),mh=s=>{const m=/^(\d\d):(\d\d)/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+function fmt(m){const h=Math.floor(m/60)%24,mm=m%60;return(h%12||12)+(mm?':'+pad(mm):'')+(h<12?' AM':' PM')}
+const fmtShort=m=>{const h=Math.floor(m/60)%24,mm=m%60;return(h%12||12)+(mm?':'+pad(mm):'')+(h<12?'a':'p')};
+const dayStr=ds=>ds.map(d=>DAYN[d]).join('');
+const hours=m=>{const h=Math.round(m/6)/10;return h+(h===1?' hour':' hours')};
+const nameKey=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+
+/* ---------- Jewish holidays, from the browser's own Hebrew calendar (daytime dates, outside Israel) ---------- */
+const JEW=[
+ ['rh','Tishri',1,2,'Rosh Hashanah','busy'],['yk','Tishri',10,1,'Yom Kippur','busy'],['suk','Tishri',15,2,'Sukkot (first days)','busy'],['sukm','Tishri',17,5,'Sukkot (middle days)','free'],
+ ['shem','Tishri',22,1,'Shemini Atzeret','busy'],['sim','Tishri',23,1,'Simchat Torah','busy'],['han','Kislev',25,8,'Hanukkah','free'],
+ ['pur','Adar',14,1,'Purim','free'],['pe1','Nisan',15,2,'Passover (first days)','busy'],['pem','Nisan',17,4,'Passover (middle days)','free'],['pe2','Nisan',21,2,'Passover (last days)','busy'],['sh','Sivan',6,2,'Shavuot','busy']];
+function jewish(a,b){
+  let f;try{f=new Intl.DateTimeFormat('en-u-ca-hebrew',{month:'long',day:'numeric',timeZone:'UTC'});if(f.resolvedOptions().calendar!=='hebrew')return[]}catch(e){return[]}
+  const out=[],leap=[];
+  for(let d=a-8;d<=b;d++){const p=f.formatToParts(d*864e5),day=+(p.find(x=>x.type==='day')||{}).value;let mo=((p.find(x=>x.type==='month')||{}).value||'');
+    if(/^Adar I$/.test(mo))continue;if(/^Adar/.test(mo))mo='Adar';if(/^Tishr/.test(mo))mo='Tishri';
+    for(const j of JEW)if(j[1]===mo&&j[2]===day&&d+j[3]>a)out.push({key:'j-'+j[0]+'-'+iso(d).slice(0,4),d0:d,d1:d+j[3]-1,title:j[4],def:j[5]})}
+  return out;
+}
+
+/* ---------- other holidays people can add by name ----------
+   [id, group, name, how it starts out, dates, other words people type]. Dates are a rule (a function of the year) or a table.
+   The tables are from the University of Vermont's Interfaith Calendar, 2026 to 2030, read 22 Dec 2026. */
+const ymd=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
+const nthDay=(y,m,w,n)=>{const a=ymd(y,m,1);return a+(w-dow(a)+7)%7+(n-1)*7},lastDay=(y,m,w)=>{const z=ymd(y,m+1,1)-1;return z-(dow(z)-w+7)%7};
+/* Easter: the Gregorian and Julian reckonings */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return ymd(y,Math.floor(n/31),n%31+1)}
+function pascha(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,n=d+e+114;return ymd(y,Math.floor(n/31),n%31+1)+13}
+const one=f=>y=>{const d=f(y);return[d,d]};
+const HOL=[
+ ['newyear','U.S.','New Year’s Day','busy',one(y=>ymd(y,1,1)),''],['mlk','U.S.','Martin Luther King Jr. Day','busy',one(y=>nthDay(y,1,0,3)),'mlk'],['pres','U.S.','Presidents’ Day','free',one(y=>nthDay(y,2,0,3)),'washington birthday'],
+ ['mem','U.S.','Memorial Day','busy',one(y=>lastDay(y,5,0)),''],['june','U.S.','Juneteenth','busy',one(y=>ymd(y,6,19)),''],['july','U.S.','Independence Day','busy',one(y=>ymd(y,7,4)),'fourth 4th of july'],
+ ['labor','U.S.','Labor Day','busy',one(y=>nthDay(y,9,0,1)),''],['indig','U.S.','Columbus Day / Indigenous Peoples’ Day','free',one(y=>nthDay(y,10,0,2)),''],['vet','U.S.','Veterans Day','free',one(y=>ymd(y,11,11)),''],
+ ['thx','U.S.','Thanksgiving','busy',one(y=>nthDay(y,11,3,4)),''],['kwan','U.S.','Kwanzaa','free',y=>[ymd(y,12,26),ymd(y,12,31)+1],''],
+ ['epi','Christian','Epiphany','free',one(y=>ymd(y,1,6)),'three kings'],['ash','Christian','Ash Wednesday','free',one(y=>easter(y)-46),'lent'],['palm','Christian','Palm Sunday','free',one(y=>easter(y)-7),''],
+ ['good','Christian','Good Friday','busy',one(y=>easter(y)-2),''],['east','Christian','Easter','busy',one(easter),''],['xeve','Christian','Christmas Eve','free',one(y=>ymd(y,12,24)),''],['xmas','Christian','Christmas','busy',one(y=>ymd(y,12,25)),'xmas'],
+ ['oxmas','Christian','Orthodox Christmas','free',one(y=>ymd(y,1,7)),''],['ogood','Christian','Orthodox Good Friday','busy',one(y=>pascha(y)-2),'holy'],['oeast','Christian','Orthodox Easter (Pascha)','busy',one(pascha),''],
+ ['ram','Muslim','Ramadan','free',{2027:['02-08','03-08'],2028:['01-28','02-25'],2029:['01-16','02-13']},'islam fast'],['fitr','Muslim','Eid al-Fitr','busy',{2027:['03-09','03-10'],2028:['02-26','02-27'],2029:['02-14','02-15']},'islam'],
+ ['adha','Muslim','Eid al-Adha','busy',{2027:['05-16','05-17'],2028:['05-04','05-05'],2029:['04-23','04-24']},'islam'],
+ ['holi','Hindu, Sikh, and Buddhist','Holi','free',{2027:['03-22'],2028:['03-11'],2029:['03-01']},''],['vais','Hindu, Sikh, and Buddhist','Vaisakhi','free',{2027:['04-14'],2028:['04-13'],2029:['04-14']},'baisakhi'],
+ ['ves','Hindu, Sikh, and Buddhist','Vesak','free',{2027:['05-20'],2028:['05-09'],2029:['05-27']},'buddha day'],['janm','Hindu, Sikh, and Buddhist','Krishna Janmashtami','free',{2027:['08-25'],2028:['08-13']},''],
+ ['nav','Hindu, Sikh, and Buddhist','Navaratri','free',{2027:['09-30','10-09'],2028:['09-19','09-28']},'navratri dussehra'],['diw','Hindu, Sikh, and Buddhist','Diwali','busy',{2027:['10-29'],2028:['10-17']},'deepavali'],['nanak','Hindu, Sikh, and Buddhist','Guru Nanak’s Birthday','free',{2027:['11-14'],2028:['12-02']},'gurpurab'],
+ ['lny','Lunar','Lunar New Year','free',{2027:['02-06'],2028:['01-26'],2029:['02-13']},'chinese korean vietnamese seollal tet']];
+const VARIES=new Set(['ram','fitr','adha','ves','janm','nav','diw']);
+/* every holiday in one list: {id, group, name, words} */
+const HLIST=JEW.map(j=>({id:'j-'+j[0],group:'Jewish',name:j[4],words:{pe1:'pesach seder',pem:'pesach',pe2:'pesach',han:'chanukah',rh:'new year hashana',suk:'succot',sukm:'succot',sh:'shavuos'}[j[0]]||''})).concat(HOL.map(h=>({id:'h-'+h[0],group:h[1],name:h[2],words:h[5]})));
+function holidays(a,b){
+  const out=jewish(a,b).map(x=>({...x,hid:x.key.replace(/-\d+$/,'')}));
+  for(let y=+iso(a).slice(0,4);y<=+iso(b).slice(0,4);y++)for(const[id,,name,def,when]of HOL){let r;if(typeof when==='function')r=when(y);else{const t=when[y];if(!t)continue;r=[dn(y+'-'+t[0]),dn(y+'-'+(t[1]||t[0]))]}
+    if(r[1]>=a&&r[0]<=b)out.push({key:'h-'+id+'-'+y,hid:'h-'+id,d0:r[0],d1:r[1],title:name,def})}
+  return out;
+}
+
+/* ---------- what's kept, and tidying anything read back (house rule 8) ---------- */
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||MAX_CELL);
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const okId=s=>typeof s==='string'&&/^[\w-]{1,60}$/.test(s);
+const SHOWS=['busy','free','off'];
+const OWNREPS={none:'Doesn’t repeat',week:'Every week',alt:'Every other week',month:'Every month, same date',nth:'Every month, same weekday',year:'Every year'};
+function tidyItem(x){
+  if(!x||typeof x!=='object')return null;const type=TYPES[x.type]?x.type:'meeting',T=TYPES[type];
+  const o={id:okId(x.id)?x.id:newId(),type,title:clean(x.title,140).trim()||T.n,where:clean(x.where,140),src:clean(x.src,80)};
+  o.days=[...new Set((Array.isArray(x.days)?x.days:[]).filter(d=>Number.isInteger(d)&&d>=0&&d<7))].sort();
+  const t=(v,d)=>Number.isFinite(v)?clamp(Math.round(v),0,1439):d;o.s=t(x.s,720);o.e=t(x.e,780);if(o.e<=o.s)o.e=Math.min(1439,o.s+30);
+  o.rep=REPS[x.rep]?x.rep:'week';o.show=x.show==='free'||x.show==='busy'?x.show:T.show;
+  o.give=typeof x.give==='boolean'?x.give:!!T.give;
+  o.from=dn(x.from)!=null?x.from:'';o.to=dn(x.to)!=null?x.to:'';if(o.from&&o.to&&dn(o.to)<dn(o.from))o.to='';
+  for(const k of['skip','pick'])o[k]=[...new Set((Array.isArray(x[k])?x[k]:[]).filter(s=>dn(s)!=null))].slice(0,400).sort();
+  return o;
+}
+function tidyData(x){
+  x=x&&typeof x==='object'?x:{};const o={v:1,term:TERMS[x.term]?x.term:x.term==='own'?'own':'2027S'},T=TERMS[o.term]||TERMS['2027S'];
+  for(const k of['start','end','fin'])o[k]=dn(x[k])!=null?x[k]:T[k];
+  if(dn(o.end)<dn(o.start))o.end=o.start;if(dn(o.fin)<dn(o.end))o.fin=o.end;if(dn(o.fin)-dn(o.start)>250)o.fin=iso(dn(o.start)+250);if(dn(o.end)>dn(o.fin))o.end=o.fin;
+  o.items=(Array.isArray(x.items)?x.items:[]).slice(0,200).map(tidyItem).filter(Boolean);const seen=new Set();for(const i of o.items){if(seen.has(i.id))i.id=newId();seen.add(i.id)}
+  o.show={};if(x.show&&typeof x.show==='object')for(const k of Object.keys(x.show).slice(0,300))if(/^[\w-]{1,40}$/.test(k)&&SHOWS.includes(x.show[k]))o.show[k]=x.show[k];
+  o.own=(Array.isArray(x.own)?x.own:[]).slice(0,100).filter(w=>w&&dn(w.a)!=null&&dn(w.b)!=null&&dn(w.b)>=dn(w.a)).map(w=>({id:okId(w.id)?w.id:newId(),t:clean(w.t,100)||'Date',a:w.a,b:w.b,rep:OWNREPS[w.rep]?w.rep:'none',to:dn(w.to)!=null&&dn(w.to)>=dn(w.a)?w.to:''}));
+  /* version 0.1 always showed the Jewish holidays, so its saved work keeps them */
+  const ids=new Set(HLIST.map(h=>h.id));o.hol=Array.isArray(x.hol)?[...new Set(x.hol.filter(h=>ids.has(h)))]:x.v===1?HLIST.filter(h=>h.group==='Jewish').map(h=>h.id):[];
+  o.ok=(Array.isArray(x.ok)?x.ok:[]).filter(s=>typeof s==='string').map(s=>s.slice(0,200)).slice(0,500);
+  const num=(v,a,b,d)=>Number.isFinite(v)?clamp(Math.round(v),a,b):d;o.ws=num(x.ws,0,1380,540);o.we=num(x.we,60,1439,1020);if(o.we<=o.ws){o.ws=540;o.we=1020}o.min=[120,150,180,240].includes(x.min)?x.min:180;
+  o.name=clean(x.name,60);o.last=null;
+  if(x.last&&typeof x.last==='object'&&x.last.ev&&typeof x.last.ev==='object'){o.last={when:clean(x.last.when,40),ev:{}};
+    for(const k of Object.keys(x.last.ev).slice(0,2000)){const v=x.last.ev[k];if(/^[\w@.-]{1,120}$/.test(k)&&v&&typeof v==='object')o.last.ev[k]={h:clean(v.h,20),t:clean(v.t,260)}}}
+  return o;
+}
+function tidyOver(x){x=x&&typeof x==='object'?x:{};
+  return{name:clean(x.name,40),ev:(Array.isArray(x.ev)?x.ev:[]).slice(0,5000).filter(e=>e&&Number.isInteger(e.d)&&(e.all||Number.isFinite(e.s)&&Number.isFinite(e.e)&&e.e>e.s)).map(e=>({d:e.d,all:!!e.all,s:e.all?0:clamp(e.s,0,1439),e:e.all?0:clamp(e.e,1,1440),t:clean(e.t,120)}))}}
+let D=null,O=null,M=null,EDIT=null,WEEK=0,FOUND=null,SEL=null,OWNED=null;
+const save=()=>store.set(DKEY,D),saveO=()=>store.set(OKEY,O);
+
+/* ---------- reading files: CSV/TSV text and .xlsx workbooks ---------- */
+function parseDelimited(text){
+  text=String(text).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const first=text.split('\n',1)[0];
+  const cnt=ch=>{let n=0,q=false;for(const c of first){if(c==='"')q=!q;else if(!q&&c===ch)n++}return n};
+  const tabs=cnt('\t'),commas=cnt(','),semis=cnt(';');
+  const dl=tabs>=commas&&tabs>=semis&&tabs>0?'\t':semis>commas?';':',';
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c;continue}
+    if(c==='"'&&cell==='')q=true;
+    else if(c===dl){row.push(cell);cell=''}
+    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';if(rows.length>MAX_ROWS+20)break}
+    else cell+=c}
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows;
+}
+async function inflate(bytes){
+  if(typeof DecompressionStream!=='function')throw new Error('This browser can’t unpack .xlsx files. Save the sheet as .csv instead.');
+  const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function unzip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),files={};
+  let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('This doesn’t look like an .xlsx file.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let k=0;k<n&&p+46<=u.length;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.(xml|rels)$/i.test(name))continue;
+    const ln=dv.getUint16(off+26,true),lx=dv.getUint16(off+28,true),st0=off+30+ln+lx,data=u.subarray(st0,st0+csize);
+    files[name]=()=>meth===0?Promise.resolve(data):meth===8?inflate(data):Promise.reject(new Error('Unknown packing in the .xlsx file.'));
+  }
+  return files;
+}
+const xmlOf=async(files,name)=>{const f=files[name];if(!f)return null;const b=await f();return new DOMParser().parseFromString(new TextDecoder().decode(b),'application/xml')};
+const tags=(node,name)=>node?Array.from(node.getElementsByTagNameNS('*',name)):[];
+const textOf=node=>tags(node,'t').map(t=>t.textContent).join('');
+function colIdx(ref){const m=/^([A-Z]+)/.exec(ref||'');if(!m)return -1;let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1}
+async function readXlsx(buf){
+  const files=await unzip(buf);
+  const wb=await xmlOf(files,'xl/workbook.xml');if(!wb)throw new Error('This workbook has no sheets SEM can read.');
+  const rels=await xmlOf(files,'xl/_rels/workbook.xml.rels'),target={};
+  for(const r of tags(rels,'Relationship')){let t=r.getAttribute('Target')||'';t=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');target[r.getAttribute('Id')]=t}
+  const ss=await xmlOf(files,'xl/sharedStrings.xml'),shared=tags(ss,'si').map(textOf);
+  const sheets=[];
+  for(const s of tags(wb,'sheet')){
+    const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    const path=target[rid];if(!path)continue;
+    sheets.push({name:clean(s.getAttribute('name'),60)||'Sheet',load:async()=>{
+      const x=await xmlOf(files,path);const rows=[];
+      for(const r of tags(x,'row')){if(rows.length>MAX_ROWS+20)break;
+        const ri=Number(r.getAttribute('r'))-1,row=[];
+        for(const c of tags(r,'c')){const ci=colIdx(c.getAttribute('r'));if(ci<0||ci>=MAX_COLS)continue;
+          const t=c.getAttribute('t'),v=tags(c,'v')[0];let val='';
+          if(t==='s')val=shared[Number(v&&v.textContent)]||'';
+          else if(t==='inlineStr')val=textOf(tags(c,'is')[0]);
+          else if(t==='b')val=v&&v.textContent==='1'?'TRUE':'FALSE';
+          else val=v?v.textContent:'';
+          row[ci]=val}
+        for(let i=0;i<row.length;i++)if(row[i]==null)row[i]='';
+        if(Number.isInteger(ri)&&ri>=0){while(rows.length<ri)rows.push([]);rows[ri]=row}else rows.push(row)}
+      return rows}});
+  }
+  if(!sheets.length)throw new Error('This workbook has no sheets SEM can read.');
+  return sheets;
+}
+
+/* ---------- reading one row ---------- */
+function toMin(h,m,ap){h=Number(h);m=Number(m||0);if(!(h>=0&&h<=24&&m>=0&&m<60))return null;
+  if(ap){ap=ap[0].toLowerCase();if(h===12)h=ap==='a'?0:12;else if(ap==='p')h+=12}return h*60+m}
+const TIME_RE=/(\d{1,2})(?:[:.](\d{2}))?\s*([ap])?\.?\s*m?\.?/i;
+function readTime(s){s=String(s||'').trim();if(!s)return null;
+  if(/^0?\.\d+$/.test(s)||/^\d+\.\d+$/.test(s)&&Number(s)<1){const f=Number(s)%1;return{m:Math.round(f*1440),ap:true}}
+  const m=TIME_RE.exec(s);if(!m)return null;return{h:+m[1],mm:+(m[2]||0),ap:m[3]||'',raw:m[0]}}
+function resolve(a,b){
+  /* a, b: {h, mm, ap}; b may be null. Fill in a.m.p. the way people write class times: 8-11 a.m., 12-6 p.m. */
+  const fix=(t,hint)=>{if(t.m!=null)return t.m;if(t.h>12)return t.h*60+t.mm;if(t.ap)return toMin(t.h,t.mm,t.ap);
+    if(hint)return toMin(t.h,t.mm,hint);return toMin(t.h,t.mm,t.h>=7&&t.h<=11?'a':'p')};
+  let s,e=null;
+  if(b){e=fix(b,null);
+    if(!a.ap&&a.m==null&&a.h<=12&&b.ap){s=fix(a,b.ap);if(s>e)s=fix(a,b.ap.toLowerCase()==='p'?'a':'p')}
+    else s=fix(a,null);
+    if(!b.ap&&b.m==null&&b.h<=12&&e<=s){if(e+720>s&&e+720<=1440)e+=720}
+  }else s=fix(a,null);
+  return[s,e];
+}
+const DAYWORDS=[[/monday|mon\b/gi,'Mo'],[/tuesday|tues?\b/gi,'Tu'],[/wednesday|wed\b/gi,'We'],[/thursday|thurs?\b|thu\b/gi,'Th'],[/friday|fri\b/gi,'Fr'],[/saturday|sat\b/gi,'Sa'],[/sunday|sun\b/gi,'Su']];
+function readDays(tok){
+  tok=tok.replace(/[\s,./]/g,'');if(!tok||tok.length>21)return null;const out=new Set();let i=0;
+  while(i<tok.length){const two=tok.slice(i,i+2).toLowerCase(),k=['mo','tu','we','th','fr','sa','su'].indexOf(two);
+    if(k>=0){out.add(k);i+=2;continue}
+    const one='MTWRFSU'.indexOf(tok[i].toUpperCase());
+    if(one<0)return null;out.add(one);i++}
+  return out.size?[...out].sort((a,b)=>a-b):null;
+}
+const MEET_RE=/([A-Za-z](?:[A-Za-z,/ ]{0,20}[A-Za-z])?)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:[ap]\.?m?\.?)?)\s*(?:(?:-|–|—|to)\s*(\d{1,2}(?:[:.]\d{2})?\s*(?:[ap]\.?m?\.?)?))?/gi;
+function parseWhen(text,durA,durB){
+  let s=String(text||'').replace(/(\d{1,2}:\d{2}):\d{2}/g,'$1');for(const[re,r]of DAYWORDS)s=s.replace(re,r);
+  const meets=[],notes=[];
+  if(!s.trim())return{meets,notes,none:'blank'};
+  if(/\b(tba|tbd|arr|by arrangement|online|asynch?|remote)\b/i.test(s)&&!/\d/.test(s))return{meets,notes,none:'tba'};
+  let m;MEET_RE.lastIndex=0;
+  while((m=MEET_RE.exec(s))){
+    const days=readDays(m[1]);if(!days)continue;
+    const a=readTime(m[2]),b=m[3]?readTime(m[3]):null;if(!a)continue;
+    let[st0,en]=resolve(a,b);if(st0==null)continue;let guessed=false;
+    if(en==null||en<=st0){const mwf=days.every(d=>d===0||d===2||d===4)&&days.length>=2;en=st0+(mwf?durA:durB);guessed=true}
+    if(en>1440)en=1440;
+    meets.push({days,s:st0,e:en,guessed});
+  }
+  return{meets,notes,none:meets.length?'':'unread'};
+}
+function parseCourse(s){
+  s=String(s||'').trim();const m=/^([A-Za-z]{2,5})\s*[(\-\s]?\s*(\d{1,4}[A-Za-z]?)\s*\)?\s*[-–:]?\s*(.*)$/.exec(s);
+  if(m)return{subj:m[1].toUpperCase(),num:m[2],title:m[3].trim(),key:m[1].toUpperCase()+' '+m[2]};
+  return{subj:'',num:'',title:s,key:s.slice(0,60)||'(no course)'};
+}
+function parseSection(s){
+  s=String(s||'').trim();const m=/^(\w{1,4})\s*(?:\(([A-Za-z]{2,4})\))?\s*(\d{4,6})?/.exec(s);
+  return m?{num:m[1],comp:(m[2]||'').toUpperCase(),cls:m[3]||''}:{num:s.slice(0,10),comp:'',cls:''};
+}
+function parseInstr(s){
+  const names=[],notes=[];
+  for(let p of String(s||'').split(/\s*(?:;|\/|&|\n|\band\b|\+)\s*/i)){
+    p=p.replace(/\(([^)]*)\)?/g,(x,n)=>{if(n.trim())notes.push(n.trim());return''}).trim().replace(/[,\s]+$/,'');
+    p=p.replace(/^[-–\s]+/,'');if(!p||/^(tba|tbd|staff|n\/?a|none|\?+|to be (determined|announced|assigned))$/i.test(p))continue;p=p.slice(0,60);if(!names.some(n=>nameKey(n)===nameKey(p)))names.push(p)}
+  return{names,notes};
+}
+/* ---------- the model: every date each item happens, clashes, and events for the file ---------- */
+function allDays(){
+  const a=dn(D.start),b=dn(D.fin),T=TERMS[D.term],out=[];
+  if(T)for(const[k,x,y,t,def,no]of T.days)out.push({key:'r-'+D.term+'-'+k,kind:'rit',d0:dn(x),d1:dn(y),title:t,def,no:!!no});
+  for(const h of holidays(a-7,b+7))if(D.hol.includes(h.hid))out.push({...h,kind:'hol'});
+  for(const w of D.own)for(const d of ownDates(w))out.push({key:'o-'+w.id+(w.rep==='none'?'':'-'+iso(d)),set:'o-'+w.id,kind:'own',d0:d,d1:d+dn(w.b)-dn(w.a),title:w.t,def:'free',id:w.id});
+  for(const x of out)x.show=D.show[x.set||x.key]||x.def;
+  return out;
+}
+/* the first day of each time one of the person's own dates happens, up to its end date or the end of the semester */
+function ownDates(w){
+  const a=dn(w.a);if(w.rep==='none')return[a];const A=new Date(a*864e5),z=Math.min(w.to?dn(w.to):dn(D.fin),dn(D.fin)+7),out=[];
+  for(let d=a;d<=z&&out.length<200;d++){const X=new Date(d*864e5),n=d-a;
+    if(w.rep==='week'?n%7===0:w.rep==='alt'?n%14===0:w.rep==='month'?X.getUTCDate()===A.getUTCDate():w.rep==='nth'?dow(d)===dow(a)&&nth(d)===nth(a):X.getUTCDate()===A.getUTCDate()&&X.getUTCMonth()===A.getUTCMonth())if(d>=dn(D.start)-7)out.push(d)}
+  return out;
+}
+/* the dates an item could happen on, before any are tapped off */
+function possible(it,noClass){
+  /* its own first and last dates count when they fall in this semester */
+  const S=dn(D.start),F=dn(D.fin),inS=v=>v&&dn(v)>=S&&dn(v)<=F,a=inS(it.from)?dn(it.from):S,b=inS(it.to)?dn(it.to):dn(it.type==='class'||it.type==='office'?D.end:D.fin),out=[];let wk0=null;
+  /* dates picked one by one can be any day in the weeks shown, breaks and finals included */
+  if(it.rep==='pick'){for(let d=inS(it.from)?a:S-dow(S);d<=(inS(it.to)?b:F+6-dow(F));d++)if(it.days.includes(dow(d)))out.push(d);return out}
+  for(let d=a;d<=b;d++){if(!it.days.includes(dow(d))||noClass.has(d))continue;
+    const wk=Math.floor((d+3)/7);if(wk0==null)wk0=Math.floor((a+3)/7);
+    if(it.rep==='alt'&&(wk-wk0)%2)continue;
+    const n=nth(d);if(it.rep==='n13'&&n!==1&&n!==3||it.rep==='n24'&&n!==2&&n!==4)continue;
+    out.push(d)}
+  return out;
+}
+function model(){
+  const days=allDays(),noClass=new Set();for(const x of days)if(x.no)for(let d=x.d0;d<=x.d1;d++)noClass.add(d);
+  const occ=new Map(),lost=new Map(),by=new Map();   /* by: day number -> [{it,s,e}] */
+  const put=(it,d)=>{if(!by.has(d))by.set(d,[]);by.get(d).push({it,s:it.s,e:it.e})};
+  const allBusy=new Set();for(const x of days)if(x.show==='busy')for(let d=x.d0;d<=x.d1;d++)allBusy.add(d);
+  const base=it=>{const off=new Set(it.skip),on=new Set(it.pick);return possible(it,noClass).filter(d=>it.rep==='pick'?on.has(iso(d)):!off.has(iso(d)))};
+  for(const it of D.items)if(!it.give){const l=base(it);occ.set(it.id,l);for(const d of l)put(it,d)}
+  /* lunch before focus time, so a focus block gives way to lunch and not the other way round */
+  for(const it of D.items.filter(i=>i.give).sort((a,b)=>(a.type==='focus')-(b.type==='focus'))){const l=base(it),keep=l.filter(d=>!allBusy.has(d)&&!(by.get(d)||[]).some(x=>x.s<it.e&&x.e>it.s));
+    occ.set(it.id,keep);lost.set(it.id,l.length-keep.length);for(const d of keep)put(it,d)}
+  const over=new Map();for(const e of O.ev){if(!over.has(e.d))over.set(e.d,[]);over.get(e.d).push(e)}
+  /* clashes */
+  const cl=new Map(),add=(key,a,b,d,kind)=>{let c=cl.get(key);if(!c)cl.set(key,c={key,a,b,kind,dates:[]});if(!c.dates.includes(d))c.dates.push(d)};
+  const who=O.name||'the other calendar';
+  for(const[d,l]of by){const h=l.filter(x=>!x.it.give);
+    for(let i=0;i<h.length;i++){for(let j=i+1;j<h.length;j++)if(h[i].s<h[j].e&&h[j].s<h[i].e){const p=[h[i].it,h[j].it].sort((x,y)=>x.id<y.id?-1:1);add('i|'+p[0].id+'|'+p[1].id,p[0],p[1],d,'item')}
+      for(const e of over.get(d)||[])if(!e.all&&e.s<h[i].e&&e.e>h[i].s)add('v|'+h[i].it.id+'|'+hashStr(e.t),h[i].it,{title:e.t+' ('+who+')'},d,'over');
+      for(const x of days)if(x.show==='busy'&&!x.no&&d>=x.d0&&d<=x.d1)add('d|'+h[i].it.id+'|'+x.key,h[i].it,x,d,'day')}}
+  /* a clash marked fine comes back if its dates change */
+  const clashes=[...cl.values()].map(c=>{c.dates.sort((a,b)=>a-b);c.okKey=hashStr(c.key+c.dates.join()+(c.a.s||0)+'-'+(c.a.e||0)+(c.b.s||0)+'-'+(c.b.e||0));c.fine=D.ok.includes(c.okKey);return c}).sort((a,b)=>a.fine-b.fine||a.dates[0]-b.dates[0]);
+  M={days,noClass,occ,lost,by,over,clashes};
+  M.events=events();
+}
+/* average minutes a week, from the dates an item really happens */
+const weeks=()=>Math.max(1,new Set(Array.from({length:dn(D.end)-dn(D.start)+1},(_,i)=>dn(D.start)+i).filter(d=>dow(d)<5&&!M.noClass.has(d)).map(d=>Math.floor((d+3)/7))).size);
+
+/* ---------- open time ---------- */
+/* for one weekday: the gaps that nothing (or only something on under half the weeks) uses */
+function gaps(w){
+  const ds=[];for(let d=dn(D.start);d<=dn(D.end);d++)if(dow(d)===w&&!M.noClass.has(d))ds.push(d);if(!ds.length)return[];
+  const iv=[];for(const it of D.items){if(!it.days.includes(w))continue;const n=(M.occ.get(it.id)||[]).filter(d=>dow(d)===w).length+(it.give&&it.rep==='week'?ds.length:0);
+    if(it.type==='class'?n>0:n*2>=ds.length)iv.push([it.s,it.e])}
+  iv.sort((a,b)=>a[0]-b[0]);const out=[];let t=D.ws;
+  for(const[a,b]of iv){if(a>t)out.push([t,Math.min(a,D.we)]);t=Math.max(t,b)}if(t<D.we)out.push([t,D.we]);
+  return out.filter(g=>g[1]>g[0]);
+}
+function focusIdeas(){const out=[];for(let w=0;w<5;w++)for(const[a,b]of gaps(w))if(b-a>=D.min)out.push({w,s:a,e:b});return out.sort((x,y)=>(y.e-y.s)-(x.e-x.s))}
+function officeIdeas(){const out=[];for(let w=0;w<5;w++){const cs=D.items.filter(i=>i.type==='class'&&i.days.includes(w)&&(M.occ.get(i.id)||[]).length);if(!cs.length||D.items.some(i=>i.type==='office'&&i.days.includes(w)))continue;
+    let best=null;for(const[a,b]of gaps(w)){if(b-a<60)continue;const len=Math.min(90,b-a);
+      if(cs.some(c=>a-c.e>=0&&a-c.e<=30))best=best||{w,s:a,e:a+len};else if(cs.some(c=>c.s-b>=0&&c.s-b<=30))best=best||{w,s:b-len,e:b}}
+    if(best)out.push(best)}return out}
+
+/* ---------- the calendar file (RFC 5545) ---------- */
+const ics=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const dt=(d,m)=>iso(d).replace(/-/g,'')+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';
+const BY=['MO','TU','WE','TH','FR','SA','SU'];
+/* long lines are split at 73 bytes, never inside a character */
+function fold(l){const enc=new TextEncoder();let out='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>73){out+='\r\n ';n=1}out+=ch;n+=b}return out}
+/* one entry per calendar event: {uid, t: plain words, lines, n: how many times it happens} */
+function events(){
+  const out=[],push=(uid,t,lines,n)=>{const L=lines.concat(['CATEGORIES:Semester Setup']);out.push({uid:uid+'@semester-setup',t,lines:L,n,h:hashStr(L.join('\n'))})};
+  const flag=s=>['TRANSP:'+(s==='busy'?'OPAQUE':'TRANSPARENT'),'X-MICROSOFT-CDO-BUSYSTATUS:'+(s==='busy'?'BUSY':'FREE')];
+  for(const it of D.items){const occ=M.occ.get(it.id)||[];if(!occ.length)continue;
+    const head=['SUMMARY:'+ics(it.title)].concat(it.where?['LOCATION:'+ics(it.where)]:[],flag(it.show)),time=d=>['DTSTART;TZID='+ZONE+':'+dt(d,it.s),'DTEND;TZID='+ZONE+':'+dt(d,it.e)];
+    if(it.rep==='week'||it.rep==='alt'){
+      /* a repeating series from the first date that happens to the last, with the missing dates taken out */
+      const a=occ[0],b=occ[occ.length-1],have=new Set(occ),step=it.rep==='alt'?2:1,wa=Math.floor((a+3)/7),ex=[];
+      for(let d=a;d<=b;d++)if(it.days.includes(dow(d))&&(Math.floor((d+3)/7)-wa)%step===0&&!have.has(d))ex.push('EXDATE;TZID='+ZONE+':'+dt(d,it.s));
+      if(occ.length>1)head.push('RRULE:FREQ=WEEKLY;WKST=MO;'+(step>1?'INTERVAL=2;':'')+'UNTIL='+iso(b+1).replace(/-/g,'')+'T035959Z;BYDAY='+it.days.map(d=>BY[d]).join(','));
+      push(it.id,it.title+', '+dayStr(it.days)+' '+fmt(it.s)+' to '+fmt(it.e),time(a).concat(head,occ.length>1?ex:[]),occ.length)}
+    else for(const d of occ)push(it.id+'-'+iso(d),it.title+', '+dtxt(d)+' '+fmt(it.s)+' to '+fmt(it.e),time(d).concat(head),1)}
+  for(const x of M.days)if(x.show!=='off')push(x.key,x.title+', '+range(x.d0,x.d1),['DTSTART;VALUE=DATE:'+iso(x.d0).replace(/-/g,''),'DTEND;VALUE=DATE:'+iso(x.d1+1).replace(/-/g,''),'SUMMARY:'+ics(x.title)].concat(flag(x.show)),1);
+  return out;
+}
+function icsText(list){
+  const now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Semester Setup//SEM '+SPEC.version+'//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE','TZID:'+ZONE,'BEGIN:DAYLIGHT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','END:DAYLIGHT',
+    'BEGIN:STANDARD','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','END:STANDARD','END:VTIMEZONE'];
+  for(const e of list)L.push('BEGIN:VEVENT','UID:'+e.uid,'DTSTAMP:'+now,...e.lines,'END:VEVENT');
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
+}
+const icsBlob=list=>new Blob([icsText(list)],{type:'text/calendar;charset=utf-8'});
+function changes(){const old=D.last?D.last.ev:{},out={add:[],mod:[],del:[]};const now=new Set();
+  for(const e of M.events){now.add(e.uid);const o=old[e.uid];if(!o)out.add.push(e);else if(o.h!==e.h)out.mod.push({...e,was:o.t})}
+  for(const k in old)if(!now.has(k))out.del.push(old[k].t);return out}
+function remember(){D.last={when:new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),ev:{}};for(const e of M.events)D.last.ev[e.uid]={h:e.h,t:e.t}}
+
+/* ---------- reading another calendar's .ics file ---------- */
+function toLocal(ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:ZONE,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(ms))p[x.type]=x.value;return{d:dn(p.year+'-'+p.month+'-'+p.day),m:(+p.hour%24)*60+ +p.minute}}
+function icsWhen(v){const m=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/.exec(v||'');if(!m)return null;
+  if(m[7])return toLocal(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]));const d=dn(m[1]+'-'+m[2]+'-'+m[3]);return d==null?null:{d,m:m[4]?+m[4]*60+ +m[5]:0,all:!m[4]}}
+function readIcs(text,from,to){
+  const lines=text.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n'),raw=[];let e=null,depth=0;
+  for(const l of lines){if(/^BEGIN:VEVENT/i.test(l)){e={ex:[]};depth=0;continue}if(/^END:VEVENT/i.test(l)){if(e)raw.push(e);e=null;continue}
+    if(!e)continue;if(/^BEGIN:/i.test(l)){depth++;continue}if(/^END:/i.test(l)){depth--;continue}if(depth)continue;
+    const m=/^([\w-]+)((?:;[^:;=]+=(?:"[^"]*"|[^:;]*))*):(.*)$/.exec(l);if(!m)continue;const k=m[1].toUpperCase();
+    if(k==='EXDATE')e.ex.push(...m[3].split(','));else if(['DTSTART','DTEND','DURATION','SUMMARY','RRULE','UID','RECURRENCE-ID','STATUS'].includes(k)&&!(k in e))e[k]=m[3]}
+  const moved=new Map();for(const x of raw)if(x['RECURRENCE-ID']){const w=icsWhen(x['RECURRENCE-ID']);if(w){if(!moved.has(x.UID))moved.set(x.UID,new Set());moved.get(x.UID).add(w.d)}}
+  const out=[];let odd=0;
+  for(const x of raw){if(/CANCELLED/i.test(x.STATUS||''))continue;const a=icsWhen(x.DTSTART);if(!a){odd++;continue}
+    let len;const b=icsWhen(x.DTEND);if(b)len=(b.d-a.d)*1440+b.m-a.m;else{const m=/^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/.exec(x.DURATION||'');len=m?(+(m[1]||0)*7+ +(m[2]||0))*1440+ +(m[3]||0)*60+ +(m[4]||0):a.all?1440:0}
+    const t=clean((x.SUMMARY||'Busy').replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1'),120);
+    const put=d=>{if(a.all){for(let k=0;k<Math.max(1,Math.round(len/1440))&&k<60;k++)if(d+k>=from&&d+k<=to)out.push({d:d+k,all:true,s:0,e:0,t});return}
+      let s=a.m,left=len;for(let k=0;left>0&&k<30;k++){const n=Math.min(1440-s,left);if(d+k>=from&&d+k<=to)out.push({d:d+k,s,e:s+n,t,all:false});left-=n;s=0}};
+    if(!x.RRULE||x['RECURRENCE-ID']){put(a.d);continue}
+    const r={};for(const p of x.RRULE.toUpperCase().split(';')){const[k,v]=p.split('=');r[k]=v||''}
+    const step=Math.max(1,+r.INTERVAL||1),u=r.UNTIL?icsWhen(r.UNTIL):null,stop=Math.min(to,u?u.d:to),max=+r.COUNT||1e9,ex=new Set(x.ex.map(icsWhen).filter(Boolean).map(w=>w.d)),mv=moved.get(x.UID)||new Set();
+    const bd=(r.BYDAY||'').split(',').filter(Boolean).map(s=>{const m=/^([+-]?\d+)?(\w\w)$/.exec(s);return m?{n:+(m[1]||0),w:BY.indexOf(m[2])}:null}).filter(Boolean),ws=Math.max(0,BY.indexOf(r.WKST||'MO')),wk=d=>Math.floor((d+3-ws)/7);
+    if(!['DAILY','WEEKLY','MONTHLY','YEARLY'].includes(r.FREQ)||r.BYSETPOS&&r.FREQ==='MONTHLY'&&!bd.length){odd++;put(a.d);continue}
+    const A=new Date(a.d*864e5),setpos=+r.BYSETPOS||0;let n=0;
+    for(let d=a.d;d<=stop&&n<max;d++){const X=new Date(d*864e5),mo=(X.getUTCFullYear()-A.getUTCFullYear())*12+X.getUTCMonth()-A.getUTCMonth(),dim=new Date(Date.UTC(X.getUTCFullYear(),X.getUTCMonth()+1,0)).getUTCDate(),last=-Math.ceil((dim-X.getUTCDate()+1)/7);
+      const onDay=!bd.length||bd.some(q=>q.w===dow(d)&&(!(q.n||setpos)||(q.n||setpos)===nth(d)||(q.n||setpos)===last));let hit=false;
+      if(r.FREQ==='DAILY')hit=(d-a.d)%step===0&&onDay;
+      else if(r.FREQ==='WEEKLY')hit=(wk(d)-wk(a.d))%step===0&&(bd.length?onDay:dow(d)===dow(a.d));
+      else if(r.FREQ==='MONTHLY')hit=mo%step===0&&(bd.length?onDay:X.getUTCDate()===(+r.BYMONTHDAY||A.getUTCDate()));
+      else hit=mo%(12*step)===0&&(bd.length?onDay:X.getUTCDate()===A.getUTCDate());
+      if(!hit)continue;n++;if(!ex.has(d)&&!mv.has(d)&&d+Math.ceil(len/1440)>=from)put(d)}}
+  return{ev:out.slice(0,5000),odd,n:raw.length};
+}
+
+/* ---------- classes from an SIS download ---------- */
+const GUESS={instr:/instruct|faculty|teacher|professor/i,when:/days?\s*(&|and)?\s*times?|meeting|pattern/i,section:/sect|class n(br|um)/i,course:/class desc|course|topic|^class$|catalog/i,room:/room|location|facility/i};
+async function readClasses(f){
+  if(f.size>MAX_FILE)throw new Error('That file is too big.');const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+  let rows;if(u[0]===0x50&&u[1]===0x4b)rows=await(await readXlsx(buf))[0].load();else rows=parseDelimited(new TextDecoder().decode(u));
+  rows=rows.map(r=>Array.from(r||[],c=>clean(c).trim()));
+  let h=0,best=-1;for(let i=0;i<Math.min(15,rows.length);i++){const sc=Object.values(GUESS).filter(re=>rows[i].some(c=>c.length<60&&re.test(c))).length;if(sc>best){best=sc;h=i}}
+  const map={},used=new Set();for(const k in GUESS){map[k]=(rows[h]||[]).findIndex((c,j)=>!used.has(j)&&GUESS[k].test(c));if(map[k]>=0)used.add(map[k])}
+  if(map.when<0||map.course<0)throw new Error('This file doesn’t have the course and the days and times columns that an SIS class search has.');
+  const out=[];for(const r of rows.slice(h+1)){const g=k=>map[k]>=0?r[map[k]]||'':'';if(!g('course'))continue;
+    const c=parseCourse(g('course')),sc=parseSection(g('section')),w=parseWhen(g('when'),110,75),rooms=g('room').split(/\n|;/).map(s=>s.trim()).filter(Boolean),seen=new Set();
+    const meets=[];w.meets.forEach((m,i)=>{const k=m.days.join()+m.s+'-'+m.e;if(!seen.has(k)){seen.add(k);meets.push({...m,room:rooms[i]||rooms[0]||''})}});
+    out.push({label:c.key+(sc.num?'-'+sc.num:''),title:c.title,cls:sc.cls,instr:parseInstr(g('instr')).names,meets,when:g('when')})}
+  if(!out.length)throw new Error('No class sections were found in that file.');return out;
+}
+
+/* ---------- drawing ---------- */
+const opts=(o,v)=>Object.keys(o).map(k=>`<option value="${esc(k)}"${k===String(v)?' selected':''}>${esc(o[k])}</option>`).join('');
+const itLine=it=>dayStr(it.days)+' '+fmt(it.s)+' to '+fmt(it.e);
+const dlist=l=>l.length>5?l.slice(0,4).map(d=>dtxt(d)).join(', ')+', and '+(l.length-4)+' more':l.map(d=>dtxt(d)).join(', ');
+function draw(){
+  model();
+  $('termSel').innerHTML=opts({...Object.fromEntries(Object.keys(TERMS).map(k=>[k,TERMS[k].name])),own:'Another semester (set the dates)'},D.term);
+  $('tStart').value=D.start;$('tEnd').value=D.end;$('tFin').value=D.fin;
+  drawItems();drawDays();drawHol();drawWeek();drawFind();drawOut();
+  if(document.activeElement!==$('ovName'))$('ovName').value=O.name;$('ovDel').hidden=!O.ev.length;
+}
+function drawItems(){
+  const order=Object.keys(TYPES),l=D.items.slice().sort((a,b)=>order.indexOf(a.type)-order.indexOf(b.type)||(a.days[0]??9)-(b.days[0]??9)||a.s-b.s);
+  $('itList').innerHTML=l.map(it=>{const n=(M.occ.get(it.id)||[]).length,lo=M.lost.get(it.id);
+    return`<li style="--h:${TYPES[it.type].h}"><div class="tx"><span class="dot" aria-hidden="true"></span><b>${esc(it.title)}</b><small>${esc(itLine(it))} · ${it.rep==='pick'&&n===1?esc(dtxt(M.occ.get(it.id)[0]))+' only':esc(REPS[it.rep])+(it.to&&n?' until '+esc(dtxt(M.occ.get(it.id)[n-1])):'')+' · '+plural(n,'date')}${lo?', gives way on '+lo:''} · ${it.show==='busy'?'Busy':'Free'}${it.where?' · '+esc(it.where):''}</small>${n?'':'<small><b>No dates yet, so it won’t be in the file.</b> Change it and tap its dates.</small>'}</div>
+      <button type="button" class="btn" data-edit="${it.id}" aria-label="Change ${esc(it.title)}">Change</button></li>`}).join('')||'<li><div class="tx">Nothing here yet. Add your classes in step 2, or tap a button above.</div></li>';
+}
+function drawDays(){
+  const sel=(k,x,l)=>`<select data-show="${k}" aria-label="${esc(l)}: how it shows">${opts({busy:'Busy',free:'Note only',off:'Leave out'},x)}</select>`,by=(a,b)=>a.d0-b.d0;
+  $('ritList').innerHTML=M.days.filter(x=>x.kind==='rit').sort(by).map(x=>`<li><div class="tx"><b>${esc(x.title)}</b><small>${esc(range(x.d0,x.d1))}</small></div>${sel(x.key,x.show,x.title+', '+range(x.d0,x.d1))}</li>`).join('')||'<li><div class="tx">RIT’s dates aren’t built in for this semester. Add the ones you need in step 6.</div></li>';
+  const here=M.days.filter(x=>x.kind==='hol').sort(by),ids=new Set(here.map(x=>x.hid)),name=id=>HLIST.find(h=>h.id===id).name;
+  const rm=(id,n)=>`<button type="button" class="btn" data-holx="${id}" aria-label="Remove ${esc(n)}">Remove</button>`;
+  $('holList').innerHTML=here.map(x=>`<li><div class="tx"><b>${esc(x.title)}</b><small>${esc(range(x.d0,x.d1))}${x.hid[0]==='j'?', from sundown the evening before':''}${VARIES.has(x.hid.slice(2))?' (can vary by a day)':''}</small></div>${sel(x.key,x.show,x.title+', '+range(x.d0,x.d1))}${rm(x.hid,x.title)}</li>`).join('')+
+    (D.hol.some(h=>!ids.has(h))?`<li><div class="tx"><small>Not in this semester, but kept for later: ${esc(D.hol.filter(h=>!ids.has(h)).map(name).join(', '))}.</small></div></li>`:'')||'<li><div class="tx">None yet. Type a name above, or add a whole group.</div></li>';
+  $('ownList').innerHTML=D.own.slice().sort((a,b)=>dn(a.a)-dn(b.a)).map(w=>{const n=ownDates(w).length;return`<li><div class="tx"><b>${esc(w.t)}</b><small>${esc(range(dn(w.a),dn(w.b)))}${w.rep==='none'?'':' · '+esc(OWNREPS[w.rep])+(w.to?' until '+esc(dtxt(dn(w.to))):' through finals')+' · '+plural(n,'time')}</small></div>${sel('o-'+w.id,D.show['o-'+w.id]||'free',w.t)}<button type="button" class="btn" data-owne="${w.id}" aria-label="Change ${esc(w.t)}">Change</button><button type="button" class="btn" data-ownx="${w.id}" aria-label="Remove ${esc(w.t)}">Remove</button></li>`}).join('');
+}
+/* suggestions while a holiday's name is typed; every word has to match the start of a word in its name, group, or other names */
+function drawHol(){
+  const q=nameKey($('holIn').value),b=$('holHits');if(!q){b.innerHTML='';txt('holMsg','');return[]}
+  const when=new Map();for(const x of holidays(dn(D.start)-7,dn(D.fin)+7))if(!when.has(x.hid))when.set(x.hid,range(x.d0,x.d1));
+  const hit=HLIST.filter(h=>{const w=(' '+nameKey(h.name+' '+h.group+' '+h.words));return q.split(' ').every(p=>w.includes(' '+p))}).sort((x,y)=>when.has(y.id)-when.has(x.id)).slice(0,8);
+  b.innerHTML=hit.map(h=>`<button type="button" data-hol="${h.id}"${D.hol.includes(h.id)?' disabled':''}><b>${esc(h.name)}</b><small>${D.hol.includes(h.id)?'Already added':esc(when.get(h.id)||'Not in this semester')}</small></button>`).join('')||`<button type="button" data-holown="1"><b>Add “${esc($('holIn').value.trim().slice(0,60))}” as your own date</b><small>It isn’t in the list, so you pick the day in step 6</small></button>`;
+  txt('holMsg',hit.length?plural(hit.length,'match','matches')+'. Press Enter for the first one.':'No match.');return hit;
+}
+function drawWeek(){
+  const w0=dn(D.start)-dow(dn(D.start)),wl=[];for(let d=w0;d<=dn(D.fin);d+=7)wl.push(d);WEEK=clamp(WEEK,0,wl.length-1);
+  $('wkSel').innerHTML=wl.map((d,i)=>`<option value="${i}"${i===WEEK?' selected':''}>Week ${i+1}: ${esc(dtxt(d))} to ${esc(dtxt(d+4))}</option>`).join('');
+  $('wkPrev').disabled=!WEEK;$('wkNext').disabled=WEEK===wl.length-1;
+  const a=wl[WEEK],ds=[0,1,2,3,4,5,6].map(i=>a+i).filter(d=>dow(d)<5||(M.by.get(d)||[]).length||(M.over.get(d)||[]).some(e=>!e.all));
+  let lo=480,hi=1080;for(const d of ds){for(const x of M.by.get(d)||[]){lo=Math.min(lo,Math.floor(x.s/60)*60);hi=Math.max(hi,Math.ceil(x.e/60)*60)}for(const x of M.over.get(d)||[])if(!x.all){lo=Math.min(lo,Math.floor(x.s/60)*60);hi=Math.max(hi,Math.ceil(x.e/60)*60)}}
+  const px=.9,H=(hi-lo)*px,bad=new Set();for(const c of M.clashes)if(!c.fine)for(const d of c.dates){bad.add(c.a.id+'@'+d);if(c.kind==='item')bad.add(c.b.id+'@'+d)}
+  let h=`<div class="wkwrap" tabindex="0" role="region" aria-label="Week grid"><div class="wk" style="grid-template-columns:44px repeat(${ds.length},minmax(104px,1fr))"><div class="hd tm"></div>`+ds.map(d=>`<div class="hd">${esc(dtxt(d))}</div>`).join('')+'<div class="ad"></div>';
+  h+=ds.map(d=>'<div class="ad">'+M.days.filter(x=>x.show!=='off'&&d>=x.d0&&d<=x.d1).map(x=>`<span class="${x.show==='busy'?'busy':''}">${esc(x.title)}</span>`).join('')+(M.over.get(d)||[]).filter(e=>e.all).map(e=>`<span class="ovr">${esc(e.t)}</span>`).join('')+'</div>').join('');
+  h+=`<div class="tcol" style="height:${H}px">`;for(let t=lo;t<hi;t+=60)h+=`<span class="tl" style="top:${(t-lo)*px}px">${fmtShort(t)}</span>`;h+='</div>';
+  for(const d of ds){
+    const l=(M.by.get(d)||[]).map(x=>({...x})).concat((M.over.get(d)||[]).filter(e=>!e.all).map(e=>({o:e,s:e.s,e:e.e}))).sort((x,y)=>x.s-y.s||y.e-x.e);
+    let g=[],end=-1;const flush=()=>{const lanes=[];for(const x of g){let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=x.e;x.l=i}for(const x of g)x.n=lanes.length;g=[]};
+    for(const x of l){if(x.s>=end)flush();g.push(x);end=Math.max(end,x.e)}flush();
+    h+=`<div class="dcol" data-d="${d}" style="height:${H}px;--hr:${60*px}px">`+l.map(x=>{const t=x.o?x.o.t:x.it.title,c=x.o?'ovr':(x.it.show==='free'?'free':'')+(bad.has(x.it.id+'@'+d)?' clash':'');
+      return`<div class="blk ${c}"${x.o?'':` data-blk="${x.it.id}"`} title="${esc(t+', '+fmt(x.s)+' to '+fmt(x.e))}" style="--h:${x.o?0:TYPES[x.it.type].h};top:${(x.s-lo)*px}px;height:${Math.max(16,(x.e-x.s)*px-1)}px;left:calc(${(x.l*100/x.n).toFixed(2)}% + 1px);width:calc(${(100/x.n).toFixed(2)}% - 2px)"><b>${esc(t)}</b><span>${fmtShort(x.s)}–${fmtShort(x.e)}</span></div>`}).join('')+'</div>'}
+  const old=document.querySelector('.wkwrap'),at=old?[old.scrollLeft,old.scrollTop]:null;
+  $('wkBox').innerHTML=h+'</div></div>';if(at){const w=document.querySelector('.wkwrap');w.scrollLeft=at[0];w.scrollTop=at[1]}
+  GRID={lo,hi,px,ds};if(SEL&&!ds.includes(SEL.d))SEL=null;drawSel();
+}
+
+/* ---------- blocking off time on the week: drag, or tap a start and then an end ---------- */
+let GRID=null,DRAG=null,EAT=false;
+const STEP=30,slot=(col,y)=>{const m=GRID.lo+(y-col.getBoundingClientRect().top)/GRID.px;return clamp(Math.floor(m/STEP)*STEP,GRID.lo,GRID.hi-STEP)};
+function drawSel(){
+  document.querySelectorAll('.selbox').forEach(e=>e.remove());const bar=$('selBar'),was=bar.hidden;bar.hidden=!SEL;if(!SEL)return;
+  const col=document.querySelector('.dcol[data-d="'+SEL.d+'"]');
+  if(col){const s=Math.max(SEL.s,GRID.lo),e=Math.min(SEL.e,GRID.hi);if(e>s){const b=document.createElement('div');b.className='selbox';b.style.top=(s-GRID.lo)*GRID.px+'px';b.style.height=(e-s)*GRID.px+'px';b.textContent=fmtShort(SEL.s)+'–'+fmtShort(SEL.e);col.appendChild(b)}}
+  $('selDay').innerHTML=GRID.ds.map(d=>`<option value="${d}"${d===SEL.d?' selected':''}>${esc(dtxt(d))}</option>`).join('');$('selS').value=hm(SEL.s);$('selE').value=hm(Math.min(1439,SEL.e));
+  $('selRep').options[1].textContent='Every '+DAYFULL[dow(SEL.d)];
+  if(was)say('Time picked. Choose what it is, then Add It.');
+}
+function wireWeek(){
+  const box=$('wkBox');
+  box.addEventListener('pointerdown',e=>{const col=e.target.closest('.dcol');if(!col||e.button||e.pointerType==='touch'&&!$('fing').checked)return;EAT=false;DRAG={id:e.pointerId,col,d:+col.dataset.d,m:slot(col,e.clientY),y:e.clientY,on:false}});
+  window.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;if(!DRAG.on&&Math.abs(e.clientY-DRAG.y)<6)return;DRAG.on=true;e.preventDefault();const m=slot(DRAG.col,e.clientY);SEL={d:DRAG.d,s:Math.min(DRAG.m,m),e:Math.max(DRAG.m,m)+STEP};drawSel()});
+  const end=e=>{if(!DRAG||e.pointerId!==DRAG.id)return;EAT=DRAG.on;DRAG=null;if(EAT)setTimeout(()=>{EAT=false},50)};
+  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  box.addEventListener('click',e=>{if(EAT){EAT=false;return}const b=e.target.closest('[data-blk]'),col=e.target.closest('.dcol');
+    if(b&&!SEL){const it=D.items.find(x=>x.id===b.dataset.blk);if(it)openForm(it,false);return}
+    if(!col)return;const d=+col.dataset.d,m=slot(col,e.clientY);
+    /* a second tap on the same day stretches the block to that spot; a tap inside it starts over there */
+    if(SEL&&SEL.d===d&&(m<SEL.s||m>=SEL.e))SEL={d,s:Math.min(SEL.s,m),e:Math.max(SEL.e,m+STEP)};else SEL={d,s:m,e:m+STEP};drawSel()});
+  $('fing').addEventListener('change',()=>box.classList.toggle('fing',$('fing').checked));
+  $('selHand').addEventListener('click',()=>{SEL={d:GRID.ds[0],s:540,e:600};drawSel();$('selDay').focus()});
+  $('selDay').addEventListener('change',()=>{SEL.d=+$('selDay').value;drawSel()});
+  for(const id of['selS','selE'])$(id).addEventListener('change',()=>{const s=mh($('selS').value),e=mh($('selE').value);if(s==null||e==null)return;if(e<=s){txt('selMsg','The end time needs to be after the start time.');return}txt('selMsg','');SEL.s=s;SEL.e=e;drawSel()});
+  $('selNo').addEventListener('click',()=>{SEL=null;drawSel()});
+  $('selAdd').addEventListener('click',()=>{const s=mh($('selS').value),e=mh($('selE').value),type=$('selType').value,once=$('selRep').value==='once';if(s==null||e==null||e<=s){txt('selMsg','The end time needs to be after the start time.');return}
+    const it=tidyItem({type,title:$('selName').value,days:[dow(SEL.d)],s,e,rep:once?'pick':'week',pick:once?[iso(SEL.d)]:[],give:once?false:undefined});D.items.push(it);const d=SEL.d;SEL=null;$('selName').value='';$('selRep').value='once';$('selType').value='block';save();draw();
+    txt('wkMsg','Added '+it.title+', '+(once?dtxt(d):'every '+DAYFULL[dow(d)])+', '+fmt(s)+' to '+fmt(e)+'. Tap it to change it.')});
+}
+function drawFind(){
+  const wk=weeks(),mins=t=>D.items.filter(i=>i.type===t).reduce((a,i)=>a+(M.occ.get(i.id)||[]).filter(d=>d<=dn(D.end)).length*(i.e-i.s),0)/wk,open=M.clashes.filter(c=>!c.fine).length,of=mins('office');
+  $('sumBox').innerHTML=[[hours(mins('class')),'in class a week'],[hours(of),'office hours a week'+(of<120?' (aim for 2 to 4)':of>240?' (more than 4)':'')],[hours(mins('focus')),'protected a week'],[open,open===1?'clash to look at':'clashes to look at']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+  $('clList').innerHTML=M.clashes.map((c,i)=>{const w=x=>x.title;
+    const txt=c.kind==='day'?`<b>${esc(w(c.a))}</b> is on <b>${esc(w(c.b))}</b>`:`<b>${esc(w(c.a))}</b> and <b>${esc(w(c.b))}</b> overlap`;
+    const off=(it,x)=>`<button type="button" class="btn" data-off="${i}" data-it="${it.id}">${x?'Take Off '+esc(it.title.slice(0,28)):'Skip '+(c.dates.length===1?'This Date':'These Dates')}</button>`;
+    return`<li class="${c.fine?'fine':'bad'}"><div class="tx">${txt}<small>${plural(c.dates.length,'date')}: ${esc(dlist(c.dates))}</small></div>${c.fine?'':off(c.a,c.kind==='item')+(c.kind==='item'?off(c.b,true):'')}<button type="button" class="btn" data-fine="${c.okKey}">${c.fine?'Flag It Again':'It’s Fine'}</button></li>`}).join('')||'<li class="fine"><div class="tx">No clashes.</div></li>';
+  $('wS').value=hm(D.ws);$('wE').value=hm(D.we);$('wM').value=String(D.min);
+  const idea=(l,k,b,none)=>l.map(x=>`<li class="tip2"><div class="tx"><b>${DAYFULL[x.w]}, ${fmt(x.s)} to ${fmt(x.e)}</b><small>${hours(x.e-x.s)}</small></div><button type="button" class="btn" data-idea="${k}" data-w="${x.w}" data-s="${x.s}" data-e="${x.e}" aria-label="${b}: ${DAYFULL[x.w]}, ${fmt(x.s)} to ${fmt(x.e)}">${b}</button></li>`).join('')||`<li><div class="tx">${none}</div></li>`;
+  $('fcList').innerHTML=D.items.length?idea(focusIdeas(),'focus','Protect This','No open block that long. Try a shorter one.'):'<li><div class="tx">Add your classes and meetings first.</div></li>';
+  $('ofList').innerHTML=idea(officeIdeas(),'office','Add Office Hours','Nothing to suggest. Ideas show up on class days that have an open hour and no office hours yet.');
+}
+function drawOut(){
+  const ev=M.events,n=ev.reduce((a,e)=>a+e.n,0),open=M.clashes.filter(c=>!c.fine).length;
+  $('outSum').innerHTML=`The file will hold <b>${plural(ev.length,'entry','entries')}</b> covering <b>${plural(n,'date')}</b>.`+(open?` There ${open===1?'is 1 clash':'are '+open+' clashes'} to look at in step 8 first.`:'');
+  $('chgBox').hidden=!D.last;
+  if(D.last){const c=changes(),li=(t,l)=>l.map(x=>`<li><div class="tx"><b>${t}</b> ${esc(x)}</div></li>`).join('');
+    $('chgList').innerHTML=li('Delete in Outlook:',c.del)+li('Delete in Outlook, then import the new one:',c.mod.map(e=>e.was===e.t?e.t+' (its dates or details changed)':e.was+' (now '+e.t+')'))+li('New:',c.add.map(e=>e.t))||`<li><div class="tx">Nothing has changed since the file you saved ${esc(D.last.when)}.</div></li>`;
+    $('chgBtn').disabled=!(c.add.length+c.mod.length+c.del.length);$('chgBtn').textContent=c.add.length+c.mod.length?'Save Changes File':'I Deleted These'}
+  $('bkBox').textContent=bookText();
+}
+function bookText(){const l=[];for(let w=0;w<7;w++){const o=D.items.filter(i=>i.type==='office'&&i.days.includes(w)&&(M.occ.get(i.id)||[]).length).sort((a,b)=>a.s-b.s);if(o.length)l.push(DAYFULL[w]+': '+o.map(i=>fmt(i.s)+' to '+fmt(i.e)+(i.rep==='week'?'':' ('+REPS[i.rep].toLowerCase()+')')).join(', '))}
+  return l.join('\n')||'Add office hours in step 3, and the hours to type show up here.'}
+
+/* ---------- the form for one item ---------- */
+function openForm(it,isNew){EDIT={it:tidyItem(it),isNew};EDIT.it.days=it.days.slice();drawForm();const b=$('fTitle');reveal(b);b.focus()}
+function drawForm(){
+  const s=$('formSlot');if(!EDIT){s.innerHTML='';return}const it=EDIT.it;
+  s.innerHTML=`<div class="formbox frm" role="group" aria-label="${EDIT.isNew?'New':'Change'} ${esc(TYPES[it.type].n.toLowerCase())}"><h3>${EDIT.isNew?'New':'Change'} ${esc(TYPES[it.type].n)}</h3>
+    <div class="g2"><div class="wide"><label for="fTitle">Name</label><input type="text" id="fTitle" maxlength="140" autocomplete="off" value="${esc(it.title)}"></div><div class="wide"><label for="fWhere">Place (optional)</label><input type="text" id="fWhere" maxlength="140" autocomplete="off" value="${esc(it.where)}"></div></div>
+    <span class="lbl">Days</span><div class="chips" id="fDays">${DAYFULL.map((n,i)=>`<button type="button" data-day="${i}" aria-pressed="${it.days.includes(i)}" aria-label="${n}">${n.slice(0,3)}</button>`).join('')}</div>
+    <div class="g2"><div><label for="fS">Starts</label><input type="time" id="fS" value="${hm(it.s)}"></div><div><label for="fE">Ends</label><input type="time" id="fE" value="${hm(it.e)}"></div></div>
+    <div class="g2"><div class="wide"><label for="fRep">Repeats</label><select id="fRep">${opts(REPS,it.rep)}</select></div><div class="wide"><label for="fShow">Show as</label><select id="fShow">${opts({busy:'Busy (blocks the time)',free:'Free (doesn’t block)'},it.show)}</select></div></div>
+    <div class="g2"><div><label for="fFrom">First date (optional)</label><input type="date" id="fFrom" min="${D.start}" max="${D.fin}" value="${it.from}"></div><div><label for="fTo">Last date (optional)</label><input type="date" id="fTo" min="${D.start}" max="${D.fin}" value="${it.to}"></div></div>
+    <p class="sub">Leave these blank to run through ${it.type==='class'||it.type==='office'?'the last day of classes':'the end of finals'}, ${dtxt(dn(it.type==='class'||it.type==='office'?D.end:D.fin))}.</p>
+    <label class="ck"><input type="checkbox" id="fGive"${it.give?' checked':''}> Give way when something else needs this time</label>
+    <span class="lbl" id="fDatesL">Dates (tap to take one off or put it back)</span><div class="chips" id="fDates" role="group" aria-labelledby="fDatesL"></div>
+    <p class="status" id="fMsg" aria-live="polite"></p>
+    <div class="btns"><button type="button" class="btn primary" id="fSave">Save This</button><button type="button" class="btn" id="fCancel">Cancel</button>${EDIT.isNew?'':'<button type="button" class="btn" id="fDel">Delete</button>'}</div></div>`;
+  drawDates();
+  $('fDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.day,i=it.days.indexOf(d);i<0?it.days.push(d):it.days.splice(i,1);it.days.sort();b.setAttribute('aria-pressed',String(i<0));drawDates()});
+  $('fRep').addEventListener('change',()=>{it.rep=$('fRep').value;drawDates()});
+  for(const[id,k]of[['fFrom','from'],['fTo','to']])$(id).addEventListener('change',()=>{it[k]=$(id).value;drawDates()});
+  $('fDates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=it.rep==='pick'?'pick':'skip',i=it[k].indexOf(b.dataset.d);i<0?it[k].push(b.dataset.d):it[k].splice(i,1);b.setAttribute('aria-pressed',String((it.rep==='pick')===(i<0)))});
+  $('fCancel').addEventListener('click',()=>{EDIT=null;drawForm()});
+  if($('fDel'))twoTap('fDel','Tap again to delete',()=>{D.items=D.items.filter(x=>x.id!==it.id);EDIT=null;drawForm();save();draw();txt('itMsg','Deleted '+it.title+'.')});
+  $('fSave').addEventListener('click',()=>{
+    const s=mh($('fS').value),e=mh($('fE').value),bad=!it.days.length?'Pick at least one day.':it.from&&it.to&&it.to<it.from?'The last date needs to be after the first date.':[it.from,it.to].some(v=>v&&(v<D.start||v>D.fin))?'The first and last dates need to be in this semester.':s==null||e==null?'Fill in both times.':e<=s?'The end time needs to be after the start time.':'';
+    if(bad){txt('fMsg',bad);return}
+    const n=tidyItem({...it,title:$('fTitle').value,where:$('fWhere').value,s,e,show:$('fShow').value,give:$('fGive').checked}),i=D.items.findIndex(x=>x.id===n.id);
+    if(i<0)D.items.push(n);else D.items[i]=n;EDIT=null;drawForm();save();draw();txt('itMsg','Saved '+n.title+'.')});
+}
+function drawDates(){const it=EDIT.it,l=possible(it,M.noClass);
+  $('fDates').innerHTML=l.map(d=>{const k=iso(d),on=it.rep==='pick'?it.pick.includes(k):!it.skip.includes(k);return`<button type="button" data-d="${k}" aria-pressed="${on}">${dtxt(d)}</button>`}).join('')||'<span class="sub">Pick the days first.</span>'}
+function fresh(type){const T=TYPES[type],x={type,title:T.n,days:[],s:720,e:780};
+  if(type==='lunch')x.days=[0,1,2,3,4];if(type==='office'){x.s=840;x.e=900}if(type==='focus'){x.s=540;x.e=720}if(type==='meeting'){x.s=600;x.e=660;x.title=''}if(type==='class'){x.s=600;x.e=675;x.title=''}
+  const it=tidyItem(x);it.title=x.title;return it}
+
+/* ---------- classes found in a file ---------- */
+function drawFound(){
+  const q=nameKey($('clsName').value),b=$('clsList');if(!FOUND)return;$('clsAdd').hidden=!q;
+  if(!q){b.innerHTML='<p class="sub">Read '+plural(FOUND.length,'section')+'. Type your name above to see yours.</p>';return}
+  /* full match: every word typed starts a word in the name. Last name only: listed, but left unchecked. */
+  const p=q.split(' '),last=p[p.length-1],lv=c=>Math.max(0,...c.instr.map(n=>{const w=' '+nameKey(n);return p.every(x=>w.includes(' '+x))?2:(w+' ').includes(' '+last+' ')?1:0}));
+  const l=FOUND.map((c,i)=>[c,i,lv(c)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,60);$('clsAdd').hidden=!l.length;
+  b.innerHTML=l.map(([c,i,v])=>`<label class="ck"><input type="checkbox" data-c="${i}"${!c.meets.length?' disabled':v>1?' checked':''}> <span><b>${esc(c.label)}</b> ${esc(c.title)}<br><span class="sub">${c.meets.length?esc(c.meets.map(m=>dayStr(m.days)+' '+fmt(m.s)+' to '+fmt(m.e)+(m.guessed?' (end time guessed)':'')).join('; ')):'No meeting time'} · ${esc(c.instr.join(', '))}</span></span></label>`).join('')||'<p class="sub">No sections with that name. Try just your last name, as SIS shows it.</p>';
+}
+function addFound(){
+  const pick=[...document.querySelectorAll('#clsList input:checked')].map(x=>FOUND[+x.dataset.c]);if(!pick.length){txt('clsMsg','Check at least one section.');return}
+  let n=0;for(const c of pick){const src='sis:'+c.label+(c.cls?':'+c.cls:''),old=D.items.filter(x=>x.src===src);D.items=D.items.filter(x=>x.src!==src);
+    c.meets.forEach((m,i)=>{const o=old[i];D.items.push(tidyItem({id:o?o.id:undefined,skip:o?o.skip:[],type:'class',title:(c.label+' '+c.title).trim(),where:m.room||(o?o.where:''),days:m.days,s:m.s,e:m.e,src}))});n++}
+  save();draw();txt('clsMsg','Added '+plural(n,'section')+'. See step 3 to change one.')}
+
+/* ---------- a made-up example ---------- */
+const EXAMPLE=[{type:'class',title:'DEMO 101-01 Intro to Examples',where:'Room 100',days:[0,2,4],s:600,e:650},{type:'class',title:'DEMO 320-02 Sample Studio',where:'Room 210',days:[1,3],s:840,e:915},{type:'meeting',title:'Department meeting',days:[1],s:750,e:830,rep:'n13'},{type:'lunch',title:'Lunch',days:[0,1,2,3,4],s:720,e:780},{type:'office',title:'Office hours',where:'Room 5',days:[1,3],s:930,e:1020}];
+
+/* the form for the person's own dates; w is the one being changed, or null for a new one */
+function ownForm(w){OWNED=w?w.id:null;$('ownT').value=w?w.t:'';$('ownA').value=w?w.a:'';$('ownB').value=w&&w.b!==w.a?w.b:'';$('ownRep').value=w?w.rep:'none';$('ownTo').value=w?w.to:'';$('ownToBox').hidden=$('ownRep').value==='none';$('ownAdd').textContent=w?'Save This Date':'Add This Date';$('ownNo').hidden=!w;if(w){reveal($('ownT'));$('ownT').focus()}}
+
+/* ---------- start ---------- */
+APP.onStart=()=>{
+  D=tidyData(store.get(DKEY));O=tidyOver(store.get(OKEY));
+  const changedD=()=>{save();draw()};
+  $('clsName').value=D.name;wireWeek();
+  const today=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);if(today>dn(D.start)&&today<=dn(D.fin))WEEK=Math.floor((today-dn(D.start)+dow(dn(D.start)))/7);
+  draw();
+  $('termSel').addEventListener('change',()=>{const v=$('termSel').value,T=TERMS[v];D.term=v;if(T){D.start=T.start;D.end=T.end;D.fin=T.fin}WEEK=0;EDIT=null;drawForm();changedD();txt('termMsg',(T?T.name:'Another semester')+' is set.'+(D.items.length?' Your items came along: check their dates, and delete last semester’s classes.':''))});
+  for(const[id,k]of[['tStart','start'],['tEnd','end'],['tFin','fin']])$(id).addEventListener('change',()=>{if(dn($(id).value)==null)return;D[k]=$(id).value;D=tidyData(D);changedD()});
+  $('exBtn').addEventListener('click',()=>{if(D.items.length){txt('termMsg','The example only loads into an empty setup. Save your project, then tap Start Over first.');return}D.items=EXAMPLE.map(tidyItem);changedD();txt('termMsg','Loaded a made-up week.')});
+  twoTap('clearBtn','Tap again to clear everything',()=>{D=tidyData({term:D.term});O=tidyOver();FOUND=null;$('clsFind').hidden=true;EDIT=SEL=null;drawForm();$('clsName').value='';ownForm(null);saveO();changedD();txt('termMsg','Cleared.')});
+  $('clsBtn').addEventListener('click',()=>{$('clsIn').value='';$('clsIn').click()});
+  $('clsIn').addEventListener('change',async()=>{const f=$('clsIn').files[0];if(!f)return;txt('clsMsg','Reading…');try{FOUND=await readClasses(f);$('clsFind').hidden=false;drawFound();txt('clsMsg','');if(!D.name.trim())$('clsName').focus()}catch(e){txt('clsMsg',e&&e.message||'That file couldn’t be read.')}});
+  $('clsName').addEventListener('input',()=>{D.name=clean($('clsName').value,60);save();drawFound()});$('clsAdd').addEventListener('click',addFound);
+  $('addBtns').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)openForm(fresh(b.dataset.add),true)});
+  $('itList').addEventListener('click',e=>{const b=e.target.closest('[data-edit]'),it=b&&D.items.find(x=>x.id===b.dataset.edit);if(it)openForm(it,false)});
+  for(const g of['dayGroup','holGroup','ownGroup'])$(g).addEventListener('change',e=>{const s=e.target.closest('[data-show]');if(!s)return;const k=s.dataset.show;D.show[k]=s.value;changedD();const n=document.querySelector('[data-show="'+k+'"]');if(n)n.focus()});
+  $('ownList').addEventListener('click',e=>{const b=e.target.closest('[data-ownx]');if(b){D.own=D.own.filter(w=>w.id!==b.dataset.ownx);if(OWNED===b.dataset.ownx)ownForm(null);changedD();return}const c=e.target.closest('[data-owne]');if(c)ownForm(D.own.find(w=>w.id===c.dataset.owne))});
+  $('ownRep').innerHTML=opts(OWNREPS,'none');$('ownRep').addEventListener('change',()=>{$('ownToBox').hidden=$('ownRep').value==='none'});$('ownNo').addEventListener('click',()=>{ownForm(null);txt('ownMsg','')});
+  $('ownAdd').addEventListener('click',()=>{const t=$('ownT').value.trim(),a=$('ownA').value,b=$('ownB').value||a,rep=$('ownRep').value,to=rep==='none'?'':$('ownTo').value,len=dn(b)-dn(a);
+    const bad=!t||dn(a)==null?'Fill in a name and a first day.':dn(b)==null||len<0?'The last day can’t be before the first day.':to&&to<a?'The repeat can’t end before it starts.':rep!=='none'&&len>={week:7,alt:14,month:28,nth:28,year:365}[rep]?'That’s too many days for something that repeats this often.':'';if(bad){txt('ownMsg',bad);return}
+    const w={id:OWNED||newId(),t:clean(t,100),a,b,rep,to},i=D.own.findIndex(x=>x.id===w.id);if(i<0)D.own.push(w);else D.own[i]=w;ownForm(null);changedD();txt('ownMsg','Saved '+t+'.')});
+  const addHol=ids=>{const n=ids.filter(i=>!D.hol.includes(i));D.hol=D.hol.concat(n);changedD();return n.length};
+  $('holIn').addEventListener('input',drawHol);
+  const pickHol=id=>{addHol([id]);const n=HLIST.find(h=>h.id===id).name;$('holIn').value='';drawHol();txt('holMsg','Added '+n+'.');$('holIn').focus()};
+  const toOwn=()=>{const t=$('holIn').value.trim();$('holIn').value='';drawHol();ownForm(null);reveal($('ownT'));$('ownT').value=t;$('ownA').focus()};
+  $('holIn').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const l=drawHol().filter(h=>!D.hol.includes(h.id));if(l.length)pickHol(l[0].id)});
+  $('holHits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.hol?pickHol(b.dataset.hol):toOwn()});
+  $('holSets').innerHTML=[...new Set(HLIST.map(h=>h.group))].filter(g=>g!=='Lunar').map(g=>`<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  $('holSets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const n=addHol(HLIST.filter(h=>h.group===b.dataset.g).map(h=>h.id));txt('holMsg',n?'Added the '+b.dataset.g+' holidays.':'Those are already added.')}});
+  $('holList').addEventListener('click',e=>{const b=e.target.closest('[data-holx]');if(b){D.hol=D.hol.filter(h=>h!==b.dataset.holx);changedD()}});
+  $('ovBtn').addEventListener('click',()=>{$('ovIn').value='';$('ovIn').click()});
+  $('ovIn').addEventListener('change',async()=>{const f=$('ovIn').files[0];if(!f)return;if(f.size>MAX_FILE){txt('ovMsg','That file is too big.');return}const t=await f.text();if(!/BEGIN:VCALENDAR/i.test(t)){txt('ovMsg','That isn’t an .ics calendar file.');return}
+    const r=readIcs(t,dn(D.start)-7,dn(D.fin)+7);O.ev=r.ev;saveO();draw();txt('ovMsg','Read '+plural(r.ev.length,'date')+' in this semester.'+(r.odd?' '+plural(r.odd,'event repeats','events repeat')+' in a way this app can’t follow, so check those by hand.':''))});
+  $('ovDel').addEventListener('click',()=>{O=tidyOver();saveO();draw();txt('ovMsg','Removed.')});
+  $('ovName').addEventListener('change',()=>{O.name=clean($('ovName').value,40).trim();saveO();draw()});
+  $('wkSel').addEventListener('change',()=>{WEEK=+$('wkSel').value;drawWeek()});$('wkPrev').addEventListener('click',()=>{WEEK--;drawWeek()});$('wkNext').addEventListener('click',()=>{WEEK++;drawWeek()});
+  $('clList').addEventListener('click',e=>{const f=e.target.closest('[data-fine]'),o=e.target.closest('[data-off]');
+    if(f){const k=f.dataset.fine;D.ok=D.ok.includes(k)?D.ok.filter(x=>x!==k):D.ok.concat(k);changedD()}
+    else if(o){const c=M.clashes[+o.dataset.off],it=D.items.find(x=>x.id===o.dataset.it);if(!it)return;for(const d of c.dates){const k=iso(d);if(it.rep==='pick')it.pick=it.pick.filter(x=>x!==k);else if(!it.skip.includes(k))it.skip.push(k)}changedD();say('Took '+plural(c.dates.length,'date')+' off '+it.title)}});
+  for(const id of['wS','wE'])$(id).addEventListener('change',()=>{const a=mh($('wS').value),b=mh($('wE').value);if(a==null||b==null)return;if(b>a){D.ws=a;D.we=b}changedD()});
+  $('wM').addEventListener('change',()=>{D.min=+$('wM').value;changedD()});
+  $('wkGroup').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const T=TYPES[b.dataset.idea];D.items.push(tidyItem({type:b.dataset.idea,title:T.n,days:[+b.dataset.w],s:+b.dataset.s,e:+b.dataset.e}));changedD();say('Added '+T.n)});
+  const fname=x=>slug('semester '+(TERMS[D.term]?TERMS[D.term].name:D.start))+x+'.ics';
+  $('icsBtn').addEventListener('click',async()=>{if(!M.events.length){txt('outMsg','There’s nothing to save yet.');return}if(await saveFile(fname(''),icsBlob(M.events),$('outMsg'))){remember();save();drawOut()}});
+  $('chgBtn').addEventListener('click',async()=>{const c=changes(),l=c.add.concat(c.mod);if(!l.length||await saveFile(fname('-changes'),icsBlob(l),$('chgMsg'))){
+    const del=c.del.concat(c.mod.map(e=>e.was));remember();save();drawOut();$('chgList').innerHTML=del.length&&l.length?del.map(x=>`<li><div class="tx"><b>Delete in Outlook before importing:</b> ${esc(x)}</div></li>`).join(''):'<li><div class="tx">Up to date.</div></li>'}});
+  $('bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bookText());txt('bkMsg','Copied.')}catch(e){txt('bkMsg','Copying isn’t allowed here. Select the text instead.')}});
+  $('projBtn').addEventListener('click',()=>saveFile(slug('semester '+(TERMS[D.term]?TERMS[D.term].name:D.start))+'.sem.json',new Blob([JSON.stringify({app:'SEM',version:SPEC.version,data:D},null,1)],{type:'application/json'}),$('projMsg')));
+  $('openBtn').addEventListener('click',()=>{$('projIn').value='';$('projIn').click()});
+  $('projIn').addEventListener('change',async()=>{const f=$('projIn').files[0];if(!f)return;try{if(f.size>MAX_FILE)throw 0;const j=JSON.parse(await f.text());if(!j||j.app!=='SEM'||!j.data)throw 0;D=tidyData(j.data);WEEK=0;EDIT=SEL=null;drawForm();$('clsName').value=D.name;ownForm(null);changedD();txt('projMsg','Opened '+f.name+'.')}catch(e){txt('projMsg','That isn’t a SEM project file.')}});
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>
