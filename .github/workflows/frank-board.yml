@@ -1,0 +1,83 @@
+# FRANK Board: once a day, copy the band's FRANK Board sheet into FRANK, but only when the lists changed.
+# The sheet is read through its "Publish to web" pages (.github/scripts/frank_board.py). FRANK itself never calls out.
+# A push made with the workflow's own token starts neither the audit nor a Pages build, so this workflow runs
+# the site checks itself before it pushes, and asks Pages for a build after.
+name: frank-board
+
+on:
+  schedule:
+    - cron: "23 10 * * *"   # every day, 10:23 UTC (early morning in New York)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Accept a sheet that lost more than half its rows"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: frank-board
+  cancel-in-progress: false
+
+env:
+  # The sheet's "Publish to web" link (File, Share, Publish to web). The lists it shows are the ones FRANK shows.
+  FRANK_BOARD_PUB: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdNwgid1niXKZbQA_HxSvu9EeK0YjuWz8O2UlPg4WjUUW_6w4zqHsbHrCY0V7OC93Sm0If7eM8HRMJ/pubhtml"
+
+jobs:
+  rebuild:
+    name: Rebuild FRANK when the sheet changed
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write   # push the rebuilt FRANK to main
+      pages: write      # ask Pages to build, which a push with this token doesn't do
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Read the sheet and remake FRANK if the lists changed
+        id: board
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python3 .github/scripts/frank_board.py --pub "$FRANK_BOARD_PUB" $FORCE
+      - name: Build the site; only FRANK may change
+        if: steps.board.outputs.changed == 'true'
+        run: |
+          node tools/cli.js site site.json .
+          git status --short
+          other="$(git status --porcelain | cut -c4- | grep -v -E '^(src/frank\.html|frank/)' || true)"
+          if [ -n "$other" ]; then
+            echo "::error::The build changed more than FRANK, so nothing was pushed: $other"
+            exit 1
+          fi
+      - name: Install Playwright and Chromium
+        if: steps.board.outputs.changed == 'true'
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Phone and tablet checks
+        if: steps.board.outputs.changed == 'true'
+        run: python3 tools/tests/phones.py .
+      - name: House rules (FRANK)
+        if: steps.board.outputs.changed == 'true'
+        run: python3 tools/tests/house_rules.py . frank
+      - name: Commit, push to main and ask Pages for a build
+        if: steps.board.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.board.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/frank.html frank
+          git commit -m "FRANK $VERSION: lists copied from the FRANK Board sheet"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
+          echo "FRANK $VERSION is on its way to https://david-i-schwartz.github.io/web-mobile-apps/frank/" >> "$GITHUB_STEP_SUMMARY"
