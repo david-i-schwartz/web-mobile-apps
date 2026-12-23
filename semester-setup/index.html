@@ -12,9 +12,9 @@
 {
  "code": "SEM",
  "name": "Semester Setup",
- "tagline": "Put in your classes, meetings, lunch, and office hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.",
- "version": "0.2.1",
- "date": "22 Dec 2026",
+ "tagline": "Put in your classes, meetings, lunch, office hours, and booking hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.",
+ "version": "0.2.2",
+ "date": "23 Dec 2026",
  "unit": {
   "one": "event",
   "many": "events"
@@ -159,6 +159,7 @@
   }
  ],
  "changes": [
+  "0.2.2: new repeating items start on the first day of classes and stop on the last day of classes, and move with the semester if you change it. Booking hours are the times Bookings can offer, and office hours, for students, are now their own kind of item that blocks the time. Hours you added before a",
   "0.2.1: first public version, on Web & Mobile Apps.",
   "0.2: semesters through spring 2029. Your name comes first when you add classes. Repeating items can have a first and a last date. RIT dates, holidays, and your own dates each have their own step: holidays autocomplete as you type, and your own dates can repeat. Drag or tap on the week to block off t",
   "0.1: first version. Semester dates from RIT, Jewish holidays worked out in the browser, classes from an SIS download, repeating items with their dates, another calendar to work around, clashes, long open blocks, an Outlook calendar file, a changes-only file, and the hours to type into Bookings."
@@ -452,7 +453,7 @@ h3.vh{font-size:17px;margin:18px 0 4px}
 <header>
   <div class="hub-top" data-hub="back-icon"></div>
   <h1 id="appTitle">SEM: Semester Setup</h1>
-  <p id="appTag">Put in your classes, meetings, lunch, and office hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.</p>
+  <p id="appTag">Put in your classes, meetings, lunch, office hours, and booking hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.</p>
 </header>
 <main class="wrap solo">
   <div class="controls solo">
@@ -464,7 +465,7 @@ h3.vh{font-size:17px;margin:18px 0 4px}
         <h4>What this does</h4>
         <p>Sets the first and last days everything else repeats between, and loads RIT’s dates for that semester.</p>
         <ul>
-          <li>Classes and office hours stop on the <b>last day of classes</b>. Meetings, lunch, and focus time run through the <b>last day of finals</b>.</li>
+          <li>A new repeating item runs from the <b>first day of classes</b> to the <b>last day of classes</b>. Change either date on the item itself.</li>
           <li><b>Load Example</b> fills in a made-up week, so you can see how the app works.</li>
         </ul>
       </div>
@@ -508,22 +509,24 @@ h3.vh{font-size:17px;margin:18px 0 4px}
       <summary><h2>3. Add Everything Else</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-it" aria-label="Help: add everything else">?</button>
       <div class="sub tip" id="t-it" hidden>
         <h4>What this does</h4>
-        <p>Holds everything that repeats: classes, meetings, lunch, office hours, and focus time.</p>
+        <p>Holds everything that repeats: classes, meetings, lunch, office hours, booking hours, and focus time.</p>
         <h4>Show as</h4>
         <ul>
           <li><b>Busy</b> blocks the time, so Bookings won’t offer it.</li>
-          <li><b>Free</b> puts it on the calendar without blocking. Office hours start as Free, so people can book them.</li>
+          <li><b>Free</b> puts it on the calendar without blocking. Booking hours start as Free, so people can book them.</li>
+          <li><b>Office hours</b> are for students, so they block the time. <b>Booking hours</b> are the times your Bookings page can offer.</li>
         </ul>
         <h4>Dates</h4>
         <ul>
-          <li>Give a repeating item a <b>last date</b> if it stops before the semester does.</li>
+          <li>The first and last dates start as the first and last days of classes. Change them if an item starts late, stops early, or keeps going through finals.</li>
           <li>Pick how it repeats, then tap any date to take it off or put it back. For a meeting with no pattern, choose <b>Only the dates I tap</b>.</li>
           <li><b>Give way</b> drops a lunch or focus block on dates when something else needs that time.</li>
         </ul>
       </div>
       <div class="btns" id="addBtns">
         <button type="button" class="btn" data-add="meeting">Add a Meeting</button>
-        <button type="button" class="btn" data-add="office">Add Office Hours</button>
+        <button type="button" class="btn" data-add="student">Add Office Hours</button>
+        <button type="button" class="btn" data-add="office">Add Booking Hours</button>
         <button type="button" class="btn" data-add="lunch">Add Lunch</button>
         <button type="button" class="btn" data-add="focus">Add Focus Time</button>
         <button type="button" class="btn" data-add="class">Add a Class</button>
@@ -625,7 +628,7 @@ h3.vh{font-size:17px;margin:18px 0 4px}
       <div class="selbar frm" id="selBar" role="group" aria-label="Block off this time" hidden>
         <div class="g3">
           <div><label for="selDay">Day</label><select id="selDay"></select></div><div><label for="selRep">Repeats</label><select id="selRep"><option value="once">Just this date</option><option value="week">Every week</option></select></div>
-          <div class="wide"><label for="selType">What is it?</label><select id="selType"><option value="block">Blocked time</option><option value="focus">Focus time</option><option value="meeting">Meeting</option><option value="office">Office hours</option><option value="lunch">Lunch</option><option value="class">Class</option></select></div>
+          <div class="wide"><label for="selType">What is it?</label><select id="selType"><option value="block">Blocked time</option><option value="focus">Focus time</option><option value="meeting">Meeting</option><option value="student">Office hours</option><option value="office">Booking hours</option><option value="lunch">Lunch</option><option value="class">Class</option></select></div>
           <div><label for="selS">Starts</label><input type="time" id="selS"></div><div><label for="selE">Ends</label><input type="time" id="selE"></div>
           <div class="wide"><label for="selName">Name (optional)</label><input type="text" id="selName" maxlength="100" autocomplete="off"></div>
         </div>
@@ -674,11 +677,11 @@ h3.vh{font-size:17px;margin:18px 0 4px}
       </div>
       <h3 class="vh">Set Up Bookings Once</h3>
       <ol class="steps">
-        <li>Open your Bookings page and make a meeting type called <b>Office Hours</b>.</li>
+        <li>Open your Bookings page and make a meeting type called <b>Booking Hours</b>.</li>
         <li>Under its meeting hours, choose custom availability instead of your regular hours, and enter these times:
           <div class="copybox" id="bkBox"></div><button type="button" class="btn" id="bkCopy">Copy These Hours</button> <span class="sub" id="bkMsg" aria-live="polite"></span></li>
         <li>Set a minimum lead time, so nobody books you five minutes ahead.</li>
-        <li>Bookings starts with public 15 and 30 minute meeting types that can use your regular hours. Change or remove them if people should only book office hours.</li>
+        <li>Bookings starts with public 15 and 30 minute meeting types that can use your regular hours. Change or remove them if people should only book your booking hours.</li>
       </ol>
     </details>
 
@@ -714,10 +717,10 @@ h3.vh{font-size:17px;margin:18px 0 4px}
     </details>
   </div>
 </main>
-<p class="foot">SEM 0.2.1, made with Manifest 1.16. One file, no server: everything stays in this browser.</p>
+<p class="foot">SEM 0.2.2, made with Manifest 1.16. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SEM: Semester Setup 0.2.1. Made with Manifest 1.16 (core 1.7.3).
+/* SEM: Semester Setup 0.2.2. Made with Manifest 1.16 (core 1.7.3).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1057,7 +1060,8 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
    Dates are whole-day numbers (days since 1 Jan 1970, UTC), times are minutes after midnight, always Rochester local time. */
 const DKEY=KEY+'data',OKEY=KEY+'overlay',MAX_ROWS=6000,MAX_COLS=60,MAX_CELL=400,MAX_FILE=25*1024*1024,ZONE='America/New_York';
 const DAYN=['Mo','Tu','We','Th','Fr','Sa','Su'],DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const TYPES={class:{n:'Class',h:215,show:'busy'},meeting:{n:'Meeting',h:275,show:'busy'},office:{n:'Office hours',h:130,show:'free'},lunch:{n:'Lunch',h:40,show:'busy',give:true},focus:{n:'Focus time',h:180,show:'busy',give:true},block:{n:'Blocked time',h:330,show:'busy'}};
+/* two kinds of hours: 'office' is Booking hours (the times Bookings offers; the key is from 0.1, when both were one kind), 'student' is Office hours */
+const TYPES={class:{n:'Class',h:215,show:'busy'},meeting:{n:'Meeting',h:275,show:'busy'},student:{n:'Office hours',h:130,show:'busy'},office:{n:'Booking hours',h:95,show:'free'},lunch:{n:'Lunch',h:40,show:'busy',give:true},focus:{n:'Focus time',h:180,show:'busy',give:true},block:{n:'Blocked time',h:330,show:'busy'}};
 const REPS={week:'Every week',alt:'Every other week',n13:'1st and 3rd of the month',n24:'2nd and 4th of the month',pick:'Only the dates I tap'};
 
 /* ---------- RIT's published dates (rit.edu/calendar and its future chart, read 22 Dec 2026) ----------
@@ -1156,6 +1160,8 @@ const OWNREPS={none:'Doesn’t repeat',week:'Every week',alt:'Every other week',
 function tidyItem(x){
   if(!x||typeof x!=='object')return null;const type=TYPES[x.type]?x.type:'meeting',T=TYPES[type];
   const o={id:okId(x.id)?x.id:newId(),type,title:clean(x.title,140).trim()||T.n,where:clean(x.where,140),src:clean(x.src,80)};
+  /* before 0.2.2, the hours for Bookings were called Office hours */
+  if(type==='office'&&o.title==='Office hours')o.title=T.n;
   o.days=[...new Set((Array.isArray(x.days)?x.days:[]).filter(d=>Number.isInteger(d)&&d>=0&&d<7))].sort();
   const t=(v,d)=>Number.isFinite(v)?clamp(Math.round(v),0,1439):d;o.s=t(x.s,720);o.e=t(x.e,780);if(o.e<=o.s)o.e=Math.min(1439,o.s+30);
   o.rep=REPS[x.rep]?x.rep:'week';o.show=x.show==='free'||x.show==='busy'?x.show:T.show;
@@ -1335,7 +1341,7 @@ function ownDates(w){
 /* the dates an item could happen on, before any are tapped off */
 function possible(it,noClass){
   /* its own first and last dates count when they fall in this semester */
-  const S=dn(D.start),F=dn(D.fin),inS=v=>v&&dn(v)>=S&&dn(v)<=F,a=inS(it.from)?dn(it.from):S,b=inS(it.to)?dn(it.to):dn(it.type==='class'||it.type==='office'?D.end:D.fin),out=[];let wk0=null;
+  const S=dn(D.start),F=dn(D.fin),inS=v=>v&&dn(v)>=S&&dn(v)<=F,a=inS(it.from)?dn(it.from):S,b=inS(it.to)?dn(it.to):dn(['class','office','student'].includes(it.type)?D.end:D.fin),out=[];let wk0=null;
   /* dates picked one by one can be any day in the weeks shown, breaks and finals included */
   if(it.rep==='pick'){for(let d=inS(it.from)?a:S-dow(S);d<=(inS(it.to)?b:F+6-dow(F));d++)if(it.days.includes(dow(d)))out.push(d);return out}
   for(let d=a;d<=b;d++){if(!it.days.includes(dow(d))||noClass.has(d))continue;
@@ -1382,7 +1388,7 @@ function gaps(w){
   return out.filter(g=>g[1]>g[0]);
 }
 function focusIdeas(){const out=[];for(let w=0;w<5;w++)for(const[a,b]of gaps(w))if(b-a>=D.min)out.push({w,s:a,e:b});return out.sort((x,y)=>(y.e-y.s)-(x.e-x.s))}
-function officeIdeas(){const out=[];for(let w=0;w<5;w++){const cs=D.items.filter(i=>i.type==='class'&&i.days.includes(w)&&(M.occ.get(i.id)||[]).length);if(!cs.length||D.items.some(i=>i.type==='office'&&i.days.includes(w)))continue;
+function officeIdeas(){const out=[];for(let w=0;w<5;w++){const cs=D.items.filter(i=>i.type==='class'&&i.days.includes(w)&&(M.occ.get(i.id)||[]).length);if(!cs.length||D.items.some(i=>i.type==='student'&&i.days.includes(w)))continue;
     let best=null;for(const[a,b]of gaps(w)){if(b-a<60)continue;const len=Math.min(90,b-a);
       if(cs.some(c=>a-c.e>=0&&a-c.e<=30))best=best||{w,s:a,e:a+len};else if(cs.some(c=>c.s-b>=0&&c.s-b<=30))best=best||{w,s:b-len,e:b}}
     if(best)out.push(best)}return out}
@@ -1555,12 +1561,12 @@ function wireWeek(){
   for(const id of['selS','selE'])$(id).addEventListener('change',()=>{const s=mh($('selS').value),e=mh($('selE').value);if(s==null||e==null)return;if(e<=s){txt('selMsg','The end time needs to be after the start time.');return}txt('selMsg','');SEL.s=s;SEL.e=e;drawSel()});
   $('selNo').addEventListener('click',()=>{SEL=null;drawSel()});
   $('selAdd').addEventListener('click',()=>{const s=mh($('selS').value),e=mh($('selE').value),type=$('selType').value,once=$('selRep').value==='once';if(s==null||e==null||e<=s){txt('selMsg','The end time needs to be after the start time.');return}
-    const it=tidyItem({type,title:$('selName').value,days:[dow(SEL.d)],s,e,rep:once?'pick':'week',pick:once?[iso(SEL.d)]:[],give:once?false:undefined});D.items.push(it);const d=SEL.d;SEL=null;$('selName').value='';$('selRep').value='once';$('selType').value='block';save();draw();
+    const it=tidyItem({type,title:$('selName').value,days:[dow(SEL.d)],s,e,rep:once?'pick':'week',pick:once?[iso(SEL.d)]:[],give:once?false:undefined});inTerm(it);D.items.push(it);const d=SEL.d;SEL=null;$('selName').value='';$('selRep').value='once';$('selType').value='block';save();draw();
     txt('wkMsg','Added '+it.title+', '+(once?dtxt(d):'every '+DAYFULL[dow(d)])+', '+fmt(s)+' to '+fmt(e)+'. Tap it to change it.')});
 }
 function drawFind(){
-  const wk=weeks(),mins=t=>D.items.filter(i=>i.type===t).reduce((a,i)=>a+(M.occ.get(i.id)||[]).filter(d=>d<=dn(D.end)).length*(i.e-i.s),0)/wk,open=M.clashes.filter(c=>!c.fine).length,of=mins('office');
-  $('sumBox').innerHTML=[[hours(mins('class')),'in class a week'],[hours(of),'office hours a week'+(of<120?' (aim for 2 to 4)':of>240?' (more than 4)':'')],[hours(mins('focus')),'protected a week'],[open,open===1?'clash to look at':'clashes to look at']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+  const wk=weeks(),mins=t=>D.items.filter(i=>i.type===t).reduce((a,i)=>a+(M.occ.get(i.id)||[]).filter(d=>d<=dn(D.end)).length*(i.e-i.s),0)/wk,open=M.clashes.filter(c=>!c.fine).length,of=mins('student');
+  $('sumBox').innerHTML=[[hours(mins('class')),'in class a week'],[hours(of),'office hours a week'+(of<120?' (aim for 2 to 4)':of>240?' (more than 4)':'')],[hours(mins('office')),'booking hours a week'],[hours(mins('focus')),'protected a week'],[open,open===1?'clash to look at':'clashes to look at']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
   $('clList').innerHTML=M.clashes.map((c,i)=>{const w=x=>x.title;
     const txt=c.kind==='day'?`<b>${esc(w(c.a))}</b> is on <b>${esc(w(c.b))}</b>`:`<b>${esc(w(c.a))}</b> and <b>${esc(w(c.b))}</b> overlap`;
     const off=(it,x)=>`<button type="button" class="btn" data-off="${i}" data-it="${it.id}">${x?'Take Off '+esc(it.title.slice(0,28)):'Skip '+(c.dates.length===1?'This Date':'These Dates')}</button>`;
@@ -1568,7 +1574,7 @@ function drawFind(){
   $('wS').value=hm(D.ws);$('wE').value=hm(D.we);$('wM').value=String(D.min);
   const idea=(l,k,b,none)=>l.map(x=>`<li class="tip2"><div class="tx"><b>${DAYFULL[x.w]}, ${fmt(x.s)} to ${fmt(x.e)}</b><small>${hours(x.e-x.s)}</small></div><button type="button" class="btn" data-idea="${k}" data-w="${x.w}" data-s="${x.s}" data-e="${x.e}" aria-label="${b}: ${DAYFULL[x.w]}, ${fmt(x.s)} to ${fmt(x.e)}">${b}</button></li>`).join('')||`<li><div class="tx">${none}</div></li>`;
   $('fcList').innerHTML=D.items.length?idea(focusIdeas(),'focus','Protect This','No open block that long. Try a shorter one.'):'<li><div class="tx">Add your classes and meetings first.</div></li>';
-  $('ofList').innerHTML=idea(officeIdeas(),'office','Add Office Hours','Nothing to suggest. Ideas show up on class days that have an open hour and no office hours yet.');
+  $('ofList').innerHTML=idea(officeIdeas(),'student','Add Office Hours','Nothing to suggest. Ideas show up on class days that have an open hour and no office hours yet.');
 }
 function drawOut(){
   const ev=M.events,n=ev.reduce((a,e)=>a+e.n,0),open=M.clashes.filter(c=>!c.fine).length;
@@ -1580,7 +1586,7 @@ function drawOut(){
   $('bkBox').textContent=bookText();
 }
 function bookText(){const l=[];for(let w=0;w<7;w++){const o=D.items.filter(i=>i.type==='office'&&i.days.includes(w)&&(M.occ.get(i.id)||[]).length).sort((a,b)=>a.s-b.s);if(o.length)l.push(DAYFULL[w]+': '+o.map(i=>fmt(i.s)+' to '+fmt(i.e)+(i.rep==='week'?'':' ('+REPS[i.rep].toLowerCase()+')')).join(', '))}
-  return l.join('\n')||'Add office hours in step 3, and the hours to type show up here.'}
+  return l.join('\n')||'Add booking hours in step 3, and the hours to type show up here.'}
 
 /* ---------- the form for one item ---------- */
 function openForm(it,isNew){EDIT={it:tidyItem(it),isNew};EDIT.it.days=it.days.slice();drawForm();const b=$('fTitle');reveal(b);b.focus()}
@@ -1592,14 +1598,17 @@ function drawForm(){
     <div class="g2"><div><label for="fS">Starts</label><input type="time" id="fS" value="${hm(it.s)}"></div><div><label for="fE">Ends</label><input type="time" id="fE" value="${hm(it.e)}"></div></div>
     <div class="g2"><div class="wide"><label for="fRep">Repeats</label><select id="fRep">${opts(REPS,it.rep)}</select></div><div class="wide"><label for="fShow">Show as</label><select id="fShow">${opts({busy:'Busy (blocks the time)',free:'Free (doesn’t block)'},it.show)}</select></div></div>
     <div class="g2"><div><label for="fFrom">First date (optional)</label><input type="date" id="fFrom" min="${D.start}" max="${D.fin}" value="${it.from}"></div><div><label for="fTo">Last date (optional)</label><input type="date" id="fTo" min="${D.start}" max="${D.fin}" value="${it.to}"></div></div>
-    <p class="sub">Leave these blank to run through ${it.type==='class'||it.type==='office'?'the last day of classes':'the end of finals'}, ${dtxt(dn(it.type==='class'||it.type==='office'?D.end:D.fin))}.</p>
+    <p class="sub">New repeating items start on the first day of classes and stop on the last. Clear the last date to run through ${['class','office','student'].includes(it.type)?'the last day of classes':'the end of finals'}, ${dtxt(dn(['class','office','student'].includes(it.type)?D.end:D.fin))}.</p>
     <label class="ck"><input type="checkbox" id="fGive"${it.give?' checked':''}> Give way when something else needs this time</label>
     <span class="lbl" id="fDatesL">Dates (tap to take one off or put it back)</span><div class="chips" id="fDates" role="group" aria-labelledby="fDatesL"></div>
     <p class="status" id="fMsg" aria-live="polite"></p>
     <div class="btns"><button type="button" class="btn primary" id="fSave">Save This</button><button type="button" class="btn" id="fCancel">Cancel</button>${EDIT.isNew?'':'<button type="button" class="btn" id="fDel">Delete</button>'}</div></div>`;
   drawDates();
   $('fDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.day,i=it.days.indexOf(d);i<0?it.days.push(d):it.days.splice(i,1);it.days.sort();b.setAttribute('aria-pressed',String(i<0));drawDates()});
-  $('fRep').addEventListener('change',()=>{it.rep=$('fRep').value;drawDates()});
+  $('fRep').addEventListener('change',()=>{const was=it.rep;it.rep=$('fRep').value;
+    /* tapped dates can be any day, so the filled-in dates step aside, and come back with a repeat */
+    if(it.rep==='pick'){if(it.from===D.start&&it.to===D.end)it.from=it.to=''}else if(was==='pick'&&!it.from&&!it.to)inTerm(it);
+    $('fFrom').value=it.from;$('fTo').value=it.to;drawDates()});
   for(const[id,k]of[['fFrom','from'],['fTo','to']])$(id).addEventListener('change',()=>{it[k]=$(id).value;drawDates()});
   $('fDates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=it.rep==='pick'?'pick':'skip',i=it[k].indexOf(b.dataset.d);i<0?it[k].push(b.dataset.d):it[k].splice(i,1);b.setAttribute('aria-pressed',String((it.rep==='pick')===(i<0)))});
   $('fCancel').addEventListener('click',()=>{EDIT=null;drawForm()});
@@ -1613,8 +1622,13 @@ function drawForm(){
 function drawDates(){const it=EDIT.it,l=possible(it,M.noClass);
   $('fDates').innerHTML=l.map(d=>{const k=iso(d),on=it.rep==='pick'?it.pick.includes(k):!it.skip.includes(k);return`<button type="button" data-d="${k}" aria-pressed="${on}">${dtxt(d)}</button>`}).join('')||'<span class="sub">Pick the days first.</span>'}
 function fresh(type){const T=TYPES[type],x={type,title:T.n,days:[],s:720,e:780};
-  if(type==='lunch')x.days=[0,1,2,3,4];if(type==='office'){x.s=840;x.e=900}if(type==='focus'){x.s=540;x.e=720}if(type==='meeting'){x.s=600;x.e=660;x.title=''}if(type==='class'){x.s=600;x.e=675;x.title=''}
-  const it=tidyItem(x);it.title=x.title;return it}
+  if(type==='lunch')x.days=[0,1,2,3,4];if(type==='office'||type==='student'){x.s=840;x.e=900}if(type==='focus'){x.s=540;x.e=720}if(type==='meeting'){x.s=600;x.e=660;x.title=''}if(type==='class'){x.s=600;x.e=675;x.title=''}
+  const it=inTerm(tidyItem(x));it.title=x.title;return it}
+/* a new repeating item runs from the first to the last day of classes until its dates are changed */
+function inTerm(it){if(it.rep!=='pick'){it.from=D.start;it.to=D.end}return it}
+/* items on the old first or last day of classes move with the semester */
+function moveTerm(s,e){for(const it of EDIT?D.items.concat(EDIT.it):D.items){if(it.from===s)it.from=D.start;if(it.to===e)it.to=D.end}
+  if(EDIT)for(const[id,k]of[['fFrom','from'],['fTo','to']]){$(id).min=D.start;$(id).max=D.fin;$(id).value=EDIT.it[k]}}
 
 /* ---------- classes found in a file ---------- */
 function drawFound(){
@@ -1632,7 +1646,7 @@ function addFound(){
   save();draw();txt('clsMsg','Added '+plural(n,'section')+'. See step 3 to change one.')}
 
 /* ---------- a made-up example ---------- */
-const EXAMPLE=[{type:'class',title:'DEMO 101-01 Intro to Examples',where:'Room 100',days:[0,2,4],s:600,e:650},{type:'class',title:'DEMO 320-02 Sample Studio',where:'Room 210',days:[1,3],s:840,e:915},{type:'meeting',title:'Department meeting',days:[1],s:750,e:830,rep:'n13'},{type:'lunch',title:'Lunch',days:[0,1,2,3,4],s:720,e:780},{type:'office',title:'Office hours',where:'Room 5',days:[1,3],s:930,e:1020}];
+const EXAMPLE=[{type:'class',title:'DEMO 101-01 Intro to Examples',where:'Room 100',days:[0,2,4],s:600,e:650},{type:'class',title:'DEMO 320-02 Sample Studio',where:'Room 210',days:[1,3],s:840,e:915},{type:'meeting',title:'Department meeting',days:[1],s:750,e:830,rep:'n13'},{type:'lunch',title:'Lunch',days:[0,1,2,3,4],s:720,e:780},{type:'student',title:'Office hours',where:'Room 5',days:[1,3],s:930,e:1020},{type:'office',title:'Booking hours',days:[0,2],s:840,e:930}];
 
 /* the form for the person's own dates; w is the one being changed, or null for a new one */
 function ownForm(w){OWNED=w?w.id:null;$('ownT').value=w?w.t:'';$('ownA').value=w?w.a:'';$('ownB').value=w&&w.b!==w.a?w.b:'';$('ownRep').value=w?w.rep:'none';$('ownTo').value=w?w.to:'';$('ownToBox').hidden=$('ownRep').value==='none';$('ownAdd').textContent=w?'Save This Date':'Add This Date';$('ownNo').hidden=!w;if(w){reveal($('ownT'));$('ownT').focus()}}
@@ -1644,8 +1658,8 @@ APP.onStart=()=>{
   $('clsName').value=D.name;wireWeek();
   const today=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);if(today>dn(D.start)&&today<=dn(D.fin))WEEK=Math.floor((today-dn(D.start)+dow(dn(D.start)))/7);
   draw();
-  $('termSel').addEventListener('change',()=>{const v=$('termSel').value,T=TERMS[v];D.term=v;if(T){D.start=T.start;D.end=T.end;D.fin=T.fin}WEEK=0;EDIT=null;drawForm();changedD();txt('termMsg',(T?T.name:'Another semester')+' is set.'+(D.items.length?' Your items came along: check their dates, and delete last semester’s classes.':''))});
-  for(const[id,k]of[['tStart','start'],['tEnd','end'],['tFin','fin']])$(id).addEventListener('change',()=>{if(dn($(id).value)==null)return;D[k]=$(id).value;D=tidyData(D);changedD()});
+  $('termSel').addEventListener('change',()=>{const v=$('termSel').value,T=TERMS[v],s=D.start,e=D.end;D.term=v;if(T){D.start=T.start;D.end=T.end;D.fin=T.fin}WEEK=0;EDIT=null;moveTerm(s,e);drawForm();changedD();txt('termMsg',(T?T.name:'Another semester')+' is set.'+(D.items.length?' Your items came along: check their dates, and delete last semester’s classes.':''))});
+  for(const[id,k]of[['tStart','start'],['tEnd','end'],['tFin','fin']])$(id).addEventListener('change',()=>{if(dn($(id).value)==null)return;const s=D.start,e=D.end;D[k]=$(id).value;D=tidyData(D);moveTerm(s,e);changedD();if(EDIT)drawDates()});
   $('exBtn').addEventListener('click',()=>{if(D.items.length){txt('termMsg','The example only loads into an empty setup. Save your project, then tap Start Over first.');return}D.items=EXAMPLE.map(tidyItem);changedD();txt('termMsg','Loaded a made-up week.')});
   twoTap('clearBtn','Tap again to clear everything',()=>{D=tidyData({term:D.term});O=tidyOver();FOUND=null;$('clsFind').hidden=true;EDIT=SEL=null;drawForm();$('clsName').value='';ownForm(null);saveO();changedD();txt('termMsg','Cleared.')});
   $('clsBtn').addEventListener('click',()=>{$('clsIn').value='';$('clsIn').click()});
@@ -1679,7 +1693,7 @@ APP.onStart=()=>{
     else if(o){const c=M.clashes[+o.dataset.off],it=D.items.find(x=>x.id===o.dataset.it);if(!it)return;for(const d of c.dates){const k=iso(d);if(it.rep==='pick')it.pick=it.pick.filter(x=>x!==k);else if(!it.skip.includes(k))it.skip.push(k)}changedD();say('Took '+plural(c.dates.length,'date')+' off '+it.title)}});
   for(const id of['wS','wE'])$(id).addEventListener('change',()=>{const a=mh($('wS').value),b=mh($('wE').value);if(a==null||b==null)return;if(b>a){D.ws=a;D.we=b}changedD()});
   $('wM').addEventListener('change',()=>{D.min=+$('wM').value;changedD()});
-  $('wkGroup').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const T=TYPES[b.dataset.idea];D.items.push(tidyItem({type:b.dataset.idea,title:T.n,days:[+b.dataset.w],s:+b.dataset.s,e:+b.dataset.e}));changedD();say('Added '+T.n)});
+  $('wkGroup').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const T=TYPES[b.dataset.idea];D.items.push(inTerm(tidyItem({type:b.dataset.idea,title:T.n,days:[+b.dataset.w],s:+b.dataset.s,e:+b.dataset.e})));changedD();say('Added '+T.n)});
   const fname=x=>slug('semester '+(TERMS[D.term]?TERMS[D.term].name:D.start))+x+'.ics';
   $('icsBtn').addEventListener('click',async()=>{if(!M.events.length){txt('outMsg','There’s nothing to save yet.');return}if(await saveFile(fname(''),icsBlob(M.events),$('outMsg'))){remember();save();drawOut()}});
   $('chgBtn').addEventListener('click',async()=>{const c=changes(),l=c.add.concat(c.mod);if(!l.length||await saveFile(fname('-changes'),icsBlob(l),$('chgMsg'))){
