@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6B3A7D">
+<meta name="generator" content="Manifest 1.16">
+<title>GSG: GCCIS Seed Grant Helper</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236B3A7D%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EGSG%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "GSG",
+ "name": "GCCIS Seed Grant Helper",
+ "tagline": "Turn the GCCIS Dean’s Office seed funding call into a finished proposal: pick the right award, write each part it asks for, check the budget and the page limit, and get the emails and reports ready. Everything stays in this browser.",
+ "version": "0.1",
+ "date": "23 Dec 2026",
+ "unit": {
+  "one": "proposal",
+  "many": "proposals"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#6B3A7D",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Vertically Integrated Projects",
+   "links": [
+    {
+     "title": "Vertically Integrated Projects at RIT, with the eight elements",
+     "url": "https://www.rit.edu/verticallyintegratedprojects",
+     "source": "RIT"
+    },
+    {
+     "title": "The VIP Model",
+     "url": "https://vip-consortium.org/content/vip-model",
+     "source": "VIP Consortium"
+    }
+   ]
+  },
+  {
+   "topic": "RIT’s other seed programs (separate from",
+   "links": [
+    {
+     "title": "Internal Funding Opportunities",
+     "url": "https://www.rit.edu/srs/internal-funding-opportunities",
+     "source": "RIT Sponsored Research Services"
+    }
+   ]
+  },
+  {
+   "topic": "How the files are made",
+   "links": [
+    {
+     "title": "Office Open XML (the .docx format), ECMA-376",
+     "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+     "source": "Ecma International"
+    },
+    {
+     "title": "PDF 2.0, ISO 32000-2",
+     "url": "https://pdfa.org/resource/iso-32000-2/",
+     "source": "PDF Association"
+    },
+    {
+     "title": "Internet Message Format, RFC 5322 (the .eml file)",
+     "url": "https://www.rfc-editor.org/rfc/rfc5322",
+     "source": "RFC Editor"
+    },
+    {
+     "title": "MIME, RFC 2045 (attachments and base64)",
+     "url": "https://www.rfc-editor.org/rfc/rfc2045",
+     "source": "RFC Editor"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1: first version. Pick one of the three ways to apply, check that it fits, write each part, work out student pay and matching funds, watch the page count, check it like a reviewer, save it as PDF or Word, and prepare the emails, calendar dates, and two reports."
+ ],
+ "credits": [
+  "Written for GSG by David I. Schwartz with Claude. The Word, PDF, and email files are the app's own code, shared with FEAD: Proposal Generator and REC: Letter Writer, using only what the browser has built in. No outside code, fonts, or pictures. Unofficial: the call from the GCCIS Dean’s Office alway"
+ ],
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/",
+ "oldCodes": [],
+ "key": "gsg:",
+ "oldKeys": [],
+ "ext": ".gsg.json",
+ "core": "1.7.3",
+ "generator": "1.16"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.16 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+/* ---- GSG's accent colours (from the spec) ---- */
+:root{--accent:#6B3A7D;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9F7FAB;--accent-ink:#19141B}}
+:root[data-theme="dark"]{--accent:#9F7FAB;--accent-ink:#19141B}
+/* ==== APP CSS START ==== */
+/* GSG's own styles: a form in sections, date list, budget rows, a paper preview, and the saved list. */
+.controls.solo{max-width:820px}
+.frm{display:grid;gap:4px}
+.frm>*,.two>*{min-width:0}
+.frm label,.frm .lbl{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.frm .seg{margin-top:2px}
+.hint{margin:0 0 2px;font-size:14px;color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.frm input[type=text],.frm select{width:100%}
+.frm input[type=date]{width:100%;min-width:0;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px;color-scheme:light dark}
+textarea.prose{font-family:inherit;font-size:16px;line-height:1.45;height:120px;margin-top:2px;width:100%}
+textarea.prose.short{height:84px}
+textarea.prose.mail{height:300px}
+.frm input::placeholder,.frm textarea::placeholder{font-style:italic;color:color-mix(in srgb,var(--ink) 50%,transparent);opacity:1}
+.savebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.savebar p{margin:0;font-size:15px;max-width:68ch}
+.savebar .btns{margin-top:8px}
+.picks{display:grid;gap:8px;margin-top:6px}
+.picks button{display:block;width:100%;text-align:left;min-height:56px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.picks button b{display:block;font-size:16px}
+.picks button[aria-pressed="true"]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:9px 13px}
+.picks button[aria-pressed="true"] b::after{content:" ✓"}
+.chk{display:flex!important;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;margin:0!important;font-weight:400!important;cursor:pointer}
+.chk input{flex:none;margin:0}
+.chk b{font-weight:700}
+ul.dates{list-style:none;margin:8px 0 0;padding:0!important}
+.dates li{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.dates li:first-child{border-top:0}
+.dates .when{font-weight:700}
+.dates .left{color:var(--muted);flex-basis:100%;font-size:14px}
+.rowc{border:1px solid var(--line);border-radius:12px;padding:4px 10px 10px;margin-top:8px;display:grid;gap:6px;align-items:end;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.rowc>*{min-width:0}
+.rowc label{margin-top:4px;font-size:13px}
+.rowc .x{min-width:44px;min-height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.rowc.stu{grid-template-columns:repeat(4,minmax(0,1fr)) 44px}
+.rowc.stu .lv{grid-column:span 2}
+.rowc.stu .wh{grid-column:span 3}
+.rowc.stu .cost{grid-column:1/-1;margin:0;font-size:14px}
+.rowc.money3{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 7em 44px}
+.rowc.con{grid-template-columns:minmax(0,1fr) 44px}
+.rowc.con .wide{grid-column:1/-1}
+@media (max-width:520px){
+  .rowc.stu{grid-template-columns:1fr 1fr}
+  .rowc.stu .lv,.rowc.stu .wh{grid-column:1/-1}
+  .rowc.stu .x{justify-self:end;grid-column:2}
+  .rowc.stu .cost{grid-column:1;grid-row:5}
+  .rowc.money3{grid-template-columns:minmax(0,1fr) 44px}
+  .rowc.money3 .it,.rowc.money3 .ba{grid-column:1/-1}
+}
+.money{font-variant-numeric:tabular-nums}
+.sum{margin:12px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:15px}
+.sum p{margin:0}
+.sum p+p{margin-top:4px}
+.sum b{font-variant-numeric:tabular-nums}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:28px 30px;font:15px/1.5 Calibri,Carlito,'Segoe UI',Arial,sans-serif;max-height:620px;overflow:auto;margin-top:8px}
+@media (max-width:520px){.paper{padding:18px 16px}}
+.paper h1{font-size:21px;margin:0 0 10px;color:#111}
+.paper h2{font-size:17px;margin:16px 0 6px;color:#3b2347;border-bottom:1px solid #ccd;padding-bottom:2px}
+.paper h3{font-size:15px;margin:10px 0 4px;color:#111}
+.paper p{margin:0 0 8px;white-space:pre-line;overflow-wrap:anywhere}
+.paper ul,.paper ol{margin:0 0 8px;padding-left:24px}
+.paper table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:14px}
+.paper th,.paper td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.paper th{background:#eee8f0}
+.paper td.n,.paper th.n{text-align:right;white-space:nowrap}
+.paper tr.b td{font-weight:700}
+.paper hr{border:0;border-top:2px dashed #999;margin:18px 0}
+.miss{margin:6px 0 0;padding-left:22px}
+.miss li{margin:2px 0}
+ul.saved{list-style:none;margin:8px 0;padding:0!important}
+.saved li{border-top:1px solid var(--line)}
+.saved li:first-child{border-top:0}
+.saved button{display:block;width:100%;text-align:left;min-height:52px;padding:8px 6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;border-radius:10px}
+.saved button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}
+.saved .sub{display:block;font-weight:400;font-size:14px}
+.savedH{margin:14px 0 0;font-size:16px;font-weight:700}
+@media print{
+  body *{visibility:hidden}
+  #paper,#paper *{visibility:visible}
+  #paper{position:absolute;left:0;top:0;width:100%;max-height:none;overflow:visible;border:0;padding:0}
+}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so GSG can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/">https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/</a></p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">GSG: GCCIS Seed Grant Helper</h1>
+  <p id="appTag">Turn the GCCIS Dean’s Office seed funding call into a finished proposal: pick the right award, write each part it asks for, check the budget and the page limit, and get the emails and reports ready. Everything stays in this browser.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <section class="savebar" id="saveBar" aria-labelledby="h-savebar">
+      <p><b id="h-savebar">Saving and Backing Up.</b> Your proposals are kept in this browser as you type. <b>Back Up</b> puts them all in one file, and <b>Restore</b> reads it back, on this or another device. New here? <b>Load Example</b> opens a made-up proposal for the award you picked.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="topSaveBtn">Save Progress</button>
+        <button type="button" class="btn" id="topBackupBtn">Back Up</button>
+        <button type="button" class="btn" id="topRestoreBtn">Restore</button>
+        <button type="button" class="btn" id="exampleBtn">Load Example</button>
+        <button type="button" class="btn" id="topListBtn">Go to My Proposals</button>
+      </div>
+      <p class="sub" id="topMsg" aria-live="polite"></p>
+      <p class="sub">This is an unofficial helper for the GCCIS Dean’s Office seed funding, not for RIT’s other seed programs. If it and the call disagree, the call wins.</p>
+    </section>
+
+    <details class="group" id="awardGroup" data-ui="awardSec" open>
+      <summary><h2 id="h-award">Pick Your Award</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-award" aria-label="Help: pick your award">?</button>
+      <div class="sub tip" id="t-award" hidden>
+        <p>The GCCIS call has two awards, and the first one has two options. Your pick changes the questions, the budget rules, and the review criteria below. Anything you already typed is kept if you switch.</p>
+        <p>The boxes underneath are the call’s conditions for that award. Check them before you spend time writing.</p></div>
+
+      <div class="picks" role="group" aria-labelledby="h-award" id="trackPick"></div>
+      <h3 class="savedH" id="h-elig">Does It Fit?</h3>
+      <div class="frm" id="eligBox"></div>
+      <p class="sub" id="eligMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="datesGroup" data-ui="datesSec" open>
+      <summary><h2 id="h-dates">Key Dates and Contacts</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-dates" aria-label="Help: key dates and contacts">?</button>
+      <div class="sub tip" id="t-dates" hidden>
+        <p>The dates start with the 2027 call. Change them here when a new call comes out.</p>
+        <p><b>Add Dates to My Calendar</b> saves a calendar file (.ics) with the due date, decision, award period, and both reports. Open it in Outlook, Google Calendar, or Apple Calendar.</p>
+        <p>The contacts’ names and emails are in the call. Type them once and they’re remembered.</p></div>
+
+      <ul class="dates" id="dateList"></ul>
+      <div class="btns"><button type="button" class="btn" id="icsBtn">Add Dates to My Calendar</button></div>
+      <p class="sub" id="icsMsg" aria-live="polite"></p>
+      <div class="frm">
+        <div class="two"><div><label for="f_cycle">Funding year</label><input type="text" id="f_cycle" data-p="cycle" maxlength="40" autocomplete="off" placeholder="2027" ></div>
+          <div><label for="f_pageCap">Page limit, not counting references</label><input type="text" id="f_pageCap" data-p="pageCap" maxlength="2" autocomplete="off" placeholder="3" inputmode="numeric"></div></div>
+        <div class="two"><div><label for="f_due">Proposal due</label><input type="date" id="f_due" data-p="due" ></div>
+          <div><label for="f_decide">Decision expected</label><input type="date" id="f_decide" data-p="decide" ></div></div>
+        <div class="two"><div><label for="f_start">Award starts</label><input type="date" id="f_start" data-p="start" ></div>
+          <div><label for="f_end">Award ends</label><input type="date" id="f_end" data-p="end" ></div></div>
+        <div class="two"><div><label for="f_rep1">First report due</label><input type="date" id="f_rep1" data-p="rep1" ></div>
+          <div><label for="f_rep2">Second report due</label><input type="date" id="f_rep2" data-p="rep2" ></div></div>
+        <div class="two"><div><label for="f_sendTo">Send proposals to</label><input type="text" id="f_sendTo" data-p="sendTo" maxlength="120" autocomplete="off" placeholder="Name in the call" ></div>
+          <div><label for="f_sendEmail">Their email</label><input type="text" id="f_sendEmail" data-p="sendEmail" maxlength="120" autocomplete="off" placeholder="name@example.edu" inputmode="email"></div></div>
+        <div class="two"><div><label for="f_askTo">Send questions to</label><input type="text" id="f_askTo" data-p="askTo" maxlength="120" autocomplete="off" placeholder="Name in the call" ></div>
+          <div><label for="f_askEmail">Their email</label><input type="text" id="f_askEmail" data-p="askEmail" maxlength="120" autocomplete="off" placeholder="name@example.edu" inputmode="email"></div></div>
+      </div>
+    </details>
+
+    <details class="group" id="youGroup" data-ui="youSec" open>
+      <summary><h2 id="h-you">Applicant and Title</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-you" aria-label="Help: applicant and title">?</button>
+      <div class="sub tip" id="t-you" hidden>
+        <p>These go at the top of the proposal. Your name, email, department, and rank are remembered for your next one.</p></div>
+
+      <div class="frm">
+        <div class="two"><div><label for="f_name">Your name</label><input type="text" id="f_name" data-p="name" maxlength="120" autocomplete="off" placeholder="Alex Rivera, Ph.D." ></div>
+          <div><label for="f_email">Your email</label><input type="text" id="f_email" data-p="email" maxlength="120" autocomplete="off" placeholder="arivera@example.edu" inputmode="email"></div></div>
+        <div class="two"><div><label for="f_dept">Department or school</label><input type="text" id="f_dept" data-p="dept" maxlength="160" autocomplete="off" placeholder="School of Interactive Games and Media" ></div>
+          <div><label for="f_rank">Rank</label><input type="text" id="f_rank" data-p="rank" maxlength="120" autocomplete="off" placeholder="Associate Professor" ></div></div>
+<div><label for="f_title">Proposal title</label><input type="text" id="f_title" data-p="title" maxlength="200" autocomplete="off" placeholder="A short, specific title" ></div>      </div>
+    </details>
+
+    <details class="group" id="writeGroup" data-ui="writeSec" open>
+      <summary><h2 id="h-write">Write the Proposal</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-write" aria-label="Help: write the proposal">?</button>
+      <div class="sub tip" id="t-write" hidden>
+        <p>One box for each thing the call asks the proposal to cover, in order. Each says which review criterion it helps with.</p>
+        <p>Leave a blank line between paragraphs. Start a line with a dash (-) to make it a bullet. Keep it short: everything except the references has to fit the page limit.</p></div>
+
+      <p class="sub" id="lenTop" aria-live="polite"></p>
+      <div class="frm" id="partsBox"></div>
+      <div id="conWrap" class="frm">
+        <span class="lbl" id="l-con">What reviewers asked for, and how you’ll answer it</span>
+        <p class="hint">One card for each concern. This becomes a table, so a reader can match every concern to a fix.</p>
+        <div id="conList" role="group" aria-labelledby="l-con"></div>
+        <div class="btns"><button type="button" class="btn" data-add="con">Add a Concern</button></div>
+      </div>
+      <div class="frm" id="partsBox2"></div>
+      <div class="frm">
+        <label for="f_refs">References, one per line</label>
+        <p class="hint">Included, but not counted in the page limit. They start on a new page.</p>
+        <textarea id="f_refs" data-p="refs" class="prose" maxlength="12000"></textarea>
+      </div>
+    </details>
+
+    <details class="group" id="budGroup" data-ui="budSec" open>
+      <summary><h2 id="h-bud">Budget</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-bud" aria-label="Help: budget">?</button>
+      <div class="sub tip" id="t-bud" hidden>
+        <p>The seed funds are mainly for paying students. Pay is worked out as people × hours a week × weeks × hourly rate. Check the current pay rate, and whether benefits apply, with your department.</p>
+        <p>For the matching option, your grants, F&amp;A returns, startup funds, and department funds together must cover at least half of the total cost. The app does that sum for you.</p></div>
+
+      <p class="sub" id="budRule"></p>
+      <div class="frm">
+        <span class="lbl" id="l-stu">Student pay</span>
+        <div id="stuList" role="group" aria-labelledby="l-stu"></div>
+        <div class="btns"><button type="button" class="btn" data-add="stu">Add Student Pay</button></div>
+        <span class="lbl" id="l-oth">Other costs</span>
+        <div id="othList" role="group" aria-labelledby="l-oth"></div>
+        <div class="btns"><button type="button" class="btn" data-add="oth">Add Another Cost</button></div>
+        <div id="matWrap">
+          <span class="lbl" id="l-mat">Matching funds</span>
+          <div id="matList" role="group" aria-labelledby="l-mat"></div>
+          <div class="btns"><button type="button" class="btn" data-add="mat">Add a Matching Source</button></div>
+        </div>
+      </div>
+      <div class="sum" id="budSum" aria-live="polite"></div>
+      <div class="frm">
+        <label for="f_budWhy">Why these costs</label>
+        <p class="hint" id="budHint"></p>
+        <textarea id="f_budWhy" data-p="budWhy" class="prose" maxlength="4000"></textarea>
+      </div>
+    </details>
+
+    <details class="group" id="critGroup" data-ui="critSec" open>
+      <summary><h2 id="h-crit">Check It Like a Reviewer</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-crit" aria-label="Help: check it like a reviewer">?</button>
+      <div class="sub tip" id="t-crit" hidden>
+        <p>These are the criteria reviewers use for the award you picked, turned into questions. Read your draft, then check each one you can honestly answer yes to. Better still, ask a colleague to do it.</p>
+        <p>These checks are for you. They don’t appear in the proposal.</p></div>
+
+      <div class="frm" id="critBox"></div>
+      <p class="sub" id="critMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="outGroup" data-ui="outSec" open>
+      <summary><h2 id="h-out">The Proposal</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-out" aria-label="Help: the proposal">?</button>
+      <div class="sub tip" id="t-out" hidden>
+        <p>This is the proposal as it will be saved. It updates as you type, and empty parts show a <b>[bracketed]</b> reminder.</p>
+        <p>The page count is measured from the PDF this app makes. <b>Save as PDF</b> is the file to submit. If you finish in Word instead, check the length again there.</p>
+        <p><b>Copy Prompt for AI</b> copies the proposal with a request to tighten it. Grant reviews can be confidential, so read what you copied before you paste it anywhere.</p></div>
+
+      <p class="sub" id="lenLine" aria-live="polite"></p>
+      <p class="sub" id="missHead"></p>
+      <ul class="miss sub" id="missList"></ul>
+      <div class="btns">
+        <button type="button" class="btn primary" id="pdfBtn">Save as PDF</button>
+        <button type="button" class="btn" id="wordBtn">Save as Word</button>
+        <button type="button" class="btn" id="txtBtn">Save as Text</button>
+        <button type="button" class="btn" id="copyBtn">Copy Proposal Text</button>
+        <button type="button" class="btn" id="printBtn">Print</button>
+        <button type="button" class="btn" id="promptBtn">Copy Prompt for AI</button>
+      </div>
+      <p class="sub" id="outMsg" aria-live="polite"></p>
+      <div class="paper" id="paper" tabindex="0" role="region" aria-label="Proposal preview"></div>
+    </details>
+
+    <details class="group" id="mailGroup" data-ui="mailSec" open>
+      <summary><h2 id="h-mail">Emails</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-mail" aria-label="Help: emails">?</button>
+      <div class="sub tip" id="t-mail" hidden>
+        <p>Writes the email for you. Nothing is sent from here.</p>
+        <ul>
+          <li><b>Download for Outlook</b> saves an email file (.eml), with the proposal PDF attached when you’re submitting. Double-click it and classic Outlook for Windows or Outlook on a Mac opens it as a new message. Other mail apps may show it as a received message; then use another button.</li>
+          <li><b>Open in Email App</b> starts a message in your usual app. Attach files yourself.</li>
+          <li>Once you edit the message, it stops following the proposal. <b>Rebuild From Proposal</b> starts it over.</li>
+        </ul></div>
+
+      <div class="frm">
+        <span class="lbl" id="l-mKindSeg">What is the email for?</span>
+        <div class="seg" role="group" aria-labelledby="l-mKindSeg" id="mKindSeg" data-seg="mkind"><button type="button" data-v="submit" aria-pressed="false">Submit the proposal</button><button type="button" data-v="ask" aria-pressed="false">Ask a question</button><button type="button" data-v="match" aria-pressed="false">Ask for matching funds</button></div>
+
+        <div id="fundWrap">        <div class="two"><div><label for="f_fundTo">Who holds the funds</label><input type="text" id="f_fundTo" data-p="fundTo" maxlength="120" autocomplete="off" placeholder="Dr. Jordan Lee" ></div>
+          <div><label for="f_fundEmail">Their email</label><input type="text" id="f_fundEmail" data-p="fundEmail" maxlength="120" autocomplete="off" placeholder="jlee@example.edu" inputmode="email"></div></div>
+</div>
+        <div id="qWrap"><label for="f_question">Your question</label><textarea id="f_question" data-p="question" class="prose short" maxlength="2000"></textarea></div>
+        <label for="mTo">To</label><input type="text" id="mTo" readonly>
+        <label for="mSubj">Subject</label><input type="text" id="mSubj" maxlength="300" autocomplete="off">
+        <label for="mBody">Message</label><textarea id="mBody" class="prose mail" maxlength="8000"></textarea>
+      </div>
+      <p class="warn" id="mEdited" hidden>You’ve edited the message, so it no longer follows the proposal.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="emlBtn">Download for Outlook</button>
+        <a class="btn" id="mailtoBtn" href="mailto:">Open in Email App</a>
+        <button type="button" class="btn" id="mCopyBtn">Copy Email Text</button>
+        <button type="button" class="btn" id="mSubjBtn">Copy Subject</button>
+        <button type="button" class="btn" id="mRebuildBtn" hidden>Rebuild From Proposal</button>
+      </div>
+      <p class="sub" id="mailMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="repGroup" data-ui="repSec" open>
+      <summary><h2 id="h-rep">If You Win: Reports</h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-rep" aria-label="Help: if you win: reports">?</button>
+      <div class="sub tip" id="t-rep" hidden>
+        <p>Award holders owe two reports. The first comes right after the funding ends, is one page or less, and says what the funded work achieved. The second, a year later, updates the outcomes.</p>
+        <p>Fill these in as things happen during the award, and the report is mostly written when it’s due.</p></div>
+
+      <div class="frm">
+        <span class="lbl" id="l-rKindSeg">Which report?</span>
+        <div class="seg" role="group" aria-labelledby="l-rKindSeg" id="rKindSeg" data-seg="rkind"><button type="button" data-v="1" aria-pressed="false">First report</button><button type="button" data-v="2" aria-pressed="false">Second report</button></div>
+
+        <div id="repBox" class="frm"></div>
+      </div>
+      <p class="sub" id="repLen" aria-live="polite"></p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="repPdfBtn">Save Report as PDF</button>
+        <button type="button" class="btn" id="repWordBtn">Save Report as Word</button>
+        <button type="button" class="btn" id="repCopyBtn">Copy Report Text</button>
+      </div>
+      <p class="sub" id="repMsg" aria-live="polite"></p>
+    </details>
+
+    <details class="group" id="savedGroup" data-ui="savedSec" open>
+      <summary><h2 id="h-saved">My Proposals <span class="sub" id="savedCount"></span></h2></summary><button type="button" class="q fq" aria-expanded="false" aria-controls="t-saved" aria-label="Help: my proposals">?</button>
+      <div class="sub tip" id="t-saved" hidden>
+        <p>Tap a proposal to open it. <b>Start a New Proposal</b> keeps the current one. <b>Copy as New</b> starts from the current one.</p></div>
+
+      <div class="btns">
+        <button type="button" class="btn primary" id="saveBtn">Save Progress</button>
+        <button type="button" class="btn" id="newBtn">Start a New Proposal</button>
+        <button type="button" class="btn" id="dupBtn">Copy as New</button>
+        <button type="button" class="btn" id="delBtn">Delete This Proposal</button>
+      </div>
+      <h3 class="savedH" id="h-savedList">Saved Proposals</h3>
+      <ul class="saved" id="savedList" aria-labelledby="h-savedList"></ul>
+      <div class="btns">
+        <button type="button" class="btn" id="backupBtn">Back Up</button>
+        <button type="button" class="btn" id="restoreBtn">Restore</button><input type="file" id="restoreIn" accept=".json,application/json" hidden aria-label="Choose a GSG backup file">
+      </div>
+      <p class="sub" id="savedMsg" aria-live="polite"></p>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">GSG 0.1, made with Manifest 1.16. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* GSG: GCCIS Seed Grant Helper 0.1. Made with Manifest 1.16 (core 1.7.3).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* GSG's own code: a GCCIS seed funding proposal for one of the call's awards, its budget and matching-funds check, its
+   PDF, Word, and text files, the emails around it, and the two reports afterward. Kept in this browser under
+   gsg:proposals ({v:1, cur, items}) and gsg:me (details remembered for the next proposal). Nothing is sent anywhere. */
+const PKEY=KEY+'proposals',MEKEY=KEY+'me',MAX_PROPS=100;
+
+/* ---------- the call: everything that may change from year to year is here, in this app's own words ---------- */
+const CALL={cycle:'2027',pageCap:'3',due:'2027-02-15',decide:'2027-04-15',start:'2027-05-01',end:'2027-12-31',rep1:'2028-01-15',rep2:'2029-01-15'};
+const UG_PARTS=[
+  {k:'sig',h:'Significance',hint:'What will students research, and why does it matter to them and to your scholarship? Helps with: Significance.',ph:'Undergraduates will help build and test …'},
+  {k:'chal',h:'Key Challenges',hint:'What is hard about this work, for the research and for the students? Helps with: Feasibility and Scope.'},
+  {k:'mentor',h:'Mentoring Plan',hint:'Who meets with the students, how often, and how will you know they’re growing? Helps with: Significance.',ph:'We will meet twice a week: once as a team and once one-on-one.'},
+  {k:'acts',h:'Student Activities and Expectations',hint:'What students will do, by when, and what you expect from them. Helps with: Feasibility and Scope.',ph:'- May to August: …\n- September to December: …'},
+  {k:'outc',h:'Expected Outcomes',hint:'What will exist at the end: papers, posters, prototypes, data, theses, co-op credit. Helps with: Significance.'}];
+const UG_CRIT=[['sig','Significance','Is there real research here, and are the mentoring, involvement, and growth of the students concrete?'],
+  ['feas','Feasibility and Scope','Can all of it be finished in the award period, on this budget?'],
+  ['writ','Quality of Writing','Would someone outside your field follow it on one reading?']];
+const TRACKS={
+  match:{award:'Undergraduate Research Experience Award',opt:'Matching Funds',name:'Undergraduate Research: Matching Funds',blurb:'Pay one or two undergraduates to do research with you. Other funds cover at least half of the cost.',
+    elig:[['tt','I’m tenured or tenure-track faculty in GCCIS.'],['src','I have grants, F&A returns, startup funds, or department funds that can cover at least half of the total cost.'],['ug','The students doing the research are undergraduates.']],
+    parts:UG_PARTS,crit:UG_CRIT,rule:'Mainly hourly pay for about one or two undergraduates: part-time for one semester, and possibly full-time in the summer. A limited amount can go to study participants, equipment, software, or other research needs, such as AI subscriptions that RIT policy allows.',
+    why:'Say why each cost is needed, and how firm each matching source is.'},
+  vip:{award:'Undergraduate Research Experience Award',opt:'New VIP Project',name:'Undergraduate Research: New VIP Project',blurb:'Develop a new Vertically Integrated Projects (VIP) team to offer in Fall 2027 or later. No matching funds needed.',
+    elig:[['tt','I’m tenured or tenure-track faculty in GCCIS.'],['new','This is a new VIP project, to be offered in Fall 2027 or later.'],['lead','I’ve talked with RIT’s VIP lead or my chair about how it would run.']],
+    parts:[...UG_PARTS,{k:'vipel',h:'How It Follows the VIP Model',hint:'RIT’s VIP page lists eight elements: tied to your scholarship; long-term and large-scale; graded and part of the curriculum; credit toward the degree for at least two years; disciplinary and professional learning outcomes; multidisciplinary teams encouraged; dedicated meeting space; and joined by mutual interest. Say how you’ll meet each one.'},
+      {k:'offer',h:'Curriculum Development and Offering Plan',hint:'What the funds will develop, when the project is first offered, and how it continues.',ph:'- Summer 2027: write the syllabus and project handbook.\n- Fall 2027: first offering.'}],
+    crit:UG_CRIT,rule:'Use the funds to develop the hands-on curriculum for the project, following the eight elements of the VIP model. No matching funds are needed.',why:'Say how each cost helps develop the VIP project.'},
+  rs:{award:'Research & Scholarship Award',opt:'',name:'Research & Scholarship: Revise a Grant Proposal',blurb:'Improve an external grant proposal that got promising reviews but wasn’t funded, then submit it again.',
+    elig:[['tt','I’m tenured or tenure-track faculty in GCCIS.'],['rev','I have an external grant proposal that was reviewed, got promising comments, and wasn’t funded.'],['rec','My publications and external funding show experience in research.'],['start','I’m not a recent hire with a lot of startup money left.'],['sub','I’ll submit at least one new or revised external proposal by the end of the award.']],
+    parts:[{k:'prob',h:'Importance of the Research Problem',hint:'From your original proposal, in brief.'},
+      {k:'rchal',h:'Key Challenges',hint:'From your original proposal, in brief.'},
+      {k:'strat',h:'Research Strategies',hint:'From your original proposal, in brief.'},
+      {k:'routc',h:'Expected Research Outcomes',hint:'From your original proposal, in brief.'},
+      {k:'revs',h:'Strengths Reviewers Noted',hint:'The strengths the reviewers named. Helps with: Significance.'}],
+    parts2:[{k:'plan',h:'What the Seed Funding Will Do',hint:'The specific work that answers the reviewers and improves the research. Helps with: Significance, and Feasibility and Scope.',ph:'- May to August: …\n- September to December: …'},
+      {k:'roles',h:'Student Roles',hint:'What each student does and what they learn from it. Helps with: Student Involvement.'},
+      {k:'antic',h:'Anticipated Outcomes',hint:'Evidence of progress: pilot results, papers, theses, data.'},
+      {k:'resub',h:'Plan to Resubmit',hint:'The program, the agency, and the date you’ll submit to. At least one submission is expected by the end of the award.',ph:'Example Agency, Example Program, due November 2027'}],
+    crit:[['sig','Significance','Are the improvements to the original proposal specific, and do they answer the reviewers’ concerns?'],
+      ['feas','Feasibility and Scope','Can all of it be finished in the award period, on this budget?'],
+      ['stu','Student Involvement','Are the student roles clear, and will the students get worthwhile research experience?'],
+      ['writ','Quality of Writing','Would someone outside your field follow it on one reading?']],
+    rule:'Mainly pay for about one graduate student: part-time for one semester, and possibly full-time in the summer. Pay for undergraduates, or a larger budget, needs a reason. A limited amount can go to study participants, a little equipment or software, or other research needs.',
+    why:'Give a reason for each cost, and especially for undergraduate pay or more than one student.'}};
+const REP=[['stu','Student Progress','Who worked on it, what they did, and what they went on to.'],['out','Results, Publications, and Other Products','What the funded work produced.'],['ext','External Proposals and Funding','What was submitted, where, when, and the outcome.'],['vip','VIP Offerings','What is being offered or planned.']];
+
+/* ---------- what each part may hold (house rule 8: everything read back is tidied) ---------- */
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,n||300);
+const PF={cycle:40,pageCap:2,sendTo:120,sendEmail:120,askTo:120,askEmail:120,name:120,email:120,dept:160,rank:120,title:200,origTitle:200,origTo:200,
+  refs:12000,budWhy:4000,fundTo:120,fundEmail:120,question:2000,mSubj:300,mBody:8000};
+for(const t in TRACKS)for(const p of [...TRACKS[t].parts,...(TRACKS[t].parts2||[])])PF[p.k]=6000;
+for(const n of [1,2])for(const r of REP)PF['r'+n+r[0]]=4000;
+const DATES=[['due','Proposal due'],['decide','Decision expected'],['start','Award starts'],['end','Award ends'],['rep1','First report due'],['rep2','Second report due']];
+const isIso=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+const ROWF={stu:{level:10,who:120,n:4,hrs:5,weeks:4,rate:8},oth:{item:120,basis:240,amt:12},mat:{item:120,basis:240,amt:12},con:{item:800,basis:1200}};
+const ROWMAX={stu:8,oth:12,mat:8,con:12};
+const ME_KEYS=['name','email','dept','rank','sendTo','sendEmail','askTo','askEmail'];
+let idN=0;const newId=()=>(Date.now().toString(36)+(idN++).toString(36)).slice(-12);
+const blankRow=(k,t)=>{const r={};for(const f in ROWF[k])r[f]='';if(k==='stu'){r.level=t==='rs'?'grad':'ug';r.n='1'}return r};
+function blank(track){
+  const P={id:newId(),at:Date.now(),track:TRACKS[track]?track:'match',checks:{},mkind:'submit',rkind:'1',mEdited:false};
+  for(const k in PF)P[k]='';
+  Object.assign(P,CALL);
+  for(const k of ME_KEYS)if(ME[k])P[k]=ME[k];
+  for(const k in ROWF)P[k]=[blankRow(k,P.track)];
+  return P;
+}
+function tidyProp(o){
+  const P=blank(o&&o.track);if(!o||typeof o!=='object')return P;
+  for(const k in PF)if(o[k]!=null)P[k]=clean(o[k],PF[k]);
+  for(const [k] of DATES)if(typeof o[k]==='string'&&(o[k]===''||isIso(o[k])))P[k]=o[k];
+  if(typeof o.id==='string'&&/^[a-z0-9]{1,16}$/.test(o.id))P.id=o.id;
+  for(const k in ROWF)if(Array.isArray(o[k]))P[k]=o[k].slice(0,ROWMAX[k]).map(r=>{const x=blankRow(k,P.track);if(r&&typeof r==='object')for(const f in ROWF[k])if(r[f]!=null)x[f]=clean(r[f],ROWF[k][f]);if(k==='stu'&&x.level!=='grad')x.level='ug';return x});
+  if(o.checks&&typeof o.checks==='object')for(const t in TRACKS){for(const[c]of TRACKS[t].elig)if(o.checks[t+'.e.'+c]===true)P.checks[t+'.e.'+c]=true;for(const[c]of TRACKS[t].crit)if(o.checks[t+'.c.'+c]===true)P.checks[t+'.c.'+c]=true}
+  for(const c of ['orig','revs'])if(o.checks&&o.checks['s.'+c]===true)P.checks['s.'+c]=true;
+  P.mkind=['submit','ask','match'].includes(o.mkind)?o.mkind:'submit';if(P.mkind==='match'&&P.track!=='match')P.mkind='submit';
+  P.rkind=o.rkind==='2'?'2':'1';
+  P.mEdited=o.mEdited===true&&!!P.mBody;
+  const a=Math.round(Number(o.at));P.at=Number.isFinite(a)&&a>0&&a<8.64e15?a:Date.now();
+  return P;
+}
+function tidyMe(o){const m={};for(const k of ME_KEYS)m[k]=o&&typeof o==='object'&&o[k]!=null?clean(o[k],PF[k]):'';return m}
+let ME=tidyMe(null),D={cur:'',items:[]};
+function tidyData(o){
+  const out={cur:'',items:[]},ids=new Set();
+  for(const it of o&&Array.isArray(o.items)?o.items.slice(0,MAX_PROPS):[]){const P=tidyProp(it);while(ids.has(P.id))P.id=newId();ids.add(P.id);out.items.push(P)}
+  if(!out.items.length)out.items.push(blank());
+  out.cur=o&&typeof o.cur==='string'&&ids.has(o.cur)?o.cur:out.items[0].id;
+  return out;
+}
+const cur=()=>D.items.find(x=>x.id===D.cur)||D.items[0];
+let saveT=0;
+function save(now){clearTimeout(saveT);const go=()=>store.set(PKEY,{v:1,cur:D.cur,items:D.items});if(now)return go();saveT=setTimeout(go,300);return true}
+
+/* ---------- dates, without time zones getting in the way ---------- */
+const fmtDate=s=>isIso(s)?new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'}):'';
+const shortDate=s=>isIso(s)?new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'}):'';
+function daysLeft(s){const n=new Date();return Math.round((Date.parse(s+'T00:00:00Z')-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+const leftText=s=>{const d=daysLeft(s);return d===0?'Today':d>0?'In '+plural(d,'day'):plural(-d,'day')+' ago'};
+const period=P=>isIso(P.start)&&isIso(P.end)?shortDate(P.start)+' – '+shortDate(P.end):slot('Award period');
+
+/* ---------- money ---------- */
+const num=s=>{const v=parseFloat(String(s||'').replace(/[$,\s]/g,''));return Number.isFinite(v)&&v>=0?v:0};
+const cents=v=>Math.round(v*100)/100;
+const money=v=>'$'+(Math.round(v*100)%100?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString('en-US'));
+const stuCost=r=>cents(num(r.n)*num(r.hrs)*num(r.weeks)*num(r.rate));
+const usedStu=P=>P.stu.filter(r=>r.who.trim()||num(r.hrs)||num(r.weeks)||num(r.rate));
+const usedRow=r=>r.item.trim()||r.basis.trim()||(r.amt||'').trim();
+function totals(P){
+  const cost=cents(P.stu.reduce((s,r)=>s+stuCost(r),0)+P.oth.reduce((s,r)=>s+num(r.amt),0));
+  const match=P.track==='match'?cents(P.mat.reduce((s,r)=>s+num(r.amt),0)):0;
+  return{cost,match,seed:Math.max(0,cents(cost-match)),pct:cost?match/cost*100:0,ok:cost>0&&match*2>=cost};
+}
+const pctText=p=>(Math.floor(p*10)/10).toString().replace(/\.0$/,'')+'%';
+
+/* ---------- small writing helpers ---------- */
+const slot=t=>'['+t+']';
+const v=(P,k,fb)=>P[k].trim()||slot(fb);
+const lines=t=>String(t||'').replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean);
+const R=(t,b)=>[String(t),!!b];
+/* a box of writing: blank lines part paragraphs, and a line that starts with a dash is a bullet */
+function prose(t){
+  const out=[];let para=[];const end=()=>{if(para.length)out.push({t:'p',runs:[R(para.join(' '))]});para=[]};
+  for(const raw of String(t||'').replace(/\r/g,'').split('\n')){const l=raw.trim();
+    if(!l)end();else if(/^[-–•*]\s+/.test(l)){end();out.push({t:'li',lvl:0,runs:[R(l.replace(/^[-–•*]\s+/,''))]})}else para.push(l)}
+  end();return out;
+}
+const T=P=>TRACKS[P.track];
+const awardName=P=>T(P).award+(T(P).opt?': '+T(P).opt:'');
+const docTitle=P=>[P.cycle.trim(),'GCCIS Seed Funding Proposal'].filter(Boolean).join(' ');
+
+/* ---------- the proposal as blocks: one model, drawn as a preview, Word, PDF, and text ----------
+   {t:'h1'|'h2'|'h3', text}  {t:'p', runs:[[text,bold]]}  {t:'li', runs, lvl, num}  {t:'pb'} new page
+   {t:'table', head, rows, w, n (numeric columns), b (bold row numbers)} */
+function blocks(P){
+  const B=[],add=b=>B.push(b),X=totals(P),tr=T(P);
+  add({t:'h1',text:P.title.trim()||slot('Proposal title')});
+  const top=[R(docTitle(P)+'\n',true),R(awardName(P)+'\n'),R('Applicant: ',true),R([v(P,'name','Your name'),P.rank.trim(),v(P,'dept','Department or school'),v(P,'email','Your email')].filter(Boolean).join(', ')+'\n'),
+    R('Award period: ',true),R(period(P)+'\n'),R('Seed funds requested: ',true),R(X.cost?money(X.seed):slot('Add costs under Budget'))];
+  if(P.track==='rs')top.push(R('\nOriginal proposal: ',true),R(v(P,'origTitle','Title of the original proposal')+', '+v(P,'origTo','agency, program, and date')));
+  add({t:'p',runs:top});
+  const part=p=>{add({t:'h2',text:p.h});const b=prose(P[p.k]);if(b.length)b.forEach(add);else add({t:'p',runs:[R(slot(p.h))]})};
+  tr.parts.forEach(part);
+  if(P.track==='rs'){
+    add({t:'h2',text:'Reviewers’ Concerns and Responses'});
+    const c=P.con.filter(usedRow);
+    if(c.length)add({t:'table',head:['Concern','Response'],w:[.42,.58],rows:c.map(r=>[r.item.trim()||slot('Concern'),r.basis.trim()||slot('How you’ll answer it')])});
+    else add({t:'p',runs:[R(slot('What reviewers asked for, and how you’ll answer it'))]});
+  }
+  (tr.parts2||[]).forEach(part);
+  add({t:'h2',text:'Budget and Justification'});
+  const rows=[];
+  for(const r of usedStu(P))rows.push([(r.level==='grad'?'Graduate':'Undergraduate')+' pay'+(r.who.trim()?': '+r.who.trim():''),(num(r.n)||0)+(num(r.n)===1?' student':' students')+' × '+num(r.hrs)+' hours a week × '+num(r.weeks)+' weeks × '+money(num(r.rate))+' an hour',money(stuCost(r))]);
+  for(const r of P.oth.filter(usedRow))rows.push([r.item.trim()||slot('Item'),r.basis.trim(),r.amt.trim()?money(num(r.amt)):slot('Amount')]);
+  if(rows.length){rows.push(['Total cost','',money(X.cost)]);add({t:'table',head:['Item','Basis','Cost'],w:[.32,.5,.18],n:[2],b:[rows.length-1],rows})}
+  else add({t:'p',runs:[R(slot('Student pay and other costs'))]});
+  if(P.track==='match'){
+    const m=P.mat.filter(usedRow).map(r=>[r.item.trim()||slot('Source'),r.basis.trim()||slot('Commitment'),r.amt.trim()?money(num(r.amt)):slot('Amount')]);
+    if(m.length){m.push(['Total matching funds',X.cost?pctText(X.pct)+' of the total cost':'',money(X.match)],['Seed funds requested','',money(X.seed)]);
+      add({t:'table',head:['Matching source','Commitment','Amount'],w:[.32,.5,.18],n:[2],b:[m.length-2,m.length-1],rows:m})}
+    else add({t:'p',runs:[R(slot('Matching sources and how firm each one is'))]});
+  }
+  const w=prose(P.budWhy);if(w.length)w.forEach(add);else add({t:'p',runs:[R(slot('Why these costs are needed'))]});
+  const rf=lines(P.refs);
+  if(rf.length){add({t:'pb'});add({t:'h2',text:'References'});rf.forEach((l,i)=>add({t:'li',lvl:0,num:i+1,runs:[R(l.replace(/^(\[\d+\]|\d+[.)])\s+/,''))]}))}
+  return B;
+}
+function reportBlocks(P){
+  const n=P.rkind,B=[];
+  B.push({t:'h1',text:(n==='1'?'First':'Second')+' Report: '+[P.cycle.trim(),'GCCIS Seed Funding'].filter(Boolean).join(' ')});
+  B.push({t:'p',runs:[R(v(P,'title','Proposal title')+'\n',true),R(awardName(P)+'\n'+v(P,'name','Your name')+', '+v(P,'dept','Department or school')+'\nAward period: '+period(P))]});
+  for(const[k,h]of REP){if(k==='vip'&&P.track!=='vip')continue;const b=prose(P['r'+n+k]);B.push({t:'h2',text:h.replace(/ \(.*\)$/,'')});b.length?B.push(...b):B.push({t:'p',runs:[R(slot('To fill in'))]})}
+  return B;
+}
+
+/* ---------- what still needs attention ---------- */
+function missing(P,len){
+  const m=[],tr=T(P),X=totals(P);
+  const el=tr.elig.filter(([c])=>!P.checks[P.track+'.e.'+c]).length;if(el)m.push('Confirm the award fits you ('+el+' of '+tr.elig.length+' not checked).');
+  for(const[k,n]of[['title','a title'],['name','your name'],['email','your email'],['dept','your department']])if(!P[k].trim())m.push('Add '+n+'.');
+  for(const p of [...tr.parts,...(tr.parts2||[])])if(!P[p.k].trim())m.push('Write '+p.h+'.');
+  if(P.track==='rs'){
+    if(!P.origTitle.trim()||!P.origTo.trim())m.push('Name the original proposal and where it went.');
+    const c=P.con.filter(usedRow);if(!c.length)m.push('List the reviewers’ concerns.');else if(c.some(r=>!r.basis.trim()||!r.item.trim()))m.push('Some concerns have no response, or the other way round.');
+    if(!P.checks['s.orig'])m.push('Get the original proposal ready to attach.');if(!P.checks['s.revs'])m.push('Get the reviews ready to attach.');
+  }
+  if(!X.cost)m.push('Add costs to the budget.');
+  if(usedStu(P).some(r=>!stuCost(r)))m.push('Some student pay is missing a number.');
+  if([...P.oth,...(P.track==='match'?P.mat:[])].some(r=>usedRow(r)&&!num(r.amt)))m.push('Some budget rows have no amount.');
+  if(P.track==='match'){
+    if(X.cost&&!X.ok)m.push('Matching funds cover '+pctText(X.pct)+' of the cost. The call asks for at least 50%.');
+    if(X.cost&&X.match>=X.cost)m.push('Matching funds cover the whole cost, so there is nothing left to ask for.');
+    if(P.mat.some(r=>num(r.amt)&&!r.basis.trim()))m.push('Say how firm each matching source is.');
+  }
+  const paid=usedStu(P),heads=paid.reduce((s,r)=>Math.max(s,num(r.n)),0);
+  if(P.track==='match'&&paid.some(r=>r.level==='grad'))m.push('This award is mainly for undergraduates. Explain the graduate pay, or move it.');
+  if(P.track==='rs'&&paid.some(r=>r.level==='ug'))m.push('Undergraduate pay needs a reason under this award. Give it in Why These Costs.');
+  if(P.track==='match'&&heads>2)m.push('The call suggests about one or two students. Give a reason for more.');
+  if(P.track==='rs'&&heads>1)m.push('The call suggests about one student. Give a reason for more.');
+  if(!P.budWhy.trim())m.push('Explain why the costs are needed.');
+  if(!P.refs.trim())m.push('Add references.');
+  const cap=num(P.pageCap);if(cap&&len.body>cap)m.push('Cut it down: it’s '+plural(len.body,'page')+', and the limit is '+cap+'.');
+  const cr=tr.crit.filter(([c])=>!P.checks[P.track+'.c.'+c]).length;if(cr)m.push('Check it like a reviewer ('+cr+' of '+tr.crit.length+' to go).');
+  return m;
+}
+
+/* ---------- preview ---------- */
+const runsHtml=r=>r.map(([t,b])=>b?'<b>'+esc(t)+'</b>':esc(t)).join('');
+function toHtml(B){
+  let h='',inList=null;
+  const close=()=>{if(inList){h+=inList==='ol'?'</ol>':'</ul>';inList=null}};
+  for(const b of B){
+    if(b.t==='li'){const want=b.num?'ol':'ul';if(inList!==want){close();h+='<'+want+'>';inList=want}h+='<li'+(b.lvl?' class="l1"':'')+'>'+runsHtml(b.runs)+'</li>';continue}
+    close();
+    if(b.t==='pb'){h+='<hr>';continue}
+    if(b.t==='h1'||b.t==='h2'||b.t==='h3')h+='<'+b.t+'>'+esc(b.text)+'</'+b.t+'>';
+    else if(b.t==='p')h+='<p>'+runsHtml(b.runs)+'</p>';
+    else if(b.t==='table'){const n=new Set(b.n||[]),bold=new Set(b.b||[]);
+      h+='<table><thead><tr>'+b.head.map((c,i)=>'<th'+(n.has(i)?' class="n"':'')+' scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+
+        b.rows.map((r,ri)=>'<tr'+(bold.has(ri)?' class="b"':'')+'>'+r.map((c,i)=>'<td'+(n.has(i)?' class="n"':'')+'>'+esc(c).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+  }
+  close();return h;
+}
+
+/* ---------- plain text ---------- */
+function toText(B){
+  const out=[];let last='';
+  for(const b of B){
+    if(b.t==='h1'){out.push(b.text.toUpperCase(),'');}
+    else if(b.t==='h2'){if(last==='li')out.push('');out.push(b.text.toUpperCase(),'');}
+    else if(b.t==='h3'){if(last==='li')out.push('');out.push(b.text,'');}
+    else if(b.t==='p'){if(last==='li')out.push('');out.push(b.runs.map(r=>r[0]).join(''),'');}
+    else if(b.t==='li')out.push((b.lvl?'    – ':b.num?b.num+'. ':'• ')+b.runs.map(r=>r[0]).join(''));
+    else if(b.t==='table'){if(last==='li')out.push('');
+      if(b.head[0]==='Field')for(const r of b.rows)out.push(r[0]+': '+r[1]);
+      else{if(b.head.some(Boolean))out.push(b.head.filter(Boolean).join(' | '));for(const r of b.rows)out.push(r.map(c=>c.replace(/\n/g,' ')).filter(Boolean).join(' | '))}
+      out.push('')}
+    last=b.t;
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+
+/* ---------- files: bytes, zip (from REC), and the browser's own compressor ---------- */
+const bin=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return s};
+const unbin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const b64e=u8=>btoa(bin(u8));
+const utf8=s=>new TextEncoder().encode(s);
+const cat=arr=>{let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o};
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function deflate(u8){
+  if(typeof CompressionStream!=='function')return null;
+  try{const rd=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw')).getReader(),out=[];for(;;){const{done,value}=await rd.read();if(done)break;out.push(value)}return cat(out)}catch(e){return null}
+}
+async function writeZip(entries){
+  const loc=[],cen=[];let off=0;
+  for(const[name,raw]of entries){
+    const z=raw.length>64?await deflate(raw):null,meth=z&&z.length<raw.length?8:0,data=meth?z:raw;
+    const nb=utf8(name),crc=crc32(raw),h=new Uint8Array(30+nb.length),d=new DataView(h.buffer);
+    d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint16(8,meth,true);d.setUint16(10,0,true);d.setUint16(12,0x21,true);
+    d.setUint32(14,crc,true);d.setUint32(18,data.length,true);d.setUint32(22,raw.length,true);d.setUint16(26,nb.length,true);h.set(nb,30);
+    const c=new Uint8Array(46+nb.length),cd=new DataView(c.buffer);
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,meth,true);cd.setUint16(14,0x21,true);
+    cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,raw.length,true);cd.setUint16(28,nb.length,true);cd.setUint32(42,off,true);c.set(nb,46);
+    loc.push(h,data);cen.push(c);off+=h.length+data.length;
+  }
+  const cs=cat(cen),end=new Uint8Array(22),ed=new DataView(end.buffer);
+  ed.setUint32(0,0x06054b50,true);ed.setUint16(8,entries.length,true);ed.setUint16(10,entries.length,true);ed.setUint32(12,cs.length,true);ed.setUint32(16,off,true);
+  return cat([...loc,cs,end]);
+}
+
+/* ---------- Word (.docx): styles for the headings, so Word's navigation pane lists the sections ---------- */
+const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const wRun=(t,b)=>'<w:r>'+(b?'<w:rPr><w:b/></w:rPr>':'')+String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+xesc(l)+'</w:t>').join('')+'</w:r>';
+function wTable(b){
+  const total=9360,n=new Set(b.n||[]),bold=new Set(b.b||[]),ws=b.w.map(f=>Math.round(f*total));
+  const cell=(t,i,hd,bd)=>'<w:tc><w:tcPr><w:tcW w:w="'+ws[i]+'" w:type="dxa"/>'+(hd?'<w:shd w:val="clear" w:color="auto" w:fill="EEE8F0"/>':'')+'</w:tcPr>'+
+    String(t).split('\n').map(l=>'<w:p><w:pPr><w:spacing w:before="40" w:after="40"/>'+(n.has(i)?'<w:jc w:val="right"/>':'')+'</w:pPr>'+wRun(l,hd||bd)+'</w:p>').join('')+'</w:tc>';
+  return '<w:tbl><w:tblPr><w:tblW w:w="'+total+'" w:type="dxa"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>'<w:'+s+' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('')+
+    '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+ws.map(x=>'<w:gridCol w:w="'+x+'"/>').join('')+'</w:tblGrid>'+
+    '<w:tr><w:trPr><w:tblHeader/></w:trPr>'+b.head.map((c,i)=>cell(c,i,true,false)).join('')+'</w:tr>'+
+    b.rows.map((r,ri)=>'<w:tr><w:trPr><w:cantSplit/></w:trPr>'+r.map((c,i)=>cell(c,i,false,bold.has(ri))).join('')+'</w:tr>').join('')+'</w:tbl><w:p><w:pPr><w:spacing w:after="80"/></w:pPr></w:p>';
+}
+function docXml(B){
+  const body=B.map(b=>{
+    if(b.t==='h1')return '<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='h2')return '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='h3')return '<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr>'+wRun(b.text)+'</w:p>';
+    if(b.t==='p')return '<w:p>'+b.runs.map(r=>wRun(r[0],r[1])).join('')+'</w:p>';
+    if(b.t==='li'){const left=b.lvl?1080:360;
+      return '<w:p><w:pPr><w:spacing w:after="60"/><w:ind w:left="'+left+'" w:hanging="360"/></w:pPr>'+wRun(b.lvl?'–':b.num?b.num+'.':'•')+'<w:r><w:tab/></w:r>'+b.runs.map(r=>wRun(r[0],r[1])).join('')+'</w:p>'}
+    if(b.t==='table')return wTable(b);
+    if(b.t==='pb')return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    return '';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+W_NS+'"><w:body>'+body+
+    '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+}
+const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="'+W_NS+'">'+
+  '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+  '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="200"/></w:pPr><w:rPr><w:b/><w:sz w:val="34"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="CCCCDD"/></w:pBdr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="3B2347"/><w:sz w:val="28"/></w:rPr></w:style>'+
+  '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>'+
+  '</w:styles>';
+async function makeDocx(B,M){
+  const enc=utf8;
+  return writeZip([
+    ['[Content_Types].xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>')],
+    ['_rels/.rels',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>')],
+    ['docProps/core.xml',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+xesc(M.title)+'</dc:title><dc:creator>'+xesc(M.name)+'</dc:creator></cp:coreProperties>')],
+    ['word/_rels/document.xml.rels',enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')],
+    ['word/styles.xml',enc(STYLES)],
+    ['word/document.xml',enc(docXml(B))]
+  ]);
+}
+
+/* ---------- PDF: Helvetica and Helvetica-Bold (built into every PDF reader), US Letter, page numbers ---------- */
+const WIN={0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x2022:0x95,0x20AC:0x80,0x2122:0x99};
+const winChar=ch=>{const c=ch.codePointAt(0);return c>=32&&c<127||c>=160&&c<256?String.fromCharCode(c):WIN[c]?String.fromCharCode(WIN[c]):'?'};
+const pdfStr=s=>'('+[...s].map(winChar).join('').replace(/[\\()]/g,'\\$&')+')';
+let measCtx=null;
+function measure(s,size,bold){if(!measCtx)measCtx=document.createElement('canvas').getContext('2d');measCtx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, "Liberation Sans", sans-serif';return measCtx.measureText(s).width}
+/* runs [[text,bold]] → lines of segments [{t,b,x}] no wider than maxW */
+function wrapRuns(runs,size,maxW){
+  const out=[];let line=[],x=0;
+  const push=()=>{while(line.length&&!line[line.length-1].t.trim())line.pop();out.push(line);line=[];x=0};
+  for(const[text,b]of runs)for(const part of String(text).split(/(\n)/)){
+    if(part==='\n'){push();continue}
+    for(const w of part.split(/(\s+)/)){if(!w)continue;
+      const sp=/^\s+$/.test(w);if(sp&&!line.length)continue;
+      const tw=measure(sp?' ':w,size,b);
+      if(!sp&&x+tw>maxW&&line.length)push();
+      if(!sp&&tw>maxW){let piece='';for(const ch of w){if(measure(piece+ch,size,b)>maxW&&piece){line.push({t:piece,b,x});push();piece=''}piece+=ch}line.push({t:piece,b,x});x+=measure(piece,size,b);continue}
+      line.push({t:sp?' ':w,b,x});x+=tw;
+    }
+  }
+  if(line.length||!out.length)push();
+  return out;
+}
+function makePdf(B,I){
+  const PW=612,PH=792,M=72,CW=PW-2*M,pages=[];let ops,y,bodyN=0,fill=0;
+  const newPage=()=>{ops=[];pages.push(ops);y=PH-M};
+  const ensure=h=>{if(y-h<M+14)newPage()};
+  const text=(segs,x0,yy,size)=>{for(const s of segs)if(s.t)ops.push('BT /'+(s.b?'F2':'F1')+' '+size+' Tf 1 0 0 1 '+(x0+s.x).toFixed(2)+' '+yy.toFixed(2)+' Tm '+pdfStr(s.t)+' Tj ET')};
+  newPage();
+  const body=10.5,lead=body*1.38;
+  let prev='';
+  const endBody=()=>{if(!bodyN){bodyN=pages.length;fill=Math.min(1,(PH-M-y)/(PH-2*M-14))}};
+  for(const b of B){
+    if(b.t==='pb'){endBody();newPage();prev='';continue}
+    if(b.t==='h1'||b.t==='h2'||b.t==='h3'){
+      const size=b.t==='h1'?17:b.t==='h2'?13.5:11.5,ls=wrapRuns([[b.text,true]],size,CW),gap=b.t==='h1'?0:b.t==='h2'?14:9;
+      ensure(gap+ls.length*size*1.3+((B[B.indexOf(b)+1]||{}).t==='table'?90:lead*2));y-=gap;
+      for(const l of ls){y-=size;text(l,M,y,size);y-=size*.3}
+      if(b.t==='h2'){ops.push('0.75 0.75 0.8 RG 0.6 w '+M+' '+(y+1).toFixed(2)+' m '+(M+CW)+' '+(y+1).toFixed(2)+' l S 0 0 0 RG');}
+      y-=b.t==='h1'?10:5;prev=b.t;continue;
+    }
+    if(b.t==='p'||b.t==='li'){
+      const ind=b.t==='li'?(b.lvl?40:18):0,ls=wrapRuns(b.runs,body,CW-ind);
+      if(b.t==='p'&&prev==='li')y-=4;
+      if(b.t==='li'&&!b.lvl&&b.runs.length===1&&b.runs[0][1])ensure(lead*2.2);   /* a bold group label stays with its first item */
+      for(let i=0;i<ls.length;i++){ensure(lead);y-=body;
+        if(i===0&&b.t==='li')text([{t:b.lvl?'–':b.num?b.num+'.':'•',b:false,x:0}],M+ind-(b.num?16:12),y,body);
+        text(ls[i],M+ind,y,body);y-=lead-body}
+      y-=b.t==='p'?6:2;prev=b.t;continue;
+    }
+    if(b.t==='table'){
+      const size=9.5,ld=size*1.3,pad=4,ws=b.w.map(f=>f*CW),n=new Set(b.n||[]),bold=new Set(b.b||[]);
+      const rowOut=(cells,hd,bd)=>{
+        const wr=cells.map((c,i)=>wrapRuns([[c,hd||bd]],size,ws[i]-2*pad));
+        const h=Math.max(...wr.map(l=>l.length))*ld+2*pad;
+        if(y-h<M+14){newPage();if(!hd)rowOut(b.head,true,false)}
+        let x=M;
+        if(hd)ops.push('0.91 0.93 0.94 rg '+M+' '+(y-h).toFixed(2)+' '+CW.toFixed(2)+' '+h.toFixed(2)+' re f 0 g');
+        ops.push('0.6 0.6 0.6 RG 0.5 w');
+        wr.forEach((ls,i)=>{ops.push(x.toFixed(2)+' '+(y-h).toFixed(2)+' '+ws[i].toFixed(2)+' '+h.toFixed(2)+' re S');
+          let yy=y-pad;for(const l of ls){yy-=size;const lw=l.length?l[l.length-1].x+measure(l[l.length-1].t,size,l[l.length-1].b):0;
+            text(l,n.has(i)?x+ws[i]-pad-lw:x+pad,yy,size);yy-=ld-size}
+          x+=ws[i]});
+        ops.push('0 0 0 RG');y-=h;
+      };
+      ensure(60);y-=2;rowOut(b.head,true,false);b.rows.forEach((r,ri)=>rowOut(r,false,bold.has(ri)));y-=10;prev='table';continue;
+    }
+  }
+  endBody();
+  const N=pages.length,foot=I.name?I.name+' · ':'';
+  pages.forEach((o,i)=>{const t=foot+'Page '+(i+1)+' of '+N,w=measure(t,8.5,false);o.push('0.35 g BT /F1 8.5 Tf 1 0 0 1 '+(PW/2-w/2).toFixed(2)+' 40 Tm '+pdfStr(t)+' Tj ET 0 g')});
+  const objs=[],add=s=>{objs.push(s);return objs.length};
+  add('<< /Type /Catalog /Pages 2 0 R >>');add('');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  add('<< /Title '+pdfStr(I.title)+(I.name?' /Author '+pdfStr(I.name):'')+' /Producer (GSG: GCCIS Seed Grant Helper) >>');
+  const kids=[];
+  for(const o of pages){const s=o.join('\n');const c=add('<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream');
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+c+' 0 R >>'))}
+  objs[1]='<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+kids.length+' >>';
+  let s='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
+  objs.forEach((o,i)=>{offs.push(s.length);s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+  const x=s.length;s+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('');
+  s+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info 5 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
+  return{bytes:unbin(s),pages:N,body:bodyN,fill};   /* body: pages before the references; fill: how full the last of them is */
+}
+
+
+/* ---------- calendar file (.ics): all-day events with a reminder ---------- */
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/([;,])/g,'\\$1').replace(/\n/g,'\\n');
+function icsFold(l){const out=[];let c='';for(const ch of l){if(utf8(c+ch).length>73){out.push(c);c=' '}c+=ch}out.push(c);return out.join('\r\n')}
+function makeIcs(P){
+  const next=s=>new Date(Date.parse(s+'T12:00:00Z')+864e5).toISOString().slice(0,10).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GSG//GCCIS Seed Grant Helper//EN','CALSCALE:GREGORIAN'];
+  for(const[k,l]of DATES){if(!isIso(P[k]))continue;
+    out.push('BEGIN:VEVENT','UID:gsg-'+P.id+'-'+k+'@gsg.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+P[k].replace(/-/g,''),'DTEND;VALUE=DATE:'+next(P[k]),'SUMMARY:'+icsEsc('GCCIS Seed Grant: '+l),'TRANSP:TRANSPARENT');
+    if(P.title.trim())out.push('DESCRIPTION:'+icsEsc(P.title.trim()));
+    if(k==='due'||k==='rep1'||k==='rep2')for(const d of [14,3])out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('GCCIS Seed Grant: '+l+' in '+d+' days'),'TRIGGER:-P'+d+'D','END:VALARM');
+    out.push('END:VEVENT')}
+  out.push('END:VCALENDAR');return out.map(icsFold).join('\r\n')+'\r\n';
+}
+
+/* ---------- emails ---------- */
+function hello(n){n=n.trim().replace(/,.*$/,'');if(!n)return slot('Name');const m=n.match(/^(Dr|Prof|Professor)\.?\s+(.+)$/i);return m?(/^prof/i.test(m[1])?'Professor':'Dr.')+' '+m[2].split(/\s+/).pop():n.split(/\s+/)[0]}
+const signName=P=>P.name.trim()?P.name.trim().replace(/,.*$/,''):slot('Your name');
+const mailTo=P=>P.mkind==='submit'?[P.sendTo,P.sendEmail]:P.mkind==='ask'?[P.askTo,P.askEmail]:[P.fundTo,P.fundEmail];
+function mailSubject(P){const t=P.title.trim(),y=P.cycle.trim();
+  return P.mkind==='submit'?[y,'GCCIS seed funding proposal: '+(t||slot('title'))].filter(Boolean).join(' '):P.mkind==='ask'?['Question about the',y,'GCCIS seed funding call'].filter(Boolean).join(' '):'Request for matching funds: GCCIS seed funding proposal'}
+function mailBody(P){
+  const X=totals(P),hi='Dear '+hello(mailTo(P)[0])+',\n\n',bye='\n\nThank you,\n\n'+signName(P)+(P.dept.trim()?'\n'+P.dept.trim():''),y=P.cycle.trim()?P.cycle.trim()+' ':'',ti=P.title.trim()?'“'+P.title.trim()+'”':slot('title');
+  if(P.mkind==='submit')return hi+'Attached is my proposal for the '+y+'GCCIS seed funding call.\n\n• Award: '+awardName(P)+'\n• Title: '+ti+'\n• Seed funds requested: '+(X.cost?money(X.seed):slot('amount'))+
+    (P.track==='match'?'\n• Matching funds: '+(X.match?money(X.match)+' ('+pctText(X.pct)+' of the total cost)':slot('amount')):'')+(P.track==='rs'?'\n\nThe original proposal and its reviews are attached as supplementary materials.':'')+'\n\nPlease let me know that it arrived, and if you need anything else.'+bye;
+  if(P.mkind==='ask')return hi+'I’m preparing a proposal for the '+y+'GCCIS seed funding call ('+awardName(P)+'), and I have a question.\n\n'+(P.question.trim()||slot('Your question'))+bye;
+  return hi+'I’m applying for the '+y+'GCCIS Undergraduate Research Experience Award with '+ti+'. Matching funds have to cover at least half of the total cost, and the proposal has to say how firm each source is.\n\n• Total cost: '+(X.cost?money(X.cost):slot('amount'))+
+    '\n• Matching funds needed: at least '+(X.cost?money(Math.ceil(X.cost*50)/100):slot('amount'))+'\n• Proposal due: '+(fmtDate(P.due)||slot('date'))+'\n\nCould the department contribute '+slot('amount')+'? If so, a short reply confirming the amount is all I need.'+bye;
+}
+const crlf=s=>s.replace(/\r?\n/g,'\r\n');
+const wrap76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+function encWord(s){   /* a header value: plain if it is ASCII, otherwise RFC 2047 words of at most 45 bytes each */
+  if(/^[\x20-\x7e]*$/.test(s))return s;
+  const words=[];let chunk='';
+  for(const ch of s){if(utf8(chunk+ch).length>45){words.push(chunk);chunk=''}chunk+=ch}
+  if(chunk)words.push(chunk);
+  return words.map(w=>'=?UTF-8?B?'+b64e(utf8(w))+'?=').join('\r\n ');
+}
+const addr=(name,email)=>{email=email.trim();if(!email)return '';name=name.trim().replace(/["\\]/g,'');return name?(/^[\x20-\x7e]*$/.test(name)?'"'+name+'"':encWord(name))+' <'+email+'>':email};
+const fnameSafe=s=>s.replace(/[^\w.\- ]+/g,'').slice(0,80)||'proposal';
+async function makeEml(P){
+  const bd='----=_GSG_'+Date.now().toString(36),to=mailTo(P);
+  const head=['X-Unsent: 1','To: '+addr(to[0],to[1]),'Subject: '+encWord(P.mSubj),'MIME-Version: 1.0'];
+  const text='Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(b64e(utf8(crlf(P.mBody))));
+  if(P.mkind!=='submit')return crlf(head.join('\n'))+'\r\n'+text;
+  const fn=fnameSafe(propFile(P)+'.pdf');
+  return crlf(head.join('\n'))+'\r\nContent-Type: multipart/mixed; boundary="'+bd+'"\r\n\r\n--'+bd+'\r\n'+text+'\r\n--'+bd+'\r\nContent-Type: application/pdf; name="'+fn+'"\r\nContent-Disposition: attachment; filename="'+fn+'"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap76(b64e(makePdf(blocks(P),meta(P)).bytes))+'\r\n--'+bd+'--\r\n';
+}
+const propFile=P=>slug(['gccis seed',P.cycle.trim(),P.name.trim().replace(/,.*$/,'').split(/\s+/).pop()].filter(Boolean).join(' '))||'gccis-seed';
+const meta=P=>({title:P.title.trim()||docTitle(P),name:P.name.trim()});
+
+/* ---------- the form ---------- */
+const partHtml=p=>`<label for="p_${p.k}">${esc(p.h)}</label><p class="hint" id="ph_${p.k}">${esc(p.hint)}</p><textarea id="p_${p.k}" data-p="${p.k}" class="prose" maxlength="6000" aria-describedby="ph_${p.k}" placeholder="${esc(p.ph||'')}">${esc(cur()[p.k])}</textarea>`;
+const chk=(key,html)=>`<label class="chk"><input type="checkbox" data-c="${key}"${cur().checks[key]?' checked':''}><span>${html}</span></label>`;
+const cell=(k,i,f,label,cls,extra)=>`<div class="${cls||''}"><label for="${k}${i}${f}">${label}</label><input type="text" id="${k}${i}${f}" data-k="${k}" data-i="${i}" data-f="${f}" maxlength="${ROWF[k][f]}" autocomplete="off" value="${esc(cur()[k][i][f])}" ${extra||''}></div>`;
+const xBtn=(k,i,w)=>`<button type="button" class="x" data-k="${k}" data-del="${i}" aria-label="Remove ${w} ${i+1}">×</button>`;
+const ROWH={
+  stu:(r,i)=>`<div class="rowc stu" role="group" aria-label="Student pay ${i+1}"><div class="lv"><label for="stu${i}level">Level</label><select id="stu${i}level" data-k="stu" data-i="${i}" data-f="level"><option value="ug"${r.level==='ug'?' selected':''}>Undergraduate</option><option value="grad"${r.level==='grad'?' selected':''}>Graduate</option></select></div>
+    ${cell('stu',i,'who','When or what for','wh','placeholder="Summer, full-time"')}${cell('stu',i,'n','Students','','inputmode="numeric"')}${cell('stu',i,'hrs','Hours a week','','inputmode="decimal"')}${cell('stu',i,'weeks','Weeks','','inputmode="numeric"')}${cell('stu',i,'rate','$ an hour','','inputmode="decimal"')}${xBtn('stu',i,'student pay')}<p class="cost" id="stuCost${i}"></p></div>`,
+  oth:(r,i)=>`<div class="rowc money3" role="group" aria-label="Other cost ${i+1}">${cell('oth',i,'item','Item','it','placeholder="Study participants"')}${cell('oth',i,'basis','How you got the number','ba','placeholder="20 people at $15"')}${cell('oth',i,'amt','Amount ($)','','inputmode="decimal"')}${xBtn('oth',i,'cost')}</div>`,
+  mat:(r,i)=>`<div class="rowc money3" role="group" aria-label="Matching source ${i+1}">${cell('mat',i,'item','Source','it','placeholder="F&amp;A returns"')}${cell('mat',i,'basis','How firm is it?','ba','placeholder="Confirmed by email from my chair"')}${cell('mat',i,'amt','Amount ($)','','inputmode="decimal"')}${xBtn('mat',i,'matching source')}</div>`,
+  con:(r,i)=>`<div class="rowc con" role="group" aria-label="Concern ${i+1}">${['item','basis'].map((f,j)=>`<div class="${j?'wide':''}"${j?'':' style="grid-column:1/-1"'}><label for="con${i}${f}">${j?'Your response':'Concern '+(i+1)}</label><textarea id="con${i}${f}" class="prose short" data-k="con" data-i="${i}" data-f="${f}" maxlength="${ROWF.con[f]}">${esc(r[f])}</textarea></div>`).join('')}<span></span>${xBtn('con',i,'concern')}</div>`};
+function drawRows(k){$(k+'List').innerHTML=cur()[k].map(ROWH[k]).join('');const b=document.querySelector('[data-add="'+k+'"]');b.disabled=cur()[k].length>=ROWMAX[k]}
+function drawTrack(){
+  const P=cur(),tr=T(P);
+  $('trackPick').innerHTML=Object.keys(TRACKS).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k===P.track}"><b>${esc(TRACKS[k].name)}</b>${esc(TRACKS[k].blurb)}</button>`).join('');
+  $('eligBox').innerHTML=tr.elig.map(([c,t])=>chk(P.track+'.e.'+c,esc(t))).join('');
+  $('critBox').innerHTML=tr.crit.map(([c,n,q])=>chk(P.track+'.c.'+c,'<b>'+esc(n)+'.</b> '+esc(q))).join('');
+  const rs=P.track==='rs';
+  $('partsBox').innerHTML=(rs?`<label for="p_origTitle">Title of the original proposal</label><input type="text" id="p_origTitle" data-p="origTitle" maxlength="200" autocomplete="off" value="${esc(P.origTitle)}"><label for="p_origTo">Agency, program, and date</label><input type="text" id="p_origTo" data-p="origTo" maxlength="200" autocomplete="off" value="${esc(P.origTo)}" placeholder="Example Agency, Example Program, submitted January 2026">`+chk('s.orig','I have the <b>original proposal</b> ready to attach.')+chk('s.revs','I have the <b>reviews</b> ready to attach.'):'')+tr.parts.map(partHtml).join('');
+  $('partsBox2').innerHTML=(tr.parts2||[]).map(partHtml).join('');
+  $('conWrap').hidden=!rs;$('matWrap').hidden=P.track!=='match';
+  txt('budRule',tr.rule);txt('budHint',tr.why);
+  document.querySelector('#mKindSeg [data-v="match"]').hidden=P.track!=='match';
+  for(const k in ROWF)drawRows(k);
+}
+function drawReport(){const P=cur();$('repBox').innerHTML=REP.filter(r=>r[0]!=='vip'||P.track==='vip').map(([k,h,hint])=>`<label for="r_${k}">${esc(h)}</label><p class="hint">${esc(hint)}</p><textarea id="r_${k}" data-p="r${P.rkind}${k}" class="prose short" maxlength="4000">${esc(P['r'+P.rkind+k])}</textarea>`).join('')}
+function drawSegs(){const P=cur();document.querySelectorAll('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===P[s.dataset.seg]))))}
+function fill(){
+  const P=cur();drawTrack();drawReport();drawSegs();
+  document.querySelectorAll('[data-p]').forEach(e=>{const k=e.dataset.p;if(e.value!==P[k])e.value=P[k]});
+  draw();
+}
+let drawT=0;
+function draw(){
+  const P=cur(),X=totals(P),tr=T(P),B=blocks(P),len=makePdf(B,meta(P)),cap=num(P.pageCap);
+  $('paper').innerHTML=toHtml(B);
+  const over=cap&&len.body>cap,lt='Length: '+(over?plural(len.body,'page')+', which is over the '+cap+'-page limit':'about '+(len.body-1+len.fill).toFixed(1)+(cap?' of '+plural(cap,'page'):' pages'))+(P.refs.trim()?', not counting references.':'.');
+  txt('lenLine',lt);txt('lenTop',lt);
+  const m=missing(P,len);txt('missHead',m.length?'Still to do ('+m.length+'):':'Everything the call asks for is here.');
+  fillBox('missList',m.map(x=>'<li>'+esc(x)+'</li>').join(''));
+  fillBox('dateList',DATES.filter(([k])=>isIso(P[k])).map(([k,l])=>`<li><span>${l}</span><span class="when">${esc(fmtDate(P[k]))}</span><span class="left">${esc(leftText(P[k]))}</span></li>`).join(''));
+  const el=tr.elig.filter(([c])=>!P.checks[P.track+'.e.'+c]).length;
+  txt('eligMsg',el?plural(el,'condition')+' not checked yet. If you’re unsure about one, ask the questions contact: Emails, below, can start that message.':'You’ve confirmed every condition for this award.');
+  const cr=tr.crit.filter(([c])=>P.checks[P.track+'.c.'+c]).length;txt('critMsg',cr+' of '+tr.crit.length+' checked.');
+  P.stu.forEach((r,i)=>txt('stuCost'+i,'Cost: '+money(stuCost(r))));
+  fillBox('budSum','<p>Total cost: <b>'+money(X.cost)+'</b></p>'+(P.track==='match'?'<p>Matching funds: <b>'+money(X.match)+'</b>'+(X.cost?' ('+pctText(X.pct)+' of the cost; the call asks for at least 50%)':'')+'</p>'+(X.cost?'<p>'+(X.ok?'✓ The match is enough.':'✗ You need <b>'+money(Math.ceil((X.cost/2-X.match)*100)/100)+'</b> more in matching funds.')+'</p>':''):'')+'<p>Seed funds you’re asking for: <b>'+money(X.seed)+'</b></p>');
+  $('fundWrap').hidden=P.mkind!=='match';$('qWrap').hidden=P.mkind!=='ask';
+  if(!P.mEdited){P.mSubj=mailSubject(P);P.mBody=mailBody(P)}
+  if($('mSubj').value!==P.mSubj)$('mSubj').value=P.mSubj;
+  if($('mBody').value!==P.mBody)$('mBody').value=P.mBody;
+  const to=mailTo(P);$('mTo').value=addr(to[0],to[1])||(P.mkind==='match'?'Add their email above':'Add the email under Key Dates and Contacts');
+  $('mEdited').hidden=!P.mEdited;$('mRebuildBtn').hidden=!P.mEdited;
+  const rl=makePdf(reportBlocks(P),meta(P)).pages;
+  txt('repLen',(isIso(P['rep'+P.rkind])?'Due '+fmtDate(P['rep'+P.rkind])+'. ':'')+(P.rkind==='1'?(rl>1?'It’s '+rl+' pages, and the limit is one. Cut it down.':'It fits on one page, which is the limit.'):'It’s '+plural(rl,'page')+' now.'));
+  listSaved();
+}
+function changedAll(){const P=cur();P.at=Date.now();save();clearTimeout(drawT);drawT=setTimeout(draw,150)}
+function listSaved(){
+  fillBox('savedList',D.items.slice().sort((a,b)=>b.at-a.at).map(P=>`<li><button type="button" data-id="${esc(P.id)}" aria-current="${P.id===D.cur}">${esc(P.title.trim()||'Untitled proposal')}<span class="sub">${esc(P.cycle.trim()+' '+T(P).name)}${totals(P).cost?' · '+esc(money(totals(P).seed)):''} · ${esc(new Date(P.at).toLocaleDateString())}</span></button></li>`).join(''));
+  txt('savedCount','('+units(D.items.length)+')');
+}
+function remember(k,val){if(ME_KEYS.includes(k)&&ME[k]!==val){ME[k]=val;store.set(MEKEY,ME)}}
+async function copyText(t,ok,msgId,sel){
+  try{await navigator.clipboard.writeText(t);txt(msgId,ok);say(ok)}
+  catch(e){if(sel){reveal(sel);sel.focus();sel.select()}txt(msgId,'Your browser blocked copying. '+(sel?'The text is selected: use your phone or computer’s Copy.':'Save it as a file instead.'))}
+}
+const aiPrompt=P=>'Please tighten this seed funding proposal. Keep every fact and number, keep the section order and headings, and keep it within '+(num(P.pageCap)||3)+' pages, not counting references. Don’t invent anything: mark anything missing as [CHECK: …]. Then act as a reviewer and list its weak spots under each of these criteria:\n'+T(P).crit.map(([,n,q])=>'- '+n+': '+q).join('\n')+'\n\n'+toText(blocks(P));
+const DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const tryFile=(id,msg,name,make,type)=>$(id).addEventListener('click',async()=>{try{await saveFile(name(),new Blob([await make()],{type}),$(msg))}catch(e){txt(msg,'Couldn’t make the file: '+(e&&e.message||'unknown problem.'))}});
+
+function wire(){
+  document.addEventListener('input',e=>{const t=e.target,P=cur(),k=t.dataset&&t.dataset.p;
+    if(k){if(t.type==='date'){if(t.value===''||isIso(t.value))P[k]=t.value}else{P[k]=clean(t.value,PF[k]);remember(k,P[k])}changedAll()}
+    else if(t.dataset&&t.dataset.k&&t.dataset.i!=null&&ROWF[t.dataset.k]){const r=P[t.dataset.k][+t.dataset.i];if(!r)return;r[t.dataset.f]=clean(t.value,ROWF[t.dataset.k][t.dataset.f]);changedAll()}});
+  document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c){const c=cur().checks;if(t.checked)c[t.dataset.c]=true;else delete c[t.dataset.c];changedAll()}});
+  document.querySelectorAll('[data-seg]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const P=cur(),k=s.dataset.seg;if(P[k]===b.dataset.v)return;
+    P[k]=b.dataset.v;if(k==='mkind')P.mEdited=false;drawSegs();if(k==='rkind')drawReport();changedAll();draw()}));
+  $('trackPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const P=cur();if(P.track===b.dataset.t)return;P.track=b.dataset.t;
+    if(P.mkind==='match'&&P.track!=='match'){P.mkind='submit';P.mEdited=false}
+    if(!usedStu(P).length)P.stu=[blankRow('stu',P.track)];
+    save();fill();const n=document.querySelector('#trackPick [data-t="'+P.track+'"]');if(n)n.focus();say('Now writing for '+T(P).name+'.')});
+  const WORD={stu:'Student pay',oth:'Cost',mat:'Matching source',con:'Concern'};
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.add,P=cur();if(P[k].length>=ROWMAX[k])return;P[k].push(blankRow(k,P.track));drawRows(k);changedAll();draw();
+    const f=$(k+(P[k].length-1)+(k==='stu'?'level':'item'));if(f)f.focus();say(WORD[k]+' added.')}));
+  for(const k in ROWF)$(k+'List').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur()[k].splice(+b.dataset.del,1);drawRows(k);changedAll();draw();document.querySelector('[data-add="'+k+'"]').focus();say(WORD[k]+' removed.')});
+  $('mSubj').addEventListener('input',()=>{const P=cur();P.mSubj=clean($('mSubj').value,PF.mSubj);P.mEdited=true;changedAll()});
+  $('mBody').addEventListener('input',()=>{const P=cur();P.mBody=clean($('mBody').value,PF.mBody);P.mEdited=true;changedAll()});
+  twoTap('mRebuildBtn','Tap again to replace your edits',()=>{cur().mEdited=false;changedAll();draw();say('Message rebuilt from the proposal.')});
+  tryFile('pdfBtn','outMsg',()=>propFile(cur())+'.pdf',()=>makePdf(blocks(cur()),meta(cur())).bytes,'application/pdf');
+  tryFile('wordBtn','outMsg',()=>propFile(cur())+'.docx',()=>makeDocx(blocks(cur()),meta(cur())),DOCX);
+  tryFile('txtBtn','outMsg',()=>propFile(cur())+'.txt',()=>toText(blocks(cur())),'text/plain');
+  tryFile('repPdfBtn','repMsg',()=>propFile(cur())+'-report-'+cur().rkind+'.pdf',()=>makePdf(reportBlocks(cur()),meta(cur())).bytes,'application/pdf');
+  tryFile('repWordBtn','repMsg',()=>propFile(cur())+'-report-'+cur().rkind+'.docx',()=>makeDocx(reportBlocks(cur()),meta(cur())),DOCX);
+  tryFile('icsBtn','icsMsg',()=>'gccis-seed-dates.ics',()=>makeIcs(cur()),'text/calendar');
+  $('repCopyBtn').addEventListener('click',()=>copyText(toText(reportBlocks(cur())),'Report copied.','repMsg',null));
+  $('copyBtn').addEventListener('click',()=>copyText(toText(blocks(cur())),'Proposal copied.','outMsg',null));
+  $('promptBtn').addEventListener('click',()=>copyText(aiPrompt(cur()),'Prompt copied. Read it over before you paste it into an AI.','outMsg',null));
+  $('printBtn').addEventListener('click',()=>{reveal($('paper'));window.print()});
+  const needTo=()=>{const P=cur();if(mailTo(P)[1].trim())return false;const f=$({submit:'f_sendEmail',ask:'f_askEmail',match:'f_fundEmail'}[P.mkind]);txt('mailMsg','Add the email address first.');reveal(f);f.focus();return true};
+  const extra=P=>P.mkind==='submit'&&P.track==='rs'?' Attach the original proposal and the reviews yourself.':'';
+  $('emlBtn').addEventListener('click',async()=>{if(needTo())return;clearTimeout(drawT);draw();const P=cur();
+    try{if(await saveFile(propFile(P)+'-email.eml',new Blob([await makeEml(P)],{type:'message/rfc822'}),$('mailMsg')))txt('mailMsg',$('mailMsg').textContent+' Double-click it to open it in Outlook.'+extra(P))}
+    catch(e){txt('mailMsg','Couldn’t make the email file: '+(e&&e.message||'unknown problem.'))}});
+  $('mailtoBtn').addEventListener('click',e=>{if(needTo()){e.preventDefault();return}clearTimeout(drawT);draw();const P=cur();
+    $('mailtoBtn').href='mailto:'+encodeURIComponent(mailTo(P)[1].trim()).replace(/%40/g,'@')+'?subject='+encodeURIComponent(P.mSubj)+'&body='+encodeURIComponent(crlf(P.mBody));
+    txt('mailMsg','Opening your email app.'+(P.mkind==='submit'?' Attach the proposal PDF yourself.':'')+extra(P))});
+  $('mCopyBtn').addEventListener('click',()=>{clearTimeout(drawT);draw();copyText(cur().mBody,'Email text copied.','mailMsg',$('mBody'))});
+  $('mSubjBtn').addEventListener('click',()=>{clearTimeout(drawT);draw();copyText(cur().mSubj,'Subject copied.','mailMsg',$('mSubj'))});
+  const start=(P,msg)=>{D.items.unshift(P);D.items=D.items.slice(0,MAX_PROPS);D.cur=P.id;save(true);fill();txt('savedMsg',msg)};
+  const full=()=>{if(D.items.length<MAX_PROPS)return false;txt('savedMsg','That’s the most this browser can hold ('+MAX_PROPS+'). Delete one first.');return true};
+  $('savedList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;D.cur=b.dataset.id;save(true);fill();reveal($('youGroup'));$('f_title').focus();say('Opened '+(cur().title||'proposal')+'.')});
+  $('newBtn').addEventListener('click',()=>{if(full())return;const c=cur(),P=blank(c.track);for(const k in CALL)P[k]=c[k];start(P,'New proposal started. Your other proposals are kept below.')});
+  $('dupBtn').addEventListener('click',()=>{if(full())return;const P=tidyProp(JSON.parse(JSON.stringify(cur())));P.id=newId();P.at=Date.now();P.title=P.title?clean(P.title+' (copy)',PF.title):'';P.mEdited=false;start(P,'Copied. Change what’s new for this one.')});
+  $('exampleBtn').addEventListener('click',()=>{if(full())return;const P=tidyProp(EXAMPLE(cur().track));P.id=newId();P.at=Date.now();start(P,'Example loaded as a new proposal. It’s made up: change anything, or delete it under My Proposals.')});
+  twoTap('delBtn','Tap again to delete',()=>{D.items=D.items.filter(x=>x.id!==D.cur);if(!D.items.length)D.items.push(blank());D.cur=D.items[0].id;save(true);fill();txt('savedMsg','Proposal deleted.')});
+  $('backupBtn').addEventListener('click',()=>saveFile('gccis-seed-proposals-'+new Date().toISOString().slice(0,10)+SPEC.ext,new Blob([JSON.stringify({app:'GSG',v:1,me:ME,cur:D.cur,items:D.items},null,1)],{type:'application/json'}),$('savedMsg')));
+  $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
+  $('restoreIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.size>20e6){txt('savedMsg','That file is too big to be a GSG backup.');return}
+    let o=null;try{o=JSON.parse(await f.text())}catch(x){}
+    if(!o||o.app!=='GSG'||!Array.isArray(o.items)){txt('savedMsg','That file isn’t a GSG backup.');return}
+    const fresh=D.items.length===1&&!D.items[0].title.trim()&&!missingAny(D.items[0]);
+    const got=tidyData(o),have=new Set(D.items.map(x=>x.id));let n=0;
+    if(o.me){const m=tidyMe(o.me);for(const k of ME_KEYS)if(!ME[k])ME[k]=m[k];store.set(MEKEY,ME)}
+    for(const P of got.items)if(!have.has(P.id)&&D.items.length<MAX_PROPS){D.items.push(P);n++}
+    if(n&&fresh){D.items.shift();D.cur=got.cur}
+    save(true);fill();txt('savedMsg','Restored '+units(n)+'. Proposals you already had were left as they are.')});
+  $('topSaveBtn').addEventListener('click',()=>$('saveBtn').click());
+  $('topBackupBtn').addEventListener('click',()=>$('backupBtn').click());
+  $('topRestoreBtn').addEventListener('click',()=>$('restoreIn').click());
+  $('topListBtn').addEventListener('click',()=>{const g=$('savedGroup');g.open=true;g.scrollIntoView({behavior:'smooth',block:'start'});g.querySelector('summary').focus({preventScroll:true})});
+  const b=$('saveBtn');let bt=0;
+  b.addEventListener('click',()=>{const ok=save(true)&&store.set(MEKEY,ME);clearTimeout(bt);
+    b.textContent=ok?'Saved ✓':'Not Saved';txt('savedMsg',ok?'Saved at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. Your proposals are kept in this browser.':'This browser isn’t keeping your work (it may be private browsing or full). Use Back Up to save a file.');
+    bt=setTimeout(()=>{b.textContent='Save Progress'},2500)});
+  const mirror=()=>{$('topMsg').textContent=$('savedMsg').textContent;$('topSaveBtn').textContent=$('saveBtn').textContent};
+  const mo=new MutationObserver(mirror);for(const id of ['savedMsg','saveBtn'])mo.observe($(id),{childList:true,characterData:true,subtree:true});
+  addEventListener('pagehide',()=>save(true));
+}
+/* has this proposal any writing in it yet? (a blank one is replaced when a backup is restored) */
+const missingAny=P=>Object.values(TRACKS).some(t=>[...t.parts,...(t.parts2||[])].some(p=>P[p.k].trim()))||totals(P).cost>0||!!P.refs.trim();
+
+/* ---------- made-up examples, one for each award (no real person, project, agency, or source) ---------- */
+function EXAMPLE(track){
+  const base={track,name:'Alex Rivera, Ph.D.',email:'arivera@example.edu',dept:'Example Department',rank:'Associate Professor',sendTo:'Sam Example',sendEmail:'sam@example.edu',askTo:'Dr. Kim Example',askEmail:'kim@example.edu',
+    refs:'Example, A., and Sample, B. (2025). A Made-Up Study of Captions in Games. Journal of Examples, 1(1), 1–10.\nPlacehold, C. (2024). Testing With Players: An Invented Guide. Example Press.'};
+  const ug={title:'Undergraduates Testing Captions That Adapt to Play',
+    sig:'Captions in games often cover the action or vanish too soon. Two undergraduates will help design, build, and test captions that move and resize with play. They will take part in every step of a study, from the question to the write-up.\n\nThe work extends my research on accessible interfaces, and gives students a first research project with results they can show.',
+    chal:'Players differ widely, so a small study can mislead. We will test early with a few players, fix problems, and only then run the main sessions. Students new to research will need training before they work with participants.',
+    mentor:'We will meet twice a week: once as a team, and once one-on-one with each student. Each student keeps a research log, sets monthly goals with me, and presents to the lab twice.',
+    acts:'- May and June: complete research ethics training, review earlier work, and build a prototype.\n- July and August: run early tests and improve the prototype.\n- September to December: run the main study, analyze the results, and draft a paper.',
+    outc:'- A working prototype, shared as open source.\n- One student-led conference poster and one paper draft.\n- A data set for my next external proposal.'};
+  if(track==='match')return{...base,...ug,
+    stu:[{level:'ug',who:'Summer, full-time',n:'1',hrs:'40',weeks:'10',rate:'17'},{level:'ug',who:'Fall, part-time',n:'2',hrs:'8',weeks:'14',rate:'17'}],
+    oth:[{item:'Study participants',basis:'24 people at $15',amt:'360'}],
+    mat:[{item:'F&A returns',basis:'Available now in my account',amt:'3500'},{item:'Department funds',basis:'Confirmed by my chair by email',amt:'2200'}],
+    budWhy:'Almost all of the budget pays students, because the project depends on their time. Hourly rates are made up for this example. Participant payments follow the usual rate for a half-hour session.'};
+  if(track==='vip')return{...base,...ug,title:'A New VIP Team for Accessible Play',
+    vipel:'- Scholarship: the team works on my long-term research in accessible interfaces.\n- Scale: the project is planned for at least five years, with new questions each year.\n- Curriculum: students enroll for credit, are graded, and can return for two years or more.\n- Outcomes: students learn research methods, teamwork, and communication.\n- Team: we will recruit from computing, design, and psychology.\n- Space and interest: the team has a weekly room, and students apply to join.',
+    offer:'- Summer 2027: write the syllabus, grading guide, and team handbook.\n- Fall 2027: first offering, with about ten students.\n- Spring 2028: second offering, led in part by returning students.',
+    stu:[{level:'ug',who:'Summer, curriculum helper',n:'1',hrs:'20',weeks:'10',rate:'17'}],oth:[{item:'Test equipment',basis:'Two game controllers for accessibility testing',amt:'300'}],
+    budWhy:'The student helps write and try out the team handbook and first-semester activities. The controllers stay with the VIP team.'};
+  return{...base,title:'Strengthening a Proposal on Captions That Adapt to Play',origTitle:'Captions That Adapt to Play',origTo:'Example Agency, Example Program, submitted January 2026',checks:{'s.orig':true,'s.revs':true},
+    prob:'Captions in games often cover the action or vanish too soon, which shuts out many players. No tested guidelines say how captions should adapt during play.',
+    rchal:'Players differ widely in what they need, and good captions must not distract from the game.',
+    strat:'Build captions that move and resize with play, compare them with fixed captions, and turn the results into guidelines.',
+    routc:'Tested guidelines, an open-source toolkit, and a data set other researchers can use.',
+    revs:'Reviewers called the problem important and timely, praised the team’s experience, and found the toolkit likely to be used.',
+    con:[{item:'No pilot data show that adaptive captions help.',basis:'Run a pilot study with 24 players and report the results in the revision.'},{item:'The analysis plan is too thin.',basis:'Write a full analysis plan, with a colleague in statistics checking it.'}],
+    plan:'- May to August: build the pilot version and run the study.\n- September and October: analyze the results and rewrite the research plan.\n- November: submit the revised proposal.',
+    roles:'One graduate student will build the pilot version, run sessions, and co-write the results, which will form a chapter of the student’s thesis.',
+    antic:'Pilot results that answer the main concern, one paper draft, and a revised proposal ready to submit.',
+    resub:'Example Agency, Example Program, due November 2027.',
+    stu:[{level:'grad',who:'Summer, full-time',n:'1',hrs:'40',weeks:'10',rate:'22'},{level:'grad',who:'Fall, part-time',n:'1',hrs:'10',weeks:'14',rate:'22'}],
+    oth:[{item:'Study participants',basis:'24 people at $15',amt:'360'}],budWhy:'The budget pays one graduate student to run the pilot the reviewers asked for. Hourly rates are made up for this example.'};
+}
+
+APP.onStart=()=>{
+  ME=tidyMe(store.get(MEKEY));D=tidyData(store.get(PKEY));
+  wire();fill();
+  if(!store.get(PKEY)&&!store.set(PKEY,{v:1,cur:D.cur,items:D.items}))txt('topMsg','This browser isn’t keeping your work (it may be private browsing). Use Back Up to save a file before you leave.');
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>

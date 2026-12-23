@@ -1,0 +1,28 @@
+{
+  "name": "GSG: GCCIS Seed Grant Helper",
+  "short_name": "GSG",
+  "description": "Turn the GCCIS Dean’s Office seed funding call into a finished proposal: pick the right award, write each part it asks for, check the budget and the page limit, and get the emails and reports ready. Everything stays in this browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#6B3A7D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
