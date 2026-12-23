@@ -1,0 +1,28 @@
+{
+  "name": "SEM: Semester Setup",
+  "short_name": "SEM",
+  "description": "Put in your classes, meetings, lunch, and office hours once, check the week, and get one calendar file for Outlook. Everything stays in this browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#B3470B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
