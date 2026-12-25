@@ -297,6 +297,23 @@ with sync_playwright() as p:
         check(pg.locator('#hh-bar').count() == 0 and pg.locator('[data-hub] a').count() == 0 and pg.locator('#ribbon .rb-back').count() == 1 and pg.locator('#ribbon .rb-row > button', has_text='↻').count() == 0,
               f'installed on its own (not from {S}): the ribbon has ‹ {S} and no ↻'); ctx.close()
 
+        # 1.20: the site's own pages have ↻ too, only when opened from the Home Screen
+        ver = json.load(open(CFG))['app'].get('version', '')
+        fits = "[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"
+        for u in ['', HUBS[0] + '/']:
+            who = 'front page' if not u else u
+            ctx, pg, errs = open_as(br, 'iphone', u); check(not pg.locator('.rb-new').is_visible(), f'{who}: no ↻ in a browser'); ctx.close()
+            ctx, pg, errs = open_as(br, 'iphone', u, init=flag); b = pg.locator('.rb-new'); bb = b.bounding_box()
+            check(b.is_visible() and bb['width'] >= 43.5 and bb['height'] >= 43.5 and b.get_attribute('aria-label') == f'Get the newest version of {S}', f'{who}: ↻ from the Home Screen, 44 px, with a name')
+            ok = pg.evaluate(fits); pg.screenshot(path=os.path.join(OUT, 'site-fresh-' + (u.strip('/') or 'front') + '.png'))
+            pg.set_viewport_size({'width': 360, 'height': 740}); ok2 = pg.evaluate(fits)
+            pg.set_viewport_size({'width': 320, 'height': 640}); check(ok and ok2 and pg.evaluate(fits), f'{who}: the bar still fits, 390, 360 and 320 px')
+            b.click(); pg.wait_for_selector('#fresh-toast:not(:empty)')
+            check(pg.locator('#fresh-toast').inner_text() == f'{S} is up to date' + (f': version {ver}.' if ver else '.'), f'{who}: ↻ reloads, then says {S} is up to date')
+            ctx.set_offline(True); pg.locator('.rb-new').click(); pg.wait_for_timeout(200)
+            check('offline' in pg.locator('#fresh-toast').inner_text(), f'{who}: ↻ offline says so and stays put')
+            check(not errs, f'{who}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
+
     # 1.18: the ribbon and Share, on every page of the site
     print('== the ribbon and Share')
     C = json.load(open(CFG)) if os.path.exists(CFG) else {}

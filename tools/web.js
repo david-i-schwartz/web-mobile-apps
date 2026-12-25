@@ -159,9 +159,11 @@ const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
-#ribbon .rb-logo{width:auto;height:20px}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
 @media (max-width:359px){#ribbon .rb-home{display:none}}
 @media (max-width:480px){#ribbon .rb-home{padding:0 6px 0 4px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:420px){#ribbon .rb-new:not([hidden])~button:not(.rb-share){padding:0 7px}}
+@media (max-width:400px){#ribbon .rb-new:not([hidden])~button:not(.rb-share){padding:0 4px}#ribbon .rb-new:not([hidden])~.rb-home{padding:0 4px 0 2px}#ribbon .rb-new:not([hidden])~.rb-home .rb-logo{height:20px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
 :root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
 @media print{#ribbon{display:none}}`;
@@ -304,6 +306,22 @@ function device(app,apps){
     </div>
   </section>`;
 }
+/* 1.20: ↻ in the bar of the site's own pages, only when opened from the Home Screen (a browser has its own). It fetches this page past
+   the browser's copy, reloads, and says which version is open. The apps' ↻ is in core/home.js. */
+const FRESH_JS=String.raw`
+  (function(){
+    var b=document.querySelector('#ribbon .rb-new'),on=navigator.standalone===true;try{on=on||matchMedia('(display-mode: standalone)').matches}catch(x){}
+    if(!b||!on)return;b.hidden=false;
+    function say(t){var e=document.getElementById('fresh-toast');if(!e){e=document.createElement('div');e.id='fresh-toast';e.setAttribute('role','status');document.body.appendChild(e)}
+      setTimeout(function(){e.textContent=t},50);clearTimeout(say.t);say.t=setTimeout(function(){e.remove()},5000)}
+    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say(__SAY__)}}catch(x){}
+    b.addEventListener('click',function(){
+      if(navigator.onLine===false){say('You’re offline. Connect to the internet, then try again.');return}
+      b.disabled=true;
+      fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;try{sessionStorage.setItem('dis:fresh','1')}catch(x){}location.reload()})
+        .catch(function(){b.disabled=false;say('That didn’t work. Check your connection, then try again.')});
+    });
+  })();`;
 const LAUNCHER_JS=String.raw`
   var ua=navigator.userAgent||'',iosD=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches}catch(x){}
@@ -498,7 +516,7 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
   /* 1.18: the site's own pages use the same ribbon as the apps, with Share for this page */
   const pageUrl=site.share&&/^https:/.test(site.base||'')?site.base+(hub?hub.folder+'/':''):'',pageName=hub?hub.name:app?app.name:site.title;
   const bar=`${ribbon({kind:'site',label:what,full:true,logo:hub?'':logo,back:back&&{short:back.short,url:back.url,logo:hub?logo:''},
-    middle:`<span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions">Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button>`,
+    middle:`${app?`<button type="button" class="rb-new" aria-label="Get the newest version of ${esc(what)}" hidden>↻</button>`:''}<span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions">Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button>`,
     share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.'}:null})}
 <noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>`;
   return`<!DOCTYPE html>
@@ -557,6 +575,7 @@ header{max-width:760px}body{padding-bottom:28px}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
 .app[hidden]{display:none}
+#fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
 </style>
 </head>
 <body>
@@ -584,6 +603,7 @@ ${listing}
   bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
   function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
   window.addEventListener('hashchange',hash);hash();
+${app?FRESH_JS.replace(/'dis:/g,"'"+hubKey(app)+':').replace('__SAY__',()=>JSON.stringify(`${app.short} is up to date${app.version?': version '+app.version:''}.`).replace(/</g,'\\u003c')):''}
 ${ribbonJs(files)}
 })();
 </script>
