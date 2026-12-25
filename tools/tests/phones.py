@@ -103,7 +103,7 @@ with sync_playwright() as p:
     ext = pg.eval_on_selector_all('.app.ext', 'els => els.map(e => [e.getAttribute("href"), e.textContent.includes("Opens another site"), e.querySelector("img").src.startsWith("data:image/png")])')
     check(sorted(set(e[0] for e in ext)) == sorted(a['link'] for a in AWAY) and all(e[1] and e[2] for e in ext), f'it lists the {len(AWAY)} on another site, each saying so')
     P = (json.load(open(CFG)).get('parent') or None) if os.path.exists(CFG) else None
-    check(pg.locator('.sitebar a').count() == (1 if P else 0) and (not P or pg.locator('.sitebar a').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
+    check(pg.locator('.sitebar .rb-back').count() == (1 if P else 0) and (not P or pg.locator('.sitebar .rb-back').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
     icons = pg.eval_on_selector_all('link[rel~="icon"], link[rel="apple-touch-icon"]', 'els => els.map(e => e.getAttribute("href"))')
     check(sorted(icons) == ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] and all(open(os.path.join(SITE, f), 'rb').read(4) == b'\x89PNG' for f in icons),
           'the front page has its own Home Screen icon, not an app\'s')
@@ -133,7 +133,7 @@ with sync_playwright() as p:
             if not mine: check(not os.path.exists(f), f'{c["folder"]}/: no page for an empty category'); continue
             pg.goto(BASE + c['folder'] + '/'); pg.wait_for_timeout(300)
             got = sorted(h if h.startswith('https://') else h.strip('/').split('/')[-1] for h in pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href"))'))
-            check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.sitebar a').get_attribute('href') == '../'
+            check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.sitebar .rb-back').get_attribute('href') == '../'
                   and pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{c["folder"]}/: lists its {len(mine)} app{"s" if len(mine) != 1 else ""}, with a way back')
             for a in LOCALS:
                 if catof(a) and catof(a)[0] == c['name']:
@@ -164,7 +164,7 @@ with sync_playwright() as p:
         check(pg.locator('#disBackup').is_visible() and pg.locator('#disStart').is_visible() and not ins.is_visible(), 'Saves opens Start Straight In and Back Up My Saves, and closes Instructions')
     bc.click(); pg.wait_for_timeout(150)
     check(crd.is_visible() and not ins.is_visible() and all(x in crd.inner_text() for x in ['Dave Schwartz'] + json.load(open(CFG)).get('credits', []) + ([app['version']] if app else [])), 'Credits opens with every line, and closes Instructions')
-    check(pg.evaluate("[...document.querySelectorAll('.sitebar a,.sitebar button')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), 'every button in the bar fits the phone')
+    check(pg.evaluate("[...document.querySelectorAll('.sitebar .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), 'every button in the bar fits the phone')
     check(pg.locator('.sitebar').bounding_box()['height'] >= 44, 'the bar is tall enough to show its buttons')
     con = json.load(open(CFG)).get('contact') if os.path.exists(CFG) else None
     if con: check(crd.locator('a').get_attribute('href') == con['url'], 'Credits has the contact link')
@@ -260,12 +260,13 @@ with sync_playwright() as p:
         flag = "Object.defineProperty(navigator,'standalone',{get:()=>true});sessionStorage.setItem('dis:in','1');"
         # kit 1.10 (core 1.7): an app the generator made has the DIS slot: ‹ DIS starts its header, ↻ is in This Version, nothing floats
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init=flag)
-        back = pg.locator('header [data-hub="back-icon"] a')
+        back = pg.locator('#ribbon .rb-back')
         check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == BACK('tig') and card(pg).count() == 0,
-              f'tig: ‹ {S} starts the header, no floating bar, no card')
+              f'tig: ‹ {S} is in the ribbon, no floating bar, no card')
+        check(pg.locator('header [data-hub] a').count() == 0 and pg.locator('#ribbon .rb-row > button', has_text='↻').count() == 1, f'tig: one ‹ {S} and one ↻, both in the ribbon')
         bb = back.bounding_box(); h1 = pg.locator('header h1').bounding_box()
         check(bb['height'] >= 43.5 and bb['width'] >= 43.5 and bb['y'] + bb['height'] <= h1['y'] + 1, f'tig: ‹ {S} is at least 44 px and sits above the title')
-        pg.keyboard.press('Tab'); check(pg.evaluate("document.activeElement && document.activeElement.closest('[data-hub]') !== null"), f'tig: ‹ {S} comes first in tab order')
+        pg.keyboard.press('Tab'); check(pg.evaluate("document.activeElement && document.activeElement.closest('#ribbon') !== null"), f'tig: ‹ {S} comes first in tab order')
         pg.screenshot(path=os.path.join(OUT, 'phone-in-dis-tig.png'))
         pg.evaluate("for (const id of ['aboutAll','aboutBox']) document.getElementById(id).open = true")
         fr = pg.locator('#aboutBox [data-hub="fresh"] button')
@@ -275,13 +276,13 @@ with sync_playwright() as p:
         check(not errs, 'tig: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         # a game on the game core (Miko 0.6): ‹ {S} and ↻ in the menu's top row, Back to {S} on the pause screen, nothing floating
         ctx, pg, errs = open_as(br, 'iphone', 'miko/', init=flag)
-        icons = pg.locator('#panel [data-hub="icons"] a')
+        icons = pg.locator('#ribbon .rb-back')
         check(pg.locator('#hh-bar').count() == 0 and icons.count() >= 1 and icons.first.inner_text() == '‹ ' + S and card(pg).count() == 0,
-              f'miko: ‹ {S} in the menu, no floating bar, no card')
+              f'miko: ‹ {S} in the ribbon over the menu, no floating bar, no card')
         ib = icons.first.bounding_box(); check(ib['height'] >= 43.5 and ib['width'] >= 43.5, f'miko: ‹ {S} is at least 44 px')
         check(not errs, 'miko: no console errors: ' + '; '.join(errs[:3])); ctx.close()
-        # apps the generator didn't make keep the floating bar until they move onto the core
-        for f in ['fig', 'seventh']:
+        # an app held back from the ribbon ("ribbon": false in site.json) keeps the floating bar
+        for f in [a['folder'] for a in json.load(open(CFG))['apps'] if a.get('ribbon') is False and a.get('folder') in ('fig', 'seventh')]:
             ctx, pg, errs = open_as(br, 'iphone', f + '/', init=flag)
             bar = pg.locator('#hh-bar'); back = bar.locator('a')
             check(bar.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == BACK(f) and card(pg).count() == 0, f'{f}: ‹ {S} at the top left, no card')
@@ -290,9 +291,29 @@ with sync_playwright() as p:
                 back.click(); pg.wait_for_timeout(500); check(pg.url == BASE + BACK(f)[3:], f'‹ {S} goes back to the list' + (' of its category' if BACK(f) != '../' else ''))
             check(not errs, f'{f}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init="Object.defineProperty(navigator,'standalone',{get:()=>true});")
-        check(pg.locator('#hh-bar').count() == 0 and pg.locator('[data-hub] a').count() == 0 and pg.locator('[data-hub="back-icon"]').is_hidden(),
-              f'installed on its own (not from {S}): no ‹ {S} button anywhere, since it would leave the app'); ctx.close()
+        check(pg.locator('#hh-bar').count() == 0 and pg.locator('[data-hub] a').count() == 0 and pg.locator('#ribbon .rb-back').count() == 1 and pg.locator('#ribbon .rb-row > button', has_text='↻').count() == 0,
+              f'installed on its own (not from {S}): the ribbon has ‹ {S} and no ↻'); ctx.close()
 
+    # 1.18: the ribbon and Share, on every page of the site
+    print('== the ribbon and Share')
+    C = json.load(open(CFG)) if os.path.exists(CFG) else {}
+    ctx, pg, errs = open_as(br, 'android', '', init="window.__sent=[];navigator.share=async d=>{window.__sent.push(d)};")
+    PAGES = [''] + [h + '/' for h in HUBS] + [a['folder'] + '/' for a in C.get('apps', []) if a.get('folder') and a.get('ribbon') is not False]
+    wrong = []
+    for u in PAGES:
+        pg.goto(BASE + u + '?shared=x#k=SECRET', wait_until='domcontentloaded')
+        btn = pg.locator('#ribbon [data-share]')
+        app = next((a for a in C.get('apps', []) if a.get('folder') and a['folder'] + '/' == u), {})
+        if C.get('share') is not True or app.get('share') is False:
+            if btn.count(): wrong.append(u + ' has Share')
+            continue
+        if btn.count() != 1: wrong.append(u + ' has no Share'); continue
+        sent = pg.evaluate("async()=>{document.querySelector('#ribbon [data-share]').click();await 0;return window.__sent}")
+        if len(sent) != 1 or sent[0]['url'] != C['base'] + u or 'SECRET' in json.dumps(sent) or not sent[0]['title']: wrong.append(u + ' ' + json.dumps(sent))
+    check(not wrong, f'{len(PAGES)} pages: Share sends the page\'s public address, never what comes after ? or #' + (': ' + '; '.join(wrong[:3]) if wrong else ''))
+    for a in C.get('apps', []):
+        if a.get('ribbon') is False: check('id="ribbon"' not in open(os.path.join(SITE, a['folder'], 'index.html'), encoding='utf-8').read(), a['folder'] + ': held back, no ribbon')
+    ctx.close()
     print('== Android Chrome')
     ctx, pg, errs = open_as(br, 'android', 'tig/')
     t = card(pg).inner_text(); check('Add to Home screen' in t and 'Install app' in t, 'Android steps without an install prompt')

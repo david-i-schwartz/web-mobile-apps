@@ -4,11 +4,12 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "date": "25 Dec 2026",
-    "changes": "One bar at the top of every page holds the way back to DIS, Instructions, Saves, and the new Credits. Categories are in A to Z order, and Mechanics Overlay Lab has its new name, Mechanics Overlay Tutorial."
+    "changes": "Share, in the bar at the top, sends a link to this page, a category, or almost any app or game by text or email. The bar now looks the same everywhere."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
+  "share": true,
   "accent": "#3D4FB5",
   "foot": "Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.",
   "contact": {
@@ -212,7 +213,7 @@
     },
     {
       "file": "src/torah-tutor.html",
-      "folder": "torah-tutor",
+      "folder": "torah-tutor", "ribbon": false,
       "code": "TORAH",
       "name": "Torah Tutor",
       "tagline": "Karaoke-style Torah trope practice: sing along, one word at a time, build from the end, slow it down, loop any part. Lessons come from Torah Tutor Teacher.",
@@ -222,7 +223,7 @@
     },
     {
       "file": "src/torah-teacher.html",
-      "folder": "torah-teacher",
+      "folder": "torah-teacher", "ribbon": false,
       "code": "TTEACH",
       "name": "Torah Tutor Teacher",
       "tagline": "Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.",
@@ -250,7 +251,7 @@
     },
     {
       "file": "src/seventh.html",
-      "folder": "seventh",
+      "folder": "seventh", "ribbon": false,
       "code": "SEV",
       "name": "Seventh",
       "tagline": "A short platformer about rest: gather manna for six days, and on the seventh, stop.",
@@ -306,7 +307,7 @@
     },
     {
       "file": "src/ipar.html",
-      "folder": "ipar",
+      "folder": "ipar", "ribbon": false,
       "code": "IPAR",
       "name": "Image, Preserve, Analyze, Report",
       "tagline": "A playable digital-forensics case: image, preserve, analyze and report on a real disk image.",
@@ -351,7 +352,7 @@
     },
     {
       "file": "src/viz.html",
-      "folder": "viz",
+      "folder": "viz", "ribbon": false,
       "code": "VIZ",
       "name": "Live Visualizer",
       "tagline": "Turn a microphone, audio file or silent demo into live visuals on a laptop or phone. Mix in your own photos and videos.",
@@ -475,7 +476,7 @@
     },
     {
       "file": "src/five-oclock.html",
-      "folder": "five-oclock",
+      "folder": "five-oclock", "ribbon": false,
       "code": "SHAVE",
       "name": "Five O'Clock Shadow of the Colossus",
       "tagline": "Climb three giant, grumpy colossi and shave them before five o'clock. An unofficial parody.",

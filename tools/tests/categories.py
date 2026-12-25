@@ -43,7 +43,7 @@ check(tiles == ['bead-craft/', 'https://example.org/'], 'a tile per category wit
 check('id="find"' in idx and 'id="found" hidden' in idx and 'href="tig/"' in idx, 'Find an App, with every app listed (hidden) for it')
 check(not os.path.exists(os.path.join(d, 'out', 'empty')), 'no page for an empty category')
 hub = read(d, 'out', 'bead-craft', 'index.html')
-check('<h1>Bead &amp; Craft</h1>' in hub and 'href="../tig/"' in hub and 'src="../tig/icon-192.png"' in hub and '<a href="../">‹ EXL</a>' in hub,
+check('<h1>Bead &amp; Craft</h1>' in hub and 'href="../tig/"' in hub and 'src="../tig/icon-192.png"' in hub and 'class="rb-back" href="../">‹ EXL</a>' in hub,
       'the category page lists TIG by ../ links, with ‹ EXL back to the front page')
 check('href="../manifest.webmanifest"' in hub and 'href="../install/"' in hub and 'id="disBackup"' not in hub and 'class="tile"' not in hub,
       'it links the launcher\'s manifest and Show Me How, without the saves section or tiles')
@@ -65,7 +65,7 @@ check('>2 apps<' in idx, 'the tile counts it')
 check(sorted(x for x in os.listdir(os.path.join(d, 'out')) if os.path.isdir(os.path.join(d, 'out', x))) == ['bead-craft', 'install', 'tig'], 'no folder is made for it')
 check('<option value="tig">' in idx and 'FAR: Far Away Lab</option>' not in idx, 'Start Straight In offers only apps on this site')
 check('[FAR](https://example.org/lab/): Far Away Lab, on another site' in rd, 'the README says it is on another site')
-check('<a href="https://example.org/top/">‹ TOP</a>' in idx and '‹ TOP' not in hub and '<a href="../">‹ EXL</a>' in hub, 'the front page links back to the site it belongs to; category pages still go to the front page')
+check('class="rb-back" href="https://example.org/top/">‹ TOP</a>' in idx and '‹ TOP' not in hub and 'class="rb-back" href="../">‹ EXL</a>' in hub, 'the front page links back to the site it belongs to; category pages still go to the front page')
 
 print('== mistakes stop the build with a plain message')
 for name, cfg, want in [

@@ -113,3 +113,7 @@ padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--s
 .nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
 .nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
 .nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+
+/* 1.18: the site's ribbon sits above the menu, the pause screen and the end screens, never over play */
+body.playing #ribbon.in-game{display:none}
+#ribbon.in-game~#overlay{padding-top:calc(64px + var(--sat))}

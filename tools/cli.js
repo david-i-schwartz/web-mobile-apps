@@ -40,6 +40,8 @@ function writeWeb(html,out,given){
    site's address for them written into their spec first, so a phone's file preview can point people to the real app. */
 function site(cfg,dir,out){
   const base=(cfg.base||'').replace(/\/?$/,'/'),apps=[];fs.mkdirSync(out,{recursive:true});
+  /* 1.18: Share is off unless site.json says "share": true, so a private site never offers a link */
+  const shareOn=cfg.share===true;if(shareOn&&!/^https:\/\//.test(base))fail('"share": true needs a "base" address that starts with https://.');
   /* 1.12: categories. Each listed category needs a folder name of its own; an app's category must be one of them */
   const catList=(cfg.categories||[]).map(c=>typeof c==='string'?{name:c}:c).filter(c=>c&&String(c.name||'').trim());
   const catFolder=n=>{const c=catList.find(x=>String(x.name).trim()===n);return c&&!c.link?String(c.folder).trim():null};
@@ -74,13 +76,15 @@ function site(cfg,dir,out){
     /* the app's ‹ DIS button goes to its first category's hub, when there is one */
     const home=W.catsOf(a).map(catFolder).find(Boolean);
     const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',back:home?'../'+home+'/':'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
-    const r=writeWeb(html,path.join(out,f),{...a,url,hub});apps.push({...r.info,folder:f,section:a.section,category:a.category});
+    /* 1.18: the ribbon: ‹ goes to the app's category page (or the front page), and Share sends the app's public address */
+    const ribbon=cfg.ribbon===false||a.ribbon===false?null:{back:{short:cfg.app?cfg.app.short:cfg.short||cfg.title,name:cfg.app?cfg.app.name:cfg.title,url:home?'../'+home+'/':'../'},share:shareOn&&a.share!==false};
+    const r=writeWeb(html,path.join(out,f),{...a,url,hub,ribbon});apps.push({...r.info,folder:f,section:a.section,category:a.category});
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
   }
   const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
   for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder||x.code).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
-  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact};
+  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact,share:shareOn,base};
   fs.writeFileSync(path.join(out,'index.html'),W.siteIndex(siteInfo,apps,files));
   /* 1.12: one hub page per category, in its own folder */
   for(const c of cats){if(c.link)continue;

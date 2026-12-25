@@ -123,7 +123,48 @@ self.addEventListener('fetch',e=>{
 }
 
 /* ---------- one app's web folder ---------- */
-const HOME_JS_NAME='core/home.js';
+const HOME_JS_NAME='core/home.js',RIBBON_JS_NAME='core/ribbon.js';
+/* ---------- 1.18: the ribbon. One bar, the same on the front page, a category page, an app and a game: the way back at the left, the
+   page's own part in the middle (a site page's buttons, or an app's name), and Share at the right end.
+   o = {kind: 'site'|'app'|'game', label, full, back:{url,short,name}, middle: html, share:{short,url,title,text,note} or null}. The colours
+   are its own, so an app's styles don't change it. Share is left out unless the site has a public address and "share": true in
+   site.json; an app's entry can say "share": false. ---------- */
+const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
+#ribbon *{box-sizing:border-box}#ribbon [hidden]{display:none!important}
+#ribbon.in-app{position:relative}#ribbon.in-game{position:fixed}
+#ribbon .rb-row{display:flex;align-items:center;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px}
+#ribbon.in-app .rb-row{max-width:1180px}
+#ribbon .rb-row>a,#ribbon .rb-row>button,#ribbon-share .rb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--rbi);font:650 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}
+#ribbon .rb-mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--rbm);font-size:15px}#ribbon .rb-mid b{color:var(--rbi)}
+#ribbon svg{width:20px;height:20px;flex:none;display:block}
+#ribbon .rb-row>button[aria-expanded="true"]{background:var(--rbi);color:var(--rb)}
+#ribbon .rb-row>a:hover,#ribbon .rb-row>button[aria-expanded="false"]:hover,#ribbon-share .rb-b:hover{background:var(--rbc)}
+#ribbon a:focus-visible,#ribbon button:focus-visible,#ribbon input:focus-visible{outline:3px solid var(--rba);outline-offset:-2px}
+#ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
+#ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
+#ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
+#ribbon .rb-sp{flex:1}
+@media (max-width:480px){#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}
+@media print{#ribbon{display:none}}`;
+/* three joined dots, not the square with an arrow: that one is the iPhone's own Share, which the Home Screen steps point to */
+const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg>';
+function ribbon(o){
+  const s=o.share,what=s?esc(s.short):'';
+  return`<nav id="ribbon" class="sitebar${o.kind==='site'?'':' in-app'+(o.kind==='game'?' in-game':'')}" aria-label="${esc(o.label)}">
+  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name?` aria-label="Back to ${esc(o.back.name)}"`:''}>‹ ${esc(o.back.short)}</a>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}</div>${s?`
+  <div id="ribbon-share" role="group" aria-label="Share ${what}" hidden>
+    <p class="rb-h">Share ${what}</p>
+    <p>${s.note||`This sends a link that opens ${what}. Nothing you’ve made or saved goes with it.`}</p>
+    <input type="text" readonly value="${esc(s.url)}" aria-label="Link to ${what}">
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>
+  </div>`:''}
+</nav>`;
+}
+const ribbonJs=files=>files[RIBBON_JS_NAME].replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--')+'\nsiteRibbon();';
 function webFolder(html,given,files){
   const info=infoOf(html,given),ink=inkFor(info.accent);
   const head=`<link rel="manifest" href="manifest.webmanifest">
@@ -146,6 +187,13 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
      so browsers don't ask the site for a missing /favicon.ico */
   const tab=/<link\b[^>]*\brel\s*=\s*["']?(?:shortcut\s+)?icon\b/i.test(html)?'':'<link rel="icon" href="icon-192.png" sizes="192x192">\n';
   let page=html;
+  /* 1.18: the ribbon, first thing in the body. The app's own file isn't changed */
+  if(given&&given.ribbon){const r=given.ribbon,game=info.generated&&info.spec.kind==='game';
+    const nav=ribbon({kind:game?'game':'app',label:info.code,back:r.back,middle:`<span class="rb-mid"><b>${esc(info.code)}</b><span class="rb-n"> ${esc(info.name)}</span></span>`,
+      share:r.share&&info.url?{short:info.code,url:info.url,title:`${info.code}: ${info.name}`,text:info.tagline||''}:null});
+    const put='<style id="ribbon-css">'+RIBBON_CSS+'</style>\n<noscript><style>#ribbon.in-game,#ribbon .rb-share{display:none!important}</style></noscript>\n'+nav+'\n<script>(function(){'+ribbonJs(files)+'})();</script>\n';
+    const m=/<body\b[^>]*>/i.exec(page);if(!m)throw new Error(info.code+' has no <body> tag to put the ribbon in');
+    page=page.slice(0,m.index+m[0].length)+'\n'+put+page.slice(m.index+m[0].length)}
   page=page.includes('</head>')?page.replace('</head>',head+tab+hub+'</head>'):head+tab+hub+page;
   const at=page.lastIndexOf('</body>');page=at<0?page+helper+sw:page.slice(0,at)+helper+sw+page.slice(at);
   const manifest={name:`${info.code}: ${info.name}`,short_name:info.code,description:info.tagline||undefined,start_url:'./',scope:'./',display:'standalone',
@@ -380,7 +428,7 @@ ${cardsOf(g.apps)}
         <summary>iPhone or iPad</summary>
         <ol>
           <li>Open this page in <b>Safari</b> or <b>Chrome</b>. If it opened inside Gmail, Facebook, Instagram or another app, tap that app’s menu (${I.dots} three dots or ${I.compass} a compass) and choose <b>Open in Safari</b>. It may say Open in Browser.</li>
-          <li>Find ${I.share} <b>Share</b>, a square with an arrow pointing up.
+          <li>Find ${I.share} <b>Share</b>, a square with an arrow pointing up. It’s in the browser’s own bar. (Share at the top of this page only sends someone a link.)
             <ul>
               <li>In the bar at the bottom? Tap it.</li>
               <li>${I.dots} Three dots to the right of the address bar instead? Tap them, then tap <b>Share</b>.</li>
@@ -430,10 +478,12 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
       <p class="sub">${esc(site.foot)}</p>`:''}
     </div>
   </section>`;
-  const bar=`<nav class="sitebar" aria-label="${esc(what)}">
-  <div>${back?`<a href="${esc(back.url)}">‹ ${esc(back.short)}</a>`:''}<button type="button" aria-expanded="false" aria-controls="instructions">${I.info}Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button></div>
-</nav>
-<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none}</style></noscript>`;
+  /* 1.18: the site's own pages use the same ribbon as the apps, with Share for this page */
+  const pageUrl=site.share&&/^https:/.test(site.base||'')?site.base+(hub?hub.folder+'/':''):'',pageName=hub?hub.name:app?app.name:site.title;
+  const bar=`${ribbon({kind:'site',label:what,full:true,back:back&&{short:back.short,url:back.url},
+    middle:`<span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions">Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button>`,
+    share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.'}:null})}
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>`;
   return`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -467,12 +517,7 @@ ${css.trim()}
 .howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
 .dev>summary::-webkit-details-marker{display:none}
 .howto{scroll-margin-top:62px}.howto:focus{outline:none}
-.sitebar{position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 0 0;background:var(--panel);border-bottom:1px solid var(--line)}
-.sitebar>div{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px;box-sizing:border-box}
-.sitebar a,.sitebar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
-.sitebar a{margin-right:auto}.sitebar button[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
-.sitebar a:hover,.sitebar button[aria-expanded="false"]:hover{background:var(--chip)}
-.sitebar a:focus-visible,.sitebar button:focus-visible{outline:3px solid var(--accent);outline-offset:-1px}
+${RIBBON_CSS}
 .howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
 .dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
@@ -516,12 +561,13 @@ ${listing}
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
   if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
   /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
-  var bs=[].slice.call(document.querySelectorAll('.sitebar button'));
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button[aria-controls]'));
   function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
     if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
   bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
   function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
   window.addEventListener('hashchange',hash);hash();
+${ribbonJs(files)}
 })();
 </script>
 </body>
@@ -530,7 +576,7 @@ ${listing}
 }
 
 const SITE_ICONS=[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}];
-const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME};
+const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME,RIBBON_JS_NAME};
 root.AppWeb=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

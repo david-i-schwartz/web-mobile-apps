@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6B3A7D">
-<meta name="generator" content="Manifest 1.17">
+<meta name="generator" content="Manifest 1.18">
 <title>GSG: GCCIS Seed Grant Helper</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236B3A7D%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EGSG%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -169,12 +169,12 @@
  "key": "gsg:",
  "oldKeys": [],
  "ext": ".gsg.json",
- "core": "1.7.3",
- "generator": "1.17"
+ "core": "1.8",
+ "generator": "1.18"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.17 (core 1.7.3). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.18 (core 1.8). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -461,6 +461,77 @@ ul.saved{list-style:none;margin:8px 0;padding:0!important}
 <script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../rit-stuff/","how":"../install/","flag":"dis:in"};</script>
 </head>
 <body>
+<style id="ribbon-css">#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
+#ribbon *{box-sizing:border-box}#ribbon [hidden]{display:none!important}
+#ribbon.in-app{position:relative}#ribbon.in-game{position:fixed}
+#ribbon .rb-row{display:flex;align-items:center;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px}
+#ribbon.in-app .rb-row{max-width:1180px}
+#ribbon .rb-row>a,#ribbon .rb-row>button,#ribbon-share .rb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--rbi);font:650 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}
+#ribbon .rb-mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--rbm);font-size:15px}#ribbon .rb-mid b{color:var(--rbi)}
+#ribbon svg{width:20px;height:20px;flex:none;display:block}
+#ribbon .rb-row>button[aria-expanded="true"]{background:var(--rbi);color:var(--rb)}
+#ribbon .rb-row>a:hover,#ribbon .rb-row>button[aria-expanded="false"]:hover,#ribbon-share .rb-b:hover{background:var(--rbc)}
+#ribbon a:focus-visible,#ribbon button:focus-visible,#ribbon input:focus-visible{outline:3px solid var(--rba);outline-offset:-2px}
+#ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
+#ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
+#ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
+#ribbon .rb-sp{flex:1}
+@media (max-width:480px){#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}
+@media print{#ribbon{display:none}}</style>
+<noscript><style>#ribbon.in-game,#ribbon .rb-share{display:none!important}</style></noscript>
+<nav id="ribbon" class="sitebar in-app" aria-label="GSG">
+  <div class="rb-row"><a class="rb-back" href="../rit-stuff/" aria-label="Back to Dave&#39;s Interesting Stuff">‹ DIS</a><span class="rb-mid"><b>GSG</b><span class="rb-n"> GCCIS Seed Grant Helper</span></span><button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share GSG" data-url="https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/" data-title="GSG: GCCIS Seed Grant Helper" data-text="Turn the GCCIS Dean’s Office seed funding call into a finished proposal: pick the right award, write each part it asks for, check the budget and the page limit, and get the emails and reports ready. Everything stays in this browser."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg><span class="rb-w">Share</span></button></div>
+  <div id="ribbon-share" role="group" aria-label="Share GSG" hidden>
+    <p class="rb-h">Share GSG</p>
+    <p>This sends a link that opens GSG. Nothing you’ve made or saved goes with it.</p>
+    <input type="text" readonly value="https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/" aria-label="Link to GSG">
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>
+  </div>
+</nav>
+<script>(function(){/* ---------- the ribbon: one bar at the top of every page of a site (1.18) ----------
+   The site build (web.js, ribbon()) writes the bar into the front page, the category pages and every app and game, whoever made
+   them; this script runs its Share button and fits the bar to a page it didn't make. It isn't part of an app's own file.
+   Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
+   bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
+   On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message. */
+function siteRibbon(){
+  const d=document,bar=d.getElementById('ribbon');if(!bar)return;
+  /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
+  if(bar.classList.contains('in-app')&&!bar.classList.contains('in-game')){
+    const fit=()=>{bar.style.margin=bar.style.width='';const w=d.documentElement.clientWidth,r=bar.getBoundingClientRect(),cs=getComputedStyle(d.body),top=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.marginTop)||0);
+      if(Math.abs(r.left)>0.5||Math.abs(r.width-w)>0.5){bar.style.width=w+'px';bar.style.marginLeft=-r.left+'px'}
+      if(top>0){bar.style.marginTop=-top+'px';bar.style.marginBottom=top+'px'}};
+    fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);   /* the page below isn't drawn yet the first time */
+  }
+  const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
+  const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
+  const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button,a').focus()}};
+  const body=(text?text+'\n\n':'')+url;
+  box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
+  const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  btn.addEventListener('click',async()=>{
+    if(!box.hidden){open(false);return}
+    if(phone&&navigator.share){try{await navigator.share({title,text:text||title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    open(true);
+  });
+  box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied. Paste it into an email or a text.'}
+    catch(x){const f=box.querySelector('input');f.focus();f.select();msg.textContent='Copy the link in the box above.'}
+  });
+  box.querySelector('[data-by=close]').addEventListener('click',()=>{open(false);btn.focus()});
+  /* keys typed here are for the panel, not for a game underneath */
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}e.stopPropagation()});
+  d.addEventListener('pointerdown',e=>{if(!box.hidden&&!bar.contains(e.target))open(false)});
+}
+
+siteRibbon();})();</script>
+
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so GSG can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/">https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/</a></p></div>
 <header>
   <div class="hub-top" data-hub="back-icon"></div>
@@ -712,10 +783,10 @@ ul.saved{list-style:none;margin:8px 0;padding:0!important}
     </details>
   </div>
 </main>
-<p class="foot">GSG 0.1, made with Manifest 1.17. One file, no server: everything stays in this browser.</p>
+<p class="foot">GSG 0.1, made with Manifest 1.18. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* GSG: GCCIS Seed Grant Helper 0.1. Made with Manifest 1.17 (core 1.7.3).
+/* GSG: GCCIS Seed Grant Helper 0.1. Made with Manifest 1.18 (core 1.8).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -930,7 +1001,7 @@ function homeHint(cfg){
     return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
   }
   function steps(){
-    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep()+(d.querySelector('#ribbon [data-share]')?' Use the browser’s own Share, not the one at the top of this page.':''),
       `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
       'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
     if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
@@ -1015,11 +1086,13 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
   const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
   const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  const rib=d.getElementById('ribbon');
   function fillHub(root){
     root=root||d;
     root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
       el.setAttribute('data-hub-done','');
       if(!inHub){el.hidden=true;el.innerHTML='';return}
+      if(rib&&/^(icons|back-icon)$/.test(el.getAttribute('data-hub'))){el.hidden=true;el.innerHTML='';return}   /* 1.18: the ribbon has them */
       const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
       const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
       const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
@@ -1031,7 +1104,10 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
   }
   homeHint.fill=fillHub;homeHint.inHub=inHub;
   const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
-  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+  /* 1.18: with the site's ribbon, ‹ is always there (asking first in a game), and ↻ joins it inside the launcher; nothing floats */
+  if(rib){const a=rib.querySelector('.rb-back');if(a)a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=a.href}))ev.preventDefault()});
+    if(inHub){const b=d.createElement('button');b.type='button';b.textContent='↻';b.setAttribute('aria-label','Get the newest version of '+code);freshBy(b,null);if(a)a.after(b);else rib.querySelector('.rb-row').prepend(b)}}
+  if(inHub&&!rib&&!slots&&!d.getElementById('hh-bar')){
     const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
     bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
     backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);

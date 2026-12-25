@@ -294,6 +294,7 @@ function showPanel(name){
   panelName=name;
   const ov=$('overlay'),pn=$('panel'),on=!!name;
   ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  document.body.classList.toggle('playing',!on);   /* the site's ribbon hides while playing */
   $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
   if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
   const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
