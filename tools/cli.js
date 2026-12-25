@@ -77,7 +77,7 @@ function site(cfg,dir,out){
     const home=W.catsOf(a).map(catFolder).find(Boolean);
     const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',back:home?'../'+home+'/':'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
     /* 1.18: the ribbon: ‹ goes to the app's category page (or the front page), and Share sends the app's public address */
-    const ribbon=cfg.ribbon===false||a.ribbon===false?null:{back:{short:cfg.app?cfg.app.short:cfg.short||cfg.title,name:cfg.app?cfg.app.name:cfg.title,url:home?'../'+home+'/':'../'},share:shareOn&&a.share!==false};
+    const ribbon=cfg.ribbon===false||a.ribbon===false?null:{back:{short:cfg.app?cfg.app.short:cfg.short||cfg.title,name:cfg.app?cfg.app.name:cfg.title,url:home?'../'+home+'/':'../',logo:cfg.app&&cfg.app.logo?W.logoSvg(cfg.app.short,catList.map(c=>c.accent)):''},share:shareOn&&a.share!==false};
     const r=writeWeb(html,path.join(out,f),{...a,url,hub,ribbon});apps.push({...r.info,folder:f,section:a.section,category:a.category});
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);

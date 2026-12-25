@@ -93,6 +93,9 @@ def open_as(br, who, path, w=390, h=844, touch=True, init='', js=True):
     return ctx, pg, errs
 card = lambda pg: pg.locator('#hh')
 
+# the way back says ‹ DIS, or shows the bead logo with a spoken name
+says_back = lambda a: a.inner_text() == '‹ ' + S or a.inner_text().strip() == '‹' and a.locator('.rb-logo').count() == 1 and a.get_attribute('aria-label').startswith('Back to ' + S)
+
 with sync_playwright() as p:
     br = p.chromium.launch()
     print('== the front page')
@@ -261,7 +264,7 @@ with sync_playwright() as p:
         # kit 1.10 (core 1.7): an app the generator made has the DIS slot: ‹ DIS starts its header, ↻ is in This Version, nothing floats
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init=flag)
         back = pg.locator('#ribbon .rb-back')
-        check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and back.inner_text() == '‹ ' + S and back.get_attribute('href') == BACK('tig') and card(pg).count() == 0,
+        check(pg.locator('#hh-bar').count() == 0 and back.is_visible() and says_back(back) and back.get_attribute('href') == BACK('tig') and card(pg).count() == 0,
               f'tig: ‹ {S} is in the ribbon, no floating bar, no card')
         check(pg.locator('header [data-hub] a').count() == 0 and pg.locator('#ribbon .rb-row > button', has_text='↻').count() == 1, f'tig: one ‹ {S} and one ↻, both in the ribbon')
         bb = back.bounding_box(); h1 = pg.locator('header h1').bounding_box()
@@ -277,7 +280,7 @@ with sync_playwright() as p:
         # a game on the game core (Miko 0.6): ‹ {S} and ↻ in the menu's top row, Back to {S} on the pause screen, nothing floating
         ctx, pg, errs = open_as(br, 'iphone', 'miko/', init=flag)
         icons = pg.locator('#ribbon .rb-back')
-        check(pg.locator('#hh-bar').count() == 0 and icons.count() >= 1 and icons.first.inner_text() == '‹ ' + S and card(pg).count() == 0,
+        check(pg.locator('#hh-bar').count() == 0 and icons.count() >= 1 and says_back(icons.first) and card(pg).count() == 0,
               f'miko: ‹ {S} in the ribbon over the menu, no floating bar, no card')
         ib = icons.first.bounding_box(); check(ib['height'] >= 43.5 and ib['width'] >= 43.5, f'miko: ‹ {S} is at least 44 px')
         check(not errs, 'miko: no console errors: ' + '; '.join(errs[:3])); ctx.close()
@@ -299,9 +302,13 @@ with sync_playwright() as p:
     C = json.load(open(CFG)) if os.path.exists(CFG) else {}
     ctx, pg, errs = open_as(br, 'android', '', init="window.__sent=[];navigator.share=async d=>{window.__sent.push(d)};")
     PAGES = [''] + [h + '/' for h in HUBS] + [a['folder'] + '/' for a in C.get('apps', []) if a.get('folder') and a.get('ribbon') is not False]
-    wrong = []
+    LOGO = (C.get('app') or {}).get('logo') is True
+    wrong = []; plain = []
     for u in PAGES:
         pg.goto(BASE + u + '?shared=x#k=SECRET', wait_until='domcontentloaded')
+        # 1.19: the bead logo: at the right end of the front page's bar, and in the way back everywhere else
+        want = [0, 0] if not LOGO else [1, 0] if u == '' else [0, 1]
+        if [pg.locator('#ribbon .rb-row > .rb-home:last-child .rb-logo').count(), pg.locator('#ribbon .rb-back .rb-logo').count()] != want or not pg.evaluate("[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})"): plain.append(u or 'front page')
         btn = pg.locator('#ribbon [data-share]')
         app = next((a for a in C.get('apps', []) if a.get('folder') and a['folder'] + '/' == u), {})
         if C.get('share') is not True or app.get('share') is False:
@@ -311,6 +318,7 @@ with sync_playwright() as p:
         sent = pg.evaluate("async()=>{document.querySelector('#ribbon [data-share]').click();await 0;return window.__sent}")
         if len(sent) != 1 or sent[0]['url'] != C['base'] + u or 'SECRET' in json.dumps(sent) or not sent[0]['title']: wrong.append(u + ' ' + json.dumps(sent))
     check(not wrong, f'{len(PAGES)} pages: Share sends the page\'s public address, never what comes after ? or #' + (': ' + '; '.join(wrong[:3]) if wrong else ''))
+    check(not plain, f'{len(PAGES)} pages: ' + ('the bead logo is in its place, and' if LOGO else 'no logo, and') + ' the bar fits the phone' + (': ' + '; '.join(plain[:5]) if plain else ''))
     for a in C.get('apps', []):
         if a.get('ribbon') is False: check('id="ribbon"' not in open(os.path.join(SITE, a['folder'], 'index.html'), encoding='utf-8').read(), a['folder'] + ': held back, no ribbon')
     ctx.close()

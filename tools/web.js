@@ -51,6 +51,19 @@ function siteIconPixels(size,accent){
   for(let r=-1;r<=1;r++)for(let c=-1;c<=1;c++)bead(px,size,ink,size/2+c*step,size/2+r*step,R,H);
   return px;
 }
+/* ---------- 1.19: a site's logo: its short name in fuse beads, one hole through each, with the letters of the icons. Its colours are the
+   category tiles' own, sorted by hue and swept across the letters, so a new category adds its colour by itself. Each colour also
+   has a lighter one for dark mode. "logo": true in site.json's "app" turns it on. ---------- */
+const hueOf=h=>{const[r,g,b]=rgbOf(h).map(v=>v/255),m=Math.max(r,g,b),d=m-Math.min(r,g,b);return d?((m===r?(g-b)/d+6:m===g?(b-r)/d+2:(r-g)/d+4)*60)%360:0};
+const litFor=h=>{let c=rgbOf(h);for(let i=0;i<20&&contrast('#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),'#1C2029')<5.5;i++)c=c.map(v=>Math.round(v+(255-v)*0.12));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+function logoSvg(name,colours){
+  const chars=String(name).toUpperCase().split('').filter(c=>FONT[c]).slice(0,6),cols=chars.length*6-1;if(!chars.length)return'';
+  const paint=[...new Set((colours||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)).map(c=>c.toUpperCase()))].sort((a,b)=>hueOf(a)-hueOf(b)||(a<b?-1:1));if(!paint.length)paint.push('#3D4FB5');
+  const by=paint.map(()=>''),span=cols+6;   /* the sweep leans: a column to the right or a row down is one step */
+  chars.forEach((ch,i)=>{const f=FONT[ch];for(let y=0;y<7;y++)for(let c=0;c<5;c++)if(f[y*5+c]==='1'){const x=i*6+c;
+    by[Math.min(paint.length-1,Math.floor((x+y)*paint.length/span))]+=`M${x*10} ${y*10+5}a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0`}});
+  return`<svg class="rb-logo" viewBox="-.5 -.5 ${cols*10+1} 71" fill-rule="evenodd" aria-hidden="true">${by.map((d,i)=>d&&`<path style="--c:${paint[i]};--d:${litFor(paint[i])}" d="${d}"/>`).join('')}</svg>`;
+}
 /* ---------- PNG and ZIP, small and dependency-free (PNG compression comes from Node's zlib, passed in) ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
@@ -126,7 +139,8 @@ self.addEventListener('fetch',e=>{
 const HOME_JS_NAME='core/home.js',RIBBON_JS_NAME='core/ribbon.js';
 /* ---------- 1.18: the ribbon. One bar, the same on the front page, a category page, an app and a game: the way back at the left, the
    page's own part in the middle (a site page's buttons, or an app's name), and Share at the right end.
-   o = {kind: 'site'|'app'|'game', label, full, back:{url,short,name}, middle: html, share:{short,url,title,text,note} or null}. The colours
+   o = {kind: 'site'|'app'|'game', label, full, logo, back:{url,short,name,logo}, middle: html, share:{short,url,title,text,note} or null}. 1.19: a site's bead
+   logo (logoSvg) sits at the right end of its front page's bar, and stands in for the short name in ‹ everywhere else. The colours
    are its own, so an app's styles don't change it. Share is left out unless the site has a public address and "share": true in
    site.json; an app's entry can say "share": false. ---------- */
 const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
@@ -145,16 +159,18 @@ const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
-@media (max-width:480px){#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}}
-:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}
+#ribbon .rb-logo{width:auto;height:20px}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:359px){#ribbon .rb-home{display:none}}
+@media (max-width:480px){#ribbon .rb-home{padding:0 6px 0 4px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
 @media print{#ribbon{display:none}}`;
 /* three joined dots, not the square with an arrow: that one is the iPhone's own Share, which the Home Screen steps point to */
 const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg>';
 function ribbon(o){
   const s=o.share,what=s?esc(s.short):'';
   return`<nav id="ribbon" class="sitebar${o.kind==='site'?'':' in-app'+(o.kind==='game'?' in-game':'')}" aria-label="${esc(o.label)}">
-  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name?` aria-label="Back to ${esc(o.back.name)}"`:''}>‹ ${esc(o.back.short)}</a>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}</div>${s?`
+  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name||o.back.logo?` aria-label="Back to ${esc(o.back.logo?o.back.short+(o.back.name?', '+o.back.name:''):o.back.name)}"`:''}>‹ ${o.back.logo||esc(o.back.short)}</a>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}${o.logo?`<span class="rb-home" role="img" aria-label="${esc(o.label)} logo">${o.logo}</span>`:''}</div>${s?`
   <div id="ribbon-share" role="group" aria-label="Share ${what}" hidden>
     <p class="rb-h">Share ${what}</p>
     <p>${s.note||`This sends a link that opens ${what}. Nothing you’ve made or saved goes with it.`}</p>
@@ -468,6 +484,7 @@ ${cardsOf(g.apps)}
      also holds About This Version and the site's "foot" line. It stays at the top while the page
      scrolls, so nothing needs repeating at the bottom. site.json "credits" (a list of lines) adds to the lines made here. */
   const back=hub?{short:app?app.short:site.title,url:'../'}:site.parent||null,what=app?app.short:site.title;
+  const logo=app&&app.logo?logoSvg(app.short,(site.categories||[]).map(c=>c.accent)):'';
   const credits=`<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
     <div class="howto-body group">
       <h2>${esc(what)} Credits</h2>
@@ -480,7 +497,7 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
   </section>`;
   /* 1.18: the site's own pages use the same ribbon as the apps, with Share for this page */
   const pageUrl=site.share&&/^https:/.test(site.base||'')?site.base+(hub?hub.folder+'/':''):'',pageName=hub?hub.name:app?app.name:site.title;
-  const bar=`${ribbon({kind:'site',label:what,full:true,back:back&&{short:back.short,url:back.url},
+  const bar=`${ribbon({kind:'site',label:what,full:true,logo:hub?'':logo,back:back&&{short:back.short,url:back.url,logo:hub?logo:''},
     middle:`<span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions">Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button>`,
     share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.'}:null})}
 <noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>`;
@@ -576,7 +593,7 @@ ${ribbonJs(files)}
 }
 
 const SITE_ICONS=[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}];
-const api={iconPixels,siteIconPixels,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME,RIBBON_JS_NAME};
+const api={iconPixels,siteIconPixels,logoSvg,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME,RIBBON_JS_NAME};
 root.AppWeb=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
