@@ -31,6 +31,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
 - [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
 - [`tell/`](https://david-i-schwartz.github.io/web-mobile-apps/tell/): TELL, Tell: Who's Typing?
+- [`six-at-the-scene/`](https://david-i-schwartz.github.io/web-mobile-apps/six-at-the-scene/): SIX, Six at the Scene
 
 ### Chaplain Games
 
