@@ -7,36 +7,14 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ## Apps
 
-### General Games
+### Band Helpers
 
-- [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
-- [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
+- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
+- [`shed/`](https://david-i-schwartz.github.io/web-mobile-apps/shed/): SHED, Woodshed
+- [`frank/`](https://david-i-schwartz.github.io/web-mobile-apps/frank/): FRANK, Saints & Winos Band Portal
+- [`viz/`](https://david-i-schwartz.github.io/web-mobile-apps/viz/): VIZ, Live Visualizer
+- [`z3/`](https://david-i-schwartz.github.io/web-mobile-apps/z3/): Z3, Moto Z3 Projector
 - [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
-- [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
-- [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
-- [`crypt/`](https://david-i-schwartz.github.io/web-mobile-apps/crypt/): CRYPT, Crypt Deck
-
-### Family Games
-
-- [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
-- [`tfg/`](https://david-i-schwartz.github.io/web-mobile-apps/tfg/): TFG, The Family Grapevine
-- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
-
-### Spiritual Games
-
-- [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
-- [`shards/`](https://david-i-schwartz.github.io/web-mobile-apps/shards/): SHARDS, Shards
-
-### Cyber Games
-
-- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
-- [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
-- [`tell/`](https://david-i-schwartz.github.io/web-mobile-apps/tell/): TELL, Tell: Who's Typing?
-- [`six-at-the-scene/`](https://david-i-schwartz.github.io/web-mobile-apps/six-at-the-scene/): SIX, Six at the Scene
-
-### Chaplain Games
-
-- [Chaplain Games](https://david-i-schwartz.github.io/chaplain-games-site/): another site
 
 ### Bead & Craft
 
@@ -48,22 +26,59 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`iso-designer/`](https://david-i-schwartz.github.io/web-mobile-apps/iso-designer/): ISO, Iso Bead Designer
 - [`fbf/`](https://david-i-schwartz.github.io/web-mobile-apps/fbf/): FBF, Fusebead Finder
 
+### Chaplain Games
+
+- [Chaplain Games](https://david-i-schwartz.github.io/chaplain-games-site/): another site
+
 ### Comics
 
 - [`path/`](https://david-i-schwartz.github.io/web-mobile-apps/path/): PATH, Path Comic
+
+### Cyber Games
+
+- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
+- [`h4ckc0rps-studio/`](https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/): HCMS, H4ckC0rps Minigame Studio
+- [`tell/`](https://david-i-schwartz.github.io/web-mobile-apps/tell/): TELL, Tell: Who's Typing?
+- [`six-at-the-scene/`](https://david-i-schwartz.github.io/web-mobile-apps/six-at-the-scene/): SIX, Six at the Scene
+
+### Engineering
+
+- [Engineering](https://david-i-schwartz.github.io/engineeringification/): another site
+
+### Family Games
+
+- [`kyf/`](https://david-i-schwartz.github.io/web-mobile-apps/kyf/): KYF, Know Your Family
+- [`tfg/`](https://david-i-schwartz.github.io/web-mobile-apps/tfg/): TFG, The Family Grapevine
+- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
+
+### General Apps
+
+- [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
+- [`chores/`](https://david-i-schwartz.github.io/web-mobile-apps/chores/): CHORES, Chores
+- [`rec/`](https://david-i-schwartz.github.io/web-mobile-apps/rec/): REC, Letter Writer
+- [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
+- [`todoify/`](https://david-i-schwartz.github.io/web-mobile-apps/todoify/): TODO, ToDoIfy
+- [`honeydo/`](https://david-i-schwartz.github.io/web-mobile-apps/honeydo/): HONEY, HoneyDo
+- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
+
+### General Games
+
+- [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
+- [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
+- [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
+- [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
+- [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
+- [`crypt/`](https://david-i-schwartz.github.io/web-mobile-apps/crypt/): CRYPT, Crypt Deck
+
+### Make Your Own
+
+- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): MNFST, Manifest
 
 ### Reference
 
 - [`milspeak/`](https://david-i-schwartz.github.io/web-mobile-apps/milspeak/): MIL, The Civilian's Guide to Milspeak
 - [`smils/`](https://david-i-schwartz.github.io/web-mobile-apps/smils/): SMILS, SMILS — Searchable Military Speak
 - [`site-shortcuts/`](https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/): SITE, Site Shortcuts
-
-### Teaching
-
-- [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
-- [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
-- [MOL](https://david-i-schwartz.github.io/engineeringification/mechanics-lab/): Mechanics Overlay Lab, on another site
-- [MOLE](https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/): Mechanics Overlay Lab, Engines Edition, on another site
 
 ### RIT Stuff
 
@@ -76,32 +91,17 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`semester-setup/`](https://david-i-schwartz.github.io/web-mobile-apps/semester-setup/): SEM, Semester Setup
 - [`gccis-seed-grant/`](https://david-i-schwartz.github.io/web-mobile-apps/gccis-seed-grant/): GSG, GCCIS Seed Grant Helper
 
-### General Apps
+### Spiritual Games
 
-- [`shopping-list/`](https://david-i-schwartz.github.io/web-mobile-apps/shopping-list/): SHOP, Shopping List
-- [`chores/`](https://david-i-schwartz.github.io/web-mobile-apps/chores/): CHORES, Chores
-- [`rec/`](https://david-i-schwartz.github.io/web-mobile-apps/rec/): REC, Letter Writer
-- [`hja/`](https://david-i-schwartz.github.io/web-mobile-apps/hja/): HJA, Help Joe App
-- [`todoify/`](https://david-i-schwartz.github.io/web-mobile-apps/todoify/): TODO, ToDoIfy
-- [`honeydo/`](https://david-i-schwartz.github.io/web-mobile-apps/honeydo/): HONEY, HoneyDo
-- [`where-were-we/`](https://david-i-schwartz.github.io/web-mobile-apps/where-were-we/): WERE, Where Were We?
+- [`seventh/`](https://david-i-schwartz.github.io/web-mobile-apps/seventh/): SEV, Seventh
+- [`shards/`](https://david-i-schwartz.github.io/web-mobile-apps/shards/): SHARDS, Shards
 
-### Band Helpers
+### Teaching
 
-- [`jam/`](https://david-i-schwartz.github.io/web-mobile-apps/jam/): JAM, Jam Cutter
-- [`shed/`](https://david-i-schwartz.github.io/web-mobile-apps/shed/): SHED, Woodshed
-- [`frank/`](https://david-i-schwartz.github.io/web-mobile-apps/frank/): FRANK, Saints & Winos Band Portal
-- [`viz/`](https://david-i-schwartz.github.io/web-mobile-apps/viz/): VIZ, Live Visualizer
-- [`z3/`](https://david-i-schwartz.github.io/web-mobile-apps/z3/): Z3, Moto Z3 Projector
-- [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
-
-### Make Your Own
-
-- [`generator/`](https://david-i-schwartz.github.io/web-mobile-apps/generator/): MNFST, Manifest
-
-### Engineering
-
-- [Engineering](https://david-i-schwartz.github.io/engineeringification/): another site
+- [`torah-tutor/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/): TORAH, Torah Tutor
+- [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
+- [MOT](https://david-i-schwartz.github.io/engineeringification/mechanics-lab/): Mechanics Overlay Tutorial, on another site
+- [MOTE](https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/): Mechanics Overlay Tutorial, Engines Edition, on another site
 
 ### Websites
 

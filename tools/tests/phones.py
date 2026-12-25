@@ -103,7 +103,7 @@ with sync_playwright() as p:
     ext = pg.eval_on_selector_all('.app.ext', 'els => els.map(e => [e.getAttribute("href"), e.textContent.includes("Opens another site"), e.querySelector("img").src.startsWith("data:image/png")])')
     check(sorted(set(e[0] for e in ext)) == sorted(a['link'] for a in AWAY) and all(e[1] and e[2] for e in ext), f'it lists the {len(AWAY)} on another site, each saying so')
     P = (json.load(open(CFG)).get('parent') or None) if os.path.exists(CFG) else None
-    check(pg.locator('.back a').count() == (1 if P else 0) and (not P or pg.locator('.back a').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
+    check(pg.locator('.sitebar a').count() == (1 if P else 0) and (not P or pg.locator('.sitebar a').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
     icons = pg.eval_on_selector_all('link[rel~="icon"], link[rel="apple-touch-icon"]', 'els => els.map(e => e.getAttribute("href"))')
     check(sorted(icons) == ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] and all(open(os.path.join(SITE, f), 'rb').read(4) == b'\x89PNG' for f in icons),
           'the front page has its own Home Screen icon, not an app\'s')
@@ -133,7 +133,7 @@ with sync_playwright() as p:
             if not mine: check(not os.path.exists(f), f'{c["folder"]}/: no page for an empty category'); continue
             pg.goto(BASE + c['folder'] + '/'); pg.wait_for_timeout(300)
             got = sorted(h if h.startswith('https://') else h.strip('/').split('/')[-1] for h in pg.eval_on_selector_all('.app', 'els => els.map(e => e.getAttribute("href"))'))
-            check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.back a').get_attribute('href') == '../'
+            check(got == mine and pg.locator('h1').inner_text().strip() == c['name'] and pg.locator('.sitebar a').get_attribute('href') == '../'
                   and pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'{c["folder"]}/: lists its {len(mine)} app{"s" if len(mine) != 1 else ""}, with a way back')
             for a in LOCALS:
                 if catof(a) and catof(a)[0] == c['name']:
@@ -152,13 +152,28 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(OUT, 'site-iphone-front.png'), full_page=True)
         pg.goto(BASE); pg.wait_for_timeout(300)
     ins = pg.locator('#instructions')
-    check(ins.count() == 1 and not ins.evaluate('e => e.open'), 'an Instructions button, closed to start')
-    ins.locator('summary').first.click(); pg.wait_for_timeout(150); t = ins.inner_text()
-    check(ins.evaluate('e => e.open') and pg.evaluate('document.querySelector(\'.dev[data-dev="ios"]\').open') and all(w in t for w in ['Open in Safari', 'Share', 'Add to Home Screen', 'Tap Add']),
+    crd = pg.locator('#credits'); bi = pg.locator('.sitebar button[aria-controls="instructions"]'); bc = pg.locator('.sitebar button[aria-controls="credits"]')
+    check(bi.count() == 1 and bc.count() == 1 and not ins.is_visible() and not crd.is_visible(), 'the bar has Instructions and Credits, both closed to start')
+    bi.click(); pg.wait_for_timeout(150); t = ins.inner_text()
+    check(ins.is_visible() and bi.get_attribute('aria-expanded') == 'true' and pg.evaluate('document.querySelector(\'.dev[data-dev="ios"]\').open') and all(w in t for w in ['Open in Safari', 'Share', 'Add to Home Screen', 'Tap Add']),
           'Instructions opens with the iPhone and iPad steps showing (Open in Safari, Share, Add to Home Screen, Add)')
     pg.screenshot(path=os.path.join(OUT, 'site-iphone-instructions.png'))
-    ins.locator('summary').first.click(); pg.locator('.more a[href="#instructions"]').click(); pg.wait_for_timeout(150)
-    check(ins.evaluate('e => e.open'), 'the link at the bottom opens Instructions')
+    bs = pg.locator('.sitebar button[aria-controls="saves"]'); app = json.load(open(CFG)).get('app') or {} if os.path.exists(CFG) else {}
+    if app:
+        bs.click(); pg.wait_for_timeout(150)
+        check(pg.locator('#disBackup').is_visible() and pg.locator('#disStart').is_visible() and not ins.is_visible(), 'Saves opens Start Straight In and Back Up My Saves, and closes Instructions')
+    bc.click(); pg.wait_for_timeout(150)
+    check(crd.is_visible() and not ins.is_visible() and all(x in crd.inner_text() for x in ['Dave Schwartz'] + json.load(open(CFG)).get('credits', []) + ([app['version']] if app else [])), 'Credits opens with every line, and closes Instructions')
+    check(pg.evaluate("[...document.querySelectorAll('.sitebar a,.sitebar button')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), 'every button in the bar fits the phone')
+    check(pg.locator('.sitebar').bounding_box()['height'] >= 44, 'the bar is tall enough to show its buttons')
+    con = json.load(open(CFG)).get('contact') if os.path.exists(CFG) else None
+    if con: check(crd.locator('a').get_attribute('href') == con['url'], 'Credits has the contact link')
+    bc.click(); pg.evaluate('scrollTo(0, document.body.scrollHeight)'); pg.wait_for_timeout(150)
+    check(not crd.is_visible() and abs(pg.locator('.sitebar').bounding_box()['y']) < 1, 'the bar stays at the top at the end of the page')
+    bi.click(); pg.wait_for_timeout(300)
+    check(ins.is_visible() and 0 <= ins.bounding_box()['y'] < 100, 'opening Instructions from the end of the page shows it under the bar')
+    pg.goto('about:blank'); pg.goto(BASE + '#credits'); pg.wait_for_timeout(300)
+    check(crd.is_visible(), 'an address ending in #credits opens Credits')
     pg.goto(BASE); pg.wait_for_timeout(300)
     first = hrefs[0]
     check(all(pg.evaluate(f"fetch('{f}/icon-192.png').then(r=>r.ok)") for f in FOLDERS), 'every app has its icon')

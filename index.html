@@ -216,49 +216,46 @@ details.group>.q.fq{top:4px;right:6px}
 .sec>h2{margin-bottom:6px}
 .ic{display:inline-flex;vertical-align:-5px;width:22px;height:22px;margin:0 2px}.ic svg{width:100%;height:100%}
 .howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
-.howto>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;cursor:pointer;list-style:none}
-.howto>summary::-webkit-details-marker,.dev>summary::-webkit-details-marker{display:none}
-.howto>summary::after{content:"";width:8px;height:8px;margin-left:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.howto[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.howto-body{margin-top:10px}.howto-body>p:first-child{margin-top:0}.howto[open]{margin-bottom:14px}
+.dev>summary::-webkit-details-marker{display:none}
+.howto{scroll-margin-top:62px}.howto:focus{outline:none}
+.sitebar{position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 0 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.sitebar>div{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px;box-sizing:border-box}
+.sitebar a,.sitebar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
+.sitebar a{margin-right:auto}.sitebar button[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+.sitebar a:hover,.sitebar button[aria-expanded="false"]:hover{background:var(--chip)}
+.sitebar a:focus-visible,.sitebar button:focus-visible{outline:3px solid var(--accent);outline-offset:-1px}
+.howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
 .dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
 .dev>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
 .dev[open]>summary::before{transform:rotate(45deg)}
 .dev .this{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
 .dev ol{margin:0;padding:0 14px 4px 36px}.dev li{margin:6px 0}.dev>.sub{padding:0 14px 12px}
-.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
-.howto summary:focus-visible,.more a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dis{max-width:760px;margin:22px auto 0;padding:0 16px}.dis>details{margin:0 0 12px}
-.dis summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.dis summary::-webkit-details-marker{display:none}
-.dis summary h2{margin:0;flex:1}.dis summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dis details[open]>summary::after{transform:rotate(-135deg)}.dis details>*{box-sizing:border-box}
+#credits .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
+.howto summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .dis h3{margin:16px 0 4px}.dis select{min-height:44px;max-width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .dis .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.dis .btn{display:inline-flex;align-items:center}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
-.more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
-header,.foot{max-width:760px}
+header{max-width:760px}body{padding-bottom:28px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
 .tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
 .tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
-.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible,.back a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
 .find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
-.back{max-width:760px;margin:4px auto 0;padding:0 16px}.back a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
 .app[hidden]{display:none}
 </style>
 </head>
 <body>
-<header>
-  <h1>Dave&#39;s Interesting Stuff</h1>
-  <p>Small apps that run in any browser, on a phone, tablet or computer. Some items show up under more than one category, because they cross over.</p>
-</header>
-<main>
-  <details class="howto" id="instructions">
-    <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/></svg></span>Instructions</summary>
+<nav class="sitebar" aria-label="DIS">
+  <div><button type="button" aria-expanded="false" aria-controls="instructions"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/></svg></span>Instructions</button><button type="button" aria-expanded="false" aria-controls="saves">Saves</button><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></div>
+</nav>
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none}</style></noscript>
+<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
     <div class="howto-body group">
+      <h2>Instructions</h2>
       <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: it gets one icon, DIS, and every app opens from it.</p>
       <details class="dev" data-dev="ios">
         <summary>iPhone or iPad</summary>
@@ -299,7 +296,42 @@ header,.foot{max-width:760px}
       </details>
       <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
     </div>
-  </details>
+  </section>
+<section class="howto dis" id="saves" aria-label="Your Saves and Settings" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>Your Saves and Settings</h2>
+      <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you play.</p>
+      <h3><label for="disStart">Start Straight In</label></h3>
+      <p class="sub">Open one app as soon as DIS starts from the Home Screen, for example on a child’s phone. Its ‹ DIS button still brings you here.</p>
+      <div class="row"><select id="disStart"><option value="">No, show the list of apps</option><option value="fig">FIG: Fusebead Image Generator</option><option value="big">BIG: BLOCK Image Generator</option><option value="tig">TIG: Tile Image Generator</option><option value="generator">MNFST: Manifest</option><option value="iso-lab">PIL: Pegboard Iso Lab</option><option value="milspeak">MIL: The Civilian&#39;s Guide to Milspeak</option><option value="smils">SMILS: SMILS — Searchable Military Speak</option><option value="torah-tutor">TORAH: Torah Tutor</option><option value="torah-teacher">TTEACH: Torah Tutor Teacher</option><option value="seventh">SEV: Seventh</option><option value="shards">SHARDS: Shards</option><option value="hex-cubes">HEX: Hex Bead Cubes</option><option value="iso-designer">ISO: Iso Bead Designer</option><option value="year-planner">YRP: RIT Department Year Planner</option><option value="handbook">HBK: RIT Handbook Builder</option><option value="ipar">IPAR: Image, Preserve, Analyze, Report</option><option value="site-shortcuts">SITE: Site Shortcuts</option><option value="jam">JAM: Jam Cutter</option><option value="shed">SHED: Woodshed</option><option value="frank">FRANK: Saints &amp; Winos Band Portal</option><option value="viz">VIZ: Live Visualizer</option><option value="z3">Z3: Moto Z3 Projector</option><option value="shopping-list">SHOP: Shopping List</option><option value="chores">CHORES: Chores</option><option value="rec">REC: Letter Writer</option><option value="hja">HJA: Help Joe App</option><option value="turkey">TURKEY: Turkey Gets Away</option><option value="miko">MIKO: Miko Finds Hazel</option><option value="last-call">LASTCL: Saints &amp; Winos: Last Call</option><option value="pablo">PABLO: Pablo vs. Oakley</option><option value="fbf">FBF: Fusebead Finder</option><option value="h4ckc0rps-studio">HCMS: H4ckC0rps Minigame Studio</option><option value="path">PATH: Path Comic</option><option value="kyf">KYF: Know Your Family</option><option value="tfg">TFG: The Family Grapevine</option><option value="five-oclock">SHAVE: Five O&#39;Clock Shadow of the Colossus</option><option value="crypt">CRYPT: Crypt Deck</option><option value="rit-cv-guide">RCV: RIT CV Entry Guide</option><option value="fead">FEAD: Proposal Generator</option><option value="travel">TRAVEL: Travel Expense Packet</option><option value="semester-schedule">SCHED: Semester Schedule Dashboard</option><option value="semester-setup">SEM: Semester Setup</option><option value="gccis-seed-grant">GSG: GCCIS Seed Grant Helper</option><option value="tell">TELL: Tell: Who&#39;s Typing?</option><option value="six-at-the-scene">SIX: Six at the Scene</option><option value="todoify">TODO: ToDoIfy</option><option value="honeydo">HONEY: HoneyDo</option><option value="where-were-we">WERE: Where Were We?</option></select></div>
+      <p class="msg sub" id="disStartMsg" role="status"></p>
+      <h3>Back Up My Saves</h3>
+      <p class="sub">Puts every app’s saved games and settings on this device into one file. Restore it in DIS on the Home Screen, or on another phone, to carry on there. Torah Tutor lessons aren’t included: keep their lesson files.</p>
+      <div class="row"><button type="button" class="btn primary" id="disBackup">Back Up My Saves</button></div>
+      <p class="msg sub" id="disBackupMsg" role="status"></p>
+      <h3>Restore</h3>
+      <div class="row"><label class="btn pick">Choose a Saves File<input type="file" id="disFile" accept=".json,application/json"></label></div>
+      <div class="row" id="disConfirm" hidden><button type="button" class="btn primary" id="disRestore">Restore</button><button type="button" class="btn" id="disCancel">Cancel</button></div>
+      <p class="msg sub" id="disRestoreMsg" role="status"></p>
+    </div>
+  </section>
+<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>DIS Credits</h2>
+      <p>DIS is Dave&#39;s Interesting Stuff, made by Dave Schwartz with Claude.</p>
+      <p>These pages, and many of the apps on them, are built with Manifest, Dave’s kit for making apps and games.</p>
+      <p>Most apps list their own credits inside, including anything borrowed from others.</p>
+      <p>Contact: <a class="show" href="https://www.rit.edu/directory/disvks-david-schwartz">Dave Schwartz at RIT</a></p>
+      <h3>About This Version</h3>
+      <p><b>DIS 0.3.0</b>, 25 Dec 2026. One bar at the top of every page holds the way back to DIS, Instructions, Saves, and the new Credits. Categories are in A to Z order, and Mechanics Overlay Lab has its new name, Mechanics Overlay Tutorial.</p>
+      <p class="sub">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
+    </div>
+  </section>
+<header>
+  <h1>Dave&#39;s Interesting Stuff</h1>
+  <p>Small apps that run in any browser, on a phone, tablet or computer. Some items show up under more than one category, because they cross over.</p>
+</header>
+<main>
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install DIS</button></p>
   <div class="find" role="search"><label for="find">Find an App</label><input type="search" id="find" placeholder="Name or code" autocomplete="off"></div>
   <p class="sub found-msg" id="foundMsg" role="status" hidden></p>
@@ -340,13 +372,13 @@ header,.foot{max-width:760px}
         <img src="torah-teacher/icon-192.png" alt="" width="64" height="64">
         <span><b>TTEACH: Torah Tutor Teacher</b><span class="sub">Make Torah Tutor lessons: add a recording, paste the Hebrew, tap in the timing, and send the lesson to your student.</span></span>
       </a>
-      <a class="app ext" href="https://david-i-schwartz.github.io/engineeringification/mechanics-lab/" data-find="mol mechanics overlay lab statics and dynamics on a deterministic physics core, with a build mode and an optional ai tutor you set up yourself.">
-        <img src="data:image/png;base64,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" alt="" width="64" height="64">
-        <span><b>MOL: Mechanics Overlay Lab</b><span class="sub">Statics and dynamics on a deterministic physics core, with a Build mode and an optional AI tutor you set up yourself.</span><span class="sub away">Opens another site ↗</span></span>
+      <a class="app ext" href="https://david-i-schwartz.github.io/engineeringification/mechanics-lab/" data-find="mot mechanics overlay tutorial statics and dynamics on a deterministic physics core, with a build mode and an optional ai tutor you set up yourself.">
+        <img src="data:image/png;base64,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" alt="" width="64" height="64">
+        <span><b>MOT: Mechanics Overlay Tutorial</b><span class="sub">Statics and dynamics on a deterministic physics core, with a Build mode and an optional AI tutor you set up yourself.</span><span class="sub away">Opens another site ↗</span></span>
       </a>
-      <a class="app ext" href="https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/" data-find="mole mechanics overlay lab, engines edition the same lab with a physics engine picker: run a build on mujoco or rapier beside the exact solution. about 12 mb.">
-        <img src="data:image/png;base64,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" alt="" width="64" height="64">
-        <span><b>MOLE: Mechanics Overlay Lab, Engines Edition</b><span class="sub">The same lab with a physics engine picker: run a build on MuJoCo or Rapier beside the exact solution. About 12 MB.</span><span class="sub away">Opens another site ↗</span></span>
+      <a class="app ext" href="https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/" data-find="mote mechanics overlay tutorial, engines edition the same tutorial with a physics engine picker: run a build on mujoco or rapier beside the exact solution. about 12 mb.">
+        <img src="data:image/png;base64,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" alt="" width="64" height="64">
+        <span><b>MOTE: Mechanics Overlay Tutorial, Engines Edition</b><span class="sub">The same tutorial with a physics engine picker: run a build on MuJoCo or Rapier beside the exact solution. About 12 MB.</span><span class="sub away">Opens another site ↗</span></span>
       </a>
       <a class="app" href="seventh/" data-find="sev seventh a short platformer about rest: gather manna for six days, and on the seventh, stop.">
         <img src="seventh/icon-192.png" alt="" width="64" height="64">
@@ -506,93 +538,68 @@ header,.foot{max-width:760px}
       </a>
   </div>
   <nav class="tiles" id="tiles" aria-label="Categories">
-    <a class="tile" href="general-games/" style="--c:#C2410C">
-      <b>General Games</b><span class="sub">Short games that run in a browser, for anyone.</span>
+    <a class="tile" href="audio-video/" style="--c:#B91C1C">
+      <b>Band Helpers</b><span class="sub">Tools and games for the band: practice, drumming, recordings, video and Last Call.</span>
       <span class="n">6 apps</span>
-    </a>
-    <a class="tile" href="family-games/" style="--c:#6D28D9">
-      <b>Family Games</b><span class="sub">Party and prediction games to play with your family, together or apart.</span>
-      <span class="n">3 apps</span>
-    </a>
-    <a class="tile" href="spiritual-games/" style="--c:#7C5A1E">
-      <b>Spiritual Games</b><span class="sub">Games about faith, practice and the inner life.</span>
-      <span class="n">2 apps</span>
-    </a>
-    <a class="tile" href="cyber-games/" style="--c:#0F766E">
-      <b>Cyber Games</b><span class="sub">Games and tools for learning cybersecurity and digital forensics.</span>
-      <span class="n">4 apps</span>
-    </a>
-    <a class="tile" href="https://david-i-schwartz.github.io/chaplain-games-site/" style="--c:#5B4B8A">
-      <b>Chaplain Games</b><span class="sub">Small, experimental games about chaplaincy, on their own site.</span>
-      <span class="n">Opens another site ↗</span>
     </a>
     <a class="tile" href="bead-craft/" style="--c:#BE185D">
       <b>Bead &amp; Craft</b><span class="sub">Pattern makers for fuse beads, bricks and tiles.</span>
       <span class="n">7 apps</span>
     </a>
+    <a class="tile" href="https://david-i-schwartz.github.io/chaplain-games-site/" style="--c:#5B4B8A">
+      <b>Chaplain Games</b><span class="sub">Small, experimental games about chaplaincy, on their own site.</span>
+      <span class="n">Opens another site ↗</span>
+    </a>
     <a class="tile" href="comics/" style="--c:#1D4ED8">
       <b>Comics</b><span class="sub">Comics you read and steer.</span>
       <span class="n">1 app</span>
     </a>
-    <a class="tile" href="reference/" style="--c:#475569">
-      <b>Reference</b><span class="sub">Reference sites and shortcuts.</span>
-      <span class="n">3 apps</span>
-    </a>
-    <a class="tile" href="teaching/" style="--c:#15803D">
-      <b>Teaching</b><span class="sub">Practice tools, cases and planning for teaching.</span>
+    <a class="tile" href="cyber-games/" style="--c:#0F766E">
+      <b>Cyber Games</b><span class="sub">Games and tools for learning cybersecurity and digital forensics.</span>
       <span class="n">4 apps</span>
     </a>
-    <a class="tile" href="rit-stuff/" style="--c:#B34A00">
-      <b>RIT Stuff</b><span class="sub">Software, apps, products, documents, and other items associated with RIT productivity.</span>
-      <span class="n">8 apps</span>
+    <a class="tile" href="https://david-i-schwartz.github.io/engineeringification/" style="--c:#B45309">
+      <b>Engineering</b><span class="sub">Engineering and proposal tools, on the Engineeringification site.</span>
+      <span class="n">Opens another site ↗</span>
+    </a>
+    <a class="tile" href="family-games/" style="--c:#6D28D9">
+      <b>Family Games</b><span class="sub">Party and prediction games to play with your family, together or apart.</span>
+      <span class="n">3 apps</span>
     </a>
     <a class="tile" href="general-apps/" style="--c:#A16207">
       <b>General Apps</b><span class="sub">Various tools for projects spanning home and work. In time, some of these apps will move into their own categories.</span>
       <span class="n">7 apps</span>
     </a>
-    <a class="tile" href="audio-video/" style="--c:#B91C1C">
-      <b>Band Helpers</b><span class="sub">Tools and games for the band: practice, drumming, recordings, video and Last Call.</span>
+    <a class="tile" href="general-games/" style="--c:#C2410C">
+      <b>General Games</b><span class="sub">Short games that run in a browser, for anyone.</span>
       <span class="n">6 apps</span>
     </a>
     <a class="tile" href="make/" style="--c:#3D4FB5">
       <b>Make Your Own</b><span class="sub">Manifest, the tool that makes apps and games like these.</span>
       <span class="n">1 app</span>
     </a>
-    <a class="tile" href="https://david-i-schwartz.github.io/engineeringification/" style="--c:#B45309">
-      <b>Engineering</b><span class="sub">Engineering and proposal tools, on the Engineeringification site.</span>
-      <span class="n">Opens another site ↗</span>
+    <a class="tile" href="reference/" style="--c:#475569">
+      <b>Reference</b><span class="sub">Reference sites and shortcuts.</span>
+      <span class="n">3 apps</span>
+    </a>
+    <a class="tile" href="rit-stuff/" style="--c:#B34A00">
+      <b>RIT Stuff</b><span class="sub">Software, apps, products, documents, and other items associated with RIT productivity.</span>
+      <span class="n">8 apps</span>
+    </a>
+    <a class="tile" href="spiritual-games/" style="--c:#7C5A1E">
+      <b>Spiritual Games</b><span class="sub">Games about faith, practice and the inner life.</span>
+      <span class="n">2 apps</span>
+    </a>
+    <a class="tile" href="teaching/" style="--c:#15803D">
+      <b>Teaching</b><span class="sub">Practice tools, cases and planning for teaching.</span>
+      <span class="n">4 apps</span>
     </a>
     <a class="tile" href="https://github.com/david-i-schwartz/academic-site-starter" style="--c:#0E6B6B">
       <b>Websites</b><span class="sub">A starter kit and complete guide for building your own academic website with a CV that builds itself.</span>
       <span class="n">Opens another site ↗</span>
     </a>
   </nav>
-  <section class="dis" aria-label="On this device">
-    <details class="group" id="dis-device" data-ui="device">
-      <summary><h2>Your Saves and Settings</h2></summary>
-      <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you play.</p>
-      <h3><label for="disStart">Start Straight In</label></h3>
-      <p class="sub">Open one app as soon as DIS starts from the Home Screen, for example on a child’s phone. Its ‹ DIS button still brings you here.</p>
-      <div class="row"><select id="disStart"><option value="">No, show the list of apps</option><option value="fig">FIG: Fusebead Image Generator</option><option value="big">BIG: BLOCK Image Generator</option><option value="tig">TIG: Tile Image Generator</option><option value="generator">MNFST: Manifest</option><option value="iso-lab">PIL: Pegboard Iso Lab</option><option value="milspeak">MIL: The Civilian&#39;s Guide to Milspeak</option><option value="smils">SMILS: SMILS — Searchable Military Speak</option><option value="torah-tutor">TORAH: Torah Tutor</option><option value="torah-teacher">TTEACH: Torah Tutor Teacher</option><option value="seventh">SEV: Seventh</option><option value="shards">SHARDS: Shards</option><option value="hex-cubes">HEX: Hex Bead Cubes</option><option value="iso-designer">ISO: Iso Bead Designer</option><option value="year-planner">YRP: RIT Department Year Planner</option><option value="handbook">HBK: RIT Handbook Builder</option><option value="ipar">IPAR: Image, Preserve, Analyze, Report</option><option value="site-shortcuts">SITE: Site Shortcuts</option><option value="jam">JAM: Jam Cutter</option><option value="shed">SHED: Woodshed</option><option value="frank">FRANK: Saints &amp; Winos Band Portal</option><option value="viz">VIZ: Live Visualizer</option><option value="z3">Z3: Moto Z3 Projector</option><option value="shopping-list">SHOP: Shopping List</option><option value="chores">CHORES: Chores</option><option value="rec">REC: Letter Writer</option><option value="hja">HJA: Help Joe App</option><option value="turkey">TURKEY: Turkey Gets Away</option><option value="miko">MIKO: Miko Finds Hazel</option><option value="last-call">LASTCL: Saints &amp; Winos: Last Call</option><option value="pablo">PABLO: Pablo vs. Oakley</option><option value="fbf">FBF: Fusebead Finder</option><option value="h4ckc0rps-studio">HCMS: H4ckC0rps Minigame Studio</option><option value="path">PATH: Path Comic</option><option value="kyf">KYF: Know Your Family</option><option value="tfg">TFG: The Family Grapevine</option><option value="five-oclock">SHAVE: Five O&#39;Clock Shadow of the Colossus</option><option value="crypt">CRYPT: Crypt Deck</option><option value="rit-cv-guide">RCV: RIT CV Entry Guide</option><option value="fead">FEAD: Proposal Generator</option><option value="travel">TRAVEL: Travel Expense Packet</option><option value="semester-schedule">SCHED: Semester Schedule Dashboard</option><option value="semester-setup">SEM: Semester Setup</option><option value="gccis-seed-grant">GSG: GCCIS Seed Grant Helper</option><option value="tell">TELL: Tell: Who&#39;s Typing?</option><option value="six-at-the-scene">SIX: Six at the Scene</option><option value="todoify">TODO: ToDoIfy</option><option value="honeydo">HONEY: HoneyDo</option><option value="where-were-we">WERE: Where Were We?</option></select></div>
-      <p class="msg sub" id="disStartMsg" role="status"></p>
-      <h3>Back Up My Saves</h3>
-      <p class="sub">Puts every app’s saved games and settings on this device into one file. Restore it in DIS on the Home Screen, or on another phone, to carry on there. Torah Tutor lessons aren’t included: keep their lesson files.</p>
-      <div class="row"><button type="button" class="btn primary" id="disBackup">Back Up My Saves</button></div>
-      <p class="msg sub" id="disBackupMsg" role="status"></p>
-      <h3>Restore</h3>
-      <div class="row"><label class="btn pick">Choose a Saves File<input type="file" id="disFile" accept=".json,application/json"></label></div>
-      <div class="row" id="disConfirm" hidden><button type="button" class="btn primary" id="disRestore">Restore</button><button type="button" class="btn" id="disCancel">Cancel</button></div>
-      <p class="msg sub" id="disRestoreMsg" role="status"></p>
-    </details>
-    <details class="group" id="dis-about" data-ui="about">
-      <summary><h2>About This Version</h2></summary>
-      <p><b>DIS 0.2.9</b>, 22 Dec 2026. Teaching now lists both editions of Mechanics Overlay Lab, which open on the Engineeringification site.</p>
-      <p class="sub">DIS is Dave&#39;s Interesting Stuff, made by Dave Schwartz with Claude.</p>
-    </details>
-  </section>
-  <p class="more"><a href="#instructions">How to put an app on your phone or tablet</a></p>
 </main>
-<p class="foot">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
 <script>
 (function(){
   var ua=navigator.userAgent||'',iosD=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
@@ -646,10 +653,6 @@ header,.foot{max-width:760px}
   var prompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();prompt=e;$('installRow').hidden=standalone});
   var ib=$('installBtn');if(ib)ib.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){$('installRow').hidden=true;prompt=null},function(){})});
   window.addEventListener('appinstalled',function(){$('installRow').hidden=true});
-  /* the folding sections stay as you left them */
-  var ui={};try{ui=JSON.parse(get('dis:ui')||'{}')||{}}catch(x){ui={}}if(typeof ui!=='object'||Array.isArray(ui))ui={};
-  [].forEach.call(document.querySelectorAll('.dis details[data-ui]'),function(el){var k=el.getAttribute('data-ui');if(typeof ui[k]==='boolean')el.open=ui[k];
-    el.addEventListener('toggle',function(){ui[k]=el.open;put('dis:ui',JSON.stringify(ui))})});
 
   var fi=document.getElementById('find'),fd=document.getElementById('found'),ft=document.getElementById('tiles'),fm=document.getElementById('foundMsg');
   if(fi&&fd&&ft){var items=[].slice.call(fd.querySelectorAll('.app'));
@@ -658,14 +661,17 @@ header,.foot{max-width:760px}
       fd.hidden=!q;ft.hidden=!!q;fm.hidden=!q;fm.textContent=!q?'':n?n+' '+(n===1?'app matches':'apps match')+'.':'No app matches that. Try fewer letters, or clear the box to see the categories.'};
     fi.addEventListener('input',run);run()}
 
-  /* open the steps for this device, and open Instructions when a link goes to it */
+  /* open the steps for this device */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
   if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
-  var h=document.getElementById('instructions');
-  function show(){if(location.hash==='#instructions')h.open=true}
-  window.addEventListener('hashchange',show);show();
-  document.querySelectorAll('a[href="#instructions"]').forEach(function(a){a.addEventListener('click',function(){h.open=true})});
+  /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button'));
+  function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
+    if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
+  function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
+  window.addEventListener('hashchange',hash);hash();
 })();
 </script>
 </body>

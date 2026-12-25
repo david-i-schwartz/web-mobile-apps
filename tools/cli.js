@@ -12,7 +12,7 @@
                                                     (with "sections" in site.json and a "section" on each app, the front page groups them;
                                                     1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page;
                                                     1.16: an entry with "link", "code" and "name" and no "file" lists an app that lives on another site,
-                                                    and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to) */
+                                                    and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to; "credits": a list of lines, adds to Credits in the bar, and "contact": {"name", "url"} is a link there) */
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),G=require('./generate.js'),W=require('./web.js');
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
@@ -57,6 +57,7 @@ function site(cfg,dir,out){
     if(base&&base!=='/'&&String(a.link).startsWith(base))fail(`"${who}": its "link" is on this site. Give the app one entry with a "file", and a list in "category" to show it under more than one tile.`);
     if(!a.code||!a.name)fail(`"${who}": an app on another site needs a "code" and a "name", since there is no file to read them from.`);
     if(a.accent&&!/^#[0-9a-f]{6}$/i.test(a.accent))fail(`"${who}": its "accent" must be a colour like #0E7C7B.`)}
+  if(cfg.contact&&!(cfg.contact.name&&/^https:\/\//.test(String(cfg.contact.url||''))))fail('"contact" needs a "name" and a "url" that starts with https://.');
   if(cfg.parent&&!(cfg.parent.short&&/^https:\/\//.test(String(cfg.parent.url||''))))fail('"parent" needs a "short" name and a "url" that starts with https://.');
   for(const a of cfg.apps){
     if(a.link){const accent=(a.accent||'#0E7C7B').toUpperCase(),px=W.pngFrom(W.iconPixels(128,a.code,accent),128,b=>zlib.deflateSync(b,{level:9}));
@@ -79,7 +80,7 @@ function site(cfg,dir,out){
   }
   const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
   for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder||x.code).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
-  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent};
+  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact};
   fs.writeFileSync(path.join(out,'index.html'),W.siteIndex(siteInfo,apps,files));
   /* 1.12: one hub page per category, in its own folder */
   for(const c of cats){if(c.link)continue;

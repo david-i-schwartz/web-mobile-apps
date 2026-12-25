@@ -216,50 +216,46 @@ details.group>.q.fq{top:4px;right:6px}
 .sec>h2{margin-bottom:6px}
 .ic{display:inline-flex;vertical-align:-5px;width:22px;height:22px;margin:0 2px}.ic svg{width:100%;height:100%}
 .howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
-.howto>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;cursor:pointer;list-style:none}
-.howto>summary::-webkit-details-marker,.dev>summary::-webkit-details-marker{display:none}
-.howto>summary::after{content:"";width:8px;height:8px;margin-left:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.howto[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.howto-body{margin-top:10px}.howto-body>p:first-child{margin-top:0}.howto[open]{margin-bottom:14px}
+.dev>summary::-webkit-details-marker{display:none}
+.howto{scroll-margin-top:62px}.howto:focus{outline:none}
+.sitebar{position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 0 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.sitebar>div{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px;box-sizing:border-box}
+.sitebar a,.sitebar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
+.sitebar a{margin-right:auto}.sitebar button[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+.sitebar a:hover,.sitebar button[aria-expanded="false"]:hover{background:var(--chip)}
+.sitebar a:focus-visible,.sitebar button:focus-visible{outline:3px solid var(--accent);outline-offset:-1px}
+.howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
 .dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
 .dev>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
 .dev[open]>summary::before{transform:rotate(45deg)}
 .dev .this{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
 .dev ol{margin:0;padding:0 14px 4px 36px}.dev li{margin:6px 0}.dev>.sub{padding:0 14px 12px}
-.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
-.howto summary:focus-visible,.more a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dis{max-width:760px;margin:22px auto 0;padding:0 16px}.dis>details{margin:0 0 12px}
-.dis summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.dis summary::-webkit-details-marker{display:none}
-.dis summary h2{margin:0;flex:1}.dis summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dis details[open]>summary::after{transform:rotate(-135deg)}.dis details>*{box-sizing:border-box}
+#credits .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
+.howto summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .dis h3{margin:16px 0 4px}.dis select{min-height:44px;max-width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .dis .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.dis .btn{display:inline-flex;align-items:center}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
-.more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
-header,.foot{max-width:760px}
+header{max-width:760px}body{padding-bottom:28px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
 .tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
 .tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
-.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible,.back a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
 .find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
-.back{max-width:760px;margin:4px auto 0;padding:0 16px}.back a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
 .app[hidden]{display:none}
 </style>
 </head>
 <body>
-<nav class="back" aria-label="Back"><a href="../">‹ DIS</a></nav>
-<header>
-  <h1>General Apps</h1>
-  <p>Various tools for projects spanning home and work. In time, some of these apps will move into their own categories.</p>
-</header>
-<main>
-  <details class="howto" id="instructions">
-    <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/></svg></span>Instructions</summary>
+<nav class="sitebar" aria-label="DIS">
+  <div><a href="../">‹ DIS</a><button type="button" aria-expanded="false" aria-controls="instructions"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/></svg></span>Instructions</button><button type="button" aria-expanded="false" aria-controls="credits">Credits</button></div>
+</nav>
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none}</style></noscript>
+<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
     <div class="howto-body group">
+      <h2>Instructions</h2>
       <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: it gets one icon, DIS, and every app opens from it.</p>
       <details class="dev" data-dev="ios">
         <summary>iPhone or iPad</summary>
@@ -300,7 +296,24 @@ header,.foot{max-width:760px}
       </details>
       <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
     </div>
-  </details>
+  </section>
+<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>DIS Credits</h2>
+      <p>DIS is Dave&#39;s Interesting Stuff, made by Dave Schwartz with Claude.</p>
+      <p>These pages, and many of the apps on them, are built with Manifest, Dave’s kit for making apps and games.</p>
+      <p>Most apps list their own credits inside, including anything borrowed from others.</p>
+      <p>Contact: <a class="show" href="https://www.rit.edu/directory/disvks-david-schwartz">Dave Schwartz at RIT</a></p>
+      <h3>About This Version</h3>
+      <p><b>DIS 0.3.0</b>, 25 Dec 2026. One bar at the top of every page holds the way back to DIS, Instructions, Saves, and the new Credits. Categories are in A to Z order, and Mechanics Overlay Lab has its new name, Mechanics Overlay Tutorial.</p>
+      <p class="sub">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
+    </div>
+  </section>
+<header>
+  <h1>General Apps</h1>
+  <p>Various tools for projects spanning home and work. In time, some of these apps will move into their own categories.</p>
+</header>
+<main>
   <nav class="list" aria-label="Apps">
       <a class="app" href="../shopping-list/" data-find="shop shopping list a quick shopping list for one phone: add things fast, check them off in the store, and add the usual things back with one tap. your list stays on this device.">
         <img src="../shopping-list/icon-192.png" alt="" width="64" height="64">
@@ -331,20 +344,20 @@ header,.foot{max-width:760px}
         <span><b>WERE: Where Were We?</b><span class="sub">A family timeline: where each of you lived, worked, and what was going on, side by side, by year or by decade. It stays in this browser until you share it.</span></span>
       </a>
   </nav>
-
-  <p class="more"><a href="#instructions">How to put an app on your phone or tablet</a></p>
 </main>
-<p class="foot">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
 <script>
 (function(){
-  /* open the steps for this device, and open Instructions when a link goes to it */
+  /* open the steps for this device */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
   if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
-  var h=document.getElementById('instructions');
-  function show(){if(location.hash==='#instructions')h.open=true}
-  window.addEventListener('hashchange',show);show();
-  document.querySelectorAll('a[href="#instructions"]').forEach(function(a){a.addEventListener('click',function(){h.open=true})});
+  /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button'));
+  function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
+    if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
+  function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
+  window.addEventListener('hashchange',hash);hash();
 })();
 </script>
 </body>

@@ -221,9 +221,9 @@ function groupCats(categories,apps){
 function device(app,apps){
   const play=apps.some(a=>[].concat(a.section||[],a.category||[]).some(x=>/game/i.test(String(x))));   /* a site with games talks about playing */
   const opts=apps.filter(a=>!a.link).map(a=>`<option value="${esc(a.folder)}">${esc(a.code)}: ${esc(a.name)}</option>`).join('');
-  return`  <section class="dis" aria-label="On this device">
-    <details class="group" id="dis-device" data-ui="device">
-      <summary><h2>Your Saves and Settings</h2></summary>
+  return`<section class="howto dis" id="saves" aria-label="Your Saves and Settings" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>Your Saves and Settings</h2>
       <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you ${play?'play':'use them'}.</p>
       <h3><label for="disStart">Start Straight In</label></h3>
       <p class="sub">Open one app as soon as ${esc(app.short)} starts from the Home Screen${play?', for example on a child’s phone':''}. Its ‹ ${esc(app.short)} button still brings you here.</p>
@@ -237,12 +237,7 @@ function device(app,apps){
       <div class="row"><label class="btn pick">Choose a Saves File<input type="file" id="disFile" accept=".json,application/json"></label></div>
       <div class="row" id="disConfirm" hidden><button type="button" class="btn primary" id="disRestore">Restore</button><button type="button" class="btn" id="disCancel">Cancel</button></div>
       <p class="msg sub" id="disRestoreMsg" role="status"></p>
-    </details>
-    <details class="group" id="dis-about" data-ui="about">
-      <summary><h2>About This Version</h2></summary>
-      <p><b>${esc(app.short)} ${esc(app.version||'')}</b>${app.date?', '+esc(app.date):''}. ${esc(app.changes||'')}</p>
-      <p class="sub">${esc(app.short)} is ${esc(app.name)}, made by Dave Schwartz with Claude.</p>
-    </details>
+    </div>
   </section>`;
 }
 const LAUNCHER_JS=String.raw`
@@ -297,10 +292,6 @@ const LAUNCHER_JS=String.raw`
   var prompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();prompt=e;$('installRow').hidden=standalone});
   var ib=$('installBtn');if(ib)ib.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){$('installRow').hidden=true;prompt=null},function(){})});
   window.addEventListener('appinstalled',function(){$('installRow').hidden=true});
-  /* the folding sections stay as you left them */
-  var ui={};try{ui=JSON.parse(get('dis:ui')||'{}')||{}}catch(x){ui={}}if(typeof ui!=='object'||Array.isArray(ui))ui={};
-  [].forEach.call(document.querySelectorAll('.dis details[data-ui]'),function(el){var k=el.getAttribute('data-ui');if(typeof ui[k]==='boolean')el.open=ui[k];
-    el.addEventListener('toggle',function(){ui[k]=el.open;put('dis:ui',JSON.stringify(ui))})});
 `;
 /* DIS's manifest: one icon for the whole site, opening the front page, with every app folder inside its scope */
 function siteManifest(site){
@@ -381,9 +372,9 @@ ${cardsOf(g.apps)}
   const I={share:ic('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:ic('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
     plus:ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:ic('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
     compass:ic('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>'),tabs:ic('<rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4.5 8.5v9A2.5 2.5 0 0 0 7 20h9"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/>')};
-  const help=`  <details class="howto" id="instructions">
-    <summary>${I.info}Instructions</summary>
+  const help=`<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
     <div class="howto-body group">
+      <h2>Instructions</h2>
       <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: ${app?`it gets one icon, ${esc(app.short)}, and every app opens from it.`:'every app then opens from its icon.'}</p>
       <details class="dev" data-dev="ios">
         <summary>iPhone or iPad</summary>
@@ -424,7 +415,25 @@ ${cardsOf(g.apps)}
       </details>
       <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
     </div>
-  </details>`;
+  </section>`;
+  /* 1.17: one bar on every page of the site: the way back, Instructions, Saves (a launcher's front page), and Credits, which
+     also holds About This Version and the site's "foot" line. It stays at the top while the page
+     scrolls, so nothing needs repeating at the bottom. site.json "credits" (a list of lines) adds to the lines made here. */
+  const back=hub?{short:app?app.short:site.title,url:'../'}:site.parent||null,what=app?app.short:site.title;
+  const credits=`<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>${esc(what)} Credits</h2>
+${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`].concat(site.credits||[]).map(x=>`      <p>${esc(x)}</p>`).join('\n')}${site.contact?`
+      <p>Contact: <a class="show" href="${esc(site.contact.url)}">${esc(site.contact.name)}</a></p>`:''}${app&&app.version?`
+      <h3>About This Version</h3>
+      <p><b>${esc(app.short)} ${esc(app.version)}</b>${app.date?', '+esc(app.date):''}. ${esc(app.changes||'')}</p>`:''}${site.foot?`
+      <p class="sub">${esc(site.foot)}</p>`:''}
+    </div>
+  </section>`;
+  const bar=`<nav class="sitebar" aria-label="${esc(what)}">
+  <div>${back?`<a href="${esc(back.url)}">‹ ${esc(back.short)}</a>`:''}<button type="button" aria-expanded="false" aria-controls="instructions">${I.info}Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button></div>
+</nav>
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none}</style></noscript>`;
   return`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -456,65 +465,63 @@ ${css.trim()}
 .sec>h2{margin-bottom:6px}
 .ic{display:inline-flex;vertical-align:-5px;width:22px;height:22px;margin:0 2px}.ic svg{width:100%;height:100%}
 .howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
-.howto>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;cursor:pointer;list-style:none}
-.howto>summary::-webkit-details-marker,.dev>summary::-webkit-details-marker{display:none}
-.howto>summary::after{content:"";width:8px;height:8px;margin-left:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.howto[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.howto-body{margin-top:10px}.howto-body>p:first-child{margin-top:0}.howto[open]{margin-bottom:14px}
+.dev>summary::-webkit-details-marker{display:none}
+.howto{scroll-margin-top:62px}.howto:focus{outline:none}
+.sitebar{position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 0 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.sitebar>div{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px;box-sizing:border-box}
+.sitebar a,.sitebar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
+.sitebar a{margin-right:auto}.sitebar button[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+.sitebar a:hover,.sitebar button[aria-expanded="false"]:hover{background:var(--chip)}
+.sitebar a:focus-visible,.sitebar button:focus-visible{outline:3px solid var(--accent);outline-offset:-1px}
+.howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
 .dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
 .dev>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
 .dev[open]>summary::before{transform:rotate(45deg)}
 .dev .this{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
 .dev ol{margin:0;padding:0 14px 4px 36px}.dev li{margin:6px 0}.dev>.sub{padding:0 14px 12px}
-.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
-.howto summary:focus-visible,.more a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dis{max-width:760px;margin:22px auto 0;padding:0 16px}.dis>details{margin:0 0 12px}
-.dis summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.dis summary::-webkit-details-marker{display:none}
-.dis summary h2{margin:0;flex:1}.dis summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dis details[open]>summary::after{transform:rotate(-135deg)}.dis details>*{box-sizing:border-box}
+#credits .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
+.howto summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .dis h3{margin:16px 0 4px}.dis select{min-height:44px;max-width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .dis .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.dis .btn{display:inline-flex;align-items:center}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
-.more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
-header,.foot{max-width:760px}
+header{max-width:760px}body{padding-bottom:28px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
 .tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
 .tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
-.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible,.back a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
 .find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
-.back{max-width:760px;margin:4px auto 0;padding:0 16px}.back a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}
 .app[hidden]{display:none}
 </style>
 </head>
 <body>
-${hub?`<nav class="back" aria-label="Back"><a href="../">‹ ${esc(app?app.short:site.title)}</a></nav>
-`:site.parent?`<nav class="back" aria-label="Back"><a href="${esc(site.parent.url)}">‹ ${esc(site.parent.short)}</a></nav>
-`:''}<header>
+${bar}
+${help}
+${app&&!hub?device(app,apps)+'\n':''}${credits}
+<header>
   <h1>${esc(hub?hub.name:app?app.name:site.title)}</h1>
   <p>${esc(hub?hub.blurb:site.tagline)}</p>
 </header>
-<main>
-${help}${app&&!hub?`
+<main>${app&&!hub?`
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install ${esc(app.short)}</button></p>`:''}
 ${listing}
-${app&&!hub?device(app,apps):''}
-  <p class="more"><a href="#instructions">How to put an app on your phone or tablet</a></p>
 </main>
-<p class="foot">${esc(site.foot||'')}</p>
 <script>
 (function(){${app&&!hub?launcherJs(app):''}${cats.length?FIND_JS:''}
-  /* open the steps for this device, and open Instructions when a link goes to it */
+  /* open the steps for this device */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
   if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
-  var h=document.getElementById('instructions');
-  function show(){if(location.hash==='#instructions')h.open=true}
-  window.addEventListener('hashchange',show);show();
-  document.querySelectorAll('a[href="#instructions"]').forEach(function(a){a.addEventListener('click',function(){h.open=true})});
+  /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button'));
+  function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
+    if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
+  function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
+  window.addEventListener('hashchange',hash);hash();
 })();
 </script>
 </body>

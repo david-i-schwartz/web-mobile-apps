@@ -4,43 +4,27 @@
   "app": {
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
-    "version": "0.2.9",
-    "date": "22 Dec 2026",
-    "changes": "Teaching now lists both editions of Mechanics Overlay Lab, which open on the Engineeringification site."
+    "version": "0.3.0",
+    "date": "25 Dec 2026",
+    "changes": "One bar at the top of every page holds the way back to DIS, Instructions, Saves, and the new Credits. Categories are in A to Z order, and Mechanics Overlay Lab has its new name, Mechanics Overlay Tutorial."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "accent": "#3D4FB5",
   "foot": "Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.",
+  "contact": {
+    "name": "Dave Schwartz at RIT",
+    "url": "https://www.rit.edu/directory/disvks-david-schwartz"
+  },
+  "credits": [
+    "These pages, and many of the apps on them, are built with Manifest, Dave’s kit for making apps and games.",
+    "Most apps list their own credits inside, including anything borrowed from others."
+  ],
   "categories": [
     {
-      "name": "General Games",
-      "folder": "general-games",
-      "accent": "#C2410C",
-      "blurb": "Short games that run in a browser, for anyone."
-    },
-    {
-      "name": "Family Games",
-      "folder": "family-games",
-      "accent": "#6D28D9",
-      "blurb": "Party and prediction games to play with your family, together or apart."
-    },
-    {
-      "name": "Spiritual Games",
-      "folder": "spiritual-games",
-      "accent": "#7C5A1E",
-      "blurb": "Games about faith, practice and the inner life."
-    },
-    {
-      "name": "Cyber Games",
-      "folder": "cyber-games",
-      "accent": "#0F766E",
-      "blurb": "Games and tools for learning cybersecurity and digital forensics."
-    },
-    {
-      "name": "Chaplain Games",
-      "link": "https://david-i-schwartz.github.io/chaplain-games-site/",
-      "accent": "#5B4B8A",
-      "blurb": "Small, experimental games about chaplaincy, on their own site."
+      "name": "Band Helpers",
+      "folder": "audio-video",
+      "accent": "#B91C1C",
+      "blurb": "Tools and games for the band: practice, drumming, recordings, video and Last Call."
     },
     {
       "name": "Bead & Craft",
@@ -49,28 +33,34 @@
       "blurb": "Pattern makers for fuse beads, bricks and tiles."
     },
     {
+      "name": "Chaplain Games",
+      "link": "https://david-i-schwartz.github.io/chaplain-games-site/",
+      "accent": "#5B4B8A",
+      "blurb": "Small, experimental games about chaplaincy, on their own site."
+    },
+    {
       "name": "Comics",
       "folder": "comics",
       "accent": "#1D4ED8",
       "blurb": "Comics you read and steer."
     },
     {
-      "name": "Reference",
-      "folder": "reference",
-      "accent": "#475569",
-      "blurb": "Reference sites and shortcuts."
+      "name": "Cyber Games",
+      "folder": "cyber-games",
+      "accent": "#0F766E",
+      "blurb": "Games and tools for learning cybersecurity and digital forensics."
     },
     {
-      "name": "Teaching",
-      "folder": "teaching",
-      "accent": "#15803D",
-      "blurb": "Practice tools, cases and planning for teaching."
+      "name": "Engineering",
+      "link": "https://david-i-schwartz.github.io/engineeringification/",
+      "accent": "#B45309",
+      "blurb": "Engineering and proposal tools, on the Engineeringification site."
     },
     {
-      "name": "RIT Stuff",
-      "folder": "rit-stuff",
-      "accent": "#B34A00",
-      "blurb": "Software, apps, products, documents, and other items associated with RIT productivity."
+      "name": "Family Games",
+      "folder": "family-games",
+      "accent": "#6D28D9",
+      "blurb": "Party and prediction games to play with your family, together or apart."
     },
     {
       "name": "General Apps",
@@ -79,10 +69,10 @@
       "blurb": "Various tools for projects spanning home and work. In time, some of these apps will move into their own categories."
     },
     {
-      "name": "Band Helpers",
-      "folder": "audio-video",
-      "accent": "#B91C1C",
-      "blurb": "Tools and games for the band: practice, drumming, recordings, video and Last Call."
+      "name": "General Games",
+      "folder": "general-games",
+      "accent": "#C2410C",
+      "blurb": "Short games that run in a browser, for anyone."
     },
     {
       "name": "Make Your Own",
@@ -91,10 +81,28 @@
       "blurb": "Manifest, the tool that makes apps and games like these."
     },
     {
-      "name": "Engineering",
-      "link": "https://david-i-schwartz.github.io/engineeringification/",
-      "accent": "#B45309",
-      "blurb": "Engineering and proposal tools, on the Engineeringification site."
+      "name": "Reference",
+      "folder": "reference",
+      "accent": "#475569",
+      "blurb": "Reference sites and shortcuts."
+    },
+    {
+      "name": "RIT Stuff",
+      "folder": "rit-stuff",
+      "accent": "#B34A00",
+      "blurb": "Software, apps, products, documents, and other items associated with RIT productivity."
+    },
+    {
+      "name": "Spiritual Games",
+      "folder": "spiritual-games",
+      "accent": "#7C5A1E",
+      "blurb": "Games about faith, practice and the inner life."
+    },
+    {
+      "name": "Teaching",
+      "folder": "teaching",
+      "accent": "#15803D",
+      "blurb": "Practice tools, cases and planning for teaching."
     },
     {
       "name": "Websites",
@@ -224,8 +232,8 @@
     },
     {
       "link": "https://david-i-schwartz.github.io/engineeringification/mechanics-lab/",
-      "code": "MOL",
-      "name": "Mechanics Overlay Lab",
+      "code": "MOT",
+      "name": "Mechanics Overlay Tutorial",
       "tagline": "Statics and dynamics on a deterministic physics core, with a Build mode and an optional AI tutor you set up yourself.",
       "accent": "#0E7C7B",
       "section": "Teaching",
@@ -233,9 +241,9 @@
     },
     {
       "link": "https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/",
-      "code": "MOLE",
-      "name": "Mechanics Overlay Lab, Engines Edition",
-      "tagline": "The same lab with a physics engine picker: run a build on MuJoCo or Rapier beside the exact solution. About 12 MB.",
+      "code": "MOTE",
+      "name": "Mechanics Overlay Tutorial, Engines Edition",
+      "tagline": "The same tutorial with a physics engine picker: run a build on MuJoCo or Rapier beside the exact solution. About 12 MB.",
       "accent": "#0E7C7B",
       "section": "Teaching",
       "category": "Teaching"
