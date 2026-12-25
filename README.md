@@ -14,6 +14,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
 - [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
 - [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
+- [`crypt/`](https://david-i-schwartz.github.io/web-mobile-apps/crypt/): CRYPT, Crypt Deck
 
 ### Family Games
 

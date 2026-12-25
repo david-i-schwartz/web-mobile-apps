@@ -1,0 +1,28 @@
+{
+  "name": "CRYPT: Crypt Deck",
+  "short_name": "CRYPT",
+  "description": "Fight through small dungeons, win cards for your hero, then use your creature and room cards to build a dungeon of your own and share it as a code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#6D3FC0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
