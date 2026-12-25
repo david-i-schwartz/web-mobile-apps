@@ -160,10 +160,10 @@ const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
 #ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
-@media (max-width:359px){#ribbon .rb-home{display:none}}
 @media (max-width:480px){#ribbon .rb-home{padding:0 6px 0 4px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media (max-width:420px){#ribbon .rb-new:not([hidden])~button:not(.rb-share){padding:0 7px}}
-@media (max-width:400px){#ribbon .rb-new:not([hidden])~button:not(.rb-share){padding:0 4px}#ribbon .rb-new:not([hidden])~.rb-home{padding:0 4px 0 2px}#ribbon .rb-new:not([hidden])~.rb-home .rb-logo{height:20px}}
+#ribbon .fit1>button:not(.rb-share):not(.rb-new){padding:0 5px}#ribbon .fit1 .rb-home{padding:0 4px 0 2px}#ribbon .fit1 .rb-home .rb-logo{height:20px}
+#ribbon .fit2>button:not(.rb-share):not(.rb-new){padding:0 4px;font-size:13.5px}#ribbon .fit2>.rb-back{padding:0 2px 0 4px}
+#ribbon .fit3>.rb-home{display:none}#ribbon .fit3>button:not(.rb-share):not(.rb-new){padding:0 3px;font-size:12px}#ribbon .fit3 .rb-back .rb-logo{height:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
 :root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
 @media print{#ribbon{display:none}}`;
@@ -603,7 +603,11 @@ ${listing}
   bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
   function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
   window.addEventListener('hashchange',hash);hash();
+  /* 1.20.1: fit the bar to the screen, whatever the phone's font and text size: tighter, then smaller, then without the logo */
+  var row=document.querySelector('#ribbon .rb-row');
+  function fit(){row.classList.remove('fit1','fit2','fit3');for(var i=1;i<4&&row.lastElementChild&&[].some.call(row.children,function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>document.documentElement.clientWidth-3||r.left<0)});i++)row.classList.add('fit'+i)}
 ${app?FRESH_JS.replace(/'dis:/g,"'"+hubKey(app)+':').replace('__SAY__',()=>JSON.stringify(`${app.short} is up to date${app.version?': version '+app.version:''}.`).replace(/</g,'\\u003c')):''}
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 ${ribbonJs(files)}
 })();
 </script>
