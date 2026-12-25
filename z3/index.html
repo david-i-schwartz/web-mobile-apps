@@ -27,9 +27,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,san
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
-#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
-@media (max-width:480px){#ribbon .rb-home{padding:0 6px 0 4px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-#ribbon .fit1>button:not(.rb-share):not(.rb-new){padding:0 5px}#ribbon .fit1 .rb-home{padding:0 4px 0 2px}#ribbon .fit1 .rb-home .rb-logo{height:20px}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:480px){#ribbon .rb-home{padding:0 4px 0 6px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#ribbon .fit1>button:not(.rb-share):not(.rb-new){padding:0 5px}#ribbon .fit1 .rb-home{padding:0 2px 0 4px}#ribbon .fit1 .rb-home .rb-logo{height:20px}
 #ribbon .fit2>button:not(.rb-share):not(.rb-new){padding:0 4px;font-size:13.5px}#ribbon .fit2>.rb-back{padding:0 2px 0 4px}
 #ribbon .fit3>.rb-home{display:none}#ribbon .fit3>button:not(.rb-share):not(.rb-new){padding:0 3px;font-size:12px}#ribbon .fit3 .rb-back .rb-logo{height:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
@@ -94,7 +94,7 @@ siteRibbon();})();</script>
 <details><summary>Install on the Z3</summary><ol><li>Leave several hundred MB free. Open the downloaded APK in Files. Adding this guide to your home screen only saves the guide.</li><li>If prompted, allow installs from that source only for this installation. Restore the setting afterward. Keep Play Protect enabled.</li><li>Tap Install. This updates Winos Test 0.10 and leaves Winos Live 0.6 separate.</li></ol></details>
 <details><summary>Check the Projector and Mic</summary><p>Attach the Mod, turn sideways and start Silent demo. Choose Project full. Tap the picture to bring back controls.</p><p>Connect any external mic first. Tap Use microphone and allow access. Check the meter at the mic and again near the phone to confirm which one responds. Android selects the input. Stop input releases it. Blackout keeps listening.</p><p>Under Crowd, try Test before Live. Loud music may mask a shout or cause false triggers.</p></details>
 <details><summary>About</summary><details><summary>This Version</summary>December 18, 2026 · 0.11 introduces image morphs and offline voice cues. APK SHA-256<p><code>6bd282f4c4c0344d1f5d95499d7c8f8bb1eadcffcf83f8295b63120b37179e51</code></p></details><details><summary>Credits</summary>NASA Earth and Moon photographs. Vosk Android 0.3.47, small US English 0.15 model and JNA 5.13.0 under Apache 2.0. License included in the APK.</details></details>
-<a href="../viz/">Open the browser visualizer</a></main><script id="hh-helper">/* Home Screen helper from Manifest 1.20.1 */
+<a href="../viz/">Open the browser visualizer</a></main><script id="hh-helper">/* Home Screen helper from Manifest 1.21 */
 (function(){
 /* ---------- home screen: helps people put the app on a phone's Home Screen ----------
    Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the

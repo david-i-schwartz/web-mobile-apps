@@ -1,7 +1,7 @@
 /* Web folders: what an app needs to live at a web address and go on a phone's Home Screen.
    webFolder(html, info) -> {files: {name: text}, icons: [{name, size}]}   index.html, manifest.webmanifest, sw.js (+ icons to draw)
    iconPixels(size, code, accent) -> RGBA pixels of a bead-letter icon      (Node turns them into PNG with pngFrom; the page uses a canvas)
-   siteIconPixels(size, accent) -> RGBA pixels of the front page's icon: a 3 x 3 grid of beads (SITE_ICONS lists the files)
+   siteIconPixels(size, accent, logo) -> RGBA pixels of the front page's icon: a 3 x 3 grid of beads, or the site's bead logo (SITE_ICONS lists the files)
    siteIndex(site, apps) -> the front page listing the apps (grouped under headings when site.sections is set)
    groupApps(sections, apps) -> [{name, id, blurb, apps}] for those headings
    zip(files) -> a .zip (stored, not compressed) of [{name, data: Uint8Array}]
@@ -46,7 +46,12 @@ function iconPixels(size,code,accent){
 }
 /* the front page's own icon, so it doesn't borrow an app's: nine beads in a 3 x 3 grid (the usual "apps" sign) on the
    site's accent colour. It stays inside the middle 80% circle, so Android can crop it to any shape. */
-function siteIconPixels(size,accent){
+function siteIconPixels(size,accent,logo){
+  if(logo){   /* 1.21: a site with a bead logo has it as its icon, on white; logo = {short, colours} */
+    const px=iconBase(size,'#FFFFFF'),L=logoBeads(logo.short,logo.colours);if(!L)return px;
+    const cell=Math.min(size*0.74/L.cols,size*0.56/7),ox=(size-L.cols*cell)/2,oy=(size-7*cell)/2;
+    for(const b of L.beads)bead(px,size,rgbOf(b.colour),ox+(b.x+0.5)*cell,oy+(b.y+0.5)*cell,0.51*cell,0.13*cell);
+    return px}
   const px=iconBase(size,accent),ink=rgbOf(inkFor(accent)),step=0.2*size,R=0.075*size,H=0.024*size;
   for(let r=-1;r<=1;r++)for(let c=-1;c<=1;c++)bead(px,size,ink,size/2+c*step,size/2+r*step,R,H);
   return px;
@@ -56,12 +61,18 @@ function siteIconPixels(size,accent){
    has a lighter one for dark mode. "logo": true in site.json's "app" turns it on. ---------- */
 const hueOf=h=>{const[r,g,b]=rgbOf(h).map(v=>v/255),m=Math.max(r,g,b),d=m-Math.min(r,g,b);return d?((m===r?(g-b)/d+6:m===g?(b-r)/d+2:(r-g)/d+4)*60)%360:0};
 const litFor=h=>{let c=rgbOf(h);for(let i=0;i<20&&contrast('#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),'#1C2029')<5.5;i++)c=c.map(v=>Math.round(v+(255-v)*0.12));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
-function logoSvg(name,colours){
-  const chars=String(name).toUpperCase().split('').filter(c=>FONT[c]).slice(0,6),cols=chars.length*6-1;if(!chars.length)return'';
+function logoBeads(name,colours){
+  const chars=String(name).toUpperCase().split('').filter(c=>FONT[c]).slice(0,6),cols=chars.length*6-1;if(!chars.length)return null;
   const paint=[...new Set((colours||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)).map(c=>c.toUpperCase()))].sort((a,b)=>hueOf(a)-hueOf(b)||(a<b?-1:1));if(!paint.length)paint.push('#3D4FB5');
-  const by=paint.map(()=>''),span=cols+6;   /* the sweep leans: a column to the right or a row down is one step */
+  const beads=[],span=cols+6;   /* the sweep leans: a column to the right or a row down is one step */
   chars.forEach((ch,i)=>{const f=FONT[ch];for(let y=0;y<7;y++)for(let c=0;c<5;c++)if(f[y*5+c]==='1'){const x=i*6+c;
-    by[Math.min(paint.length-1,Math.floor((x+y)*paint.length/span))]+=`M${x*10} ${y*10+5}a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0`}});
+    beads.push({x,y,colour:paint[Math.min(paint.length-1,Math.floor((x+y)*paint.length/span))]})}});
+  return{cols,paint,beads};
+}
+function logoSvg(name,colours){
+  const L=logoBeads(name,colours);if(!L)return'';
+  const{cols,paint,beads}=L,by=paint.map(()=>'');
+  for(const{x,y,colour}of beads)by[paint.indexOf(colour)]+=`M${x*10} ${y*10+5}a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0`;
   return`<svg class="rb-logo" viewBox="-.5 -.5 ${cols*10+1} 71" fill-rule="evenodd" aria-hidden="true">${by.map((d,i)=>d&&`<path style="--c:${paint[i]};--d:${litFor(paint[i])}" d="${d}"/>`).join('')}</svg>`;
 }
 /* ---------- PNG and ZIP, small and dependency-free (PNG compression comes from Node's zlib, passed in) ---------- */
@@ -140,7 +151,7 @@ const HOME_JS_NAME='core/home.js',RIBBON_JS_NAME='core/ribbon.js';
 /* ---------- 1.18: the ribbon. One bar, the same on the front page, a category page, an app and a game: the way back at the left, the
    page's own part in the middle (a site page's buttons, or an app's name), and Share at the right end.
    o = {kind: 'site'|'app'|'game', label, full, logo, back:{url,short,name,logo}, middle: html, share:{short,url,title,text,note} or null}. 1.19: a site's bead
-   logo (logoSvg) sits at the right end of its front page's bar, and stands in for the short name in ‹ everywhere else. The colours
+   logo (logoSvg) sits at the left end of its front page's bar, and stands in for the short name in ‹ everywhere else. The colours
    are its own, so an app's styles don't change it. Share is left out unless the site has a public address and "share": true in
    site.json; an app's entry can say "share": false. ---------- */
 const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
@@ -159,9 +170,9 @@ const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
-#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 4px 0 10px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
-@media (max-width:480px){#ribbon .rb-home{padding:0 6px 0 4px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-#ribbon .fit1>button:not(.rb-share):not(.rb-new){padding:0 5px}#ribbon .fit1 .rb-home{padding:0 4px 0 2px}#ribbon .fit1 .rb-home .rb-logo{height:20px}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:480px){#ribbon .rb-home{padding:0 4px 0 6px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}#ribbon .rb-row.full .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#ribbon .fit1>button:not(.rb-share):not(.rb-new){padding:0 5px}#ribbon .fit1 .rb-home{padding:0 2px 0 4px}#ribbon .fit1 .rb-home .rb-logo{height:20px}
 #ribbon .fit2>button:not(.rb-share):not(.rb-new){padding:0 4px;font-size:13.5px}#ribbon .fit2>.rb-back{padding:0 2px 0 4px}
 #ribbon .fit3>.rb-home{display:none}#ribbon .fit3>button:not(.rb-share):not(.rb-new){padding:0 3px;font-size:12px}#ribbon .fit3 .rb-back .rb-logo{height:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
@@ -172,7 +183,7 @@ const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function ribbon(o){
   const s=o.share,what=s?esc(s.short):'';
   return`<nav id="ribbon" class="sitebar${o.kind==='site'?'':' in-app'+(o.kind==='game'?' in-game':'')}" aria-label="${esc(o.label)}">
-  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name||o.back.logo?` aria-label="Back to ${esc(o.back.logo?o.back.short+(o.back.name?', '+o.back.name:''):o.back.name)}"`:''}>‹ ${o.back.logo||esc(o.back.short)}</a>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}${o.logo?`<span class="rb-home" role="img" aria-label="${esc(o.label)} logo">${o.logo}</span>`:''}</div>${s?`
+  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name||o.back.logo?` aria-label="Back to ${esc(o.back.logo?o.back.short+(o.back.name?', '+o.back.name:''):o.back.name)}"`:''}>‹ ${o.back.logo||esc(o.back.short)}</a>`:''}${o.logo?`<span class="rb-home" role="img" aria-label="${esc(o.label)} logo">${o.logo}</span>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}</div>${s?`
   <div id="ribbon-share" role="group" aria-label="Share ${what}" hidden>
     <p class="rb-h">Share ${what}</p>
     <p>${s.note||`This sends a link that opens ${what}. Nothing you’ve made or saved goes with it.`}</p>
@@ -375,11 +386,16 @@ const LAUNCHER_JS=String.raw`
   var ib=$('installBtn');if(ib)ib.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){$('installRow').hidden=true;prompt=null},function(){})});
   window.addEventListener('appinstalled',function(){$('installRow').hidden=true});
 `;
+/* 1.21: Chrome updates an installed icon only when its address changes, so a logo's icon carries a mark made from what it shows */
+function iconMark(site){
+  const L=site.app&&site.app.logo?logoBeads(site.app.short,(site.categories||[]).map(c=>c.accent)):null;
+  return L?'?i='+crc32(new TextEncoder().encode(JSON.stringify(L.beads))).toString(16):'';
+}
 /* DIS's manifest: one icon for the whole site, opening the front page, with every app folder inside its scope */
 function siteManifest(site){
-  const app=site.app;
+  const app=site.app,v=iconMark(site);
   return{name:app.name,short_name:app.short,start_url:'./',scope:'./',display:'standalone',background_color:'#EEF1F5',theme_color:site.accent||'#3D4FB5',
-    icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'apple-touch-icon.png',sizes:'180x180',type:'image/png'}]};
+    icons:[{src:'icon-192.png'+v,sizes:'192x192',type:'image/png'},{src:'icon-512.png'+v,sizes:'512x512',type:'image/png'},{src:'apple-touch-icon.png'+v,sizes:'180x180',type:'image/png'}]};
 }
 /* the Show Me How page, at install/: it links DIS's manifest and icon so that adding it adds DIS */
 /* 1.9.1: a site's launcher is named by its "app" entry (DIS on Web & Mobile Apps). Its keys start with its short name in lower case,
@@ -392,9 +408,12 @@ function launcherJs(app){
 function installPage(html,site){
   const app=site.app,mark='SITE HEAD:';
   if(!html.includes(mark))throw new Error('html/install.html has lost its SITE HEAD comment');
-  const head=`\n<link rel="manifest" href="../manifest.webmanifest">\n<meta name="apple-mobile-web-app-title" content="${esc(app.short)}">\n<meta name="mobile-web-app-capable" content="yes">\n<link rel="icon" href="../icon-192.png" sizes="192x192">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">`;
+  const head=`\n<link rel="manifest" href="../manifest.webmanifest">\n<meta name="apple-mobile-web-app-title" content="${esc(app.short)}">\n<meta name="mobile-web-app-capable" content="yes">\n<link rel="icon" href="../icon-192.png${iconMark(site)}" sizes="192x192">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png${iconMark(site)}">`;
   const end=html.indexOf('-->',html.indexOf(mark))+3;
   let out=(html.slice(0,end)+head+html.slice(end)).replace("var SITE={home:'../',backup:false};","var SITE={home:'../',backup:true};");
+  /* 1.21: a site with a bead logo shows it as the icon in the drawings, as on the phone itself */
+  const L=app.logo?logoBeads(app.short,(site.categories||[]).map(c=>c.accent)):null;
+  if(L)out=out.replace("var LOGO=null;",()=>'var LOGO='+JSON.stringify({w:L.cols,b:L.beads.map(b=>[b.x,b.y,b.colour])})+';');
   /* the page is written for DIS; another launcher gets its own name, blurb and key */
   if(app.short!=='DIS'){
     const short=esc(app.short),name=esc(app.name),js=v=>String(v).replace(/[\\<>]/g,'').replace(/'/g,"\\'");
@@ -529,9 +548,9 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
 <link rel="manifest" href="${up}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="${esc(app.short)}">
 <meta name="mobile-web-app-capable" content="yes">`:''}
-<link rel="icon" href="${up}icon-192.png" sizes="192x192">
-<link rel="icon" href="${up}icon-512.png" sizes="512x512">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="icon" href="${up}icon-192.png${iconMark(site)}" sizes="192x192">
+<link rel="icon" href="${up}icon-512.png${iconMark(site)}" sizes="512x512">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png${iconMark(site)}">
 <style>
 ${css.trim()}
 :root{--accent:${site.accent};--accent-ink:${inkFor(site.accent)}}

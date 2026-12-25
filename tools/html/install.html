@@ -96,7 +96,7 @@ ol.steps>li.now,.then.now{background:var(--tapbg)}
 .s-tog,.s-okc{fill:var(--on)}.s-knob{fill:#FFFFFF}
 .s-b{fill:var(--chip)}.s-bhot{fill:var(--tap)}
 .s-wall{fill:var(--wall)}.s-app{fill:var(--ph)}.s-dock{fill:var(--panel);opacity:.75}
-.s-t0{fill:#3D4FB5}.s-t1{fill:#0E7C7B}.s-t2{fill:#D99A12}.s-t3{fill:#A8149A}
+.s-tl{fill:#fff;stroke:#C9CFDA;stroke-width:1}.s-t0{fill:#3D4FB5}.s-t1{fill:#0E7C7B}.s-t2{fill:#D99A12}.s-t3{fill:#A8149A}
 .s-tap{animation:appear .25s both;animation-delay:var(--d,0s)}
 .s-halo{fill:none;stroke:var(--panel);stroke-width:7;opacity:.85}
 .s-ring0{fill:none;stroke:var(--tap);stroke-width:3}
@@ -346,6 +346,7 @@ details.fold>*{box-sizing:border-box}
 var d=document,root=d.documentElement,ua=navigator.userAgent||'';
 /* What the site offers. backup turns on the Back Up My Saves sentence once DIS has that button. */
 var SITE={home:'../',backup:false};
+var LOGO=null;   /* the site's build puts its bead logo here: {w: columns, b: [[x, y, colour], ...]} */
 
 /* ---------- where this page is running ---------- */
 var ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
@@ -427,10 +428,16 @@ function menu(x,y,w,rows,named,glyph){
     if(i<rows-1)s+='<path d="M'+(x+14)+' '+(ry+36)+'h'+(w-28)+'" class="s-div"/>'}
   return s;
 }
+/* the site's icon: its bead logo on white, or its name on the accent colour (font 0: no name) */
+function tile(x,y,size,rx,font){
+  if(!LOGO)return'<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" rx="'+rx+'" class="s-t0"/>'+(font?txt(x+size/2,y+size/2+5,font,'DIS','onaccent b','middle'):'');
+  var c=size*.74/LOGO.w,ox=x+(size-LOGO.w*c)/2,oy=y+(size-7*c)/2;
+  return'<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" rx="'+rx+'" class="s-tl"/>'+LOGO.b.map(function(b){return'<circle cx="'+(ox+(b[0]+.5)*c).toFixed(2)+'" cy="'+(oy+(b[1]+.5)*c).toFixed(2)+'" r="'+(c*.5).toFixed(2)+'" fill="'+b[2]+'"/>'}).join('');
+}
 /* the list of options that slides up after Share; Add to Home Screen is below the fold, so the list scrolls */
 function sheet(){
   var top=84,s='<rect x="18" y="-60" width="264" height="424" class="s-dimmer"/><rect x="18" y="'+top+'" width="264" height="300" rx="22" class="s-sheet"/><rect x="134" y="'+(top+8)+'" width="32" height="5" rx="2.5" class="s-ln"/>'+
-    '<rect x="34" y="'+(top+22)+'" width="30" height="30" rx="8" class="s-t0"/>'+txt(74,top+35,12,'Dave’s Interesting Stuff','b')+bar(74,top+43,90),list='';
+    tile(34,top+22,30,8,0)+txt(74,top+35,12,'Dave’s Interesting Stuff','b')+bar(74,top+43,90),list='';
   for(var i=0;i<11;i++){var y=top+66+i*34;
     if(i===7)list+='<rect x="28" y="'+(y+1)+'" width="244" height="32" rx="9" class="s-hi"/>'+txt(42,y+22,13.5,'Add to Home Screen','b')+use('plus',254,y+17,18,'hot');
     else if(i===10)list+=txt(42,y+22,13.5,'Edit Actions…','link');
@@ -442,7 +449,7 @@ function sheet(){
 function dialog(x,y,w,h,hot){
   var r=x+w,s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="22" class="s-sheet"/><circle cx="'+(x+26)+'" cy="'+(y+28)+'" r="13" class="s-pill"/>'+use('x',x+26,y+28,13,'dim')+
     txt(x+46,y+33,13,'Add to Home Screen','b')+'<rect x="'+(r-60)+'" y="'+(y+14)+'" width="48" height="28" rx="14" class="'+(hot==='add'?'s-bhot':'s-b')+'"/>'+txt(r-36,y+33,13.5,'Add',hot==='add'?'onhot b':'b','middle')+
-    '<rect x="'+(x+16)+'" y="'+(y+62)+'" width="52" height="52" rx="13" class="s-t0"/>'+txt(x+42,y+93,15,'DIS','onaccent b','middle')+
+    tile(x+16,y+62,52,13,15)+
     '<rect x="'+(x+80)+'" y="'+(y+70)+'" width="'+(w-96)+'" height="36" rx="10" class="s-field"/>'+txt(x+92,y+93,14,'DIS','b')+bar(x+16,y+130,Math.min(150,w-60))+
     '<rect x="'+(x+10)+'" y="'+(y+150)+'" width="'+(w-20)+'" height="44" rx="12" class="'+(hot==='toggle'?'s-hi':'s-row')+'"/>'+txt(x+24,y+177,13.5,'Open as Web App','b')+
     '<rect x="'+(r-64)+'" y="'+(y+160)+'" width="42" height="24" rx="12" class="s-tog"/><circle cx="'+(r-34)+'" cy="'+(y+172)+'" r="10" class="s-knob"/>';
@@ -451,7 +458,7 @@ function dialog(x,y,w,h,hot){
 var phoneDialog=function(hot){return'<rect x="18" y="-60" width="264" height="424" class="s-dimmer"/>'+dialog(18,30,264,340,hot)};
 function icons(x0,y0,cols,rows,dx,dy,size,at){
   var s='';for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var x=x0+c*dx,y=y0+r*dy;
-    if(r===at[0]&&c===at[1])s+='<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" rx="'+size/4+'" class="s-t0"/>'+txt(x+size/2,y+size/2+5,14,'DIS','onaccent b','middle')+txt(x+size/2,y+size+14,11,'DIS','b','middle')+
+    if(r===at[0]&&c===at[1])s+=tile(x,y,size,size/4,14)+txt(x+size/2,y+size+14,11,'DIS','b','middle')+
       '<circle cx="'+(x+size)+'" cy="'+y+'" r="11" class="s-okc"/>'+use('check',x+size,y,14,'okk');
     else s+='<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" rx="'+size/4+'" class="s-app"/>'+bar(x+size/2-16,y+size+8,32)}
   return s;

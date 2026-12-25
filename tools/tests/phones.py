@@ -108,6 +108,9 @@ with sync_playwright() as p:
     P = (json.load(open(CFG)).get('parent') or None) if os.path.exists(CFG) else None
     check(pg.locator('.sitebar .rb-back').count() == (1 if P else 0) and (not P or pg.locator('.sitebar .rb-back').get_attribute('href') == P['url']), 'a way back to the site it belongs to' if P else 'no ‹ link on the front page')
     icons = pg.eval_on_selector_all('link[rel~="icon"], link[rel="apple-touch-icon"]', 'els => els.map(e => e.getAttribute("href"))')
+    marked = [u for u in icons + [i['src'] for i in json.load(open(os.path.join(SITE, 'manifest.webmanifest')))['icons']] if '?i=' in u]
+    check(len(marked) == (6 if (json.load(open(CFG)).get('app') or {}).get('logo') is True else 0) and len({u.split('?')[1] for u in marked}) <= 1, 'a logo icon\'s address changes with the logo, so an installed icon can update')   # 1.21
+    icons = [u.split('?')[0] for u in icons]
     check(sorted(icons) == ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] and all(open(os.path.join(SITE, f), 'rb').read(4) == b'\x89PNG' for f in icons),
           'the front page has its own Home Screen icon, not an app\'s')
     SECTIONS = [(s if isinstance(s, str) else s.get('name', '')).strip() for s in json.load(open(CFG)).get('sections', [])] if os.path.exists(CFG) else []
@@ -328,9 +331,9 @@ with sync_playwright() as p:
     wrong = []; plain = []
     for u in PAGES:
         pg.goto(BASE + u + '?shared=x#k=SECRET', wait_until='domcontentloaded')
-        # 1.19: the bead logo: at the right end of the front page's bar, and in the way back everywhere else
+        # 1.19: the bead logo: at the left end of the front page's bar, and in the way back everywhere else
         want = [0, 0] if not LOGO else [1, 0] if u == '' else [0, 1]
-        if [pg.locator('#ribbon .rb-row > .rb-home:last-child .rb-logo').count(), pg.locator('#ribbon .rb-back .rb-logo').count()] != want or not pg.evaluate("[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})"): plain.append(u or 'front page')
+        if [pg.locator('#ribbon .rb-row > .rb-home:first-child .rb-logo').count(), pg.locator('#ribbon .rb-back .rb-logo').count()] != want or not pg.evaluate("[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})"): plain.append(u or 'front page')
         btn = pg.locator('#ribbon [data-share]')
         app = next((a for a in C.get('apps', []) if a.get('folder') and a['folder'] + '/' == u), {})
         if C.get('share') is not True or app.get('share') is False:

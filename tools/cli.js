@@ -92,7 +92,7 @@ function site(cfg,dir,out){
     fs.mkdirSync(path.join(out,c.folder),{recursive:true});fs.writeFileSync(path.join(out,c.folder,'index.html'),W.siteIndex(siteInfo,apps,files,c));
     console.log(`  ${c.folder}/  hub: ${c.name} (${c.apps.length} app${c.apps.length===1?'':'s'})`)}
   /* the front page's own Home Screen icons, so it doesn't use the first app's */
-  for(const ic of W.SITE_ICONS)fs.writeFileSync(path.join(out,ic.name),W.pngFrom(W.siteIconPixels(ic.size,cfg.accent||'#3D4FB5'),ic.size,b=>zlib.deflateSync(b,{level:9})));
+  for(const ic of W.SITE_ICONS)fs.writeFileSync(path.join(out,ic.name),W.pngFrom(W.siteIconPixels(ic.size,cfg.accent||'#3D4FB5',cfg.app&&cfg.app.logo?{short:cfg.app.short,colours:catList.map(c=>c.accent)}:null),ic.size,b=>zlib.deflateSync(b,{level:9})));
   fs.writeFileSync(path.join(out,'.nojekyll'),'');
   /* DIS: with "app" in site.json, the front page is a launcher with its own manifest and a Show Me How page at install/ */
   if(cfg.app){
