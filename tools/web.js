@@ -183,7 +183,7 @@ const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function ribbon(o){
   const s=o.share,what=s?esc(s.short):'';
   return`<nav id="ribbon" class="sitebar${o.kind==='site'?'':' in-app'+(o.kind==='game'?' in-game':'')}" aria-label="${esc(o.label)}">
-  <div class="rb-row${o.full?' full':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name||o.back.logo?` aria-label="Back to ${esc(o.back.logo?o.back.short+(o.back.name?', '+o.back.name:''):o.back.name)}"`:''}>‹ ${o.back.logo||esc(o.back.short)}</a>`:''}${o.logo?`<span class="rb-home" role="img" aria-label="${esc(o.label)} logo">${o.logo}</span>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}</div>${s?`
+  <div class="rb-row${o.full?' full':''}${o.logo&&o.back&&o.back.logo?' two':''}">${o.back?`<a class="rb-back" href="${esc(o.back.url)}"${o.back.name||o.back.logo?` aria-label="Back to ${esc(o.back.logo?o.back.short+(o.back.name?', '+o.back.name:''):o.back.name)}"`:''}>‹ ${o.back.logo||esc(o.back.short)}</a>`:''}${o.logo?`<span class="rb-home" role="img" aria-label="${esc(o.label)} logo">${o.logo}</span>`:''}${o.middle||'<span class="rb-sp"></span>'}${s?`<button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share ${what}" data-url="${esc(s.url)}" data-title="${esc(s.title)}" data-text="${esc(s.text||'')}">${SHARE_SVG}<span class="rb-w">Share</span></button>`:''}</div>${s?`
   <div id="ribbon-share" role="group" aria-label="Share ${what}" hidden>
     <p class="rb-h">Share ${what}</p>
     <p>${s.note||`This sends a link that opens ${what}. Nothing you’ve made or saved goes with it.`}</p>
@@ -520,7 +520,7 @@ ${cardsOf(g.apps)}
   /* 1.17: one bar on every page of the site: the way back, Instructions, Saves (a launcher's front page), and Credits, which
      also holds About This Version and the site's "foot" line. It stays at the top while the page
      scrolls, so nothing needs repeating at the bottom. site.json "credits" (a list of lines) adds to the lines made here. */
-  const back=hub?{short:app?app.short:site.title,url:'../'}:site.parent||null,what=app?app.short:site.title;
+  const back=hub?{short:app?app.short:site.title,url:'../'}:site.parent||null,up1=!hub&&back&&back.logo?logoSvg(back.short,back.logo):'',what=app?app.short:site.title;
   const logo=app&&app.logo?logoSvg(app.short,(site.categories||[]).map(c=>c.accent)):'';
   const credits=`<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
     <div class="howto-body group">
@@ -534,7 +534,7 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
   </section>`;
   /* 1.18: the site's own pages use the same ribbon as the apps, with Share for this page */
   const pageUrl=site.share&&/^https:/.test(site.base||'')?site.base+(hub?hub.folder+'/':''):'',pageName=hub?hub.name:app?app.name:site.title;
-  const bar=`${ribbon({kind:'site',label:what,full:true,logo:hub?'':logo,back:back&&{short:back.short,url:back.url,logo:hub?logo:''},
+  const bar=`${ribbon({kind:'site',label:what,full:true,logo:hub?'':logo,back:back&&{short:back.short,url:back.url,logo:hub?logo:up1},
     middle:`${app?`<button type="button" class="rb-new" aria-label="Get the newest version of ${esc(what)}" hidden>↻</button>`:''}<span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions">Instructions</button>${app&&!hub?'<button type="button" aria-expanded="false" aria-controls="saves">Saves</button>':''}<button type="button" aria-expanded="false" aria-controls="credits">Credits</button>`,
     share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.'}:null})}
 <noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>`;
@@ -594,6 +594,9 @@ header{max-width:760px}body{padding-bottom:28px}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
 .app[hidden]{display:none}
+/* 1.21.1: a front page with two logos (the parent site's in ‹, then its own) shrinks both, and drops its own first; a last step leaves ‹ alone */
+#ribbon .two .rb-back{padding:0 4px 0 6px}#ribbon .two .rb-back .rb-logo{height:20px}#ribbon .two .rb-home .rb-logo{height:20px}#ribbon .two.fit1 .rb-logo{height:17px}#ribbon .two.fit2 .rb-logo{height:15px}
+#ribbon .fit4>.rb-back .rb-logo{display:none}#ribbon .fit4>button:not(.rb-share):not(.rb-new){padding:0 2px;font-size:11.5px}
 #fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
 </style>
 </head>
@@ -622,9 +625,9 @@ ${listing}
   bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
   function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
   window.addEventListener('hashchange',hash);hash();
-  /* 1.20.1: fit the bar to the screen, whatever the phone's font and text size: tighter, then smaller, then without the logo */
+  /* 1.20.1: fit the bar to the screen, whatever the phone's font and text size: tighter, then smaller, then without the logo; 1.21.1: then with ‹ alone */
   var row=document.querySelector('#ribbon .rb-row');
-  function fit(){row.classList.remove('fit1','fit2','fit3');for(var i=1;i<4&&row.lastElementChild&&[].some.call(row.children,function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>document.documentElement.clientWidth-3||r.left<0)});i++)row.classList.add('fit'+i)}
+  function fit(){row.classList.remove('fit1','fit2','fit3','fit4');for(var i=1;i<5&&row.lastElementChild&&[].some.call(row.children,function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>document.documentElement.clientWidth-3||r.left<0)});i++)row.classList.add('fit'+i)}
 ${app?FRESH_JS.replace(/'dis:/g,"'"+hubKey(app)+':').replace('__SAY__',()=>JSON.stringify(`${app.short} is up to date${app.version?': version '+app.version:''}.`).replace(/</g,'\\u003c')):''}
   fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 ${ribbonJs(files)}

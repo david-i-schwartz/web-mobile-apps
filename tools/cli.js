@@ -61,6 +61,7 @@ function site(cfg,dir,out){
     if(a.accent&&!/^#[0-9a-f]{6}$/i.test(a.accent))fail(`"${who}": its "accent" must be a colour like #0E7C7B.`)}
   if(cfg.contact&&!(cfg.contact.name&&/^https:\/\//.test(String(cfg.contact.url||''))))fail('"contact" needs a "name" and a "url" that starts with https://.');
   if(cfg.parent&&!(cfg.parent.short&&/^https:\/\//.test(String(cfg.parent.url||''))))fail('"parent" needs a "short" name and a "url" that starts with https://.');
+  if(cfg.parent&&cfg.parent.logo&&!(Array.isArray(cfg.parent.logo)&&cfg.parent.logo.length&&cfg.parent.logo.every(c=>/^#[0-9a-f]{6}$/i.test(c))))fail('"parent"\'s "logo" must be a list of colours like #0E7C7B: the parent site\'s category accents.');
   for(const a of cfg.apps){
     if(a.link){const accent=(a.accent||'#0E7C7B').toUpperCase(),px=W.pngFrom(W.iconPixels(128,a.code,accent),128,b=>zlib.deflateSync(b,{level:9}));
       apps.push({code:a.code,name:a.name,tagline:a.tagline||'',accent,link:String(a.link),icon:'data:image/png;base64,'+Buffer.from(px).toString('base64'),section:a.section,category:a.category});

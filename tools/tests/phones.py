@@ -52,6 +52,7 @@ def check_front_links(page):
         if not os.path.isfile(full): bad.append(ref)
     check(not bad, f'{page}: all {n} links to this site go to pages that exist' + (': missing ' + ', '.join(bad[:8]) if bad else ''))
 CFG = os.path.join(SITE, 'site.json')
+HERE_URL = (json.load(open(CFG)).get('base') if os.path.exists(CFG) else '') or 'https://david-i-schwartz.github.io/web-mobile-apps/'
 # 1.12: categories (tiles on the front page, a hub page per category)
 CATS = [c for c in (json.load(open(CFG)).get('categories', []) if os.path.exists(CFG) else []) if isinstance(c, dict) and c.get('name')]
 HUBS = [c['folder'] for c in CATS if not c.get('link') and os.path.isfile(os.path.join(SITE, c.get('folder', ''), 'index.html'))]
@@ -124,7 +125,7 @@ with sync_playwright() as p:
         check(pg.locator('.sec').count() == 0 and not pg.locator('#found').is_visible() and pg.locator('#tiles').is_visible(), 'the front page shows tiles, not the long list')
         check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'nothing sticks out sideways at phone width')
         pg.screenshot(path=os.path.join(OUT, 'site-iphone-front.png'), full_page=True)
-        LOCALS = [a for a in APPS if not a.get('link')]; a0 = LOCALS[0]; code0 = (a0.get('code') or a0.get('folder')).lower()
+        LOCALS = [a for a in APPS if not a.get('link')]; a0 = next((a for a in LOCALS if a.get('code')), LOCALS[-1]); code0 = (a0.get('code') or a0.get('folder')).lower()
         pg.fill('#find', code0); pg.wait_for_timeout(200)
         vis = pg.eval_on_selector_all('#found .app', 'els => els.filter(e => !e.hidden).map(e => e.getAttribute("href"))')
         check(pg.locator('#found').is_visible() and not pg.locator('#tiles').is_visible() and (a0['folder'] + '/') in vis, f'Find an App: typing "{code0}" lists {a0["folder"]} and hides the tiles')
@@ -263,7 +264,7 @@ with sync_playwright() as p:
         check(pg.locator('#homeHow [data-hh="copy"]').count() == 1, 'On Your Phone has Copy link')
         pg.screenshot(path=os.path.join(OUT, 'phone-iphone-inapp-tig.png')); ctx.close()
         print(f'== opened from inside the installed {S}')
-        flag = "Object.defineProperty(navigator,'standalone',{get:()=>true});sessionStorage.setItem('dis:in','1');"
+        flag = "Object.defineProperty(navigator,'standalone',{get:()=>true});sessionStorage.setItem('%s:in','1');" % (re.sub('[^a-z0-9]', '', S.lower()) or 'dis')
         # kit 1.10 (core 1.7): an app the generator made has the DIS slot: ‹ DIS starts its header, ↻ is in This Version, nothing floats
         ctx, pg, errs = open_as(br, 'iphone', 'tig/', init=flag)
         back = pg.locator('#ribbon .rb-back')
@@ -281,7 +282,7 @@ with sync_playwright() as p:
         check(pg.locator('#hh-toast').count() == 1 and f'TIG is up to date: version {TIGV}.' in pg.locator('#hh-toast').inner_text(), f'↻ reloads, then says TIG is up to date: version {TIGV}')
         check(not errs, 'tig: no console errors: ' + '; '.join(errs[:3])); ctx.close()
         # a game on the game core (Miko 0.6): ‹ {S} and ↻ in the menu's top row, Back to {S} on the pause screen, nothing floating
-        ctx, pg, errs = open_as(br, 'iphone', 'miko/', init=flag)
+        ctx, pg, errs = open_as(br, 'iphone', 'miko/' if 'miko' in FOLDERS else 'tig/', init=flag)
         icons = pg.locator('#ribbon .rb-back')
         check(pg.locator('#hh-bar').count() == 0 and icons.count() >= 1 and says_back(icons.first) and card(pg).count() == 0,
               f'miko: ‹ {S} in the ribbon over the menu, no floating bar, no card')
@@ -332,8 +333,8 @@ with sync_playwright() as p:
     for u in PAGES:
         pg.goto(BASE + u + '?shared=x#k=SECRET', wait_until='domcontentloaded')
         # 1.19: the bead logo: at the left end of the front page's bar, and in the way back everywhere else
-        want = [0, 0] if not LOGO else [1, 0] if u == '' else [0, 1]
-        if [pg.locator('#ribbon .rb-row > .rb-home:first-child .rb-logo').count(), pg.locator('#ribbon .rb-back .rb-logo').count()] != want or not pg.evaluate("[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})"): plain.append(u or 'front page')
+        want = [0, 0] if not LOGO else [1, 1 if (C.get('parent') or {}).get('logo') else 0] if u == '' else [0, 1]
+        if [pg.locator('#ribbon .rb-row > .rb-home:first-child .rb-logo, #ribbon .rb-row > .rb-back + .rb-home .rb-logo').count(), pg.locator('#ribbon .rb-back .rb-logo').count()] != want or not pg.evaluate("[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1})"): plain.append(u or 'front page')
         btn = pg.locator('#ribbon [data-share]')
         app = next((a for a in C.get('apps', []) if a.get('folder') and a['folder'] + '/' == u), {})
         if C.get('share') is not True or app.get('share') is False:
@@ -374,28 +375,29 @@ with sync_playwright() as p:
     print('== opened as a file')
     ctx, pg, errs = open_as(br, 'iphone', 'file://' + os.path.join(SITE, 'tig', 'index.html'))
     how = pg.locator('#homeHow').text_content()
-    check(card(pg).count() == 0 and 'as a file' in how and 'https://david-i-schwartz.github.io/web-mobile-apps/tig/' in how, 'no card; it points to the web address'); ctx.close()
+    check(card(pg).count() == 0 and 'as a file' in how and HERE_URL + 'tig/' in how, 'no card; it points to the web address'); ctx.close()
 
     print('== a phone\'s file preview (scripts off)')
     ctx, pg, errs = open_as(br, 'iphone', 'file://' + os.path.join(SITE, 'tig', 'index.html'), js=False)
     check(pg.is_visible('#nojsNote') and not pg.is_visible('main'), 'only the note shows, not a dead app')
-    href = pg.locator('#nojsNote a').get_attribute('href'); check(href == 'https://david-i-schwartz.github.io/web-mobile-apps/tig/', 'the note links to the web address: ' + str(href))
+    href = pg.locator('#nojsNote a').get_attribute('href'); check(href == HERE_URL + 'tig/', 'the note links to the web address: ' + str(href))
     pg.screenshot(path=os.path.join(OUT, 'phone-preview-no-scripts.png')); ctx.close()
     ctx, pg, errs = open_as(br, 'iphone', 'tig/', js=True)
     check(not pg.is_visible('#nojsNote') and pg.is_visible('main'), 'with scripts on, the note is hidden'); ctx.close()
 
-    print('== inside another page (as in Claude or the generator preview)')
-    ctx, pg, errs = open_as(br, 'iphone', 'generator/')
-    fr = pg.frame_locator('#pv'); pg.wait_for_timeout(800)
-    check(fr.locator('#appTitle').count() == 1 and fr.locator('#hh').count() == 0, 'no card inside the preview')
-    check(card(pg).count() == 1, 'the generator page itself shows its card')
-    # the generator's web folder download
-    pg.locator('#hh [data-hh="later"]').click()
-    with pg.expect_download() as d: pg.click('#getWeb')
-    z = zipfile.ZipFile(io.BytesIO(open(d.value.path(), 'rb').read())); names = sorted(z.namelist())
-    check(names == ['tig/apple-touch-icon.png', 'tig/icon-192.png', 'tig/icon-512.png', 'tig/index.html', 'tig/manifest.webmanifest', 'tig/sw.js'], 'web folder zip: ' + ', '.join(names))
-    check(z.read('tig/icon-192.png')[:4] == b'\x89PNG' and b'rel="manifest"' in z.read('tig/index.html'), 'icons are PNGs and the page links its manifest')
-    check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
+    if 'generator' in FOLDERS:
+        print('== inside another page (as in Claude or the generator preview)')
+        ctx, pg, errs = open_as(br, 'iphone', 'generator/')
+        fr = pg.frame_locator('#pv'); pg.wait_for_timeout(800)
+        check(fr.locator('#appTitle').count() == 1 and fr.locator('#hh').count() == 0, 'no card inside the preview')
+        check(card(pg).count() == 1, 'the generator page itself shows its card')
+        # the generator's web folder download
+        pg.locator('#hh [data-hh="later"]').click()
+        with pg.expect_download() as d: pg.click('#getWeb')
+        z = zipfile.ZipFile(io.BytesIO(open(d.value.path(), 'rb').read())); names = sorted(z.namelist())
+        check(names == ['tig/apple-touch-icon.png', 'tig/icon-192.png', 'tig/icon-512.png', 'tig/index.html', 'tig/manifest.webmanifest', 'tig/sw.js'], 'web folder zip: ' + ', '.join(names))
+        check(z.read('tig/icon-192.png')[:4] == b'\x89PNG' and b'rel="manifest"' in z.read('tig/index.html'), 'icons are PNGs and the page links its manifest')
+        check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
 
     print('== apps the generator didn\'t make still work with the helper added (iPhone)')
     for f in OTHERS:
