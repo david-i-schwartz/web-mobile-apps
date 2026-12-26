@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2a1d2e">
 <title>Five O'Clock Shadow of the Colossus</title>
 <!--
-  Five O'Clock Shadow of the Colossus — v1.2, 2026-11-27
+  Five O'Clock Shadow of the Colossus — v1.3, 2026-12-26
   An unofficial parody. Challenge: Ian Schreiber (change a known game's title by one word).
   Title: Jarryd Huntley. Prompts and direction: Dave Schwartz. Built by Claude (Anthropic).
   One self-contained file: no outside code, fonts, pictures or sounds. All art is drawn
@@ -49,6 +49,12 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);b
 #topbtns button{width:44px;height:44px;padding:0;border-radius:12px;background:rgba(24,16,28,.55);color:#fff;font-size:17px}
 #bPause{display:none}
 body.playing #bPause{display:block}
+/* the site's bar (the site build puts #ribbon at the top of the page; this file never has it): over the menu, pause and end screens, never over play */
+body #ribbon.in-app{position:fixed}
+body.playing:not(.paused) #ribbon{display:none}
+#ribbon~#overlay{padding-top:calc(65px + var(--sat))}
+@media (max-height:480px){#ribbon~#overlay{padding-top:calc(59px + var(--sat));padding-bottom:calc(6px + var(--sab))}#ribbon~#overlay .panel{padding:12px 20px}#ribbon~#overlay .kicker{display:none}#ribbon~#overlay h1{font-size:30px;margin-bottom:6px}#ribbon~#overlay h1 .of{display:inline;margin:0 .5em}#ribbon~#overlay .lore{margin-bottom:6px;line-height:1.3}#ribbon~#overlay .row{margin-top:8px}}
+body:not(.playing) #ribbon~#topbtns,body.paused #ribbon~#topbtns{top:calc(61px + var(--sat))}
 #touch{position:fixed;inset:0;pointer-events:none;z-index:3;display:none}
 body.touch.playing #touch{display:block}
 #joyZone{position:absolute;left:0;bottom:0;width:56%;height:64%;pointer-events:auto}
@@ -79,7 +85,7 @@ body.touch.playing #touch{display:block}
 <noscript><p style="color:#fff;padding:20px">This game needs JavaScript.</p></noscript>
 <script>
 'use strict';
-const VERSION='1.2', VDATE='27 Nov 2026';
+const VERSION='1.3', VDATE='26 Dec 2026';
 const $=id=>document.getElementById(id);
 const cv=$('c'), ctx=cv.getContext('2d');
 const TAU=Math.PI*2;
@@ -423,7 +429,7 @@ function setupLevel(i){
   stats={falls:0,smacked:0,selfSlaps:0,stomped:0,stacheHits:0,cut:0};
 }
 function startLevel(i){
-  setupLevel(i);state='intro';paused=false;document.body.classList.remove('playing');
+  setupLevel(i);state='intro';paused=false;document.body.classList.remove('playing','paused');
   cam.x=G.x;cam.y=-giantHeight()/2;cam.vh=giantHeight()*1.25;
   showPanel(`<p class="num">COLOSSUS ${L.numeral}</p><h2>${L.name}</h2><p class="epithet">${L.epithet}</p>
     <p class="lore">${L.blurb}</p><p class="fine">The clock starts at 4:${String(L.startMin).padStart(2,'0')} PM. Shave 95% of the stubble before five.</p>
@@ -432,19 +438,19 @@ function startLevel(i){
   announce(`Colossus ${L.numeral}: ${L.name}, ${L.epithet}. ${L.blurb}`);
 }
 function beginPlay(){
-  audioInit();hidePanel();state='play';stT=0;paused=false;document.body.classList.add('playing');
+  audioInit();hidePanel();state='play';stT=0;paused=false;document.body.classList.remove('paused');document.body.classList.add('playing');
   showBanner(`4:${String(L.startMin).padStart(2,'0')} PM`,'Shave him before five.',2.4);
 }
 function giantHeight(){const Lv=G.L;return Lv.legLen+30+2*Lv.torsoHH+Lv.neckLen+2*Lv.headRy+(Lv.hairStyle==='tophat'?110:Lv.hairStyle==='pompadour'?40:0);}
-function pause(){if(state!=='play')return;paused=true;keys.clear();tbtn.shave=false;
+function pause(){if(state!=='play')return;paused=true;document.body.classList.add('paused');keys.clear();tbtn.shave=false;
   showPanel(`<h2>Paused</h2><p class="lore">${L.short} waits. The clock does too.</p>
   <div class="row"><button id="res" type="button">Resume</button><button class="alt" id="rst" type="button">Restart colossus</button><button class="alt" id="ttl" type="button">Title</button></div>
   ${howHTML()}`);
   $('res').onclick=resume;$('rst').onclick=()=>startLevel(LV);$('ttl').onclick=toTitle;
 }
-function resume(){paused=false;hidePanel();}
+function resume(){paused=false;document.body.classList.remove('paused');hidePanel();}
 function toTitle(){
-  setupLevel(0);state='menu';paused=false;document.body.classList.remove('playing');
+  setupLevel(0);state='menu';paused=false;document.body.classList.remove('playing','paused');
   cam.x=0;cam.y=-giantHeight()/2;cam.vh=giantHeight()*1.25;
   const conts=[1,2].filter(i=>i<=reached).map(i=>`<button class="alt" type="button" data-lv="${i}">Colossus ${LEVELS[i].numeral}</button>`).join('');
   showPanel(`<p class="kicker">A tiny barber · three giants · one hour</p>
@@ -454,7 +460,8 @@ function toTitle(){
    <div class="row"><button id="play" type="button">Begin</button><button class="alt" id="how" type="button">How to play</button>${conts}</div>
    ${bestTotal?`<p class="fine">Best run: ${bestTotal} minutes to spare.</p>`:''}
    <details><summary>About This Version</summary>
-     <p>Version ${VERSION}, ${VDATE}: the credits now name who did what.</p>
+     <p>Version ${VERSION}, ${VDATE}: on the website, a bar at the top of the menu, pause, and end screens has the way back and Share. It hides while you play.</p>
+     <p>1.2, 27 Nov 2026: the credits now name who did what.</p>
      <p>1.1, 24 Nov 2026: the fold-outs are at least 44 px tall, so they are easy to tap on a phone, and progress is saved under keys that start with shave:. Progress saved by 1.0 carries over.</p>
      <p>1.0, 16 Nov 2026: first version: three colossi, keyboard and touch controls, grip and rest spots, swats, stomps, a protected mustache, and sound made in your browser.</p>
      <p><b>Credits.</b></p>

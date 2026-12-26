@@ -244,6 +244,16 @@ details.fold>summary>h4{flex:1;min-width:0;margin:0;font-size:.95rem;font-weight
 details.fold details.fold{margin:0 0 0 4px;border-top:1px solid var(--line)}
 details.fold details.fold>summary{min-height:44px}
 details.fold details.fold[open]>summary{margin-bottom:6px}
+/* the site's bar (the site build puts #ribbon at the top of the page; this file never has it): make room for it. 53 px is its height */
+:root:has(#ribbon){padding-top:0}
+#ribbon~#app{height:calc(100% - 53px - var(--sat))}
+#ribbon~.teacher{top:calc(53px + var(--sat));padding-top:0}
+#ribbon~.sheet{max-height:min(88%,calc(100% - 69px - var(--sat)))}
+@media (max-height:480px){/* a phone held sideways: the play and speed buttons share a row, so the words keep their room */
+  #ribbon~#app .dock{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 24px;padding-top:4px}
+  #ribbon~#app .dock>.status,#ribbon~#app .dock>.turnbar,#ribbon~#app .dock>.waitrow{flex:1 0 100%}
+  #ribbon~#app .transport{gap:12px;padding:2px 0}#ribbon~#app .round{width:44px;height:44px}#ribbon~#app .big{width:56px;height:56px;font-size:1.5rem}
+}
 </style>
 </head>
 <body>
@@ -318,13 +328,14 @@ details.fold details.fold[open]>summary{margin-bottom:6px}
 
 const ROLE = 'teacher';   // 'student': Torah Tutor (practice) / 'teacher': Torah Tutor Teacher (makes lessons). Set when the two files are built.
 const APP = ROLE === 'teacher'
-  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.2', date: '2026-12-05', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
+  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.3', date: '2026-12-26', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
   : { code: 'TORAH', name: 'Torah Tutor', version: '2.2', date: '2026-12-05', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/' };
 const KP = APP.code.toLowerCase() + ':';   // this app's storage prefix (house rule 4)
 // The site's launcher (DIS) fills the elements marked data-hub when the app is opened from it. Get the Newest Version waits in a hidden holder
 // until the help sheet is drawn, then moves into This Version (the helper fills slots once, when the page starts).
 const HUB_FRESH = document.querySelector('[data-hub="fresh"]');
 const CHANGES = ROLE === 'teacher' ? [
+  ['1.3', '2026-12-26', 'On the website, a bar at the top has the way back and Share. The app makes room for it. Nothing else changed.'],
   ['1.2', '2026-12-05', 'Opened from the DIS launcher, ‹ DIS now sits above the title instead of covering it, and Get the Newest Version is under This Version. In How This Works, Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, closed to start. Nothing else changed.'],
   ['1.1', '2026-11-26', 'Voices: in step 7, add a short clip of family or friends, from a recording or a video. The clips go with every lesson you send, and Torah Tutor plays them when he finishes, at his turn, and from the secret menu. They travel only in your lesson files, never on the website.'],
   ['1.0', '2026-11-25', 'First version, made from Torah Tutor 1.4’s Teacher setup. Lessons are saved on this device as you work. A finished lesson goes to the student as one small lesson file (Send, Save, or Put it in Torah Tutor on this device), and he adds it with 📚 Lessons in Torah Tutor 2.0. Opens lesson files and the student files that Torah Tutor 1.2 to 1.4 saved.']

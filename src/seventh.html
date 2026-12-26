@@ -64,6 +64,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
 .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:var(--scrim)}
 .overlay.show{display:flex}
+/* the site's bar (the site build puts #ribbon at the top of the page; this file never has it): over the title, pause and end screens, never over play */
+body #ribbon.in-app{position:fixed}
+body.playing #ribbon{display:none}
+#ribbon~#app .overlay{padding-top:69px}
+@media (max-height:480px){#ribbon~#app .overlay{padding:61px 16px 8px}#ribbon~#app .card{padding:12px 24px}#ribbon~#app .card p{margin:6px auto}}
+/* a narrow phone: the manna count goes on a second line, so Pause stays on the screen (it is the way to the bar during play) */
+@media (max-width:560px){#hud{flex-wrap:wrap}#hud .spacer{display:none}#mannaLabel{order:1}#menuBtn{order:2;margin-left:auto}#whisper{top:100px}}
 .card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;max-width:540px;width:100%;max-height:100%;overflow:auto;text-align:center;box-shadow:0 18px 60px rgba(10,14,30,.25)}
 .card h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,8vw,64px);line-height:1;margin:2px 0 4px;letter-spacing:.01em}
 .card h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin:4px 0 12px}
@@ -162,6 +169,7 @@ details.mini p{margin:8px 0;max-width:none}
         <details class="mini" data-ui="version">
           <summary>This Version</summary>
           <ul>
+            <li>1.2 (26 Dec 2026): On the website, a bar at the top has the way back and Share, on the title, pause and end screens. It hides while you play. On a phone held upright, the Pause button is no longer off the screen.</li>
             <li>1.1 (5 Dec 2026): Learn the Ideas, On Your Phone, This Version (once called About This Version) and Credits sit together in one About section, and the game remembers which sections you left open.</li>
             <li>1.0 (24 Nov 2026): the first numbered version. Buttons, the Pause button and these fold-outs are at least 44 px tall, so they are easy to tap on a phone. Your week and sound setting are now saved under keys that start with sev:, and the week you had reached carries over. Headings are in Title Case.</li>
           </ul>
@@ -933,6 +941,7 @@ function drawGlows(time, night) {
 /* ---------- Loop ---------- */
 let last = 0;
 function frame(ts) {
+  document.body.classList.toggle('playing', playing() && !G.paused);   // hides the site's bar during play
   const rdt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
   if (!G.paused) {
     if (G.mode === 'day') updateDay(rdt);

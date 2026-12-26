@@ -185,9 +185,12 @@ html,body{width:100%;height:100%;overflow:hidden;margin:0;padding:0;background:#
 #rig .left{grid-template-rows:24px minmax(0,1fr) 22px 46px}
 #rig #jump button{font-size:12px}
 }
+/* the site's bar (the site build puts #ribbon at the top of the page; this file never has it): the desk starts below it, and the show covers it */
+#ribbon~#rig:not(.showing){top:calc(53px + env(safe-area-inset-top,0px));bottom:auto;height:calc(100% - 53px - env(safe-area-inset-top,0px))}
+#ribbon~#rig.showing{z-index:60}
 </style></head>
 <body><div id="rig">
-<header><div><span class="tag">SAINTS &amp; WINOS  /  WEB  /  1.0</span><h1>Liquid set</h1></div><span class="small">Offline study · 480p</span></header>
+<header><div><span class="tag">SAINTS &amp; WINOS  /  WEB  /  1.1</span><h1>Liquid set</h1></div><span class="small">Offline study · 480p</span></header>
 <main>
   <section class="left" aria-label="Visual output and scene selection">
     <div id="deckbar"><b id="deckTitle">Photo pulse</b><button id="fullDesk">Fullscreen</button></div><div id="stage" class="stage" tabindex="0" aria-label="Visual output. Tap the image in fullscreen to show blackout and exit controls. Shift B toggles blackout. Shift F toggles fullscreen."><canvas id="visual" role="img" aria-label="Psychedelic visual output. Current scene: Photo pulse.">Your browser needs Canvas support to show this visual experiment.</canvas><div id="stageControls" class="stage-controls" role="group" aria-label="Project controls" hidden><button id="stageBlackoutBtn" class="blackout" type="button" aria-pressed="false">BLACKOUT</button><button id="stageExitBtn" type="button">Controls</button><button id="fit">Fill screen</button><button id="stageNext" type="button" disabled>Next image</button></div></div>
@@ -238,7 +241,7 @@ html,body{width:100%;height:100%;overflow:hidden;margin:0;padding:0;background:#
 <details><summary>About</summary>
 <details><summary>Learn the Ideas</summary>Low, mid and high frequencies shape the scene. Try FX → Preview next image to compare a morph with a dissolve.</details>
 <details><summary>On Your Phone</summary>Connect a mic before you start. Allow access to see available inputs. Some phones provide only the default route. Check the meter before projecting. Use Stop input to release the mic.</details>
-<details><summary>This Version</summary>1.0 · December 18, 2026. Browser audio and a portrait layout based on Winos Test 0.11. Offline shout recognition is exclusive to the Z3 edition.</details>
+<details><summary>This Version</summary>1.1 · December 26, 2026. On the website, a bar at the top has the way back and Share, and it stays out of the show. 1.0 · December 18, 2026. Browser audio and a portrait layout based on Winos Test 0.11. Offline shout recognition is exclusive to the Z3 edition.</details>
 <details><summary>Credits</summary>Saints &amp; Winos. Earth (Apollo 17) and full Moon photographs from NASA, US public domain. Iris, Bloom and Orbit are procedural artwork.</details></details>
           </section>
         </div>

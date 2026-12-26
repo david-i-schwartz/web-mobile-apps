@@ -237,6 +237,11 @@ textarea{min-height:84px;resize:vertical}
   .phase{padding:6px 9px;letter-spacing:.02em}
   .top{gap:10px}
 }
+/* the site's bar (the site build puts #ribbon at the top of the page; this file never has it): make room for it. 53 px is its height */
+:root:has(#ribbon){padding-top:0}
+#ribbon~.app{height:calc(100% - 53px - env(safe-area-inset-top,0px))}
+#ribbon~.overlay{padding-top:calc(77px + env(safe-area-inset-top,0px));scroll-padding-top:calc(77px + env(safe-area-inset-top,0px))}
+@media (max-width:900px){#ribbon~.app{height:auto;min-height:calc(100% - 53px - env(safe-area-inset-top,0px))}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
 /* ---- fold-up sections (house rule 10): tap a heading to open or close its section; the app remembers each one ---- */
@@ -308,8 +313,9 @@ const EVI = Object.fromEntries(CASE.evidence.map(e => [e.id, e]));
 const BOARD = Object.fromEntries(CASE.boards.map(b => [b.id, b]));
 const PTS = { best: 10, acceptable: 5, harmful: 0 };
 const RLABEL = { best: 'Best', acceptable: 'Acceptable', harmful: 'Harmful' };
-const APP = { code: 'IPAR', name: 'IPAR', version: '0.5', date: '2026-12-05', home: 'https://david-i-schwartz.github.io/web-mobile-apps/ipar/',
+const APP = { code: 'IPAR', name: 'IPAR', version: '0.6', date: '2026-12-26', home: 'https://david-i-schwartz.github.io/web-mobile-apps/ipar/',
   changes: [
+    ['0.6', '26 December 2026', ['On the website, a bar at the top has the way back and Share. The app makes room for it. Nothing else changed.']],
     ['0.5', '5 December 2026', ['The reference sections are together on the About screen, in the house rules’ order: Learn the Ideas, On Your Phone, This Version (once called About This Version) and Credits, all closed to start, after Your Progress. The start screen’s button now just says About.']],
     ['0.4', '24 November 2026', ['Buttons are at least 44 px on every screen, not only touch screens, including the board’s zoom, Fit and List buttons and the Practice and Exam switch.', 'Board headings are in Title Case.']],
     ['0.3', '24 November 2026', ['Sections fold up: tap a heading on the start screen, the debrief or About to open or close it, and IPAR remembers how you left each one. About This Version, Credits, Learn the Ideas and On Your Phone start closed.']],
