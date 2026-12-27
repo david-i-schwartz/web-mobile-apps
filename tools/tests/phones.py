@@ -323,6 +323,18 @@ with sync_playwright() as p:
             check('offline' in pg.locator('#fresh-toast').inner_text(), f'{who}: ↻ offline says so and stays put')
             check(not errs, f'{who}: no console errors: ' + '; '.join(errs[:3])); ctx.close()
 
+    # 1.22: on the site's own pages, each button in the bar is an icon over its word
+    print("== the bar's icons")
+    BAR = """[...document.querySelectorAll('#ribbon .rb-row>button:not(.rb-new)')].map(b=>{const s=b.querySelector('svg'),w=b.querySelector('.rb-w'),r=b.getBoundingClientRect(),i=s&&s.getBoundingClientRect(),t=w&&w.getBoundingClientRect();
+      return{word:w?w.textContent:'',ok:!!(i&&t)&&i.width===20&&s.getAttribute('aria-hidden')==='true'&&i.bottom<=t.top&&t.height>=10&&t.bottom<=r.bottom&&t.right-t.left<=r.width&&r.width>=43.5&&r.height>=43.5&&r.left>=0&&r.right<=innerWidth}})"""
+    for u in ['', HUBS[0] + '/']:
+        ctx, pg, errs = open_as(br, 'iphone', u); bad = []
+        words = ['Instructions'] + ([] if u else ['Saves']) + ['Credits'] + (['Share'] if json.load(open(CFG)).get('share') else [])
+        for w in (320, 360, 390, 768, 1280):
+            pg.set_viewport_size({'width': w, 'height': 800}); pg.wait_for_timeout(60); got = pg.evaluate(BAR)
+            if [g['word'] for g in got] != words or not all(g['ok'] for g in got): bad.append((w, got))
+        check(not bad, f"{'front page' if not u else u}: {', '.join(words)}: an icon over each word, 44 px, 320 to 1280 px" + (f': {bad}' if bad else '')); ctx.close()
+
     # 1.18: the ribbon and Share, on every page of the site
     print('== the ribbon and Share')
     C = json.load(open(CFG)) if os.path.exists(CFG) else {}
