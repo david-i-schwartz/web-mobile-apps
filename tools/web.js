@@ -258,7 +258,9 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
   let keep=Promise.resolve();
   const net=fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();keep=caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{})}return r});
-  const saved=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'));
+  /* 1.23: its own copy first: the site's helper (OFFLINE_SW) may hold an older one */
+  const mine=(k,o)=>caches.open(CACHE).then(c=>c.match(k,o)).then(r=>r||caches.match(k,o));
+  const saved=()=>mine(e.request,{ignoreSearch:true}).then(r=>r||mine('./index.html'));
   if(e.request.mode!=='navigate'&&!OWN.has(new URL(e.request.url).pathname)){e.respondWith(net.catch(saved));return}
   /* the app's own page: whichever comes first, the network or (after WAIT ms, if there is one) the saved copy; the download goes on to refresh the copy */
   e.waitUntil(net.then(()=>keep,()=>{}));
@@ -345,6 +347,128 @@ const FRESH_JS=String.raw`
         .catch(function(){b.disabled=false;say('That didn’t work. Check your connection, then try again.')});
     });
   })();`;
+/* ---------- 1.23: the whole site offline (site.json "offline": true, or {"also": [{"name", "url"}]}) ----------
+   Opening the front page once saves every page and app of the site on the device. An app with "offline": false is left out (it is
+   only a way to websites). "also" names other sites on the same address (https://name.github.io/...) with a helper of their own,
+   which the front page then saves too. cli.js writes sw.js at the site's top, with a mark made from each file's contents.
+   Taken from the Chaplain Games site's offline/ folder (CHG 0.3.0). ---------- */
+const OFFLINE_SW=String.raw`/* __SHORT__'s offline helper: saves the front page, the category pages, Show Me How, and the apps, so one Home Screen icon opens
+   everything without a connection. Made by the site build (Manifest ${G.GEN_VERSION}): never edit it by hand.
+   An app's own sw.js looks after its folder once that app has been opened online; this one covers the rest.
+   Online, a page comes from the network, so it's the newest. With no answer after WAIT ms, or no connection, it comes from the saved copy.
+   Requests to other sites are never touched. */
+const NAME='__CACHE__',WAIT=3000,APPS=__APPS__;
+/* each file, and a mark made from its contents: only files that changed are fetched again, and each download is checked against its mark */
+const FILES=__FILES__;
+const abs=f=>new URL(f,self.registration.scope).href,key=f=>abs(f)+'?v='+FILES[f],BY=new Map(Object.keys(FILES).map(f=>[new URL(abs(f)).pathname,f]));
+const page=a=>'./'+a+'/',inApp=f=>APPS.some(a=>f.startsWith(page(a))),CORE=Object.keys(FILES).filter(f=>!inApp(f)||f.endsWith('/icon-192.png'));
+const load=async(c,f)=>{
+  if(await c.match(key(f)))return;
+  const r=await fetch(key(f),{cache:'no-store'});if(!r.ok)throw new Error(f+': '+r.status);
+  const b=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(!h.startsWith(FILES[f]))throw new Error(f+' is not the version listed here');
+  await c.put(key(f),new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||''}}));
+};
+/* four at a time; what is saved before a dropped connection is kept, so the next try carries on from there */
+const save=async(list,tell)=>{
+  const c=await caches.open(NAME),left=list.slice();let bad=null;
+  await Promise.all([1,2,3,4].map(async()=>{while(left.length){const f=left.shift();try{await load(c,f);if(tell&&f.endsWith('/'))await tell()}catch(e){bad=bad||e}}}));
+  if(bad)throw bad;
+};
+const state=async()=>{const c=await caches.open(NAME),ks=new Set((await c.keys()).map(r=>r.url));
+  return{all:Object.keys(FILES).every(f=>ks.has(key(f))),games:APPS.length,saved:APPS.filter(a=>ks.has(key(page(a)))).length}};
+/* older copies go only once every new one is here */
+const tidy=async()=>{const c=await caches.open(NAME),keep=new Set(Object.keys(FILES).map(key));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r)};
+self.addEventListener('install',e=>{e.waitUntil(save(CORE).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
+/* the front page asks for everything to be saved, and hears how far it is */
+let busy=null,ears=[];
+const tell=async more=>{const s=await state();s.more=more;ears.forEach(p=>p.postMessage(s))};
+self.addEventListener('message',e=>{
+  if(!e.data||e.data.ask!=='offline'||!e.ports[0])return;
+  ears.push(e.ports[0]);
+  busy=busy||save(Object.keys(FILES),()=>tell(true)).then(tidy).catch(()=>{}).then(()=>tell(false)).then(()=>{busy=null;ears=[]},()=>{busy=null;ears=[]});
+  e.waitUntil(busy);
+});
+const AWAY='<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Needs a Connection</title><style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;max-width:32em;margin:12vh auto;padding:0 20px}a{display:inline-block;padding:12px 0}</style><h1>Needs a Connection</h1><p>This page isn’t saved on your device. Connect to the internet, then try again.</p><a href="'+self.registration.scope+'">‹ Back to __SHORT__</a></html>';
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url),path=u.pathname.replace(/\/index\.html$/,'/'),nav=e.request.mode==='navigate';
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  if(nav&&!BY.has(path)&&BY.has(path+'/')){e.respondWith(Response.redirect(path+'/'+u.search));return}
+  if(!BY.has(path)){if(nav)e.respondWith(fetch(e.request).catch(()=>new Response(AWAY,{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}})));return}
+  /* this version's copy, or the one before it until the new one is saved */
+  const saved=()=>caches.open(NAME).then(c=>c.match(key(BY.get(path))).then(r=>r||c.match(u.origin+path,{ignoreSearch:true})));
+  if(!nav||!navigator.onLine){e.respondWith(saved().then(r=>r||fetch(e.request)));return}
+  e.respondWith(new Promise(done=>{
+    let sent=false;const send=r=>{if(!sent&&r){sent=true;clearTimeout(t);done(r)}};
+    const t=setTimeout(()=>saved().then(send,()=>{}),WAIT);
+    fetch(e.request).then(r=>r.status<500?send(r):saved().then(s=>send(s||r)),()=>saved().then(s=>send(s||Response.error()),()=>send(Response.error())));
+  }));
+});
+`;
+/* the front page's part: it asks for everything to be saved, and says how far it is. It runs on the site itself (https), or with ?offline in the address for tests */
+const OFFLINE_JS=String.raw`
+(function(){
+  var O=__CFG__,box=document.getElementById('offline'),msg=document.getElementById('offlineMsg'),num=document.getElementById('offlineNum'),btn=document.getElementById('offlineBtn');
+  if(location.protocol!=='https:'&&!/[?&]offline\b/.test(location.search))return;
+  var sw=navigator.serviceWorker,ua=navigator.userAgent,home=navigator.standalone===true;
+  var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  function say(t,n){box.hidden=false;if(msg.textContent!==t)msg.textContent=t;num.textContent=n||''}
+  if(!sw||!window.caches){say('This browser can’t save the apps for offline use.');return}
+  var list=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+(a.length>2?',':'')+' and '+a[a.length-1]};
+  var again=' Connect to the internet and open '+O.short+' again.';
+  var tail=(O.not.length?' '+list(O.not)+(O.not.length>1?' lead':' leads')+' to websites, so '+(O.not.length>1?'they need':'it needs')+' a connection.':'')
+    +(ios&&!home?' This is for this browser only: a Home Screen icon keeps its own copy, so open '+O.short+' from its icon once while online.':'');
+  /* one site's helper: put it in place, wait for its newest version, then ask it to save everything. each(r) hears how far it is; gives its last answer */
+  function saveSite(path,each){
+    var reg;
+    return sw.register(path+'sw.js',{scope:path}).catch(function(e){return sw.getRegistration(path).then(function(r){if(!r)throw e;return r})})
+      .then(function(r){reg=r;return r.update().catch(function(){})}).then(function(){
+        var w=reg.installing||reg.waiting;if(!w)return;
+        return new Promise(function(ok){var f=function(){if(w.state==='activated'||w.state==='redundant')ok(w.state==='activated')};w.addEventListener('statechange',f);f()});
+      }).then(function(fresh){
+        if(!reg.active)throw 0;
+        return new Promise(function(ok){
+          var ask=function(){var ch=new MessageChannel();ch.port1.onmessage=function(e){if(each)each(e.data);if(!e.data.more){clearInterval(t);e.data.fresh=fresh;ok(e.data)}};reg.active.postMessage({ask:'offline'},[ch.port2])};
+          /* asking again keeps the helper awake through a long download, and wakes it if the browser stopped it */
+          var t=setInterval(ask,20000);ask();
+        });
+      });
+  }
+  var here=new URL('./',location.href).pathname,running=false,finished=false;
+  function run(){
+    if(running)return;running=true;btn.hidden=true;
+    if(!sw.controller)say('Saving every app for offline use. Keep this page open…');
+    saveSite(here,function(r){if(r.more)say('Saving every app for offline use. Keep this page open…',' '+r.saved+' of '+r.games)}).then(function(r){
+      if(!r.all){say('Not ready offline yet: '+r.saved+' of '+r.games+' apps are saved.'+again);return}
+      /* an app opened before keeps a helper of its own: with a new version of the site, bring those up to date too */
+      if(r.fresh&&navigator.onLine)sw.getRegistrations().then(function(l){l.forEach(function(x){var p=new URL(x.scope).pathname;if(p!==here&&p.indexOf(here)===0)x.update().catch(function(){})})});
+      var first='✓ Ready offline: all '+r.games+' apps are saved on this device',got=[],missed=[];
+      var line=function(now){say(first+(got.length?', and so '+(got.length>1?'are ':'is ')+list(got):'')+'.'+(missed.length?' Not saved yet: '+list(missed)+'.'+again:'')+(now?' Now saving '+now+'. Keep this page open…':tail))};
+      return O.also.reduce(function(p,s){return p.then(function(){line(s.name);return saveSite(s.path).then(function(x){(x.all?got:missed).push(s.name)},function(){missed.push(s.name)})})},Promise.resolve())
+        .then(function(){finished=!missed.length;line()});
+    },function(){say('Not ready offline yet: the apps didn’t finish saving.'+again)}).then(function(){running=false});
+  }
+  /* with the phone's Data Saver on, ask before the first download */
+  var thrifty=navigator.connection&&navigator.connection.saveData;
+  sw.getRegistration(here).then(function(r){
+    if(thrifty&&!(r&&new URL(r.scope).pathname===here)){btn.hidden=false;say('Data Saver is on, so the apps aren’t saved for offline use yet.');btn.addEventListener('click',run);return}
+    run();window.addEventListener('online',function(){if(!finished)run()});
+    /* ask the browser not to clear the saved copies when the device runs low on room */
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+  });
+})();
+`;
+const jsonIn=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+/* what the front page gets: the line under its heading, and the script. A category page and Show Me How only put the helper in place */
+const OFFLINE_LINE='\n  <p id="offline" hidden><span id="offlineMsg" role="status"></span><span id="offlineNum"></span> <button type="button" class="btn" id="offlineBtn" hidden>Save Every App</button></p>';
+const OFFLINE_HUB=`<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});</script>\n`;
+function offlineScript(site){const o=site.offline;return`<script id="offline-js">${OFFLINE_JS.replace('__CFG__',()=>jsonIn({short:o.short,not:o.not,also:o.also}))}</script>\n`}
+/* files: {"./folder/": mark}; apps: the folders to count */
+function offlineSw(short,apps,files){
+  const fill={__SHORT__:String(short).replace(/[^\w &-]/g,''),__CACHE__:hubKey({short})+'-offline',__APPS__:JSON.stringify(apps),__FILES__:JSON.stringify(files,null,1)};
+  return OFFLINE_SW.replace(/__(?:SHORT|CACHE|APPS|FILES)__/g,k=>fill[k]);
+}
 const LAUNCHER_JS=String.raw`
   var ua=navigator.userAgent||'',iosD=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   var standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches}catch(x){}
@@ -434,6 +558,7 @@ function installPage(html,site){
       .replace(/txt\(([^']*)'Dave’s Interesting Stuff'/g,(m,a)=>'txt('+a+"'"+js(app.name)+"'").replace(/'DIS'/g,"'"+js(app.short)+"'")
       .replace(/Dave’s Interesting Stuff/g,name).replace(/\bDIS\b/g,short);
   }
+  if(site.offline){const at=out.lastIndexOf('</body>');out=out.slice(0,at)+OFFLINE_HUB+out.slice(at)}
   return out;
 }
 
@@ -526,7 +651,7 @@ ${cardsOf(g.apps)}
           <li>In Chrome or Edge you can also install it as an app, from the browser’s menu.</li>
         </ol>
       </details>
-      <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
+      <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.${site.offline?` Opening the front page once online also saves the apps on this device, so they work without a connection.`:''}</p>
     </div>
   </section>`;
   /* 1.17: one bar on every page of the site: the way back, Instructions, Saves (a launcher's front page), and Credits, which
@@ -607,7 +732,7 @@ header{max-width:760px}body{padding-bottom:28px}
 .find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
 .app[hidden]{display:none}
-#fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
+#fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}${site.offline&&!hub?'\n#offline{margin-top:8px;font-weight:600}#offline .btn{display:block;margin-top:8px}#offline [hidden]{display:none}':''}
 </style>
 </head>
 <body>
@@ -616,7 +741,7 @@ ${help}
 ${app&&!hub?device(app,apps)+'\n':''}${credits}
 <header>
   <h1>${esc(hub?hub.name:app?app.name:site.title)}</h1>
-  <p>${esc(hub?hub.blurb:site.tagline)}</p>
+  <p>${esc(hub?hub.blurb:site.tagline)}</p>${site.offline&&!hub?OFFLINE_LINE:''}
 </header>
 <main>${app&&!hub?`
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install ${esc(app.short)}</button></p>`:''}
@@ -643,13 +768,13 @@ ${app?FRESH_JS.replace(/'dis:/g,"'"+hubKey(app)+':').replace('__SAY__',()=>JSON.
 ${ribbonJs(files)}
 })();
 </script>
-</body>
+${site.offline?(hub?OFFLINE_HUB:offlineScript(site)):''}</body>
 </html>
 `;
 }
 
 const SITE_ICONS=[{name:'icon-192.png',size:192},{name:'icon-512.png',size:512},{name:'apple-touch-icon.png',size:180}];
-const api={iconPixels,siteIconPixels,logoSvg,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME,RIBBON_JS_NAME};
+const api={offlineSw,iconPixels,siteIconPixels,logoSvg,SITE_ICONS,siteManifest,installPage,hubKey,pngFrom,zip,crc32,webFolder,siteIndex,groupApps,groupCats,catsOf,infoOf,inkFor,HOME_JS_NAME,RIBBON_JS_NAME};
 root.AppWeb=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

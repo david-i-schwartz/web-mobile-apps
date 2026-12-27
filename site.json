@@ -5,11 +5,17 @@
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
     "logo": true,
-    "version": "0.8.0",
+    "version": "0.9.0",
     "date": "27 Dec 2026",
-    "changes": "Instructions, Saves, Credits, and Share in the bar each have an icon now. New in 0.7.0: the bead logo moved to the left of the bar, and it is now the Home Screen icon too."
+    "changes": "Works offline: opening DIS once online saves its apps on the device, with the Engineering tools and Chaplain Games, and a line on the front page says when they are all saved. New in 0.8.0: Instructions, Saves, Credits, and Share in the bar each have an icon."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
+  "offline": {
+    "also": [
+      {"name": "Engineering", "url": "https://david-i-schwartz.github.io/engineeringification/"},
+      {"name": "Chaplain Games", "url": "https://david-i-schwartz.github.io/chaplain-games-site/"}
+    ]
+  },
   "share": true,
   "accent": "#3D4FB5",
   "foot": "Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.",
@@ -321,6 +327,7 @@
     {
       "file": "src/site-shortcuts.html",
       "folder": "site-shortcuts",
+      "offline": false,
       "code": "SITE",
       "section": "Websites",
       "category": "Reference"
@@ -348,6 +355,7 @@
     {
       "file": "src/frank.html",
       "folder": "frank",
+      "offline": false,
       "section": "Music",
       "category": "Band Helpers"
     },
@@ -583,7 +591,7 @@
     "## How it works",
     "",
     "- `src/` holds the published copy of each app, one HTML file each. `site.json` lists them.",
-    "- `node tools/cli.js site site.json .` builds a folder for each app: the app (`index.html`), Home Screen icons, `manifest.webmanifest`, and `sw.js`, an offline helper so the Home Screen app opens without a connection. It also builds the front page and this README.",
+    "- `node tools/cli.js site site.json .` builds a folder for each app: the app (`index.html`), Home Screen icons, `manifest.webmanifest`, and `sw.js`, an offline helper so the Home Screen app opens without a connection. It also builds the front page, this README, and a `sw.js` at the top, which saves every app from one visit to the front page.",
     "- To add, update or remove an app, follow `AGENTS.md`. It's written for any AI assistant or person. The rules every app follows are in `HOUSE-RULES.md`.",
     "",
     "## License",

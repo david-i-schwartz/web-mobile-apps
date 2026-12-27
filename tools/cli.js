@@ -12,8 +12,10 @@
                                                     (with "sections" in site.json and a "section" on each app, the front page groups them;
                                                     1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page;
                                                     1.16: an entry with "link", "code" and "name" and no "file" lists an app that lives on another site,
-                                                    and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to; "credits": a list of lines, adds to Credits in the bar, and "contact": {"name", "url"} is a link there) */
-const fs=require('fs'),path=require('path'),zlib=require('zlib'),G=require('./generate.js'),W=require('./web.js');
+                                                    and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to; "credits": a list of lines, adds to Credits in the bar, and "contact": {"name", "url"} is a link there;
+                                                    1.23: "offline": true saves the whole site on the device from one visit (sw.js at the top); {"also": [{"name", "url"}]} saves other sites
+                                                    on the same address too, and "offline": false on an app leaves it out) */
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto'),G=require('./generate.js'),W=require('./web.js');
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
 const [cmd,a,b,c]=process.argv.slice(2);
@@ -62,6 +64,15 @@ function site(cfg,dir,out){
   if(cfg.contact&&!(cfg.contact.name&&/^https:\/\//.test(String(cfg.contact.url||''))))fail('"contact" needs a "name" and a "url" that starts with https://.');
   if(cfg.parent&&!(cfg.parent.short&&/^https:\/\//.test(String(cfg.parent.url||''))))fail('"parent" needs a "short" name and a "url" that starts with https://.');
   if(cfg.parent&&cfg.parent.logo&&!(Array.isArray(cfg.parent.logo)&&cfg.parent.logo.length&&cfg.parent.logo.every(c=>/^#[0-9a-f]{6}$/i.test(c))))fail('"parent"\'s "logo" must be a list of colours like #0E7C7B: the parent site\'s category accents.');
+  /* 1.23: the whole site offline */
+  let offline=null;
+  if(cfg.offline){
+    if(!cfg.app||!cfg.app.short)fail('"offline" needs a front page with an "app" entry.');
+    const also=[].concat(cfg.offline.also||[]).map(s=>{let u=null;try{u=new URL(s.url)}catch(e){}
+      if(!s.name||!u||!/^https:/.test(base)||u.origin!==new URL(base).origin||!u.pathname.endsWith('/')||s.url===base)fail('"offline": each site in "also" needs a "name" and a "url" that ends in / and is another folder of the same address as "base".');
+      return{name:String(s.name),path:u.pathname}});
+    offline={short:cfg.app.short,also,not:[]};
+  }
   for(const a of cfg.apps){
     if(a.link){const accent=(a.accent||'#0E7C7B').toUpperCase(),px=W.pngFrom(W.iconPixels(128,a.code,accent),128,b=>zlib.deflateSync(b,{level:9}));
       apps.push({code:a.code,name:a.name,tagline:a.tagline||'',accent,link:String(a.link),icon:'data:image/png;base64,'+Buffer.from(px).toString('base64'),section:a.section,category:a.category});
@@ -79,13 +90,14 @@ function site(cfg,dir,out){
     const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',back:home?'../'+home+'/':'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
     /* 1.18: the ribbon: ‹ goes to the app's category page (or the front page), and Share sends the app's public address */
     const ribbon=cfg.ribbon===false||a.ribbon===false?null:{back:{short:cfg.app?cfg.app.short:cfg.short||cfg.title,name:cfg.app?cfg.app.name:cfg.title,url:home?'../'+home+'/':'../',logo:cfg.app&&cfg.app.logo?W.logoSvg(cfg.app.short,catList.map(c=>c.accent)):''},share:shareOn&&a.share!==false};
-    const r=writeWeb(html,path.join(out,f),{...a,url,hub,ribbon});apps.push({...r.info,folder:f,section:a.section,category:a.category});
+    const r=writeWeb(html,path.join(out,f),{...a,url,hub,ribbon});apps.push({...r.info,folder:f,section:a.section,category:a.category,offline:a.offline!==false});
+    if(offline&&a.offline===false)offline.not.push(r.info.code);
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
   }
   const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
   for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder||x.code).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
-  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact,share:shareOn,base};
+  const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact,share:shareOn,base,offline};
   fs.writeFileSync(path.join(out,'index.html'),W.siteIndex(siteInfo,apps,files));
   /* 1.12: one hub page per category, in its own folder */
   for(const c of cats){if(c.link)continue;
@@ -99,8 +111,18 @@ function site(cfg,dir,out){
   if(cfg.app){
     fs.writeFileSync(path.join(out,'manifest.webmanifest'),JSON.stringify(W.siteManifest({...cfg,accent:cfg.accent||'#3D4FB5'}),null,2));
     const how=path.join(here,'html','install.html');
-    if(fs.existsSync(how)){fs.mkdirSync(path.join(out,'install'),{recursive:true});fs.writeFileSync(path.join(out,'install','index.html'),W.installPage(read(how),cfg))}
+    if(fs.existsSync(how)){fs.mkdirSync(path.join(out,'install'),{recursive:true});fs.writeFileSync(path.join(out,'install','index.html'),W.installPage(read(how),{...cfg,offline}))}
     console.log(`  ./  ${cfg.app.short}: ${cfg.app.name} (front page, manifest${fs.existsSync(how)?', install/':''})`);
+  }
+  /* 1.23: sw.js lists every page, icon and app to save, each with a mark made from its contents, so any change to the site is a new version */
+  if(offline){
+    const list={},mine=apps.filter(x=>!x.link&&x.offline).map(x=>x.folder),dirs=['',...cats.filter(c=>!c.link).map(c=>c.folder),'install',...mine];
+    for(const d of dirs)for(const n of ['index.html','manifest.webmanifest',...W.SITE_ICONS.map(i=>i.name)]){const f=path.join(out,d,n);
+      if(fs.existsSync(f))list['./'+(d?d+'/':'')+(n==='index.html'?'':n)]=crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0,12)}
+    /* the pictures of apps that are left out still show on the front page */
+    for(const x of apps)if(!x.link&&!x.offline)list['./'+x.folder+'/icon-192.png']=crypto.createHash('sha256').update(fs.readFileSync(path.join(out,x.folder,'icon-192.png'))).digest('hex').slice(0,12);
+    fs.writeFileSync(path.join(out,'sw.js'),W.offlineSw(cfg.app.short,mine,list));
+    console.log(`  sw.js  saves the site offline: ${mine.length} app${mine.length===1?'':'s'}, ${Object.keys(list).length} files${offline.not.length?`; left out: ${offline.not.join(', ')}`:''}`);
   }
   /* the README's app list follows site.json: a line "__APPS__" becomes one line per app, under a heading per section if there are sections */
   const line=x=>x.link?`- [${x.code}](${x.link}): ${x.name}, on another site`:`- [\`${x.folder}/\`](${base?base+x.folder+'/':x.folder+'/'}): ${x.code}, ${x.name}`;

@@ -269,6 +269,7 @@ header{max-width:760px}body{padding-bottom:28px}
 #found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
 .app[hidden]{display:none}
 #fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
+#offline{margin-top:8px;font-weight:600}#offline .btn{display:block;margin-top:8px}#offline [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -324,7 +325,7 @@ header{max-width:760px}body{padding-bottom:28px}
           <li>In Chrome or Edge you can also install it as an app, from the browser’s menu.</li>
         </ol>
       </details>
-      <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
+      <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online. Opening the front page once online also saves the apps on this device, so they work without a connection.</p>
     </div>
   </section>
 <section class="howto dis" id="saves" aria-label="Your Saves and Settings" tabindex="-1" hidden>
@@ -353,13 +354,14 @@ header{max-width:760px}body{padding-bottom:28px}
       <p>Most apps list their own credits inside, including anything borrowed from others.</p>
       <p>Contact: <a class="show" href="https://www.rit.edu/directory/disvks-david-schwartz">Dave Schwartz at RIT</a></p>
       <h3>About This Version</h3>
-      <p><b>DIS 0.8.0</b>, 27 Dec 2026. Instructions, Saves, Credits, and Share in the bar each have an icon now. New in 0.7.0: the bead logo moved to the left of the bar, and it is now the Home Screen icon too.</p>
+      <p><b>DIS 0.9.0</b>, 27 Dec 2026. Works offline: opening DIS once online saves its apps on the device, with the Engineering tools and Chaplain Games, and a line on the front page says when they are all saved. New in 0.8.0: Instructions, Saves, Credits, and Share in the bar each have an icon.</p>
       <p class="sub">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
     </div>
   </section>
 <header>
   <h1>Dave&#39;s Interesting Stuff</h1>
   <p>Small apps that run in any browser, on a phone, tablet or computer. Some items show up under more than one category, because they cross over.</p>
+  <p id="offline" hidden><span id="offlineMsg" role="status"></span><span id="offlineNum"></span> <button type="button" class="btn" id="offlineBtn" hidden>Save Every App</button></p>
 </header>
 <main>
   <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install DIS</button></p>
@@ -711,7 +713,7 @@ header{max-width:760px}body{padding-bottom:28px}
     if(!b||!on)return;b.hidden=false;
     function say(t){var e=document.getElementById('fresh-toast');if(!e){e=document.createElement('div');e.id='fresh-toast';e.setAttribute('role','status');document.body.appendChild(e)}
       setTimeout(function(){e.textContent=t},50);clearTimeout(say.t);say.t=setTimeout(function(){e.remove()},5000)}
-    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say("DIS is up to date: version 0.8.0.")}}catch(x){}
+    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say("DIS is up to date: version 0.9.0.")}}catch(x){}
     b.addEventListener('click',function(){
       if(navigator.onLine===false){say('You’re offline. Connect to the internet, then try again.');return}
       b.disabled=true;
@@ -759,6 +761,58 @@ function siteRibbon(){
 }
 
 siteRibbon();
+})();
+</script>
+<script id="offline-js">
+(function(){
+  var O={"short":"DIS","not":["SITE","FRANK"],"also":[{"name":"Engineering","path":"/engineeringification/"},{"name":"Chaplain Games","path":"/chaplain-games-site/"}]},box=document.getElementById('offline'),msg=document.getElementById('offlineMsg'),num=document.getElementById('offlineNum'),btn=document.getElementById('offlineBtn');
+  if(location.protocol!=='https:'&&!/[?&]offline\b/.test(location.search))return;
+  var sw=navigator.serviceWorker,ua=navigator.userAgent,home=navigator.standalone===true;
+  var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  function say(t,n){box.hidden=false;if(msg.textContent!==t)msg.textContent=t;num.textContent=n||''}
+  if(!sw||!window.caches){say('This browser can’t save the apps for offline use.');return}
+  var list=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+(a.length>2?',':'')+' and '+a[a.length-1]};
+  var again=' Connect to the internet and open '+O.short+' again.';
+  var tail=(O.not.length?' '+list(O.not)+(O.not.length>1?' lead':' leads')+' to websites, so '+(O.not.length>1?'they need':'it needs')+' a connection.':'')
+    +(ios&&!home?' This is for this browser only: a Home Screen icon keeps its own copy, so open '+O.short+' from its icon once while online.':'');
+  /* one site's helper: put it in place, wait for its newest version, then ask it to save everything. each(r) hears how far it is; gives its last answer */
+  function saveSite(path,each){
+    var reg;
+    return sw.register(path+'sw.js',{scope:path}).catch(function(e){return sw.getRegistration(path).then(function(r){if(!r)throw e;return r})})
+      .then(function(r){reg=r;return r.update().catch(function(){})}).then(function(){
+        var w=reg.installing||reg.waiting;if(!w)return;
+        return new Promise(function(ok){var f=function(){if(w.state==='activated'||w.state==='redundant')ok(w.state==='activated')};w.addEventListener('statechange',f);f()});
+      }).then(function(fresh){
+        if(!reg.active)throw 0;
+        return new Promise(function(ok){
+          var ask=function(){var ch=new MessageChannel();ch.port1.onmessage=function(e){if(each)each(e.data);if(!e.data.more){clearInterval(t);e.data.fresh=fresh;ok(e.data)}};reg.active.postMessage({ask:'offline'},[ch.port2])};
+          /* asking again keeps the helper awake through a long download, and wakes it if the browser stopped it */
+          var t=setInterval(ask,20000);ask();
+        });
+      });
+  }
+  var here=new URL('./',location.href).pathname,running=false,finished=false;
+  function run(){
+    if(running)return;running=true;btn.hidden=true;
+    if(!sw.controller)say('Saving every app for offline use. Keep this page open…');
+    saveSite(here,function(r){if(r.more)say('Saving every app for offline use. Keep this page open…',' '+r.saved+' of '+r.games)}).then(function(r){
+      if(!r.all){say('Not ready offline yet: '+r.saved+' of '+r.games+' apps are saved.'+again);return}
+      /* an app opened before keeps a helper of its own: with a new version of the site, bring those up to date too */
+      if(r.fresh&&navigator.onLine)sw.getRegistrations().then(function(l){l.forEach(function(x){var p=new URL(x.scope).pathname;if(p!==here&&p.indexOf(here)===0)x.update().catch(function(){})})});
+      var first='✓ Ready offline: all '+r.games+' apps are saved on this device',got=[],missed=[];
+      var line=function(now){say(first+(got.length?', and so '+(got.length>1?'are ':'is ')+list(got):'')+'.'+(missed.length?' Not saved yet: '+list(missed)+'.'+again:'')+(now?' Now saving '+now+'. Keep this page open…':tail))};
+      return O.also.reduce(function(p,s){return p.then(function(){line(s.name);return saveSite(s.path).then(function(x){(x.all?got:missed).push(s.name)},function(){missed.push(s.name)})})},Promise.resolve())
+        .then(function(){finished=!missed.length;line()});
+    },function(){say('Not ready offline yet: the apps didn’t finish saving.'+again)}).then(function(){running=false});
+  }
+  /* with the phone's Data Saver on, ask before the first download */
+  var thrifty=navigator.connection&&navigator.connection.saveData;
+  sw.getRegistration(here).then(function(r){
+    if(thrifty&&!(r&&new URL(r.scope).pathname===here)){btn.hidden=false;say('Data Saver is on, so the apps aren’t saved for offline use yet.');btn.addEventListener('click',run);return}
+    run();window.addEventListener('online',function(){if(!finished)run()});
+    /* ask the browser not to clear the saved copies when the device runs low on room */
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+  });
 })();
 </script>
 </body>

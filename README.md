@@ -111,7 +111,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 ## How it works
 
 - `src/` holds the published copy of each app, one HTML file each. `site.json` lists them.
-- `node tools/cli.js site site.json .` builds a folder for each app: the app (`index.html`), Home Screen icons, `manifest.webmanifest`, and `sw.js`, an offline helper so the Home Screen app opens without a connection. It also builds the front page and this README.
+- `node tools/cli.js site site.json .` builds a folder for each app: the app (`index.html`), Home Screen icons, `manifest.webmanifest`, and `sw.js`, an offline helper so the Home Screen app opens without a connection. It also builds the front page, this README, and a `sw.js` at the top, which saves every app from one visit to the front page.
 - To add, update or remove an app, follow `AGENTS.md`. It's written for any AI assistant or person. The rules every app follows are in `HOUSE-RULES.md`.
 
 ## License
