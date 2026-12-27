@@ -63,6 +63,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### General Games
 
+- [`ipar/`](https://david-i-schwartz.github.io/web-mobile-apps/ipar/): IPAR, Image, Preserve, Analyze, Report
 - [`turkey/`](https://david-i-schwartz.github.io/web-mobile-apps/turkey/): TURKEY, Turkey Gets Away
 - [`miko/`](https://david-i-schwartz.github.io/web-mobile-apps/miko/): MIKO, Miko Finds Hazel
 - [`last-call/`](https://david-i-schwartz.github.io/web-mobile-apps/last-call/): LASTCL, Saints & Winos: Last Call
