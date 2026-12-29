@@ -298,7 +298,7 @@ function tidyGameSpec(s){
   /* the rooms add-on (core/rooms.js, Kit request 7): "rooms": true, or {"max": most players, "relay": another relay's address} */
   const RM=s.rooms;
   if(RM===true||(RM&&typeof RM==='object')){
-    const u=RM===true||RM.relay==null?ROOMS_RELAY:String(RM.relay).trim().replace(/\/+$/,''),ok=/^wss:\/\/[a-z0-9.-]+(:\d+)?$/i.test(u)||/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u);
+    const u=RM===true||!RM.relay?ROOMS_RELAY:String(RM.relay).trim().replace(/\/+$/,''),ok=/^wss:\/\/[a-z0-9.-]+(:\d+)?$/i.test(u)||/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u);
     if(u&&!ok)notes.push('The rooms relay must be a wss:// address, so it is left out.');
     o.rooms={max:Math.max(1,Math.min(32,Math.floor(+(RM===true?0:RM.max))||12)),relay:u&&ok?u:''}}
   else if(RM)notes.push('rooms must be true or {max, relay}, so it is left out.');
