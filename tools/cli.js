@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /* Manifest (formerly HTML App Generator) from the command line, for Claude or any other AI (or a person) working on a computer.
      node cli.js new spec.json app.html             make an app from a spec
+     node cli.js presets                            list the setups a new app or game can start from (1.26)
+     node cli.js new --preset live game.html        make an app or game from one of them
+     node cli.js presets live                       print that one's spec, to change and use with new
      node cli.js upgrade old-app.html app.html      remake an app on this core, keeping its spec and APP regions
      node cli.js upgrade old-app.html app.html spec.json   the same, with a new spec
      node cli.js spec app.html                      print the spec inside an app
@@ -137,12 +140,16 @@ function site(cfg,dir,out){
   console.log(`Made the site in ${out}: a front page and ${made} app${made===1?'':'s'}${far?`, and ${far} listed from another site`:''}.`);
 }
 try{
-if(cmd==='new'&&a&&b)write(b,G.generate(specFrom(a),files));
+const presetFrom=id=>G.preset(id)||fail(`There is no preset called ${id}. The presets are ${G.PRESETS.map(p=>p.id).join(', ')}.`);
+if(cmd==='presets'&&!a)for(const p of G.PRESETS)console.log(`${p.id.padEnd(9)}${p.group}: ${p.label}. ${p.when}`);
+else if(cmd==='presets')console.log(JSON.stringify(presetFrom(a),null,2));
+else if(cmd==='new'&&a==='--preset'&&b&&c)write(c,G.generate(presetFrom(b),files));
+else if(cmd==='new'&&a&&b)write(b,G.generate(specFrom(a),files));
 else if(cmd==='upgrade'&&a&&b){const r=G.readApp(read(a));if(r.error)fail(r.error);write(b,G.generate(c?specFrom(c):r.spec,files,r.regions))}
 else if(cmd==='spec'&&a){const r=G.readApp(read(a));if(r.error)fail(r.error);console.log(JSON.stringify(r.spec,null,2))}
 else if(cmd==='brief'&&a)console.log(G.brief(specFrom(a)));
 else if(cmd==='test-brief'&&a)console.log(G.testBrief(specFrom(a)));
 else if(cmd==='web'&&a&&b){const r=writeWeb(read(a),b,flags(process.argv.slice(5)));console.log(`Made the web folder ${b} for ${r.info.code}.`)}
 else if(cmd==='site'&&a&&b)site(JSON.parse(read(a)),path.dirname(path.resolve(a)),b);
-else fail('Usage:\n  node cli.js new spec.json app.html\n  node cli.js upgrade old-app.html app.html [spec.json]\n  node cli.js spec app.html\n  node cli.js brief spec.json|app.html\n  node cli.js test-brief spec.json|app.html\n  node cli.js web app.html folder [--code X --name N --accent #hex --url https://...]\n  node cli.js site site.json folder');
+else fail('Usage:\n  node cli.js new spec.json app.html\n  node cli.js new --preset live game.html\n  node cli.js presets [name]\n  node cli.js upgrade old-app.html app.html [spec.json]\n  node cli.js spec app.html\n  node cli.js brief spec.json|app.html\n  node cli.js test-brief spec.json|app.html\n  node cli.js web app.html folder [--code X --name N --accent #hex --url https://...]\n  node cli.js site site.json folder');
 }catch(e){fail('That didn\u2019t work: '+(e&&e.message||e))}   /* a plain message, not a stack trace */

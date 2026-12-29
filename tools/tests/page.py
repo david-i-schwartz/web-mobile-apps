@@ -170,7 +170,7 @@ with sync_playwright() as p:
         pg.evaluate("AppGen.generate=window.__gen;0"); pg.fill('#f-name', 'Pixel Image Generator'); pg.wait_for_timeout(800)
         check(not any(pg.is_disabled(b) for b in DL) and pg.inner_text('#dlMsg') == '', 'the downloads come back when the app can be made')
         # 1.11: games are made here too. New game, change it, download it, add its own code, open it again and upgrade it
-        pg.click('#useGame'); pg.wait_for_timeout(1000)
+        pg.click('[data-preset=one]'); pg.wait_for_timeout(1000)
         check(pg.input_value('#f-code') == 'GAME' and pg.is_visible('#gameBox') and not pg.is_visible('#sizeBox') and 'game' in pg.inner_text('#kindNote'), 'New game: the Game section shows, the picture sections hide')
         check(fr.locator('#c').count() == 1 and fr.locator('#overlay').count() == 1, 'the preview runs the game (its canvas and menu)')
         pg.click('#f-name'); pg.keyboard.type(' X'); pg.wait_for_timeout(1100); pg.keyboard.type('Y'); pg.wait_for_timeout(700)

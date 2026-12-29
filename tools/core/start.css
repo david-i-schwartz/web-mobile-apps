@@ -1,0 +1,19 @@
+/* the example's own look: text boxes, the total, and who is playing */
+.panel .warn{border:2px solid var(--accent);border-radius:12px;padding:8px 12px;font-weight:700}
+.panel .note{font-size:15px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+label.f{display:block;font-weight:700;margin:0 0 4px}
+input.f{display:block;width:100%;min-height:48px;margin:0 0 12px;padding:8px 12px;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--muted);border-radius:12px}
+.panel fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:4px 12px}
+.panel legend{font-weight:700;padding:0 4px}
+.pick{display:flex;align-items:center;gap:10px;min-height:48px}
+.pick input{width:22px;height:22px;flex:none}
+.total{font-size:20px;text-align:center}
+.total b{font-size:64px;line-height:1}
+.adds .b{flex:1 1 60px}
+.who{list-style:none}
+.panel .who{padding:0}
+.who li{padding:6px 10px;border-left:4px solid transparent}
+.who .now{border-left-color:var(--accent);font-weight:800}
+.panel pre{white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:200px;overflow:auto}
+.panel ol{padding-left:22px}
+.panel p,.panel li{overflow-wrap:anywhere}
