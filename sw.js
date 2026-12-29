@@ -54,7 +54,7 @@ const FILES={
  "./milspeak/icon-192.png": "562f218f7e39",
  "./milspeak/icon-512.png": "75c845864808",
  "./milspeak/apple-touch-icon.png": "84c394efb528",
- "./smils/": "8850891313cc",
+ "./smils/": "2e395fe268cd",
  "./smils/manifest.webmanifest": "e8cb21d42943",
  "./smils/icon-192.png": "ddfec4d2cbc9",
  "./smils/icon-512.png": "2d40e8008c14",
