@@ -47,7 +47,7 @@ const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
 /* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
 const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
 function addSettings(def,choices,limits,tidyFn){
-  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  (function deep(d,s){for(const k in s){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
   for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
   Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
 }
