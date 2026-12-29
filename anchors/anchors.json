@@ -19,6 +19,82 @@
       "states": [
         {
           "name": "open"
+        },
+        {
+          "name": "sections-open",
+          "screenshot": false,
+          "steps": [
+            {
+              "role": "link",
+              "click": "1. The Official Rulebook",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "2. Alphanumeric Soup",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "3. Command & Control Verbs",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "4. Servers & Comms",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "5. Organizations",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "6. Operational Slang",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "7. OneSource Master Glossary",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "8. Joint Force Commands",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "9. NATO Ally Codes",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "10. Radio Procedures",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "11. Service Slang",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "12. Wargame & Gaming",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "13. Cyber Security",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "click": "14. Critical Infrastructure",
+              "exact": true
+            }
+          ]
         }
       ]
     },
