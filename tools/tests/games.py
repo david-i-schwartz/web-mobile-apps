@@ -1,4 +1,4 @@
-"""Checks for the game core (Manifest 1.15: the keeper add-on; 1.14, game core 0.6: a seeded clock for tests; 0.5 added game controllers), on small games made from specs: the starter game, the three layouts
+"""Checks for the game core (Manifest 1.24, game core 0.8: phone keyboards, saveFile, a wide top bar, the description, notes for cut fields, and old codes; 1.15: the keeper add-on; 1.14, game core 0.6: a seeded clock for tests; 0.5 added game controllers), on small games made from specs: the starter game, the three layouts
 (keys, deck, float) and the play area each leaves, three round buttons on the deck, Turn Your Phone for a one-way game,
 the DIS launcher's Back and Refresh buttons (0.4: in the game's own screens, never while playing, and a question before
 they end a run), and, from 0.3,
@@ -433,6 +433,103 @@ with sync_playwright() as p:
     check(r['wrong'] == 0, 'with the wrong family key, nothing unlocks')
     check(all(h.startswith('https://script.google.com/macros/s/TEST/exec') for h in hits), 'the game contacts only the keeper\'s address')
     c.close()
+
+    # --- game core 0.8 (Kit request 22): a phone's keyboard. Playwright has none, so visualViewport is replaced with one a test can shrink ---
+    VVJS = ("(()=>{const t=new EventTarget();let kb=0,top=0,z=1;const f={get height(){return (innerHeight-kb)/z},get width(){return innerWidth/z},get scale(){return z},"
+            "get offsetTop(){return top},get offsetLeft(){return 0}};for(const k in Object.getOwnPropertyDescriptors(f))Object.defineProperty(t,k,Object.getOwnPropertyDescriptor(f,k));"
+            "Object.defineProperty(window,'visualViewport',{configurable:true,value:t});window.__kb=(h,y,s)=>{kb=h;top=y||0;z=s||1;t.dispatchEvent(new Event('resize'));t.dispatchEvent(new Event('scroll'))}})()")
+    KB_CODE = PARTS_CODE + """
+const box=document.createElement('input');box.id='say';box.setAttribute('aria-label','Say');box.style.cssText='position:fixed;left:10px;width:200px;height:44px;z-index:4;font-size:16px';document.body.appendChild(box);
+GAME.layout=v=>{box.style.top=(v.y+v.h-50)+'px'};GAME.clearInput=()=>window.__log.push('clear');
+GAME.sections=[{id:'form',title:'Names',open:true,html:()=>Array.from({length:12},(_,i)=>'<p><input id="n'+i+'" aria-label="Name '+i+'" style="height:44px;font-size:16px"></p>').join('')}];
+window.__save=saveFile;
+"""
+    def kbpage(url, w, h):
+        c = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, accept_downloads=True); c.add_init_script(VVJS)
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(url); pg.wait_for_timeout(300); return c, pg
+    def kb(pg, h, top=0, z=1): pg.evaluate(f'__kb({h},{top},{z})'); pg.wait_for_timeout(150)
+    KBG = make_parts('kbg', {'kind': 'game', 'code': 'KBG', 'name': 'Keyboard Game', 'orientation': 'upright', 'controls': {'stick': True, 'buttons': BTN[:1]}}, KB_CODE)
+    c, pg = kbpage(KBG, 390, 844)
+    pg.click('[data-a=play]'); pg.wait_for_timeout(200); before = V(pg)
+    check(before['keyboard'] == 0, 'no keyboard: view.keyboard is 0')
+    kb(pg, 330); check(V(pg) == before, 'a shorter screen with no text box in use is not a keyboard'); kb(pg, 0)
+    pg.focus('#say'); kb(pg, 56); check(V(pg) == before, 'an address bar sliding in is not a keyboard')
+    kb(pg, 0, 0, 2); check(V(pg) == before, 'zooming in is not a keyboard'); kb(pg, 0)
+    n = LOG(pg).count('clear'); kb(pg, 330); v = V(pg); bx = pg.locator('#say').bounding_box()
+    check(v['keyboard'] == 330 and abs(v['y'] + v['h'] - 514) < 1 and v['mode'] == before['mode'] and v['upright'], f'keyboard open: the play area ends where the keyboard starts ({v})')
+    check(bx['y'] + bx['height'] <= 514, f'the text box is above the keyboard ({bx})')
+    check(LOG(pg).count('clear') > n, 'and whatever was held is let go')
+    check(pg.evaluate("getComputedStyle(document.getElementById('touch')).visibility") == 'hidden', 'the thumb controls are put away')
+    check(not pg.evaluate('__gamecore.paused') and not pg.is_visible('#turn'), 'the game goes on, with no Turn Your Phone')
+    kb(pg, 330, 120); v = V(pg); hb = pg.locator('#hud').bounding_box()
+    check(abs(hb['y'] - 120) < 1 and v['y'] > 120 and abs(v['y'] + v['h'] - 634) < 1, f'the page slid up: the top bar and the play area stay on the part that shows ({hb}, {v})')
+    pg.screenshot(path=str(OUT / 'game-keyboard-390.png'))
+    kb(pg, 0); check(V(pg) == before and pg.evaluate("getComputedStyle(document.getElementById('touch')).visibility") == 'visible', 'keyboard closed: everything is back')
+    pg.set_viewport_size({'width': 390, 'height': 420}); pg.wait_for_timeout(200); v = V(pg)
+    check(v['keyboard'] > 400 and v['upright'] and not pg.is_visible('#turn'), f'a browser that shrinks the page instead: still upright, no Turn Your Phone ({v})')
+    pg.set_viewport_size({'width': 390, 'height': 340}); pg.wait_for_timeout(200)
+    check(not pg.is_visible('#turn') and not pg.evaluate('__gamecore.paused'), 'even when what is left is wider than it is tall')
+    pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(200); check(V(pg) == before, 'and back')
+    pg.evaluate("document.activeElement.blur()"); pg.wait_for_timeout(1100)
+    pg.set_viewport_size({'width': 844, 'height': 390}); pg.wait_for_timeout(300); check(pg.is_visible('#turn'), 'really turning the phone still shows Turn Your Phone')
+    c.close()
+    c, pg = kbpage(KBG, 390, 844)
+    pg.locator('#n11').scroll_into_view_if_needed(); pg.focus('#n11'); kb(pg, 330)
+    pn = pg.locator('#panel').bounding_box(); bx = pg.locator('#n11').bounding_box()
+    check(pn['y'] + pn['height'] <= 514 and bx['y'] >= pn['y'] and bx['y'] + bx['height'] <= 514, f'a menu with text boxes stays above the keyboard, with the box in use showing ({pn}, {bx})')
+    pg.focus('#n2'); pg.wait_for_timeout(100); bx = pg.locator('#n2').bounding_box(); check(bx['y'] >= pn['y'] and bx['y'] + bx['height'] <= 514, 'moving to another box brings it into view')
+    # --- Kit request 21: saveFile, the same code as the picture apps' ---
+    pg.evaluate("(()=>{const m=document.createElement('p');m.id='m';document.body.appendChild(m)})()")
+    with pg.expect_download() as d: pg.evaluate("__save('report.txt',new Blob(['hello']),document.getElementById('m'))")
+    check(d.value.suggested_filename == 'report.txt' and open(d.value.path()).read() == 'hello' and pg.inner_text('#m') == 'Downloaded report.txt.', 'saveFile downloads a file and says so')
+    r = pg.evaluate("""async()=>{const m=document.getElementById('m'),got=[];window.claude={use:async n=>({save:async o=>{got.push(n+':'+o.filename)}})};const a=await __save('a.txt',new Blob(['x']),m),t=m.textContent;
+      window.claude={use:async()=>({save:async()=>{throw{code:'declined'}}})};const b=await __save('b.txt',new Blob(['x']),m);return{a,b,got,t,u:m.textContent}}""")
+    check(r == {'a': True, 'b': False, 'got': ['downloads:a.txt'], 't': 'Saved a.txt.', 'u': 'Save cancelled.'}, f'inside Claude it uses the download prompt, and a no is said plainly ({r})')
+    c.close()
+    OWNSAVE = make_parts('ownsave', {'kind': 'game', 'code': 'OWNS', 'name': 'Own Save'}, PARTS_CODE + "async function saveFile(name,blob,msg){return'mine'}\nwindow.__save=saveFile;\n")
+    c, pg = page(OWNSAVE, 390, 844); check(pg.evaluate("__save('a')") == 'mine', 'a game with its own saveFile still runs, and keeps its own'); c.close()
+
+    # --- Kit request 24: a wide top bar ---
+    for wide in (False, True):
+        u = make_parts('wide' + str(wide), {'kind': 'game', 'code': 'WIDE', 'name': 'Wide', 'hud': {'wide': wide}}, PARTS_CODE)
+        c, pg = page(u, 1280, 900, touch=False); pg.click('[data-a=play]'); pg.wait_for_timeout(200)
+        w = pg.locator('#hud').bounding_box()['width']; check(w == (1280 if wide else 560), f'hud.wide {wide}: the top bar is {w:.0f} px wide on a computer'); c.close()
+
+    # --- Kit requests 23 and 25: the description, and a note for each field cut short ---
+    def new(spec):
+        (TMP / 'n.json').write_text(json.dumps(spec)); r = subprocess.run(['node', str(KIT / 'cli.js'), 'new', str(TMP / 'n.json'), str(TMP / 'n.html')], check=True, capture_output=True, text=True)
+        return (TMP / 'n.html').read_text(encoding='utf-8'), r.stderr
+    DESC = 'A small "test" <game> & more.'
+    for kind in ({'kind': 'game'}, {}):
+        what = 'game' if kind else 'picture app'
+        h, note = new({**kind, 'code': 'DESC', 'name': 'Described', 'description': DESC, 'tagline': 'Short.'})
+        c, pg = page(BASE + 'n.html', 390, 844)
+        got = pg.evaluate("['claude:search','description'].map(n=>document.querySelector('meta[name=\"'+n+'\"]').content)")
+        check(got == [DESC, DESC] and h.index('claude:search') - h.index('</title>') < 30, f'{what}: the description is in the head, right after the title'); c.close()
+        check(note == '', f'{what}: nothing cut, no note ({note!r})')
+        h, note = new({**kind, 'code': 'PLAIN', 'name': 'Plain'}); check('claude:search' not in h and 'name="description"' not in h, f'{what}: no description, no tag')
+        h, note = new({**kind, 'code': 'TOOLONG', 'name': 'N' * 61, 'tagline': 'T' * 240, 'story': 'S' * 401, 'changes': ['C' * 900] + ['x'] * 45})
+        check(all(x in note for x in ('cut to TOOLON', 'The name is longer than 60', 'A version note is longer than', 'Only the first 40 version notes')) and 'tagline' not in note
+              and ('The story is longer than 400' in note) == bool(kind), f'{what}: every field cut short is named, and one that just fits is not')
+        r = subprocess.run(['node', str(KIT / 'cli.js'), 'upgrade', str(TMP / 'n.html'), str(TMP / 'n2.html')], check=True, capture_output=True, text=True)
+        check(r.stderr == '', f'{what}: upgrading it says nothing more ({r.stderr!r})')
+
+    # --- Kit request 30: an app's earlier codes. A real service worker, on a small site ---
+    sd = TMP / 'site'; (sd / 'src').mkdir(parents=True); (sd / 'src' / 'hand.html').write_text('<!DOCTYPE html><html><head><title>NEWC: Hand Made</title></head><body><h1>Hand Made</h1><p>Hi</p></body></html>')
+    (sd / 'src' / 'g.html').write_bytes((TMP / 'both.html').read_bytes())
+    def build(apps):
+        (sd / 'site.json').write_text(json.dumps({'title': 'T', 'base': 'https://example.com/t/', 'apps': apps}))
+        return subprocess.run(['node', str(KIT / 'cli.js'), 'site', str(sd / 'site.json'), str(sd)], capture_output=True, text=True)
+    hand, other = {'file': 'src/hand.html', 'folder': 'hand', 'code': 'NEWC', 'name': 'Hand Made', 'oldCodes': ['OLDC']}, {'file': 'src/g.html', 'folder': 'g'}
+    r = build([hand, other]); check(r.returncode == 0, f'a site with "oldCodes" builds ({r.stderr})')
+    check(".startsWith('both-')" in (sd / 'g' / 'sw.js').read_text() and 'some(' not in (sd / 'g' / 'sw.js').read_text(), 'an app with no earlier code has the same helper as before')
+    c = b.new_context(); pg = c.new_page(); pg.goto(BASE + 'site/hand/')
+    left = pg.evaluate("""async()=>{for(const k of['oldc-1','newc-1','oldcx-1','both-1','oldc:shared'])await caches.open(k);
+      const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const w=r.active;if(w.state!=='activated')await new Promise(ok=>w.addEventListener('statechange',ok));return(await caches.keys()).sort()}""")
+    check([k for k in left if not k.startswith('newc-')] == ['both-1', 'oldc:shared', 'oldcx-1'] and 'newc-1' not in left and len(left) == 4, f'its helper clears the copies under its old code and its own old ones, and no other app\'s ({left})')
+    c.close()
+    r = build([{**hand, 'oldCodes': ['BOTH']}, other]); check(r.returncode == 1 and 'BOTH is the code of another app' in r.stderr, f'an old code that another app uses now stops the build ({r.stderr.strip()})')
 
     check(not errs, f'no console errors ({errs[:3]})')
     b.close()

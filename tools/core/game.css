@@ -1,4 +1,4 @@
-/* ---------- game core 0.4.1: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+/* ---------- game core 0.8: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -20,6 +20,12 @@ padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal
 #progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
 #fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* game core 0.8 (Kit request 22): while a phone's keyboard is open, the top bar and the menus keep to the part of the screen above it */
+body.typing #hud{top:var(--kb-top,0px)}
+body.typing #overlay{top:var(--kb-top,0px);bottom:var(--kb-under,0px)}
+body.typing #touch:not(.hide),body.typing #pad{visibility:hidden}
+body.typing #joyZone,body.typing .tb,body.typing .pb{pointer-events:none}
 
 /* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
 #touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}

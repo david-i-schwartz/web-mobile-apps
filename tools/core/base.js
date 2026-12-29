@@ -112,17 +112,6 @@ function sync(){
 function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
 
 /* ---------- files ---------- */
-/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
-async function saveFile(name,blob,msg){
-  let dl=null;
-  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
-  if(dl){
-    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
-    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
-  }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
-}
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
 /* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
