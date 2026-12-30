@@ -1,0 +1,14 @@
+{
+  // Manifest's rooms relay on Cloudflare Workers. Nothing secret goes in this file (house rule N7).
+  "name": "manifest-rooms",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // the sites whose games may use the relay
+  "vars": { "ORIGINS": "https://david-i-schwartz.github.io" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  // no logs of our own (N4)
+  "observability": { "enabled": false }
+}
