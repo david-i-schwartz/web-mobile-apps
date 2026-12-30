@@ -3,10 +3,10 @@
    An app's own sw.js looks after its folder once that app has been opened online; this one covers the rest.
    Online, a page comes from the network, so it's the newest. With no answer after WAIT ms, or no connection, it comes from the saved copy.
    Requests to other sites are never touched. */
-const NAME='dis-offline',WAIT=3000,APPS=["fig","big","tig","generator","iso-lab","milspeak","smils","torah-tutor","torah-teacher","seventh","shards","hex-cubes","iso-designer","year-planner","handbook","ipar","jam","shed","viz","z3","shopping-list","chores","rec","hja","turkey","miko","last-call","pablo","fbf","h4ckc0rps-studio","path","kyf","tfg","five-oclock","crypt","rit-cv-guide","fead","travel","semester-schedule","semester-setup","gccis-seed-grant","tell","six-at-the-scene","todoify","honeydo","where-were-we"];
+const NAME='dis-offline',WAIT=3000,APPS=["fig","big","tig","generator","iso-lab","milspeak","smils","torah-tutor","torah-teacher","seventh","shards","hex-cubes","iso-designer","year-planner","handbook","ipar","jam","shed","viz","z3","shopping-list","chores","rec","hja","turkey","miko","last-call","pablo","fbf","h4ckc0rps-studio","path","kyf","tfg","five-oclock","crypt","no-cairns","rit-cv-guide","fead","travel","semester-schedule","semester-setup","gccis-seed-grant","tell","six-at-the-scene","todoify","honeydo","where-were-we"];
 /* each file, and a mark made from its contents: only files that changed are fetched again, and each download is checked against its mark */
 const FILES={
- "./": "1072aef5067b",
+ "./": "8bbd05912da0",
  "./manifest.webmanifest": "fb02c15ca2a7",
  "./icon-192.png": "70989e243179",
  "./icon-512.png": "2f71a8a6f6da",
@@ -17,7 +17,7 @@ const FILES={
  "./cyber-games/": "14e539ee76d7",
  "./family-games/": "affaa3ca8d2f",
  "./general-apps/": "a1c8513fe5c0",
- "./general-games/": "0e0527c69b0b",
+ "./general-games/": "c8af734ed976",
  "./make/": "aae32ea5eced",
  "./reference/": "f5a6ce35f8f1",
  "./rit-stuff/": "19e51d11549f",
@@ -199,6 +199,11 @@ const FILES={
  "./crypt/icon-192.png": "08c04c54b29f",
  "./crypt/icon-512.png": "c03494098b92",
  "./crypt/apple-touch-icon.png": "7fae6d3c3f27",
+ "./no-cairns/": "e2b4d1c66c29",
+ "./no-cairns/manifest.webmanifest": "8f80e6c7f1f6",
+ "./no-cairns/icon-192.png": "d7e0772556a7",
+ "./no-cairns/icon-512.png": "cbda34ecb1e9",
+ "./no-cairns/apple-touch-icon.png": "afa1a73b8303",
  "./rit-cv-guide/": "9cb9545b26de",
  "./rit-cv-guide/manifest.webmanifest": "94bad11498aa",
  "./rit-cv-guide/icon-192.png": "4a834b5577d3",
