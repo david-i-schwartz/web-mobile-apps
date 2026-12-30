@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#3730A3">
-<meta name="generator" content="Manifest 1.24">
+<meta name="generator" content="Manifest 1.25">
 <title>Path Comic</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233730A3%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EPATH%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -82,13 +82,13 @@
  "oldCodes": [],
  "key": "path:",
  "oldKeys": [],
- "core": "0.8",
- "generator": "1.24"
+ "core": "0.9",
+ "generator": "1.25"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.24 (game core 0.8). Upgrade it with the generator rather than editing it here. ==== */
-/* ---------- game core 0.8: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+/* ==== CORE CSS: made by Manifest 1.25 (game core 0.9). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.9: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -348,7 +348,7 @@ siteRibbon();})();</script>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* PATH: Path Comic 0.1. Made with Manifest 1.24 (game core 0.8).
+/* PATH: Path Comic 0.1. Made with Manifest 1.25 (game core 0.9).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -539,7 +539,7 @@ async function saveFile(name,blob,msg){
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
 }
 
-/* ---------- game: the shell every game shares (game core 0.8: phone keyboards, saveFile, a wide top bar) ----------
+/* ---------- game: the shell every game shares (game core 0.9: picture instructions) ----------
    Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
    thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
    layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
@@ -552,6 +552,8 @@ async function saveFile(name,blob,msg){
    frame every time. Use rand() or rnd(a,b) for the game's random numbers and GAME.state for what the hash covers.
    0.8 (Kit requests 21, 22 and 24): saveFile (core/save.js) for games that save a file; while a phone's keyboard is open, view is
    the room above it, and the top bar and the menus stay there too; hud.wide in the spec for a top bar the width of the screen.
+   0.9 (Kit request 33): picture instructions (core/pics.js): a game that sets GAME.pics shows How to Play as pictures, on the menu
+   and on the pause screen, and its words fold up under In Words.
    The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
    change it in the kit, so every game gets the change. */
 const $=id=>document.getElementById(id);
@@ -623,6 +625,9 @@ const GAME={
   stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
   clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
   how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  pics:null,        /* () => [pictures] that teach the game (see core/pics.js: {cap, alt, draw or show}); GAME.how is then the text under In Words */
+  picsAs:null,      /* 'screen' (all at once) or 'cards' (one at a time); left out, up to six share one screen */
+  keyNames:null,    /* {J: 'Space'}: the key that does what a touch button does, for the pictures on a computer; left out, it is the button's id */
   menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
   sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
   panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
@@ -826,8 +831,12 @@ const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
 const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
   +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
 const body=x=>typeof x==='function'?x():(x||'');
+const howText=()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'+(PAD_IDS.length||SPEC.controls&&SPEC.controls.stick?'<p class="muted">A game controller works too: the stick or the D-pad moves, '+PAD_IDS.slice(0,4).map((id,i)=>['A','B','X','Y'][i]+' is '+esc(padName(id))).join(', ')+(PAD_IDS.length?', and ':'')+'Start pauses.</p>':'');
+/* 0.9: with GAME.pics, the pictures teach and the words fold up under them */
+const hasPics=()=>typeof PICS!=='undefined'&&!!GAME.pics;
+const howHtml=()=>hasPics()?PICS.show(GAME.pics,GAME.picsAs)+PICS.words(howText()):howText();
 function allSections(){
-  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'+(PAD_IDS.length||SPEC.controls&&SPEC.controls.stick?'<p class="muted">A game controller works too: the stick or the D-pad moves, '+PAD_IDS.slice(0,4).map((id,i)=>['A','B','X','Y'][i]+' is '+esc(padName(id))).join(', ')+(PAD_IDS.length?', and ':'')+'Start pauses.</p>':'')}];
+  const s=[{id:'how',title:'How to Play',open:true,html:howHtml}];
   for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
   const M=SPEC.make;
   if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
@@ -861,7 +870,7 @@ function showPanel(name){
   $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
   if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
   const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
-    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div>'+(hasPics()?'<details class="howp"><summary>How to Play</summary><div>'+howHtml()+'</div></details>':'')+'<div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
     :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
   pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
   const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
