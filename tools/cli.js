@@ -14,7 +14,8 @@
                                                     1.16: an entry with "link", "code" and "name" and no "file" lists an app that lives on another site,
                                                     and "parent": {"short", "url"} puts a ‹ link at the top of the front page, back to the site it belongs to; "credits": a list of lines, adds to Credits in the bar, and "contact": {"name", "url"} is a link there;
                                                     1.23: "offline": true saves the whole site on the device from one visit (sw.js at the top); {"also": [{"name", "url"}]} saves other sites
-                                                    on the same address too, and "offline": false on an app leaves it out) */
+                                                    on the same address too, and "offline": false on an app leaves it out;
+                                                    1.24: "oldCodes": ["MOL"] on an app names the codes it had before, so copies saved under them are cleared) */
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto'),G=require('./generate.js'),W=require('./web.js');
 const here=__dirname,files={};
 for(const f of G.coreFiles)files[f]=fs.readFileSync(path.join(here,f),'utf8');
@@ -84,7 +85,7 @@ function site(cfg,dir,out){
     const code=(a.code||(r0.error?W.infoOf(html,a).code:r0.spec.code)).toLowerCase(),f=folder||code,url=base?base+f+'/':'';
     if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(f)||['src','tools','tests','node_modules'].includes(f))fail(`"${f}" can't be a folder name: use lowercase letters, digits and hyphens, and not src, tools or tests.`);
     if(apps.some(x=>x.folder===f))fail(`Two apps want the folder "${f}". Give one a different "folder" in site.json.`);
-    if(!r0.error&&url){const s={...r0.spec,homeUrl:url};html=G.generate(s,files,r0.regions).html}
+    if(!r0.error&&url){const s={...r0.spec,homeUrl:url};const made=G.generate(s,files,r0.regions);html=made.html;for(const n of made.notes)console.error(`Note: ${a.file}: ${n}`)}
     /* the app's ‹ DIS button goes to its first category's hub, when there is one */
     const home=W.catsOf(a).map(catFolder).find(Boolean);
     const hub=cfg.app?{name:cfg.app.name,short:cfg.app.short,url:'../',back:home?'../'+home+'/':'../',how:'../install/',flag:W.hubKey(cfg.app)+':in'}:null;
@@ -95,6 +96,9 @@ function site(cfg,dir,out){
     if(a.keep)fs.writeFileSync(path.join(out,f,a.keep),html);
     console.log(`  ${f}/  ${r.info.code}: ${r.info.name}${r.info.generated?'':' (Home Screen helper added)'}`);
   }
+  /* 1.24: every app on the address shares the browser's saved copies, so an old code that is another app's code now would clear that app's copy */
+  for(const x of apps)for(const c of x.oldCodes||[]){const y=apps.find(z=>z!==x&&String(z.code).toUpperCase()===c);
+    if(y)fail(`${x.code}: its old code ${c} is the code of another app here (${y.name}), so clearing old copies would clear that app's. Take ${c} out of "oldCodes".`)}
   const groups=W.groupApps(cfg.sections,apps),cats=W.groupCats(catList,apps);
   for(const g of groups)if(g.id==='more-apps')console.error(`Note: ${g.apps.map(x=>x.folder||x.code).join(', ')} ${g.apps.length===1?'has':'have'} no "section" from the "sections" list in site.json, so ${g.apps.length===1?'it goes':'they go'} under More Apps.`);
   const siteInfo={title:cfg.title||'Apps',tagline:cfg.tagline||'',accent:cfg.accent||'#3D4FB5',foot:cfg.foot||'',sections:cfg.sections,categories:catList,app:cfg.app,parent:cfg.parent,credits:[].concat(cfg.credits||[]).map(String),contact:cfg.contact,share:shareOn,base,offline};

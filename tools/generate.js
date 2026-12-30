@@ -7,7 +7,7 @@
 'use strict';
 /* the shared rooms relay (tools/relay/), on Dave's own Cloudflare account. Empty until it runs: rooms then work between tabs only */
 const ROOMS_RELAY='';
-const GEN_VERSION='1.23',GEN_DATE='27 Dec 2026',CORE_VERSION='1.8',GAME_CORE_VERSION='0.7';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).  1.10.4: core 1.7.1, from ARL round 1: a damaged app file (a spec that isn't an app's, or a section marker missing, doubled or out of order) is refused with a plain message instead of being half read, on the page and in cli.js; opening a project changes nothing until every part, picture included, has been read; the form keeps colour names with commas and board ids; the app's name can't end its script comment; sliders 44 px tall; the page's downloads are off while the form can't make an app; build.js remakes the example TIG.  1.11: Home Screen icons spell up to six letters (the whole code, so MNFST and TURKEY show in full); the page makes, opens, upgrades and saves games too (a Game choice); the page's code is MNFST (keys mnfst:, moved from gen:); game core 0.4.2: a switched-off button looks switched off, and P or Escape typed in a text box no longer pauses (Kit requests 5 and 8); the test brief describes an app with no grid from its spec.  1.11.1: core 1.7.2: a section's ? no longer sits inside its <summary> (a button inside a button, ARL round 1 F4 and A11Y G01): it comes right after the </summary>, shown at the end of the heading's row while the section is open; an app's own panels written the old way are moved the same way when the app is made or upgraded.  1.12: a site can sort its apps into categories (site.json "categories" and each app's "category"): the front page shows a tile per category, with Find an App, and each category gets a hub page; apps keep their addresses. Core 1.7.3: HOME_HUB.back, where an app’s ‹ button goes (its first category’s page); HOME_HUB.url stays the launcher.  1.13: game core 0.5: game controllers (standard mapping): the left stick or D-pad is the thumbstick, A, B, X, Y and the shoulders are the game’s buttons in order, Start pauses, and the D-pad and A work the menus; How to Play says so. The page’s About tells how Manifest grew out of Dave’s fuse bead app.  1.13.1: a web folder’s offline helper (sw.js) waits at most 3 seconds for the app’s own page on a very weak signal, then opens the saved copy and lets the download finish in the background; other requests are handled as before, and other sites are never touched. Apps themselves are unchanged.  1.14: game core 0.6 (Kit request 16): a seeded clock for tests. __gamecore.seed(n) makes rand(), rnd() and Math.random repeat, __gamecore.step(frames, dt) runs the game at a fixed timestep, and __gamecore.hash() hashes GAME.state() (a new hook) or the canvas; play is unchanged until a test calls them.  1.15: the keeper add-on 1.0 (core/keeper.js, Kit request 14, house rules K1 to K4): a game with "keeper" in its spec gets KEEPER, a store kept where one player chooses (one phone, or a Google Sheet in their own account through a script the game shows), locked with a family key that travels only in the invite link; taken from The Family Grapevine 0.1.  1.15.1: a site's build gives an app with no tab icon of its own (FIG, BIG, Seventh and other apps the generator didn't make) its Home Screen icon as the tab icon, so browsers stop asking for a missing /favicon.ico. Apps made by the generator already had one and are unchanged.  1.16: a site can list an app that lives on another site (Kit request 27: a site.json entry with "link", "code" and "name" and no "file"): it shows on its category pages and in Find an App, says it opens another site, and gets no folder here; and a site can name the site it belongs to (Kit request 28: "parent" with "short" and "url"), which puts a ‹ link at the top of its front page. Sites only: the core is unchanged.  1.23: a site can save itself for offline use: site.json "offline" writes sw.js at the site's top, and one visit to the front page saves every page and app. Sites only: the core is unchanged.*/
+const GEN_VERSION='1.25',GEN_DATE='30 Dec 2026',CORE_VERSION='1.8.1',GAME_CORE_VERSION='0.8';   /* 1.8: games (spec kind "game") get their own core; 1.9: game core 0.3 (button bar, swipes, live buttons, Music); 1.9.1: a site's launcher is named and keyed by its "app" entry; 1.10: core 1.7 and game core 0.4, the DIS slot and the About section; 1.10.1: a site app's "shareTarget" (Android's Share sheet), sites only  1.10.2: renamed Manifest (was HTML App Generator); apps unchanged apart from the name in their stamps and Credits.  1.10.3: game core 0.4.1: top/right/bottom/left beside every inset (Safari on iOS 14.4 and earlier ignores inset), the full-screen canvas rule only for the game's own canvas #c, and a solid waiting look for buttons (Kit requests 4, 1 and 2).  1.10.4: core 1.7.1, from ARL round 1: a damaged app file (a spec that isn't an app's, or a section marker missing, doubled or out of order) is refused with a plain message instead of being half read, on the page and in cli.js; opening a project changes nothing until every part, picture included, has been read; the form keeps colour names with commas and board ids; the app's name can't end its script comment; sliders 44 px tall; the page's downloads are off while the form can't make an app; build.js remakes the example TIG.  1.11: Home Screen icons spell up to six letters (the whole code, so MNFST and TURKEY show in full); the page makes, opens, upgrades and saves games too (a Game choice); the page's code is MNFST (keys mnfst:, moved from gen:); game core 0.4.2: a switched-off button looks switched off, and P or Escape typed in a text box no longer pauses (Kit requests 5 and 8); the test brief describes an app with no grid from its spec.  1.11.1: core 1.7.2: a section's ? no longer sits inside its <summary> (a button inside a button, ARL round 1 F4 and A11Y G01): it comes right after the </summary>, shown at the end of the heading's row while the section is open; an app's own panels written the old way are moved the same way when the app is made or upgraded.  1.12: a site can sort its apps into categories (site.json "categories" and each app's "category"): the front page shows a tile per category, with Find an App, and each category gets a hub page; apps keep their addresses. Core 1.7.3: HOME_HUB.back, where an app’s ‹ button goes (its first category’s page); HOME_HUB.url stays the launcher.  1.13: game core 0.5: game controllers (standard mapping): the left stick or D-pad is the thumbstick, A, B, X, Y and the shoulders are the game’s buttons in order, Start pauses, and the D-pad and A work the menus; How to Play says so. The page’s About tells how Manifest grew out of Dave’s fuse bead app.  1.13.1: a web folder’s offline helper (sw.js) waits at most 3 seconds for the app’s own page on a very weak signal, then opens the saved copy and lets the download finish in the background; other requests are handled as before, and other sites are never touched. Apps themselves are unchanged.  1.14: game core 0.6 (Kit request 16): a seeded clock for tests. __gamecore.seed(n) makes rand(), rnd() and Math.random repeat, __gamecore.step(frames, dt) runs the game at a fixed timestep, and __gamecore.hash() hashes GAME.state() (a new hook) or the canvas; play is unchanged until a test calls them.  1.15: the keeper add-on 1.0 (core/keeper.js, Kit request 14, house rules K1 to K4): a game with "keeper" in its spec gets KEEPER, a store kept where one player chooses (one phone, or a Google Sheet in their own account through a script the game shows), locked with a family key that travels only in the invite link; taken from The Family Grapevine 0.1.  1.15.1: a site's build gives an app with no tab icon of its own (FIG, BIG, Seventh and other apps the generator didn't make) its Home Screen icon as the tab icon, so browsers stop asking for a missing /favicon.ico. Apps made by the generator already had one and are unchanged.  1.16: a site can list an app that lives on another site (Kit request 27: a site.json entry with "link", "code" and "name" and no "file"): it shows on its category pages and in Find an App, says it opens another site, and gets no folder here; and a site can name the site it belongs to (Kit request 28: "parent" with "short" and "url"), which puts a ‹ link at the top of its front page. Sites only: the core is unchanged.  1.23: a site can save itself for offline use: site.json "offline" writes sw.js at the site's top, and one visit to the front page saves every page and app. Sites only: the core is unchanged.  1.24: Kit requests 21 to 25 and 30. Game core 0.8: saveFile for games (core/save.js, shared with the picture core, 1.8.1); while a phone's keyboard is open the play area, the top bar and the menus stay above it (view.keyboard says how tall it is); hud.wide, a top bar the width of the screen. A spec's "description" is written into the page's head. A field cut to its longest length says so. A site's offline helpers also clear copies saved under an app's earlier codes ("oldCodes"). Core: addSettings skips the keys __proto__, constructor and prototype (Kit request 20).  1.25: the rooms add-on (core/rooms.js, Kit request 7): "rooms" in a game's spec, with one shared relay (tools/relay/).*/
 const MODULES=['base','home','board','picture','edit','progress','project','export'];
 const FEATURES=['board','picture','edit','progress','project','export'];
 const NEEDS_BOARD=['picture','edit','progress','export'];
@@ -26,6 +26,15 @@ const MARK={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const str=(v,max,d='')=>{const s=typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,max):'';return s||d};
+/* 1.24 (Kit request 25): the same, but a field cut to its longest length, or a list cut to its longest count, says so in the notes */
+const fielder=notes=>({
+  str:(what,v,max,d='')=>{const s=str(v,Infinity),t=str(v,max,d);
+    if(s.length>max)notes.push(`${what} is longer than ${max} characters, so it is cut short. It now ends \u201c\u2026${t.slice(-24)}\u201d.`);return t},
+  most:(what,a,n)=>{const l=Array.isArray(a)?a:[];if(l.length>n)notes.push(`Only the first ${n} ${what} are kept, out of ${l.length}.`);return l.slice(0,n)},
+  code:(v,d)=>{const c=typeof v==='string'?v.toUpperCase().replace(/[^A-Z0-9]/g,''):'';
+    if(c.length>6)notes.push(`The short name can have at most 6 letters or digits, so it is cut to ${c.slice(0,6)}.`);
+    if(c.length<2){if(v)notes.push('The short name needs 2 to 6 letters or digits, so '+d+' is used.');return d}
+    return c.slice(0,6)}});
 const int=(v,a,b,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?clamp(n,a,b):d};
 const isHex=h=>typeof h==='string'&&/^#[0-9a-f]{6}$/i.test(h.trim());
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
@@ -40,17 +49,18 @@ const inkFor=h=>{const dark=hexOf(rgbOf(h).map(v=>v*0.16));return contrast(h,'#F
 const lighten=(h,t)=>hexOf(rgbOf(h).map(v=>v+(255-v)*t));
 
 /* ---------- the spec: every field checked and given a default, so any spec (hand-made, old or from a form) works ---------- */
+const DESC_MAX=590;   /* a Claude page's claude:search text must be under 600 characters */
 function tidySpec(s){
   if(!s||typeof s!=='object')s={};
-  const notes=[],o={};
-  o.code=(typeof s.code==='string'?s.code.toUpperCase().replace(/[^A-Z0-9]/g,''):'').slice(0,6);
-  if(o.code.length<2){if(s.code)notes.push('The short name needs 2 to 6 letters or digits, so APP is used.');o.code='APP'}
-  o.name=str(s.name,60,'Image Generator');
-  o.tagline=str(s.tagline,240,'Turn a picture into a pattern you can build. Everything stays in this browser.');
+  const notes=[],o={},{str,most,code}=fielder(notes);
+  o.code=code(s.code,'APP');
+  o.name=str('The name',s.name,60,'Image Generator');
+  o.tagline=str('The tagline',s.tagline,240,'Turn a picture into a pattern you can build. Everything stays in this browser.');
+  o.description=str('The description',s.description,DESC_MAX);
   o.version=typeof s.version==='string'&&/^\d{1,3}(\.\d{1,3}){0,2}$/.test(s.version.trim())?s.version.trim():'1.0';
-  o.date=str(s.date,30,today());
+  o.date=str('The date',s.date,30,today());
   const U=s.unit&&typeof s.unit==='object'?s.unit:{};
-  const one=str(U.one,24,'cell').toLowerCase();o.unit={one,many:str(U.many,24,one+'s').toLowerCase()};
+  const one=str('The unit\u2019s name',U.one,24,'cell').toLowerCase();o.unit={one,many:str('The unit\u2019s plural',U.many,24,one+'s').toLowerCase()};
   o.shape=SHAPES.includes(s.shape)?s.shape:'circle';
   o.pitch=clamp(Number(s.pitch)||0,0,200);
   o.accent=isHex(s.accent)?s.accent.trim().toUpperCase():'#0E7C7B';
@@ -62,28 +72,28 @@ function tidySpec(s){
   const maxW=int(G.maxW,4,400,160),minW=int(G.minW,1,maxW,4);
   o.grid={minW,maxW,defW:int(G.defW,minW,maxW,Math.min(48,maxW)),defH:int(G.defH,minW,maxW,Math.min(48,maxW)),maxCells:int(G.maxCells,100,90000,40000)};
   o.boards=[];const ids=new Set();
-  for(const b of Array.isArray(s.boards)?s.boards.slice(0,12):[]){
+  for(const b of most('boards',s.boards,12)){
     if(!b||typeof b!=='object')continue;const w=int(b.w,1,maxW,0),h=int(b.h,1,maxW,0);if(!w||!h)continue;
     let id=slug(b.id||b.name||(w+'x'+h))||'board';while(ids.has(id))id+='-2';ids.add(id);
-    o.boards.push({id,name:str(b.name,40,`${w} × ${h}`),w,h});
+    o.boards.push({id,name:str('A board\u2019s name',b.name,40,`${w} × ${h}`),w,h});
   }
   o.palette=[];const names=new Set();
-  for(const c of Array.isArray(s.palette)?s.palette.slice(0,256):[]){
-    if(!c||!isHex(c.hex))continue;let name=str(c.name,40,c.hex.toUpperCase()),k=2;
-    while(names.has(name.toLowerCase()))name=str(c.name,36,'Colour')+' '+(k++);names.add(name.toLowerCase());
-    const e={name,hex:c.hex.trim().toUpperCase()};const code=str(c.code,16);if(code)e.code=code;o.palette.push(e);
+  for(const c of most('colours',s.palette,256)){
+    if(!c||!isHex(c.hex))continue;let name=str('A colour\u2019s name',c.name,40,c.hex.toUpperCase()),k=2;
+    while(names.has(name.toLowerCase()))name=str('A repeated colour\u2019s name',c.name,36,'Colour')+' '+(k++);names.add(name.toLowerCase());
+    const e={name,hex:c.hex.trim().toUpperCase()};const code=str('A colour\u2019s code',c.code,16);if(code)e.code=code;o.palette.push(e);
   }
   if(o.palette.length<2){if(Array.isArray(s.palette)&&s.palette.length)notes.push('A palette needs at least two colours, so the basic palette is used.');o.palette=BASIC.map(c=>({...c}))}
   const pal=new Set(o.palette.map(c=>c.name));
-  o.sets=[];for(const t of Array.isArray(s.sets)?s.sets.slice(0,12):[]){if(!t||typeof t!=='object')continue;
-    const colours=[...new Set((Array.isArray(t.colours)?t.colours:[]).filter(n=>pal.has(n)))];if(colours.length>=2)o.sets.push({name:str(t.name,30,'Set'),colours})}
-  o.learn=[];for(const t of Array.isArray(s.learn)?s.learn.slice(0,20):[]){if(!t||typeof t!=='object')continue;
-    const links=(Array.isArray(t.links)?t.links:[]).filter(l=>l&&typeof l.url==='string'&&/^https?:\/\/[^\s"<>]+$/i.test(l.url.trim())).slice(0,6)
-      .map(l=>{const e={title:str(l.title,80,l.url.trim()),url:l.url.trim()};const src=str(l.source,60);if(src)e.source=src;return e});
-    if(links.length)o.learn.push({topic:str(t.topic,40,'Read more'),links})}
-  o.changes=(Array.isArray(s.changes)?s.changes:[]).map(c=>str(c,300)).filter(Boolean).slice(0,40);
+  o.sets=[];for(const t of most('colour sets',s.sets,12)){if(!t||typeof t!=='object')continue;
+    const colours=[...new Set((Array.isArray(t.colours)?t.colours:[]).filter(n=>pal.has(n)))];if(colours.length>=2)o.sets.push({name:str('A colour set\u2019s name',t.name,30,'Set'),colours})}
+  o.learn=[];for(const t of most('Learn the Ideas topics',s.learn,20)){if(!t||typeof t!=='object')continue;
+    const links=most('links in a topic',(Array.isArray(t.links)?t.links:[]).filter(l=>l&&typeof l.url==='string'&&/^https?:\/\/[^\s"<>]+$/i.test(l.url.trim())),6)
+      .map(l=>{const e={title:str('A link\u2019s title',l.title,80,l.url.trim()),url:l.url.trim()};const src=str('A link\u2019s source',l.source,60);if(src)e.source=src;return e});
+    if(links.length)o.learn.push({topic:str('A topic',t.topic,40,'Read more'),links})}
+  o.changes=most('version notes',(Array.isArray(s.changes)?s.changes:[]).map(c=>str('A version note',c,300)).filter(Boolean),40);
   if(!o.changes.length)o.changes=['First version, made with Manifest '+GEN_VERSION+'.'];
-  o.credits=(Array.isArray(s.credits)?s.credits:[]).map(c=>str(c,300)).filter(Boolean).slice(0,20);
+  o.credits=most('credits',(Array.isArray(s.credits)?s.credits:[]).map(c=>str('A credit',c,300)).filter(Boolean),20);
   o.homeUrl=typeof s.homeUrl==='string'&&/^https:\/\/[^\s"<>]+$/i.test(s.homeUrl.trim())?s.homeUrl.trim():'';
   if(s.homeUrl&&!o.homeUrl)notes.push('The web address must start with https://, so it is left out.');
   o.oldCodes=[...new Set((Array.isArray(s.oldCodes)?s.oldCodes:[]).map(c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)).filter(c=>c.length>=2&&c!==o.code))].slice(0,8);
@@ -96,6 +106,9 @@ function tidySpec(s){
 const BASIC=[['White','#FFFFFF'],['Light grey','#C8CCD2'],['Dark grey','#5E636B'],['Black','#15171B'],['Red','#D7262E'],['Orange','#F07D1A'],
   ['Yellow','#F6CF2A'],['Lime','#9BCB3C'],['Green','#2E9A4B'],['Teal','#138C8C'],['Light blue','#6CB8E6'],['Blue','#2457B8'],
   ['Purple','#6E3FA3'],['Pink','#EE8CB4'],['Tan','#D9B98C'],['Brown','#7A4A2A']].map(([name,hex])=>({name,hex}));
+
+/* 1.24 (Kit request 23): the spec's description, for search engines and for Claude pages, right after the title */
+const descTags=spec=>spec.description?`\n<meta name="claude:search" content="${esc(spec.description)}">\n<meta name="description" content="${esc(spec.description)}">`:'';
 
 /* ---------- templates: {{name}} is escaped text, {{{name}}} is markup, <!--if:flag-->…<!--/if:flag--> keeps or drops a block ---------- */
 function tpl(src,vars,flags){
@@ -162,7 +175,7 @@ function generate(specIn,files,regions){
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:${accentDark};--accent-ink:${inkFor(accentDark)}}}
 :root[data-theme="dark"]{--accent:${accentDark};--accent-ink:${inkFor(accentDark)}}`;
   const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${spec.accent}"/><text x="32" y="${spec.code.length>3?39:42}" font-family="system-ui,sans-serif" font-size="${spec.code.length>3?18:24}" font-weight="800" text-anchor="middle" fill="${inkFor(spec.accent)}">${esc(spec.code.slice(0,4))}</text></svg>`;
-  const js=MODULES.filter(m=>m==='base'||m==='home'||F[m]).map(m=>need('core/'+m+'.js').trim()).join('\n\n');
+  const js=MODULES.filter(m=>m==='base'||m==='home'||F[m]).map(m=>need('core/'+m+'.js').trim()+(m==='base'?'\n\n'+need('core/save.js').trim():'')).join('\n\n');
   const json=JSON.stringify(spec,null,1).replace(/</g,'\\u003c');
   const controls=[
     F.project?'':part('saveWarn'),
@@ -176,7 +189,7 @@ function generate(specIn,files,regions){
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="${spec.accent}">
 <meta name="generator" content="Manifest ${GEN_VERSION}">
-<title>${esc(spec.code+': '+spec.name)}</title>
+<title>${esc(spec.code+': '+spec.name)}</title>${descTags(spec)}
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <script type="application/json" id="app-spec">
@@ -236,17 +249,17 @@ const LOOK_DEF=a=>({
   dark:{bg:'#0B1635',panel:'#1D2229',ink:'#E8EBEF',muted:'#B4BCC6',accent:lighten(a,0.35),btn:'#E8EBEF',btnInk:'#1D2229',line:'rgba(232,235,239,.24)',pad:'rgba(29,34,41,.93)',padInk:'#E8EBEF',padLine:'rgba(232,235,239,.45)'}});
 function tidyGameSpec(s){
   if(!s||typeof s!=='object')s={};
-  const notes=[],o={kind:'game'};
-  o.code=(typeof s.code==='string'?s.code.toUpperCase().replace(/[^A-Z0-9]/g,''):'').slice(0,6);
-  if(o.code.length<2){if(s.code)notes.push('The short name needs 2 to 6 letters or digits, so GAME is used.');o.code='GAME'}
-  o.name=str(s.name,60,'Game');
-  o.tagline=str(s.tagline,240,'A short game that runs in a browser.');
+  const notes=[],o={kind:'game'},{str,most,code}=fielder(notes);
+  o.code=code(s.code,'GAME');
+  o.name=str('The name',s.name,60,'Game');
+  o.tagline=str('The tagline',s.tagline,240,'A short game that runs in a browser.');
+  o.description=str('The description',s.description,DESC_MAX);
   o.version=typeof s.version==='string'&&/^\d{1,3}(\.\d{1,3}){0,2}$/.test(s.version.trim())?s.version.trim():'0.1';
-  o.date=str(s.date,30,today());
+  o.date=str('The date',s.date,30,today());
   o.accent=isHex(s.accent)?s.accent.trim().toUpperCase():'#2F6F3E';
-  o.story=str(s.story,400,'');
-  o.canvasLabel=str(s.canvasLabel,200,o.name);
-  o.playLabel=str(s.playLabel,20,'Play');
+  o.story=str('The story',s.story,400,'');
+  o.canvasLabel=str('The play area\u2019s name',s.canvasLabel,200,o.name);
+  o.playLabel=str('The Play button\u2019s word',s.playLabel,20,'Play');
   /* game core 0.2: which way it plays, and the room under the play area for thumbs in each layout */
   o.orientation=['both','upright','sideways'].includes(s.orientation)?s.orientation:'both';
   const LY=s.layout&&typeof s.layout==='object'?s.layout:{},px=(v,d)=>Number.isFinite(+v)&&+v>=0&&+v<=400?Math.round(+v):d;
@@ -255,20 +268,21 @@ function tidyGameSpec(s){
   o.look={};for(const m of['light','dark']){const src=L[m]&&typeof L[m]==='object'?L[m]:{};o.look[m]={};for(const k of LOOK_KEYS)o.look[m][k]=cssv(src[k],D[m][k])}
   const C=s.controls&&typeof s.controls==='object'?s.controls:{},ids=new Set();
   o.controls={stick:C.stick!==false,buttons:[],pad:null,swipe:null,start:'stick'};
-  for(const b of Array.isArray(C.buttons)?C.buttons.slice(0,3):[]){
+  for(const b of most('round buttons',C.buttons,3)){
     if(!b||typeof b!=='object')continue;const id=String(b.id||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);
     if(!id||id==='P'||ids.has(id)){notes.push('A button needs its own one-letter id (not P, which is Pause), so one was left out.');continue}ids.add(id);
-    o.controls.buttons.push({id,label:str(b.label,10,id),bg:cssv(b.bg,'rgba(255,255,255,.85)'),ink:cssv(b.ink,'#1D2430')});
+    o.controls.buttons.push({id,label:str('A round button\u2019s word',b.label,10,id),bg:cssv(b.bg,'rgba(255,255,255,.85)'),ink:cssv(b.ink,'#1D2430')});
   }
   /* game core 0.3: a bar of buttons (rows of cells, each {id, label, w, bg, ink, aria}) beside the thumbstick, swipes on the game, and a Music button */
   const PD=C.pad&&typeof C.pad==='object'&&Array.isArray(C.pad.rows)?C.pad.rows:null;
   if(PD){const pids=new Set(),rows=[];let n=0;
-    for(const row of PD.slice(0,3)){if(!Array.isArray(row))continue;const cells=[];
-      for(const c of row.slice(0,4)){if(!c||typeof c!=='object'||n>=8)continue;
+    for(const row of most('rows of bar buttons',PD,3)){if(!Array.isArray(row))continue;const cells=[];
+      for(const c of most('buttons in a row',row,4)){if(!c||typeof c!=='object')continue;
+        if(n>=8){notes.push('The bar has room for 8 buttons, so one was left out.');continue}
         const id=String(c.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
         if(!id||id==='P'||pids.has(id)){notes.push('A pad button needs its own id of up to six letters or digits (not P, which is Pause), so one was left out.');continue}
         pids.add(id);n++;
-        cells.push({id,label:str(c.label,10,id),w:Math.min(4,Math.max(1,Math.round(+c.w)||1)),bg:c.bg?cssv(c.bg,''):'',ink:c.ink?cssv(c.ink,''):'',aria:str(c.aria,60,'')})}
+        cells.push({id,label:str('A bar button\u2019s word',c.label,10,id),w:Math.min(4,Math.max(1,Math.round(+c.w)||1)),bg:c.bg?cssv(c.bg,''):'',ink:c.ink?cssv(c.ink,''):'',aria:str('A bar button\u2019s spoken name',c.aria,60,'')})}
       if(cells.length)rows.push(cells)}
     if(rows.length)o.controls.pad={rows}}
   if(C.swipe){const W0=C.swipe&&typeof C.swipe==='object'?C.swipe:{},nm=(v,lo,hi,d)=>Number.isFinite(+v)&&+v>=lo&&+v<=hi?Math.round(+v):d;
@@ -277,15 +291,16 @@ function tidyGameSpec(s){
   o.controls.start=o.controls.pad?(!o.controls.stick&&!o.controls.buttons.length?'pad':C.start==='stick'?'stick':'pad'):'stick';
   o.music=s.music===true;
   const P=s.hud&&typeof s.hud==='object'&&s.hud.progress&&typeof s.hud.progress==='object'?s.hud.progress:null;
-  o.hud={progress:P?{label:str(P.label,40,''),aria:str(P.aria,80,'Progress')}:null};
+  /* 1.24 (Kit request 24): wide: the top bar runs the width of the screen, and the game's own parts in it get the room */
+  o.hud={wide:!!s.hud&&s.hud.wide===true,progress:P?{label:str('The progress bar\u2019s label',P.label,40,''),aria:str('The progress bar\u2019s spoken name',P.aria,80,'Progress')}:null};
   o.make=null;const M=s.make&&typeof s.make==='object'?s.make:null;
-  if(M){const tools=(Array.isArray(M.tools)?M.tools:[]).filter(t=>t&&typeof t.url==='string'&&/^https:\/\/[^\s"<>]+$/i.test(t.url.trim())).slice(0,12)
-      .map(t=>({name:str(t.name,40,t.url.trim()),url:t.url.trim(),text:str(t.text,200,'')}));
-    if(tools.length)o.make={intro:str(M.intro,300,''),tools,note:str(M.note,200,'')}}
-  o.changes=(Array.isArray(s.changes)?s.changes:[]).map(c=>str(c,800)).filter(Boolean).slice(0,40);
+  if(M){const tools=most('Make Your Own Game links',(Array.isArray(M.tools)?M.tools:[]).filter(t=>t&&typeof t.url==='string'&&/^https:\/\/[^\s"<>]+$/i.test(t.url.trim())),12)
+      .map(t=>({name:str('A Make Your Own Game link\u2019s name',t.name,40,t.url.trim()),url:t.url.trim(),text:str('A Make Your Own Game link\u2019s text',t.text,200,'')}));
+    if(tools.length)o.make={intro:str('The Make Your Own Game introduction',M.intro,300,''),tools,note:str('The Make Your Own Game note',M.note,200,'')}}
+  o.changes=most('version notes',(Array.isArray(s.changes)?s.changes:[]).map(c=>str('A version note',c,800)).filter(Boolean),40);
   if(!o.changes.length)o.changes=['Version '+o.version+', '+o.date+'. The first version, made with Manifest '+GEN_VERSION+'.'];
-  o.credits=(Array.isArray(s.credits)?s.credits:[]).map(c=>str(c,400)).filter(Boolean).slice(0,20);
-  o.license=str(s.license,40,'GPL-3.0');
+  o.credits=most('credits',(Array.isArray(s.credits)?s.credits:[]).map(c=>str('A credit',c,400)).filter(Boolean),20);
+  o.license=str('The license',s.license,40,'GPL-3.0');
   o.homeUrl=typeof s.homeUrl==='string'&&/^https:\/\/[^\s"<>]+$/i.test(s.homeUrl.trim())?s.homeUrl.trim():'';
   if(s.homeUrl&&!o.homeUrl)notes.push('The web address must start with https://, so it is left out.');
   o.oldCodes=[...new Set((Array.isArray(s.oldCodes)?s.oldCodes:[]).map(c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)).filter(c=>c.length>=2&&c!==o.code))].slice(0,8);
@@ -310,7 +325,7 @@ const GAME_STARTER=code=>`
    Set the GAME hooks (listed at the top of the game core): start, update, draw, inPlay, and any of layout, key, button,
    stick, how, menuNotes, sections, panel, onPause, onResume, toMenu, clearInput.
    Helpers: $, esc, clamp, rnd, hash, say, store (keys start with KEY), A.tone, A.noise, setProg, showPanel, stickRun,
-   and W, H, DPR, hudB, safeT, safeB, safeL, safeR, touchUI, dark, reduce. */
+   saveFile(name, blob, messageElement) to save a file, and W, H, DPR, hudB, safeT, safeB, safeL, safeR, touchUI, dark, reduce. */
 const g=cv.getContext('2d');
 let state='menu',x=0;
 GAME.start=()=>{state='play';x=0;showPanel(null);say('Go!')};
@@ -351,7 +366,7 @@ function generateGame(specIn,files,regions){
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="${spec.accent}">
 <meta name="generator" content="Manifest ${GEN_VERSION}">
-<title>${esc(spec.name)}</title>
+<title>${esc(spec.name)}</title>${descTags(spec)}
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <script type="application/json" id="app-spec">
@@ -362,7 +377,7 @@ ${json}
 ${need('core/game.css').trim()}
 /* ---- ${spec.code}'s colours and buttons (from the spec) ---- */
 ${theme}
-${btnCss}
+${btnCss}${spec.hud.wide?'\n#hud{max-width:none}\n#hud .grow{flex:0 0 0}':''}
 ${region('css',hasRegions?R.css:'')}
 </style>
 </head>
@@ -395,6 +410,8 @@ ${region('panels',hasRegions?R.panels:'')}
 (()=>{
 'use strict';
 ${need('core/home.js').trim()}
+
+${need('core/save.js').trim()}
 
 ${need('core/game.js').trim()}
 ${spec.keeper?'\n'+need('core/keeper.js').trim()+'\n':''}${spec.rooms?'\n'+need('core/rooms.js').trim()+'\n':''}
@@ -578,6 +595,8 @@ How the file is laid out:
 - Pause, the menu and the leave question belong to the core. The menu has the title, the story, Play, then folding sections (How to Play from GAME.how, the game's own GAME.sections, then About, which holds On Your Phone, This Version and Credits); GAME.menuNotes puts a best score under Play. Pause has Keep Playing, Sound and Menu${spec.music?', and a Music button beside Sound (GAME.onMusic(on) is told; musicOn says where it stands; the choice is saved)':''}${spec.controls.pad&&(spec.controls.stick||B.length)?', and a Controls button that switches between the thumbstick and the bar of buttons (saved; the game starts with '+(spec.controls.start==='pad'?'the bar':'the thumbstick')+')':''}. GAME.moreButtons(where) adds buttons of the game's own beside Sound on the menu ("menu") and the pause screen ("paused"); they use data-a and are handled in GAME.action. A game's own screens (a win, out of lives) come from GAME.panel(name) and showPanel(name); their buttons use data-a, handled in GAME.action(name, button). When the game is opened from DIS, its ‹ DIS and ↻ buttons ask first if leaving would end a run ("This run will end.", with Keep Playing as the big safe button); GAME.canLeave() says when it's safe to go.
 - This game ${ORIENT_WORDS[spec.orientation]}.${spec.orientation==='both'?'':' Held the other way on a phone, the core shows Turn Your Phone, pauses, and waits.'}
 - Saving: store.get, store.set, store.json and store.del. Every key starts with KEY ("${spec.key}"). Sound is made in code with A.tone and A.noise, and nothing is loaded.
+- Text boxes: while a phone's keyboard is open, view (what GAME.layout gets) is the room above it, and view.keyboard is the keyboard's height (0 when it's closed). Place a chat or a form inside view. The core keeps the top bar and the menus above the keyboard and puts the thumb controls away; W and H stay the whole screen.
+- Saving a file: saveFile(name, blob, messageElement), never a download link of your own.
 - For tests: window.__gamecore (pause, resume, showPanel, view, stick, setTouch and more). __gamecore.seed(n) makes the random numbers repeat, __gamecore.step(frames, dt) stops the clock and runs that many frames at a fixed timestep (1/60 s by default), and __gamecore.hash() gives a short hash of GAME.state() (or of the canvas) to compare. So that a seeded run repeats, use rand() or rnd(a, b) for random numbers, time things with dt (or __gamecore.time) rather than Date.now or performance.now, and set GAME.state to a small object of what matters (positions, score, level).
 ${spec.keeper?`- The keeper add-on is on (spec "keeper", app "${spec.keeper.app}", Sheet tab "${spec.keeper.tab}"): KEEPER keeps the family's data where one player chose (one phone, or a Google Sheet in their account through KEEPER.script()), locked with a family key that travels only in the invite link (KEEPER.invite, KEEPER.readInvite). await KEEPER.open({id, key, kind, url}), then KEEPER.put(obj) adds a row and KEEPER.get(since) returns [{seq, at, data}]. Rows are never changed: work out the game from them, and make a fix a new row. Follow house rules K1 to K4 and N2: say where the data goes before anything is sent.\n`:''}${spec.rooms?`- The rooms add-on is on (spec "rooms", up to ${spec.rooms.max} players): ROOMS lets people join on their own devices with a 5-letter code. The host's device holds the one true game and checks every message; each player is sent only what they may see. Show ROOMS.notice(what) and call ROOMS.agree() before ROOMS.host({on}) or ROOMS.join(code, {on}). The comment at the top of the add-on lists everything it does. Follow house rules N1 to N10.\n`:''}- Helpers: $, esc, clamp, rand, rnd, hash, say (screen readers), setProg (the progress bar), showPanel, stickRun, and W, H, DPR, cv, hudB, safeT, safeB, safeL, safeR, touchUI, dark, reduce.
 - Every section with a heading in the menu folds up (house rule 10). The core remembers how each was left. A section of the game's own goes in GAME.sections as {id, title, html, open}, with a plain word id.
@@ -628,7 +647,7 @@ Be specific and brief. Don't list things that work unless the table needs them.`
 }
 
 const api={qOut,GEN_VERSION,GEN_DATE,CORE_VERSION,GAME_CORE_VERSION,tidyGameSpec,generateGame,MODULES,FEATURES,SHAPES,BASIC,MARK,tidySpec,generate,readApp,brief,testBrief,RULES,text,
-  coreFiles:['core/base.js','core/home.js','core/ribbon.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html','core/game.js','core/game.css','core/keeper.js','core/rooms.js']};
+  coreFiles:['core/base.js','core/home.js','core/ribbon.js','core/board.js','core/picture.js','core/edit.js','core/progress.js','core/project.js','core/export.js','core/core.css','html/stage.html','html/size.html','html/picture.html','html/panels.html','core/game.js','core/game.css','core/keeper.js','core/save.js','core/rooms.js']};
 root.AppGen=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

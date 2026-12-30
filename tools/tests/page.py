@@ -176,7 +176,8 @@ with sync_playwright() as p:
         pg.click('#f-name'); pg.keyboard.type(' X'); pg.wait_for_timeout(1100); pg.keyboard.type('Y'); pg.wait_for_timeout(700)
         check(pg.input_value('#f-name') == 'New Game XY' and pg.evaluate('document.activeElement.id') == 'f-name', 'typing in the form while the game preview remakes keeps the focus in the form')
         pg.fill('#f-code', 'GMX'); pg.fill('#f-name', 'Game Check'); pg.fill('#f-story', 'A square runs. Catch it.')
-        pg.click('[data-orient="sideways"]'); pg.fill('#f-buttons', 'J | JUMP\nD | DASH | rgba(167,139,250,.92) | #1e1240'); pg.check('#f-music'); pg.fill('#f-prog', 'Course'); pg.wait_for_timeout(900)
+        pg.click('[data-orient="sideways"]'); pg.fill('#f-buttons', 'J | JUMP\nD | DASH | rgba(167,139,250,.92) | #1e1240'); pg.check('#f-music'); pg.fill('#f-prog', 'Course'); pg.check('#f-wide'); pg.fill('#f-desc', 'A square to catch.'); pg.wait_for_timeout(900)
+        wide = pg.get_attribute('#pv', 'srcdoc'); check('#hud{max-width:none}' in wide and '<meta name="claude:search" content="A square to catch.">' in wide, 'a wide top bar and a description go into the game')
         check(fr.locator('#bJ').count() == 1 and fr.locator('#bD').count() == 1, 'round buttons from the form are in the game')
         check('GMX: Game Check' in pg.input_value('#briefText') and 'game core' in pg.input_value('#briefText') and 'Music button' in pg.input_value('#testText'), 'both briefs are the game briefs')
         with pg.expect_download() as d: pg.click('#getApp')
@@ -197,7 +198,7 @@ with sync_playwright() as p:
         check(pg.is_visible('#sizeBox') and not pg.is_visible('#gameBox'), 'back to a picture app: the Game section hides')
         pg.set_input_files('#appIn', gmod); pg.wait_for_timeout(1000)
         check('Opened the game' in pg.inner_text('#startMsg') and 'Keeping the game' in pg.inner_text('#keepNote') and pg.input_value('#f-code') == 'GMX', 'a game file opens to upgrade: ' + pg.inner_text('#startMsg'))
-        check(pg.input_value('#f-story') == 'A square runs. Catch it.' and pg.get_attribute('[data-orient="sideways"]', 'aria-pressed') == 'true' and pg.is_checked('#f-music'), 'its spec fills the Game section')
+        check(pg.input_value('#f-story') == 'A square runs. Catch it.' and pg.get_attribute('[data-orient="sideways"]', 'aria-pressed') == 'true' and pg.is_checked('#f-music') and pg.is_checked('#f-wide') and pg.input_value('#f-desc') == 'A square to catch.', 'its spec fills the Game section')
         check(fr.locator('#myGamePanel').count() == 1, 'the preview keeps the game\'s own panel')
         pg.fill('#f-version', '0.2'); pg.fill('#f-changes', 'Catch the square.'); pg.wait_for_timeout(900)
         with pg.expect_download() as d: pg.click('#getApp')
@@ -228,6 +229,13 @@ with sync_playwright() as p:
         if size == 'phone': pg.click('[data-pv="phone"]')
         pg.screenshot(path=os.path.join(OUT, f'generator-{size}.png'))
         check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
+    # 1.24: a spec whose story is too long says so when it's opened, until the form is changed; a picture app keeps its description
+    ctx = br.new_context(); pg = ctx.new_page(); pg.goto('file://' + PAGE); pg.wait_for_timeout(500)
+    longs = os.path.join(OUT, 'long-story.json'); json.dump({'kind': 'game', 'code': 'LONG', 'name': 'Long', 'story': 'word ' * 100}, open(longs, 'w'))
+    pg.set_input_files('#specIn', longs); pg.wait_for_timeout(900); check('The story is longer than 400 characters' in pg.inner_text('#pvMsg'), 'a story that is cut short says so on the page')
+    pg.fill('#f-story', 'Short.'); pg.wait_for_timeout(900); check('longer than' not in pg.inner_text('#pvMsg'), 'and stops saying so once it is changed')
+    desc = os.path.join(OUT, 'desc.json'); json.dump({'code': 'DSC', 'name': 'Desc', 'description': 'What it is.'}, open(desc, 'w'))
+    pg.set_input_files('#specIn', desc); pg.wait_for_timeout(900); check(pg.input_value('#f-desc') == 'What it is.' and 'content="What it is."' in pg.get_attribute('#pv', 'srcdoc'), 'a picture app keeps its description'); ctx.close()
     # 1.11: the page's code is MNFST. Work saved under gen: (and appgen:, before 1.6.1) moves across once; a newer mnfst: copy wins
     ctx = br.new_context(); pg = ctx.new_page(); pg.goto('file://' + PAGE); pg.wait_for_timeout(500)
     pg.evaluate("""localStorage.clear();localStorage.setItem('gen:draft',JSON.stringify({spec:{code:'OLDG',name:'Saved Before'},regions:null,from:''}));

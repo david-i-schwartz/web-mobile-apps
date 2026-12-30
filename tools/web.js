@@ -108,12 +108,14 @@ function zip(files){
 /* ---------- what an app is called and how it looks, from its spec or from its page ---------- */
 function infoOf(html,given){
   const r=G.readApp(html),g=given||{};
-  if(!r.error){const s=r.spec;return{generated:true,spec:s,code:g.code||s.code,name:g.name||s.name,tagline:g.tagline||s.tagline,accent:g.accent||s.accent,url:g.url||s.homeUrl||''}}
+  if(!r.error){const s=r.spec;return{generated:true,spec:s,code:g.code||s.code,name:g.name||s.name,tagline:g.tagline||s.tagline,accent:g.accent||s.accent,url:g.url||s.homeUrl||'',oldCodes:oldCodes(s.code,[s.oldCodes,g.oldCodes])}}
   const t=(html.match(/<title>([^<]*)<\/title>/)||[])[1]||'';const m=t.match(/^\s*([A-Z0-9]{2,6}):\s*(.+)$/);
   const ac=(html.match(/--accent:\s*(#[0-9a-fA-F]{6})/)||[])[1]||'#0E7C7B';
   const tag=((html.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/)||[])[1]||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-  return{generated:false,code:g.code||(m?m[1]:'APP'),name:g.name||(m?m[2].trim():t.trim()||'App'),tagline:g.tagline||tag,accent:(g.accent||ac).toUpperCase(),url:g.url||''};
+  return{generated:false,code:g.code||(m?m[1]:'APP'),name:g.name||(m?m[2].trim():t.trim()||'App'),tagline:g.tagline||tag,accent:(g.accent||ac).toUpperCase(),url:g.url||'',oldCodes:oldCodes(g.code||(m?m[1]:'APP'),[g.oldCodes])};
 }
+/* 1.24 (Kit request 30): the codes an app had before, from its spec and from "oldCodes" in site.json, so its offline helper can clear the copies saved under them */
+function oldCodes(code,lists){return[...new Set(lists.flatMap(l=>Array.isArray(l)?l:[]).map(c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)).filter(c=>c.length>=2&&c!==String(code).toUpperCase()))]}
 
 /* ---------- Share target (1.10.1) ----------
    An app's entry in site.json can have "shareTarget": {"files": ["audio/*", ".m4a", ...]}: MIME types or extensions. On Android an
@@ -253,7 +255,7 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
 const CACHE='${cache}',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'],WAIT=3000;
 const OWN=new Set(FILES.map(f=>new URL(f,self.registration.scope).pathname));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('${info.code.toLowerCase()}-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&${info.oldCodes.length?`[${[info.code,...info.oldCodes].map(c=>`'${c.toLowerCase()}-'`).join(',')}].some(p=>k.startsWith(p))`:`k.startsWith('${info.code.toLowerCase()}-')`}).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
   let keep=Promise.resolve();

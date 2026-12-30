@@ -3,7 +3,7 @@ Makes four kinds of app from examples/tig.json (full, free size, blank editor, p
 phone-sized window, and clicks through the shared features. Fails on any console error. Screenshots go to tests/out/.
 1.10.4 (ARL round 1, F3 and ChatGPT D4, D6): a damaged project leaves the work on screen and in storage exactly as it was,
 even after a reload; a later project wins over an earlier one still loading; sliders are 44 px tall to tap."""
-import base64, json, os, subprocess, sys, tempfile, copy
+import base64, json, os, re, subprocess, sys, tempfile, copy
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, 'out')
@@ -201,6 +201,18 @@ with sync_playwright() as p:
         check(d.value.suggested_filename.endswith('.sol.json'), 'project file saves without a grid')
         pg.screenshot(path=os.path.join(OUT, f'solo-{size}.png'))
         check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
+    # Kit request 20: defaults that came from loaded data can't reach every object on the page through these key names.
+    # The call goes into the app's own code, where a real one would be (the core isn't reachable from outside the page's script).
+    print('== addSettings and unsafe key names')
+    PROBE = """addSettings(JSON.parse('{"kr20":{"on":true,"__proto__":{"bad":1},"constructor":{"prototype":{"bad":1}},"prototype":{"bad":1}},"__proto__":{"bad":1},"constructor":{"prototype":{"bad":1}},"prototype":{"bad":1}}'));
+window.__kr20=(()=>{const own=o=>['__proto__','constructor','prototype'].filter(k=>Object.prototype.hasOwnProperty.call(o,k)),r=[({}).bad===undefined,own(DEF).concat(own(DEF.kr20)).join(),tidy({}).kr20.on,tidy({kr20:{on:false}}).kr20.on];delete Object.prototype.bad;return r})();
+"""
+    src = open(apps['solo'], encoding='utf-8').read(); mark = re.search(r'/\* ==== APP CODE.*?\*/\n', src, re.S)
+    check(bool(mark), 'the app has an APP CODE section')
+    probe = os.path.join(OUT, 'probe.html'); open(probe, 'w', encoding='utf-8').write(src[:mark.end()] + PROBE + src[mark.end():])
+    ctx, pg, errs = page_for(br, probe, 390, 844); got = pg.evaluate('window.__kr20')
+    check(got == [True, '', True, False], f'addSettings skips __proto__, constructor and prototype, and keeps the rest ({got})')
+    check(not errs, 'no console errors: ' + '; '.join(errs[:3])); ctx.close()
     br.close()
 
 print('\n' + ('All checks passed.' if not fails else f'{len(fails)} checks failed.'))
