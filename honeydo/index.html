@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B45309">
-<meta name="generator" content="Manifest 1.23">
+<meta name="generator" content="Manifest 1.24">
 <title>HONEY: HoneyDo</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B45309%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EHONE%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -13,6 +13,7 @@
  "code": "HONEY",
  "name": "HoneyDo",
  "tagline": "Send Dave a home to-do: what it is, any details, and when it’s needed. It goes to his Baxter list by email.",
+ "description": "",
  "version": "0.2",
  "date": "21 Dec 2026",
  "unit": {
@@ -160,12 +161,12 @@
  "key": "honey:",
  "oldKeys": [],
  "ext": ".honey.json",
- "core": "1.8",
- "generator": "1.23"
+ "core": "1.8.1",
+ "generator": "1.24"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.23 (core 1.8). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.24 (core 1.8.1). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -571,10 +572,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">HONEY 0.2, made with Manifest 1.23. One file, no server: everything stays in this browser.</p>
+<p class="foot">HONEY 0.2, made with Manifest 1.24. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* HONEY: HoneyDo 0.2. Made with Manifest 1.23 (core 1.8).
+/* HONEY: HoneyDo 0.2. Made with Manifest 1.24 (core 1.8.1).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -628,7 +629,7 @@ const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
 /* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
 const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
 function addSettings(def,choices,limits,tidyFn){
-  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  (function deep(d,s){for(const k in s){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
   for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
   Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
 }
@@ -693,17 +694,6 @@ function sync(){
 function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
 
 /* ---------- files ---------- */
-/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
-async function saveFile(name,blob,msg){
-  let dl=null;
-  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
-  if(dl){
-    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
-    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
-  }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
-}
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
 /* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
@@ -737,6 +727,19 @@ function start(){
   if(APP.onStart)APP.onStart();
   rebuild();
   homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- saving a file (house rule 5): the same code in every app and game (Kit request 21) ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
 }
 
 /* ---------- home screen: helps people put the app on a phone's Home Screen ----------
