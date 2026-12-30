@@ -304,7 +304,7 @@ with sync_playwright() as p:
         # 1.20: the site's own pages have ↻ too, only when opened from the Home Screen
         ver = json.load(open(CFG))['app'].get('version', '')
         fits = "[...document.querySelectorAll('#ribbon .rb-row>*')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"
-        for u in ['', HUBS[0] + '/']:
+        for u in [''] + [h + '/' for h in HUBS[:1]]:
             who = 'front page' if not u else u
             ctx, pg, errs = open_as(br, 'iphone', u); check(not pg.locator('.rb-new').is_visible(), f'{who}: no ↻ in a browser'); ctx.close()
             ctx, pg, errs = open_as(br, 'iphone', u, init=flag); b = pg.locator('.rb-new'); bb = b.bounding_box()
@@ -327,7 +327,7 @@ with sync_playwright() as p:
     print("== the bar's icons")
     BAR = """[...document.querySelectorAll('#ribbon .rb-row>button:not(.rb-new)')].map(b=>{const s=b.querySelector('svg'),w=b.querySelector('.rb-w'),r=b.getBoundingClientRect(),i=s&&s.getBoundingClientRect(),t=w&&w.getBoundingClientRect();
       return{word:w?w.textContent:'',ok:!!(i&&t)&&i.width===20&&s.getAttribute('aria-hidden')==='true'&&i.bottom<=t.top&&t.height>=10&&t.bottom<=r.bottom&&t.right-t.left<=r.width&&r.width>=43.5&&r.height>=43.5&&r.left>=0&&r.right<=innerWidth}})"""
-    for u in ['', HUBS[0] + '/']:
+    for u in [''] + [h + '/' for h in HUBS[:1]]:
         ctx, pg, errs = open_as(br, 'iphone', u); bad = []
         words = ['Instructions'] + ([] if u else ['Saves']) + ['Credits'] + (['Share'] if json.load(open(CFG)).get('share') else [])
         for w in (320, 360, 390, 768, 1280):
