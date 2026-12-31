@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The logo beside the title (Manifest 1.28): python3 tests/logo.py
 Makes apps and games with short and long names, opens each as a saved file (no server, no network) on a small phone, a phone and a
-computer, light and dark, and measures: the logo is there and is the Home Screen icon's picture, it sits left of the title and level with its
-first line, every wrapped line starts under the first one, and nothing runs off the screen."""
+computer, light and dark, and measures: the logo is there and is the Home Screen icon's picture, it sits left of the title, their middles level
+however many lines the title takes, every wrapped line starts under the first one, and nothing runs off the screen."""
 import json, pathlib, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,7 +16,7 @@ MEASURE = """async () => { const h = document.querySelector('.logo-h'), b = h.ge
     rows[k].left = Math.min(rows[k].left, q.left); rows[k].right = Math.max(rows[k].right, q.right) }
   const im = new Image(); im.src = cs.backgroundImage.slice(5, -2).replace(/\\\\"/g, '"'); await im.decode(); const c = document.createElement('canvas'); c.width = c.height = 192;
   const g = c.getContext('2d'); g.drawImage(im, 0, 0, 192, 192);
-  return {x: b.x, y: b.y, right: b.right, h: b.height, size: parseFloat(cs.backgroundSize), lines: Object.values(rows).sort((a, z) => a.top - z.top), over: document.documentElement.scrollWidth - innerWidth,
+  return {x: b.x, y: b.y, right: b.right, h: b.height, size: parseFloat(cs.backgroundSize), pos: cs.backgroundPosition, lines: Object.values(rows).sort((a, z) => a.top - z.top), over: document.documentElement.scrollWidth - innerWidth,
     pixels: [...g.getImageData(0, 0, 192, 192).data]} }"""
 ICON = "const W=require('./web.js');process.stdout.write(JSON.stringify([...W.iconPixels(192,process.argv[1],process.argv[2])]))"
 with sync_playwright() as p:
@@ -40,8 +40,8 @@ with sync_playwright() as p:
                 check(same / n > 0.97, f'{who}: the logo is the Home Screen icon ({same / n:.1%} alike)')
                 check(all(l['left'] >= m['x'] + m['size'] + 8 for l in L), f'{who}: the title is right of the logo on all {len(L)} lines')
                 check(max(l['left'] for l in L) - min(l['left'] for l in L) < 1.5, f'{who}: every line starts under the first')
-                mid = (L[0]['top'] + L[0]['bottom']) / 2 - (m['y'] + m['size'] / 2)
-                check(abs(mid) < 4, f'{who}: the logo is level with the first line ({mid:.1f} px off)')
+                mid = (L[0]['top'] + L[-1]['bottom']) / 2 - (m['y'] + m['h'] / 2)
+                check(abs(mid) < 2 and m['pos'] == '0px 50%', f'{who}: the logo and the whole title have their middles level ({mid:.1f} px off, {len(L)} lines)')
                 check(m['h'] >= m['size'] and m['over'] <= 0 and max(l['right'] for l in L) <= m['right'] + 1 and not bad, f'{who}: it all fits, with no errors')
                 if code == 'TRAVEL' and w < 600: check(len(L) > 1, f'{who}: the long name does wrap ({len(L)} lines)')
                 c.close()

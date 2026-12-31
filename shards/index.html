@@ -206,8 +206,8 @@ padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) 
 touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
 .panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
 .panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
-/* 0.10: the app's logo to the left of its title, level with the first line. A longer title wraps under the title, not under the logo */
-.panel .logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:max(0px,calc((var(--ls) - 1.1em)/2)) 0 0 calc(var(--ls) + 12px);background:var(--logo) 0 0/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
+/* 0.10: the app's logo to the left of its title, their middles level however many lines the title takes. A longer title wraps under the title, not under the logo */
+.panel .logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:0 0 0 calc(var(--ls) + 12px);display:flex;flex-direction:column;justify-content:center;background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
 .panel h2{font-size:clamp(26px,8vw,34px)}
 .panel p{margin:0 0 12px}
 .lead{font-size:18px}

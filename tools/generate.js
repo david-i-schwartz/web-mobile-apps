@@ -194,7 +194,7 @@ const logoCss=spec=>`:root{--logo:url("data:image/svg+xml,${encodeURIComponent(a
 /* the same for an app this kit didn't make (node cli.js logo CODE #accent): paste it into the app's own CSS, and put class="logo-h" on its title */
 const logoFor=(code,accent)=>`/* logo beside the title, from Manifest ${GEN_VERSION} */
 ${logoCss({code,accent})}
-.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 0 calc(var(--ls) + 12px);padding-top:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 0/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}`;
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}`;
 
 /* ---------- the app ---------- */
 function generate(specIn,files,regions){
