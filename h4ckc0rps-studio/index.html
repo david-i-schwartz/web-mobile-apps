@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B4372B">
-<meta name="generator" content="Manifest 1.27.1">
+<meta name="generator" content="Manifest 1.28">
 <title>HCMS: H4ckC0rps Minigame Studio</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B4372B%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EHCMS%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -169,12 +169,12 @@
  "key": "hcms:",
  "oldKeys": [],
  "ext": ".hcms.json",
- "core": "1.9",
- "generator": "1.27.1"
+ "core": "1.10",
+ "generator": "1.28"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.27.1 (core 1.9). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.28 (core 1.10). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -194,6 +194,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
 header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+/* 1.10: the app's logo to the left of its title, level with the first line. A longer title wraps under the title, not under the logo */
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:max(0px,calc((var(--ls) - 1.1em)/2)) 0 0 calc(var(--ls) + 12px);background:var(--logo) 0 0/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
 header p{margin:0;color:var(--muted);max-width:62ch}
 .hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
 .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -425,10 +427,11 @@ details.pk-words>summary::-webkit-details-marker{display:none}
 details.pk-words>summary::after{content:"+";width:24px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 details.pk-words[open]>summary::after{content:"\2212"}
 @media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
-/* ---- HCMS's accent colours (from the spec) ---- */
+/* ---- HCMS's accent colours (from the spec) and its logo ---- */
 :root{--accent:#B4372B;--accent-ink:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#CE7D75;--accent-ink:#211413}}
 :root[data-theme="dark"]{--accent:#CE7D75;--accent-ink:#211413}
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23B4372B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M14.02%2038.73h0M26.38%2038.73h0M14.02%2041.82h0M26.38%2041.82h0M14.02%2044.91h0M26.38%2044.91h0M14.02%2048h0M17.11%2048h0M20.2%2048h0M23.29%2048h0M26.38%2048h0M14.02%2051.09h0M26.38%2051.09h0M14.02%2054.18h0M26.38%2054.18h0M14.02%2057.27h0M26.38%2057.27h0M35.65%2038.73h0M38.73%2038.73h0M41.82%2038.73h0M32.56%2041.82h0M44.91%2041.82h0M32.56%2044.91h0M32.56%2048h0M32.56%2051.09h0M32.56%2054.18h0M44.91%2054.18h0M35.65%2057.27h0M38.73%2057.27h0M41.82%2057.27h0M51.09%2038.73h0M63.44%2038.73h0M51.09%2041.82h0M54.18%2041.82h0M60.35%2041.82h0M63.44%2041.82h0M51.09%2044.91h0M57.27%2044.91h0M63.44%2044.91h0M51.09%2048h0M57.27%2048h0M63.44%2048h0M51.09%2051.09h0M63.44%2051.09h0M51.09%2054.18h0M63.44%2054.18h0M51.09%2057.27h0M63.44%2057.27h0M72.71%2038.73h0M75.8%2038.73h0M78.89%2038.73h0M81.98%2038.73h0M69.62%2041.82h0M69.62%2044.91h0M72.71%2048h0M75.8%2048h0M78.89%2048h0M81.98%2051.09h0M81.98%2054.18h0M69.62%2057.27h0M72.71%2057.27h0M75.8%2057.27h0M78.89%2057.27h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.9%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23B4372B%22%20stroke-width%3D%220.93%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 /* ==== APP CSS START ==== */
 /* HCMS: tabs, cards, chips, steps and previews */
 header,.foot{max-width:1040px!important;margin-left:auto;margin-right:auto}
@@ -617,7 +620,7 @@ siteRibbon();})();</script>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so HCMS can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/">https://david-i-schwartz.github.io/web-mobile-apps/h4ckc0rps-studio/</a></p></div>
 <header>
   <div class="hub-top" data-hub="back-icon"></div>
-  <h1 id="appTitle">HCMS: H4ckC0rps Minigame Studio</h1>
+  <h1 id="appTitle" class="logo-h">HCMS: H4ckC0rps Minigame Studio</h1>
   <p id="appTag">Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&amp;CK and D3FEND. Everything stays in this browser.</p>
 </header>
 <main class="wrap solo">
@@ -893,10 +896,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">HCMS 1.3, made with Manifest 1.27.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">HCMS 1.3, made with Manifest 1.28. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* HCMS: H4ckC0rps Minigame Studio 1.3. Made with Manifest 1.27.1 (core 1.9).
+/* HCMS: H4ckC0rps Minigame Studio 1.3. Made with Manifest 1.28 (core 1.10).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';

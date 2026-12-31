@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E7490">
-<meta name="generator" content="Manifest 1.27.1">
+<meta name="generator" content="Manifest 1.28">
 <title>CHORES: Chores</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E7490%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ECHOR%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -192,12 +192,12 @@
  "key": "chores:",
  "oldKeys": [],
  "ext": ".chores.json",
- "core": "1.9",
- "generator": "1.27.1"
+ "core": "1.10",
+ "generator": "1.28"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.27.1 (core 1.9). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.28 (core 1.10). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -217,6 +217,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
 header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+/* 1.10: the app's logo to the left of its title, level with the first line. A longer title wraps under the title, not under the logo */
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:max(0px,calc((var(--ls) - 1.1em)/2)) 0 0 calc(var(--ls) + 12px);background:var(--logo) 0 0/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
 header p{margin:0;color:var(--muted);max-width:62ch}
 .hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
 .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -448,10 +450,11 @@ details.pk-words>summary::-webkit-details-marker{display:none}
 details.pk-words>summary::after{content:"+";width:24px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 details.pk-words[open]>summary::after{content:"\2212"}
 @media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
-/* ---- CHORES's accent colours (from the spec) ---- */
+/* ---- CHORES's accent colours (from the spec) and its logo ---- */
 :root{--accent:#0E7490;--accent-ink:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#62A5B7;--accent-ink:#101A1D}}
 :root[data-theme="dark"]{--accent:#62A5B7;--accent-ink:#101A1D}
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%230E7490%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M15.52%2041.91h0M17.55%2041.91h0M19.58%2041.91h0M13.49%2043.94h0M21.61%2043.94h0M13.49%2045.97h0M13.49%2048h0M13.49%2050.03h0M13.49%2052.06h0M21.61%2052.06h0M15.52%2054.09h0M17.55%2054.09h0M19.58%2054.09h0M25.67%2041.91h0M33.79%2041.91h0M25.67%2043.94h0M33.79%2043.94h0M25.67%2045.97h0M33.79%2045.97h0M25.67%2048h0M27.7%2048h0M29.73%2048h0M31.76%2048h0M33.79%2048h0M25.67%2050.03h0M33.79%2050.03h0M25.67%2052.06h0M33.79%2052.06h0M25.67%2054.09h0M33.79%2054.09h0M39.88%2041.91h0M41.91%2041.91h0M43.94%2041.91h0M37.85%2043.94h0M45.97%2043.94h0M37.85%2045.97h0M45.97%2045.97h0M37.85%2048h0M45.97%2048h0M37.85%2050.03h0M45.97%2050.03h0M37.85%2052.06h0M45.97%2052.06h0M39.88%2054.09h0M41.91%2054.09h0M43.94%2054.09h0M50.03%2041.91h0M52.06%2041.91h0M54.09%2041.91h0M56.12%2041.91h0M50.03%2043.94h0M58.15%2043.94h0M50.03%2045.97h0M58.15%2045.97h0M50.03%2048h0M52.06%2048h0M54.09%2048h0M56.12%2048h0M50.03%2050.03h0M54.09%2050.03h0M50.03%2052.06h0M56.12%2052.06h0M50.03%2054.09h0M58.15%2054.09h0M62.21%2041.91h0M64.24%2041.91h0M66.27%2041.91h0M68.3%2041.91h0M70.33%2041.91h0M62.21%2043.94h0M62.21%2045.97h0M62.21%2048h0M64.24%2048h0M66.27%2048h0M68.3%2048h0M62.21%2050.03h0M62.21%2052.06h0M62.21%2054.09h0M64.24%2054.09h0M66.27%2054.09h0M68.3%2054.09h0M70.33%2054.09h0M76.42%2041.91h0M78.45%2041.91h0M80.48%2041.91h0M82.51%2041.91h0M74.39%2043.94h0M74.39%2045.97h0M76.42%2048h0M78.45%2048h0M80.48%2048h0M82.51%2050.03h0M82.51%2052.06h0M74.39%2054.09h0M76.42%2054.09h0M78.45%2054.09h0M80.48%2054.09h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.91%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%230E7490%22%20stroke-width%3D%220.61%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 /* ==== APP CSS START ==== */
 /* CHORES's own styles: big rows for one hand, places as cards. */
 .controls.solo{max-width:640px}
@@ -589,7 +592,7 @@ siteRibbon();})();</script>
 <div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so CHORES can’t run here.</b></p><p>To use it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/chores/">https://david-i-schwartz.github.io/web-mobile-apps/chores/</a></p></div>
 <header>
   <div class="hub-top" data-hub="back-icon"></div>
-  <h1 id="appTitle">CHORES: Chores</h1>
+  <h1 id="appTitle" class="logo-h">CHORES: Chores</h1>
   <p id="appTag">Errands sorted by place: put each chore under a store or a website, then plan a short trip that opens in Google Maps. Your list stays on this device.</p>
 </header>
 <main class="wrap solo">
@@ -743,10 +746,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">CHORES 0.2, made with Manifest 1.27.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">CHORES 0.2, made with Manifest 1.28. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* CHORES: Chores 0.2. Made with Manifest 1.27.1 (core 1.9).
+/* CHORES: Chores 0.2. Made with Manifest 1.28 (core 1.10).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';

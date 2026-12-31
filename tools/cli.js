@@ -11,6 +11,8 @@
      node cli.js test-brief spec.json|app.html      print the test brief for an independent reviewer (a different AI)
      node cli.js web app.html folder [--code FIG --name "..." --accent #0E7C7B --url https://...]
                                                     make a web folder for hosting: index.html, Home Screen icons, offline helper
+     node cli.js logo CODE #0E7C7B                  1.28: print the CSS that puts an app's logo beside its title, for an app
+                                                    this kit didn't make (kit apps have it already)
      node cli.js site site.json folder              make a whole site: a front page plus a web folder for each app in site.json
                                                     (with "sections" in site.json and a "section" on each app, the front page groups them;
                                                     1.12: with "categories" and a "category" on each app, it shows category tiles, each opening a hub page;
@@ -150,6 +152,7 @@ else if(cmd==='spec'&&a){const r=G.readApp(read(a));if(r.error)fail(r.error);con
 else if(cmd==='brief'&&a)console.log(G.brief(specFrom(a)));
 else if(cmd==='test-brief'&&a)console.log(G.testBrief(specFrom(a)));
 else if(cmd==='web'&&a&&b){const r=writeWeb(read(a),b,flags(process.argv.slice(5)));console.log(`Made the web folder ${b} for ${r.info.code}.`)}
+else if(cmd==='logo'&&a&&/^#[0-9a-f]{6}$/i.test(b||''))console.log(G.logoFor(a,b));
 else if(cmd==='site'&&a&&b)site(JSON.parse(read(a)),path.dirname(path.resolve(a)),b);
-else fail('Usage:\n  node cli.js new spec.json app.html\n  node cli.js new --preset live game.html\n  node cli.js presets [name]\n  node cli.js upgrade old-app.html app.html [spec.json]\n  node cli.js spec app.html\n  node cli.js brief spec.json|app.html\n  node cli.js test-brief spec.json|app.html\n  node cli.js web app.html folder [--code X --name N --accent #hex --url https://...]\n  node cli.js site site.json folder');
+else fail('Usage:\n  node cli.js new spec.json app.html\n  node cli.js new --preset live game.html\n  node cli.js presets [name]\n  node cli.js upgrade old-app.html app.html [spec.json]\n  node cli.js spec app.html\n  node cli.js brief spec.json|app.html\n  node cli.js test-brief spec.json|app.html\n  node cli.js web app.html folder [--code X --name N --accent #hex --url https://...]\n  node cli.js logo CODE #accent\n  node cli.js site site.json folder');
 }catch(e){fail('That didn\u2019t work: '+(e&&e.message||e))}   /* a plain message, not a stack trace */

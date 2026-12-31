@@ -314,7 +314,7 @@ function padName(id){const el=$('b'+id)||$('p'+id);const t=el&&(el.getAttribute(
 const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
 const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
 function menuHtml(){
-  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt" class="logo-h">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
     +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
     +body(GAME.menuNotes)+allSections().map(det).join('')
     +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';

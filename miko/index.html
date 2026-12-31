@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#7A3FB0">
-<meta name="generator" content="Manifest 1.27.1">
+<meta name="generator" content="Manifest 1.28">
 <title>Miko Finds Hazel</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%237A3FB0%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EMIKO%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -153,12 +153,12 @@
  "oldCodes": [],
  "key": "miko:",
  "oldKeys": [],
- "core": "0.9",
- "generator": "1.27.1"
+ "core": "0.10",
+ "generator": "1.28"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.27.1 (game core 0.9). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.28 (game core 0.10). Upgrade it with the generator rather than editing it here. ==== */
 /* ---------- game core 0.9: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -237,6 +237,8 @@ padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) 
 touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
 .panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
 .panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+/* 0.10: the app's logo to the left of its title, level with the first line. A longer title wraps under the title, not under the logo */
+.panel .logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:max(0px,calc((var(--ls) - 1.1em)/2)) 0 0 calc(var(--ls) + 12px);background:var(--logo) 0 0/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
 .panel h2{font-size:clamp(26px,8vw,34px)}
 .panel p{margin:0 0 12px}
 .lead{font-size:18px}
@@ -346,9 +348,10 @@ details.pk-words>summary::-webkit-details-marker{display:none}
 details.pk-words>summary::after{content:"+";width:24px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
 details.pk-words[open]>summary::after{content:"\2212"}
 @media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
-/* ---- MIKO's colours and buttons (from the spec) ---- */
+/* ---- MIKO's colours and buttons (from the spec) and its logo ---- */
 :root{--bg:#3b3561;--panel:#fff9f2;--ink:#2a2338;--muted:#655b75;--accent:#7a3fb0;--btn:#2a2338;--btnInk:#fff9f2;--line:rgba(42,35,56,.2);--pad:rgba(255,249,242,.9);--padInk:#2a2338;--padLine:rgba(42,35,56,.45)}
 @media (prefers-color-scheme:dark){:root{--bg:#16131f;--panel:#221d2c;--ink:#f3ecfa;--muted:#c4b8d4;--accent:#d8b4fe;--btn:#f3ecfa;--btnInk:#221d2c;--line:rgba(243,236,250,.22);--pad:rgba(34,29,44,.9);--padInk:#f3ecfa;--padLine:rgba(243,236,250,.45)}}
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%237A3FB0%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M14.02%2038.73h0M26.38%2038.73h0M14.02%2041.82h0M17.11%2041.82h0M23.29%2041.82h0M26.38%2041.82h0M14.02%2044.91h0M20.2%2044.91h0M26.38%2044.91h0M14.02%2048h0M20.2%2048h0M26.38%2048h0M14.02%2051.09h0M26.38%2051.09h0M14.02%2054.18h0M26.38%2054.18h0M14.02%2057.27h0M26.38%2057.27h0M35.65%2038.73h0M38.73%2038.73h0M41.82%2038.73h0M38.73%2041.82h0M38.73%2044.91h0M38.73%2048h0M38.73%2051.09h0M38.73%2054.18h0M35.65%2057.27h0M38.73%2057.27h0M41.82%2057.27h0M51.09%2038.73h0M63.44%2038.73h0M51.09%2041.82h0M60.35%2041.82h0M51.09%2044.91h0M57.27%2044.91h0M51.09%2048h0M54.18%2048h0M51.09%2051.09h0M57.27%2051.09h0M51.09%2054.18h0M60.35%2054.18h0M51.09%2057.27h0M63.44%2057.27h0M72.71%2038.73h0M75.8%2038.73h0M78.89%2038.73h0M69.62%2041.82h0M81.98%2041.82h0M69.62%2044.91h0M81.98%2044.91h0M69.62%2048h0M81.98%2048h0M69.62%2051.09h0M81.98%2051.09h0M69.62%2054.18h0M81.98%2054.18h0M72.71%2057.27h0M75.8%2057.27h0M78.89%2057.27h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.9%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%237A3FB0%22%20stroke-width%3D%220.93%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 #bJ{background:rgba(251,191,36,.92);color:#2a2338}
 #bA{background:rgba(165,216,255,.92);color:#10233a}
 /* ==== APP CSS START ==== */
@@ -534,7 +537,7 @@ siteRibbon();})();</script>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* MIKO: Miko Finds Hazel 1.1. Made with Manifest 1.27.1 (game core 0.9).
+/* MIKO: Miko Finds Hazel 1.1. Made with Manifest 1.28 (game core 0.10).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1041,7 +1044,7 @@ function padName(id){const el=$('b'+id)||$('p'+id);const t=el&&(el.getAttribute(
 const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
 const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
 function menuHtml(){
-  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt" class="logo-h">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
     +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
     +body(GAME.menuNotes)+allSections().map(det).join('')
     +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
