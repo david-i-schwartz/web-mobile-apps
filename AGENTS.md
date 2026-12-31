@@ -34,6 +34,7 @@ It gives single-file HTML apps a web address, so they open on any phone, tablet 
    - `oldCodes` (Manifest 1.24): the codes the app had before, such as `["MOL"]`, so copies the browser saved for offline use under them are cleared. The build stops if another app here uses one of them now.
    - `accent`: the app's main colour. If you leave it out, the build uses the page's `--accent` colour, or teal.
    - An app made with Manifest (or HTML App Generator) has a spec inside it, so `file` and `folder` are enough.
+   - **Its logo beside its title** (Manifest 1.28): apps and games made with Manifest have it. For any other app, run `node tools/cli.js logo CODE #accent`, paste the CSS it prints into the app's own file, and put `class="logo-h"` on its title.
 5. **Build**, from the repository's top folder:
    ```
    node tools/cli.js site site.json .
@@ -54,10 +55,10 @@ To move an app to another tile, change its `category` in `site.json` (and in the
 ## Update the generator's core
 
 When Manifest gets a new version, do these steps in one commit:
-1. Copy the new kit's `cli.js`, `generate.js`, `web.js`, `build-parts.js`, `core/`, `html/` and `examples/tig.json` into `tools/` (`examples/tig.json` goes to `tools/examples/`), and the kit's `tests/phones.py`, `tests/apps.py`, `tests/page.py`, `tests/games.py`, `tests/offline.py`, `tests/pictures.py`, `tests/presets.py`, `tests/pics/` and `tests/old/` (an app made by the first version, which `page.py` upgrades) into `tools/tests/`. The kit is on RIT Drive as `manifest-<version>-kit.zip` (before 1.10.2, `html-app-generator-<version>-kit.zip`). Use version 1.4 or later: older kits don't know the front page's sections, and the page would go back to one long list.
+1. Copy the new kit's `cli.js`, `generate.js`, `web.js`, `build-parts.js`, `core/`, `html/` and `examples/tig.json` into `tools/` (`examples/tig.json` goes to `tools/examples/`), and the kit's `tests/phones.py`, `tests/apps.py`, `tests/page.py`, `tests/games.py`, `tests/offline.py`, `tests/pictures.py`, `tests/presets.py`, `tests/logo.py`, `tests/pics/` and `tests/old/` (an app made by the first version, which `page.py` upgrades) into `tools/tests/`. The kit is on RIT Drive as `manifest-<version>-kit.zip` (before 1.10.2, `html-app-generator-<version>-kit.zip`). Use version 1.4 or later: older kits don't know the front page's sections, and the page would go back to one long list.
 2. Put the new generator page in `src/generator.html`.
 3. Build. Apps made with the generator are remade on the new core automatically.
-4. Run the kit's own tests from the repository's top folder, as GitHub does in the "Manifest kit tests" job of `.github/workflows/audit.yml`. First put the page where they expect it: `mkdir -p tools/dist && cp src/generator.html tools/dist/manifest-<version>.html` (`tools/dist/` is not committed). Then run `python3 tools/tests/apps.py`, `NOT_GENERATED_APP=README.md python3 tools/tests/page.py`, `python3 tools/tests/games.py`, `python3 tools/tests/pictures.py`, and `python3 tools/tests/presets.py`. Each must end with "All checks passed."
+4. Run the kit's own tests from the repository's top folder, as GitHub does in the "Manifest kit tests" job of `.github/workflows/audit.yml`. First put the page where they expect it: `mkdir -p tools/dist && cp src/generator.html tools/dist/manifest-<version>.html` (`tools/dist/` is not committed). Then run `python3 tools/tests/apps.py`, `NOT_GENERATED_APP=README.md python3 tools/tests/page.py`, `python3 tools/tests/games.py`, `python3 tools/tests/pictures.py`, `python3 tools/tests/presets.py`, and `python3 tools/tests/logo.py`. Each must end with "All checks passed."
 
 ## Keep src/, tools/ and the site in step
 

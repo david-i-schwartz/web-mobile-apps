@@ -184,6 +184,11 @@ details.pk-words[open]>summary::after{content:"\2212"}
 .pk,.pk-words{--btn:#F2C230;--btnInk:#2A2208;--accent:var(--ink);--edge:var(--muted);--panel:var(--surface)}
 
 </style>
+<style id="logo-css">
+/* logo beside the title, from Manifest 1.28 */
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23F2C230%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M14.57%2035.46h0M18.75%2035.46h0M22.93%2035.46h0M27.11%2035.46h0M14.57%2039.64h0M31.28%2039.64h0M14.57%2043.82h0M31.28%2043.82h0M14.57%2048h0M18.75%2048h0M22.93%2048h0M27.11%2048h0M14.57%2052.18h0M14.57%2056.36h0M14.57%2060.54h0M43.82%2035.46h0M48%2035.46h0M52.18%2035.46h0M48%2039.64h0M48%2043.82h0M48%2048h0M48%2052.18h0M48%2056.36h0M43.82%2060.54h0M48%2060.54h0M52.18%2060.54h0M64.72%2035.46h0M64.72%2039.64h0M64.72%2043.82h0M64.72%2048h0M64.72%2052.18h0M64.72%2056.36h0M64.72%2060.54h0M68.89%2060.54h0M73.07%2060.54h0M77.25%2060.54h0M81.43%2060.54h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23271F08%22%20stroke-width%3D%223.93%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23F2C230%22%20stroke-width%3D%221.25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="PIL">
@@ -266,7 +271,7 @@ function siteRibbon(){
 siteRibbon();})();</script>
 
 <main class="wrap">
-  <h1>Pegboard Iso Lab</h1>
+  <h1 class="logo-h">Pegboard Iso Lab</h1>
   <p class="sub">Build 3D shapes and tessellate them, grow seeded terrain, tile Truchet pipes, shade distance fields, or import new categories. Every random pattern has a seed number you can reuse.</p>
   <div class="layout">
     <section class="boardcol" aria-label="Pegboard">
@@ -333,6 +338,7 @@ siteRibbon();})();</script>
       </details>
       <details data-ui="about"><summary><h3>This Version</h3></summary>
       <ul>
+        <li><b>1.2.1 (31 Dec 2026)</b>: its logo now sits to the left of its title, and a title that wraps stays clear of it.</li>
         <li><b>1.2 (31 Dec 2026)</b>: new help in pictures, in How to Use It.</li>
         <li><b>1.1 (5 Dec 2026)</b>: Match to My Beads, in Beads. Import the same kind of bead colour sheet FIG reads (an .xlsx or .csv with a Hex column and a Colour or Name column; Brand, Item or Code, and Owned are used if there). Each colour in the pattern gets the closest real bead on your sheet, with how close it is. By default each colour keeps its own bead, so a shape’s light, middle and dark faces stay different. The Order List shows how many bags to buy after the ones you own, and Save Order List writes it as a .csv file. Pattern as text lists the matches too. The sheet stays in this browser. Related Apps adds Fusebead Finder. In Lab, Load file is a button you can reach from the keyboard. The patterns themselves are unchanged.</li>
         <li><b>1.0.2 (5 Dec 2026)</b>: Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, which starts closed, and each part folds up too. New: On Your Phone, with the Home Screen steps for iPhone, iPad and Android.</li>
@@ -1946,11 +1952,11 @@ function patternText(){
   counts.forEach(([b],i)=>{map[b]=letters[i]||"?";});
   if(isHex()){
     const H=hexBoard(),rows=new Map();H.pegs.forEach(q=>{const k=Math.round(q.y*2);if(!rows.has(k))rows.set(k,new Map());rows.get(k).set(q.a,q);});
-    let t="Pegboard Iso Lab 1.2, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
+    let t="Pegboard Iso Lab 1.2.1, "+boardLabel()+". Each line is half a peg lower than the one above, and each character is one column; a dot is an empty peg.\n\n";
     [...rows.keys()].sort((x,y)=>x-y).forEach(k=>{const by=rows.get(k);let line="";for(let a=H.mina;a<=H.maxa;a++){const q=by.get(a);line+=q?(g[q.i]?map[g[q.i]]:"."):" ";}t+=line.replace(/\s+$/,"")+"\n";});
     return t+"\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   }
-  let s="Pegboard Iso Lab 1.2, "+boardLabel()+". Row 0 is the top; a dot is an empty peg"+(N>29&&N%29===0?"; every 29 rows and columns is a new 29 × 29 board":"")+".\n\n";
+  let s="Pegboard Iso Lab 1.2.1, "+boardLabel()+". Row 0 is the top; a dot is an empty peg"+(N>29&&N%29===0?"; every 29 rows and columns is a new 29 × 29 board":"")+".\n\n";
   for(let y=0;y<N;y++){s+=String(y).padStart(2," ")+"  "+g.slice(y*N,y*N+N).map(b=>b?map[b]:".").join(" ")+"\n";}
   s+="\n"+counts.map(([b,n])=>map[b]+" = "+BEADS[b][0]+" ("+n+")").join("\n");
   return s;

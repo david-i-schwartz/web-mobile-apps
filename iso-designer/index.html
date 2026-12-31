@@ -155,6 +155,11 @@ details.pk-words[open]>summary::after{content:"\2212"}
 .pk,.pk-words{--edge:var(--muted);--bg:var(--board)}
 
 </style>
+<style id="logo-css">
+/* logo beside the title, from Manifest 1.28 */
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23A8149A%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M18.75%2035.46h0M22.93%2035.46h0M27.11%2035.46h0M22.93%2039.64h0M22.93%2043.82h0M22.93%2048h0M22.93%2052.18h0M22.93%2056.36h0M18.75%2060.54h0M22.93%2060.54h0M27.11%2060.54h0M43.82%2035.46h0M48%2035.46h0M52.18%2035.46h0M56.36%2035.46h0M39.64%2039.64h0M39.64%2043.82h0M43.82%2048h0M48%2048h0M52.18%2048h0M56.36%2052.18h0M56.36%2056.36h0M39.64%2060.54h0M43.82%2060.54h0M48%2060.54h0M52.18%2060.54h0M68.89%2035.46h0M73.07%2035.46h0M77.25%2035.46h0M64.72%2039.64h0M81.43%2039.64h0M64.72%2043.82h0M81.43%2043.82h0M64.72%2048h0M81.43%2048h0M64.72%2052.18h0M81.43%2052.18h0M64.72%2056.36h0M81.43%2056.36h0M68.89%2060.54h0M73.07%2060.54h0M77.25%2060.54h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.93%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23A8149A%22%20stroke-width%3D%221.25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="ISO">
@@ -238,7 +243,7 @@ siteRibbon();})();</script>
 
 <div class="wrap">
 <header>
-  <h1>Iso Bead Designer</h1>
+  <h1 class="logo-h">Iso Bead Designer</h1>
   <p>Stack cubes, read off a bead chart for the 48 × 38 iso pegboard, and tap any bead to see where its coordinates come from.</p>
 </header>
 
@@ -312,6 +317,7 @@ siteRibbon();})();</script>
   <section>
     <details class="fold" id="aboutBox" data-ui="about">
       <summary><h2>About This Version</h2></summary>
+      <p>1.2.1 (31 Dec 2026): its logo now sits to the left of its title, and a title that wraps stays clear of it.</p>
       <p>1.2 (31 Dec 2026): new help in pictures, in How to Use It.</p>
       <p>1.1 (24 Nov 2026): every button, colour and list is at least 44 px for fingers. Your design is now saved under a key that starts with iso:, and a design saved by 1.0 carries over. The title is in Title Case.</p>
       <p>1.0 (24 Nov 2026): the first numbered version. Sections fold up: tap a heading to open or close it, and the app remembers how you left each one. Headings are in Title Case.</p>

@@ -371,6 +371,11 @@ details.pk-words[open]>summary::after{content:"\2212"}
 @media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
 
 </style>
+<style id="logo-css">
+/* logo beside the title, from Manifest 1.28 */
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%230E7C7B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M14.57%2035.46h0M18.75%2035.46h0M22.93%2035.46h0M27.11%2035.46h0M31.28%2035.46h0M14.57%2039.64h0M14.57%2043.82h0M14.57%2048h0M18.75%2048h0M22.93%2048h0M27.11%2048h0M14.57%2052.18h0M14.57%2056.36h0M14.57%2060.54h0M43.82%2035.46h0M48%2035.46h0M52.18%2035.46h0M48%2039.64h0M48%2043.82h0M48%2048h0M48%2052.18h0M48%2056.36h0M43.82%2060.54h0M48%2060.54h0M52.18%2060.54h0M68.89%2035.46h0M73.07%2035.46h0M77.25%2035.46h0M64.72%2039.64h0M81.43%2039.64h0M64.72%2043.82h0M64.72%2048h0M73.07%2048h0M77.25%2048h0M81.43%2048h0M64.72%2052.18h0M81.43%2052.18h0M64.72%2056.36h0M81.43%2056.36h0M68.89%2060.54h0M73.07%2060.54h0M77.25%2060.54h0M81.43%2060.54h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.93%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%230E7C7B%22%20stroke-width%3D%221.25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FIG">
@@ -453,7 +458,7 @@ function siteRibbon(){
 siteRibbon();})();</script>
 
 <header>
-  <h1>FIG: Fusebead Image Generator <button type="button" class="q" aria-expanded="false" aria-controls="t-intro" aria-label="About FIG: what it does">?</button></h1>
+  <h1 class="logo-h">FIG: Fusebead Image Generator <button type="button" class="q" aria-expanded="false" aria-controls="t-intro" aria-label="About FIG: what it does">?</button></h1>
   <div class="sub tip" id="t-intro" hidden>
     <ul>
       <li>FIG turns an image into a bead pattern on square, hex or iso pegboards.</li>
@@ -1206,8 +1211,9 @@ siteRibbon();})();</script>
         </ul>
       </details>
       <details class="mini fold" id="about" data-ui="about">
-        <summary>About This Version <span>1.9 · 31 Dec 2026</span></summary>
+        <summary>About This Version <span>1.9.1 · 31 Dec 2026</span></summary>
         <ul class="sub">
+          <li>1.9.1 (31 Dec 2026): its logo now sits to the left of its title, and a title that wraps stays clear of it.</li>
           <li>1.9 (31 Dec 2026): the help is in pictures now, and the words are one tap away under In Words.</li>
           <li>1.8.3 (12 Dec 2026): the bead counts list under Print and Build, which scrolls on its own, can now be reached with Tab and scrolled with the arrow keys, so it works without a mouse or touch screen. Nothing else changes.</li>
           <li>1.8.2 (9 Dec 2026): each section’s ? now sits just after its heading instead of inside it, at the end of the heading’s row while the section is open, as in Manifest 1.11.1. Screen readers and keyboards reach the heading and its ? as two separate buttons. Folded sections show only their heading. Nothing else changes.</li>
@@ -2280,7 +2286,7 @@ function mergeOnto(top,dst){
 /* ---------- end of the 1.7 helpers ---------- */
 
 /* the edits themselves: one set per board type, kept in this browser, plus the undo history for this visit */
-const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.9',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
+const KIND={image:'square',hexb:'hexb',iso:'iso'},VERSION='1.9.1',MAX_UNDO=100,MAX_UNDO_CELLS=400000;
 const freshEdits=()=>({square:newEdits(),hexb:newEdits(),iso:newEdits()}),freshHist=()=>({square:{undo:[],redo:[]},hexb:{undo:[],redo:[]},iso:{undo:[],redo:[]}});
 let ED=freshEdits(),HIST=freshHist(),E=ED.square,conv=null,savedClean=false;
 /* 1.5: the first tap of a two-tap tool, the selection, the current stamp, the saved stamps, and whether the tiled view needs redrawing */

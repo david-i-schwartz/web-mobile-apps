@@ -320,6 +320,12 @@ details.pk-words[open]>summary::after{content:"\2212"}
 .pk,.pk-words{--accent:var(--blue);--accent-ink:var(--onBlue);--edge:var(--silver)}
 
 </style>
+<style id="logo-css">
+/* logo beside the title, from Manifest 1.28 */
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%236B3FA0%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M13.49%2041.91h0M15.52%2041.91h0M17.55%2041.91h0M19.58%2041.91h0M21.61%2041.91h0M17.55%2043.94h0M17.55%2045.97h0M17.55%2048h0M17.55%2050.03h0M17.55%2052.06h0M17.55%2054.09h0M25.67%2041.91h0M27.7%2041.91h0M29.73%2041.91h0M31.76%2041.91h0M33.79%2041.91h0M29.73%2043.94h0M29.73%2045.97h0M29.73%2048h0M29.73%2050.03h0M29.73%2052.06h0M29.73%2054.09h0M37.85%2041.91h0M39.88%2041.91h0M41.91%2041.91h0M43.94%2041.91h0M45.97%2041.91h0M37.85%2043.94h0M37.85%2045.97h0M37.85%2048h0M39.88%2048h0M41.91%2048h0M43.94%2048h0M37.85%2050.03h0M37.85%2052.06h0M37.85%2054.09h0M39.88%2054.09h0M41.91%2054.09h0M43.94%2054.09h0M45.97%2054.09h0M52.06%2041.91h0M54.09%2041.91h0M56.12%2041.91h0M50.03%2043.94h0M58.15%2043.94h0M50.03%2045.97h0M58.15%2045.97h0M50.03%2048h0M52.06%2048h0M54.09%2048h0M56.12%2048h0M58.15%2048h0M50.03%2050.03h0M58.15%2050.03h0M50.03%2052.06h0M58.15%2052.06h0M50.03%2054.09h0M58.15%2054.09h0M64.24%2041.91h0M66.27%2041.91h0M68.3%2041.91h0M62.21%2043.94h0M70.33%2043.94h0M62.21%2045.97h0M62.21%2048h0M62.21%2050.03h0M62.21%2052.06h0M70.33%2052.06h0M64.24%2054.09h0M66.27%2054.09h0M68.3%2054.09h0M74.39%2041.91h0M82.51%2041.91h0M74.39%2043.94h0M82.51%2043.94h0M74.39%2045.97h0M82.51%2045.97h0M74.39%2048h0M76.42%2048h0M78.45%2048h0M80.48%2048h0M82.51%2048h0M74.39%2050.03h0M82.51%2050.03h0M74.39%2052.06h0M82.51%2052.06h0M74.39%2054.09h0M82.51%2054.09h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.91%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%236B3FA0%22%20stroke-width%3D%220.61%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}
+.tHead .logo-h{--ls:44px}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="TTEACH">
@@ -677,13 +683,14 @@ const PK=(()=>{const{text:T,field:F,soft:S,chip:C,tap:P,page:D,icon:I}=PICS;retu
 
 const ROLE = 'teacher';   // 'student': Torah Tutor (practice) / 'teacher': Torah Tutor Teacher (makes lessons). Set when the two files are built.
 const APP = ROLE === 'teacher'
-  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.4', date: '2026-12-31', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
+  ? { code: 'TTEACH', name: 'Torah Tutor Teacher', version: '1.4.1', date: '2026-12-31', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/' }
   : { code: 'TORAH', name: 'Torah Tutor', version: '2.2', date: '2026-12-05', homeUrl: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-tutor/', pair: 'https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/' };
 const KP = APP.code.toLowerCase() + ':';   // this app's storage prefix (house rule 4)
 // The site's launcher (DIS) fills the elements marked data-hub when the app is opened from it. Get the Newest Version waits in a hidden holder
 // until the help sheet is drawn, then moves into This Version (the helper fills slots once, when the page starts).
 const HUB_FRESH = document.querySelector('[data-hub="fresh"]');
 const CHANGES = ROLE === 'teacher' ? [
+  ['1.4.1', '2026-12-31', 'Its logo now sits to the left of its title, and a title that wraps stays clear of it.'],
   ['1.4', '2026-12-31', 'How This Works is in pictures now, and the words are one tap away under In Words.'],
   ['1.3', '2026-12-26', 'On the website, a bar at the top has the way back and Share. The app makes room for it. Nothing else changed.'],
   ['1.2', '2026-12-05', 'Opened from the DIS launcher, ‹ DIS now sits above the title instead of covering it, and Get the Newest Version is under This Version. In How This Works, Learn the Ideas, On Your Phone, This Version and Credits now sit inside one About section, closed to start. Nothing else changed.'],
@@ -1740,7 +1747,7 @@ function shiftAll(d) { const L = tl(); for (const w of L.words) { if (w.s != nul
 function renderTeacher() {
   const L = tl();
   tWrap.innerHTML = '';
-  const head = el('div', { class: 'tHead' }, el('h1', { text: APP.name }), el('div', { class: 'tHeadBtns' },
+  const head = el('div', { class: 'tHead' }, el('h1', { class: 'logo-h', text: APP.name }), el('div', { class: 'tHeadBtns' },
     el('button', { class: 'tHelp', 'aria-label': 'Help', text: '?', onClick: () => openSheet('help') }),
     el('button', { text: '\u25b6 Try it out', disabled: (!L || !L.words.length) || null, onClick: closeTeacher })));
   tWrap.append(head);

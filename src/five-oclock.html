@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2a1d2e">
 <title>Five O'Clock Shadow of the Colossus</title>
 <!--
-  Five O'Clock Shadow of the Colossus — v1.4, 2026-12-31
+  Five O'Clock Shadow of the Colossus — v1.4.1, 2026-12-31
   An unofficial parody. Challenge: Ian Schreiber (change a known game's title by one word).
   Title: Jarryd Huntley. Prompts and direction: Dave Schwartz. Built by Claude (Anthropic).
   One self-contained file: no outside code, fonts, pictures or sounds. All art is drawn
@@ -131,6 +131,11 @@ details.pk-words>summary::after{content:"+";width:24px;text-align:center;font-si
 details.pk-words[open]>summary::after{content:"\2212"}
 @media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
 
+</style>
+<style id="logo-css">
+/* logo beside the title, from Manifest 1.28 */
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23B8432B%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M16.15%2040.65h0M18.6%2040.65h0M21.05%2040.65h0M23.5%2040.65h0M13.7%2043.1h0M13.7%2045.55h0M16.15%2048h0M18.6%2048h0M21.05%2048h0M23.5%2050.45h0M23.5%2052.9h0M13.7%2055.35h0M16.15%2055.35h0M18.6%2055.35h0M21.05%2055.35h0M28.4%2040.65h0M38.2%2040.65h0M28.4%2043.1h0M38.2%2043.1h0M28.4%2045.55h0M38.2%2045.55h0M28.4%2048h0M30.85%2048h0M33.3%2048h0M35.75%2048h0M38.2%2048h0M28.4%2050.45h0M38.2%2050.45h0M28.4%2052.9h0M38.2%2052.9h0M28.4%2055.35h0M38.2%2055.35h0M45.55%2040.65h0M48%2040.65h0M50.45%2040.65h0M43.1%2043.1h0M52.9%2043.1h0M43.1%2045.55h0M52.9%2045.55h0M43.1%2048h0M45.55%2048h0M48%2048h0M50.45%2048h0M52.9%2048h0M43.1%2050.45h0M52.9%2050.45h0M43.1%2052.9h0M52.9%2052.9h0M43.1%2055.35h0M52.9%2055.35h0M57.8%2040.65h0M67.6%2040.65h0M57.8%2043.1h0M67.6%2043.1h0M57.8%2045.55h0M67.6%2045.55h0M57.8%2048h0M67.6%2048h0M57.8%2050.45h0M67.6%2050.45h0M60.25%2052.9h0M65.15%2052.9h0M62.7%2055.35h0M72.5%2040.65h0M74.95%2040.65h0M77.4%2040.65h0M79.85%2040.65h0M82.3%2040.65h0M72.5%2043.1h0M72.5%2045.55h0M72.5%2048h0M74.95%2048h0M77.4%2048h0M79.85%2048h0M72.5%2050.45h0M72.5%2052.9h0M72.5%2055.35h0M74.95%2055.35h0M77.4%2055.35h0M79.85%2055.35h0M82.3%2055.35h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222.3%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23B8432B%22%20stroke-width%3D%220.73%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:6px 0 6px calc(var(--ls) + 12px);padding-block:max(0px,calc((var(--ls) - 1lh)/2));background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;text-align:left;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -364,7 +369,7 @@ const PK=(()=>{
 </script>
 <script>
 'use strict';
-const VERSION='1.4', VDATE='31 Dec 2026';
+const VERSION='1.4.1', VDATE='31 Dec 2026';
 const $=id=>document.getElementById(id);
 const cv=$('c'), ctx=cv.getContext('2d');
 const TAU=Math.PI*2;
@@ -733,13 +738,14 @@ function toTitle(){
   cam.x=0;cam.y=-giantHeight()/2;cam.vh=giantHeight()*1.25;
   const conts=[1,2].filter(i=>i<=reached).map(i=>`<button class="alt" type="button" data-lv="${i}">Colossus ${LEVELS[i].numeral}</button>`).join('');
   showPanel(`<p class="kicker">A tiny barber · three giants · one hour</p>
-   <h1><span class="five">FIVE O’CLOCK</span>SHADOW<span class="of">of the</span>COLOSSUS</h1>
+   <h1 class="logo-h"><span class="five">FIVE O’CLOCK</span>SHADOW<span class="of">of the</span>COLOSSUS</h1>
    <p class="lore">Long ago, in a forbidden land where every clock runs fast, three colossi dozed off after lunch. Each one has somewhere to be at five. None of them have shaved.</p>
    <p class="lore"><b style="color:var(--ink)">You have a razor.</b></p>
    <div class="row"><button id="play" type="button">Begin</button><button class="alt" id="how" type="button">How to play</button>${conts}</div>
    ${bestTotal?`<p class="fine">Best run: ${bestTotal} minutes to spare.</p>`:''}
    <details><summary>About This Version</summary>
-     <p>Version ${VERSION}, ${VDATE}: How to Play is in pictures now, and the words are one tap away under In Words.</p>
+     <p>Version ${VERSION}, ${VDATE}: its logo now sits to the left of its title, and a title that wraps stays clear of it.</p>
+     <p>1.4, 31 Dec 2026: How to Play is in pictures now, and the words are one tap away under In Words.</p>
      <p>1.3, 26 Dec 2026: on the website, a bar at the top of the menu, pause, and end screens has the way back and Share. It hides while you play.</p>
      <p>1.2, 27 Nov 2026: the credits now name who did what.</p>
      <p>1.1, 24 Nov 2026: the fold-outs are at least 44 px tall, so they are easy to tap on a phone, and progress is saved under keys that start with shave:. Progress saved by 1.0 carries over.</p>
