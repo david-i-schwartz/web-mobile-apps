@@ -49,7 +49,7 @@ const FILES={
  "./iso-lab/icon-192.png": "370e39b33ec5",
  "./iso-lab/icon-512.png": "62650b14873d",
  "./iso-lab/apple-touch-icon.png": "8b10822a5e9f",
- "./milspeak/": "1fc4e275ef54",
+ "./milspeak/": "a98b413e7dbe",
  "./milspeak/manifest.webmanifest": "cbe8499a20ea",
  "./milspeak/icon-192.png": "562f218f7e39",
  "./milspeak/icon-512.png": "75c845864808",
