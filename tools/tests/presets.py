@@ -123,6 +123,25 @@ with sync_playwright() as pw:
     a.reload(); tap(a, 'Play'); wait(a, '5 of 21'); check(True, 'a family on a Sheet opens again after a reload')
     allowed = [e for e in errors if 'ERR_FAILED' not in e and 'favicon' not in e and '404' not in e]; check(not allowed, f'no errors while playing {allowed or ""}'); errors.clear()
 
+    # ---------- the blank starter, and a finger on the page's preview (1.27.1) ----------
+    c = br.new_context(viewport={'width': 412, 'height': 839}, has_touch=True, is_mobile=True, permissions=['clipboard-read', 'clipboard-write']); p = page(c); p.goto(BASE + 'one.html'); check('A blank starter, not a game yet' in board(p), 'the blank starter says so on its menu'); fits(p, 'one, menu'); shot(p, 'one-menu')
+    tap(p, 'Play'); p.wait_for_timeout(300); shot(p, 'one-play'); p.locator('#bP').tap(); tap(p, 'Menu'); wait(p, 'New Game'); check(True, 'Pause, then Menu, goes back')
+    ver = json.loads(subprocess.run(['node', '-p', 'JSON.stringify(require("./generate.js").GEN_VERSION)'], cwd=KIT, capture_output=True, text=True).stdout)
+    (TMP / 'page.html').write_text((KIT / 'dist' / f'manifest-{ver}.html').read_text()); p.goto(BASE + 'page.html'); p.wait_for_timeout(700); cdp = c.new_cdp_session(p); fr = p.frame_locator('#pv')
+    def swipe():
+        p.evaluate("document.querySelector('#pv').scrollIntoView({block:'center'})"); p.wait_for_timeout(200); y0 = p.evaluate('scrollY'); send = lambda t, y=None: cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [] if y is None else [{'x': 206, 'y': y}]})
+        send('touchStart', 600)
+        for k in range(1, 16): send('touchMove', 600 - k * 25); p.wait_for_timeout(16)
+        send('touchEnd'); p.wait_for_timeout(500); return p.evaluate('scrollY') - y0
+    for i in ('one', 'live', 'days', 'picture'):
+        p.locator(f'[data-preset={i}]').tap(); p.wait_for_timeout(700); d = swipe(); check(d > 200, f'page, {i}: a swipe on the preview scrolls the page ({d:.0f} px)')
+        check(p.is_visible('#nextBox') == (i != 'picture'), f'page, {i}: what comes next shows for a new game only')
+    p.locator('[data-preset=one]').tap(); p.wait_for_timeout(700); check('blank starter' in p.inner_text('#nextMsg'), 'page: One Device says it is blank')
+    p.locator('#nextBox').scroll_into_view_if_needed(); shot(p, 'page-next'); p.locator('#copyBrief2').tap(); p.wait_for_timeout(200); check(p.inner_text('#briefMsg2') == 'Copied.' and p.evaluate('navigator.clipboard.readText()') == p.input_value('#briefText'), 'page: the build brief copies from the steps')
+    p.locator('#pvTry').tap(); p.wait_for_timeout(200); fr.locator('#panel button', has_text='Play').first.tap(); fr.locator('#bP').wait_for(timeout=4000); check(p.is_visible('#pvStop'), 'page: a tap turns the preview on, and Play works'); shot(p, 'page-try')
+    p.locator('#pvStop').tap(); d = swipe(); check(d > 200 and p.is_visible('#pvTry'), 'page: Done Trying lets the page scroll again'); c.close()
+    c = br.new_context(viewport={'width': 1280, 'height': 900}); p = page(c); p.goto(BASE + 'page.html'); p.wait_for_timeout(500); check(not p.is_visible('#pvTry') and not p.is_visible('#pvStop'), 'page: with a mouse there is no cover'); c.close()
+
     # ---------- the page ----------
     ver = json.loads(subprocess.run(['node', '-p', 'JSON.stringify(require("./generate.js").GEN_VERSION)'], cwd=KIT, capture_output=True, text=True).stdout)
     c = br.new_context(viewport={'width': 380, 'height': 800}, has_touch=True, accept_downloads=True); p = page(c); p.goto((KIT / 'dist' / f'manifest-{ver}.html').as_uri()); p.wait_for_timeout(800); shot(p, 'page')
