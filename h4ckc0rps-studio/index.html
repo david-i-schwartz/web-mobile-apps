@@ -14,8 +14,8 @@
  "name": "H4ckC0rps Minigame Studio",
  "tagline": "Brainstorm, build out and hand off new H4ckC0rps minigames from MITRE ATT&CK and D3FEND. Everything stays in this browser.",
  "description": "",
- "version": "1.2",
- "date": "4 Dec 2026",
+ "version": "1.3",
+ "date": "30 Dec 2026",
  "unit": {
   "one": "cell",
   "many": "cells"
@@ -154,6 +154,7 @@
   }
  ],
  "changes": [
+  "1.3: The ? help is now in pictures. The full text is under In Words.",
   "1.2: on HTML App Generator 1.10 (core 1.7), and on the Web & Mobile Apps site. Learn the Ideas, On Your Phone, This Version and Credits sit inside one About section. Phones and tablets get the Home Screen steps and Get the Newest Version; opened from DIS on a Home Screen, ‹ DIS starts the header. Th",
   "1.1: sections fold up. Tap a heading to open or close its section, and the studio remembers how you left each one; a tactic chosen on the Coverage Map opens its details. The design steps stay as they are.",
   "1.0: first version. A library of the H4ckC0rps games so far plus a new D3FEND set (one minigame per D3FEND tactic); a nine-step design editor built on action–concept mapping; idea cards with a jam timer; a coverage map of ATT&CK and D3FEND tactics; exports for a design spec, a Yarn Spinner script, t"
@@ -892,10 +893,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">HCMS 1.2, made with Manifest 1.25. One file, no server: everything stays in this browser.</p>
+<p class="foot">HCMS 1.3, made with Manifest 1.25. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* HCMS: H4ckC0rps Minigame Studio 1.2. Made with Manifest 1.25 (core 1.9).
+/* HCMS: H4ckC0rps Minigame Studio 1.3. Made with Manifest 1.25 (core 1.9).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -2334,6 +2335,37 @@ APP.onStart=()=>{loadLib();loadView();$('libSearch').value='';pressGroup($('jamL
   if(!$('projName').value)$('projName').value='H4ckC0rps minigames';showTab(VIEW.tab)};
 window.addEventListener('pagehide',()=>saveLib(true));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLib(true)});
+/* ==== the ? help in pictures (Manifest's picture part draws them; the words fold up under them) ==== */
+{const{text:T,soft:S,chip:C,tap:P,list:L,stack:K,key:Y,page:D,cells:E,icon:I,help:H}=PICS;
+H('t-intro',[
+  {cap:"Look around.",alt:"Library holds the H4ckC0rps games so far, the new D3FEND set, and your own designs.",show:[P(S('Library')),[I('grid',26)]]},
+  {cap:"Design a game.",alt:"Design is nine short steps, from a technique to a named game.",show:[P(S('Design')),T('1 … 9'),I('star',26)]},
+  {cap:"Need ideas? Deal.",alt:"Ideas deals random idea cards for a game jam, with a timer.",show:[P(S('Ideas')),[I('dice',26),I('clock',24)]]},
+  {cap:"Find the gaps.",alt:"Map shows which ATT&CK and D3FEND tactics have games, and which are gaps.",show:[P(S('Map')),E(['#2E9A4B','','#2E9A4B'],['','#2E9A4B','#2E9A4B'])]},
+  {cap:"Take it with you.",alt:"Export makes a design spec, a dialogue file, the Unity checklist, or a prompt for any AI. Everything stays in this browser until you save a file.",show:[P(S('Export')),I('page',28)]}
+]);
+H('t-lib',[
+  {cap:"Know the labels.",alt:"Shipped games are in the H4ckC0rps app. Prototype games were built after the user study. D3FEND set is the new defense series.",show:[[C('Shipped','check'),C('Prototype','gear'),C('D3FEND set','lock')]]},
+  {cap:"Check “suggested”.",alt:"Mappings marked suggested are this studio’s reading of the team’s documents. Check them with the team.",show:[C('suggested'),I('people',26)]},
+  {cap:"Edit your copy.",alt:"Editing a starting design changes your copy in this browser only. Put back starting designs brings back any you deleted.",show:[I('pencil',24),S('Put back starting designs')]}
+]);
+H('t-deal',[
+  {cap:"Lock, then deal.",alt:"Lock the parts you like and deal again to change the rest.",show:[[C('Technique','lock'),C('Mechanic')],I('dice',26),[C('Technique','lock'),C('New!')]]},
+  {cap:"Gaps first.",alt:"Gaps first picks tactics with no game yet.",show:[P(S('Gaps first')),E(['#2E9A4B',''],['','#2E9A4B'])]},
+  {cap:"Attack and defense.",alt:"Attack and defense pair deals an attack technique with one of its D3FEND counters, for a two-sided game.",show:[P(S('Pair')),[I('warn',26),T('+'),I('lock',26)]]},
+  {cap:"For a game jam.",alt:"Give each team a card and 15 minutes, test on paper, share, and then iterate or move on.",show:[[I('people',26),T('15 min')],I('page',26),I('share',26)]}
+]);
+H('t-map',[
+  {cap:"Read a tile.",alt:"Each tile is a tactic. The big number counts designs whose main technique is in it. Paired counts designs that face it from the other side.",show:[[Y('3'),T('3 designs')]]},
+  {cap:"Dashed means a gap.",alt:"Dashed tiles are gaps. Tap a tile to see its games and the techniques nobody has used yet.",show:[P(E(['','#2E9A4B'])),K(T('Games'),T('Not used yet'))]}
+]);
+H('t-exp',[
+  {cap:"Share the design.",alt:"Design spec is the whole design as text, for a Google Doc, an email, or the Microgame Masterlist.",show:[S('Design spec'),D('Design')]},
+  {cap:"Add the dialogue.",alt:"Yarn script is the dialogue file in the H4ckC0rps format. Drop it in the Dialogue folder.",show:[S('Yarn script'),I('open',28)]},
+  {cap:"Build it in Unity.",alt:"Unity checklist has the settings, scene, and steps. The guide it comes from is older than the 2025 menu redesign, so confirm the steps against the current project.",show:[S('Unity checklist'),L({on:'Scene'},'Prefabs')]},
+  {cap:"Ask an AI.",alt:"AI prompt is the design plus the H4ckC0rps rules, to paste into any AI for ideas or critique.",show:[S('AI prompt'),I('paste',24),I('talk',24)]}
+]);
+}
 /* ==== APP CODE END ==== */
 
 start();

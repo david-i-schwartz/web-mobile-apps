@@ -14,8 +14,8 @@
  "name": "Fusebead Finder",
  "tagline": "Browse every 5 mm fuse bead colour at three stores, match a colour scheme to real beads, and build a shopping list with a link to each bag. It never places an order, and everything stays in this browser.",
  "description": "",
- "version": "0.1",
- "date": "28 Nov 2026",
+ "version": "0.2",
+ "date": "30 Dec 2026",
  "unit": {
   "one": "bead",
   "many": "beads"
@@ -180,6 +180,7 @@
   }
  ],
  "changes": [
+  "0.2: The ? help is now in pictures. The full text is under In Words.",
   "0.1: first version. Catalog: every 5 mm colour at Perler, BeadTin and Kandies World (428 in all, checked 24 Oct 2026), by colour family, with search, each store’s code, notes and a link to the bag’s own page.",
   "Bags owned and Bags needed for every colour, kept in this browser. Bags to buy is worked out for you.",
   "Colour Schemes: shades and a rainbow from FIG, the palettes of FIG, Hex Bead Cubes, Iso Bead Designer and Pegboard Iso Lab, skin tones, any store’s colour family, or your own colour list (pasted, or a .csv or .xlsx file such as FIG’s colour counts).",
@@ -881,10 +882,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">FBF 0.1, made with Manifest 1.25. One file, no server: everything stays in this browser.</p>
+<p class="foot">FBF 0.2, made with Manifest 1.25. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* FBF: Fusebead Finder 0.1. Made with Manifest 1.25 (core 1.9).
+/* FBF: Fusebead Finder 0.2. Made with Manifest 1.25 (core 1.9).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -2062,6 +2063,33 @@ APP.onStart=()=>{
   $('listText').value=listText();
   txt('catWhen',`Catalog checked ${CAT.checked}: ${STORES.map(S=>ROWS[S.id].length+' at '+S.name).join(', ')}. Prices and stock change, so the store’s page has the last word.`);
 };
+/* ==== the ? help in pictures (Manifest's picture part draws them; the words fold up under them) ==== */
+{const{text:T,btn:B,soft:S,chip:C,tap:P,list:L,stack:K,color:O,page:D,icon:I,help:H}=PICS;
+H('t-cat',[
+  {cap:"Open a color.",alt:"Tap a family to unfold it, then tap a color to see its code and notes, open its page at the store, and set your bags.",show:[P(C('Blues')),P(O('#2457B8')),T('Code, store, bags')]},
+  {cap:"Bags to buy.",alt:"Bags to buy is Bags needed minus Bags owned.",show:[[T('Need 3'),I('minus',18),T('Own 1')],T('Buy 2')]},
+  {cap:"Colors are close.",alt:"Swatches are approximate, because beads look different on every screen. A striped circle means there is no screen color for that bead yet.",show:[[O('#2457B8','#2f62c4'),T('about')]]},
+  {cap:"Check the store.",alt:"The catalog is only as fresh as the date shown. The store’s own page has today’s price and stock.",show:[I('calendar',26),I('link',26)]}
+]);
+H('t-sch',[
+  {cap:"Pick colors.",alt:"Pick a Scheme: shades of one color, a palette from a bead app, a store’s color family, or your own list.",show:[S('Scheme'),O('#9b1c31','#D7262E','#f0757b','#fbc4c8')]},
+  {cap:"Pick a store.",alt:"Pick the store to Buy from. The app finds the closest bead there for each color and says how close it is.",show:[S('Buy from'),[O('#D7262E'),T('≈'),O('#d2333a')]]},
+  {cap:"Not quite? Swap.",alt:"Swap shows the next-closest beads. Leave out drops a color.",show:[K([S('Swap'),O('#d2333a','#c9414b')],[S('Leave out'),I('x',20)])]},
+  {cap:"Save the order.",alt:"Set the bags for each bead, then tap Save as an Order.",show:[[O('#D7262E'),T('2 bags')],P(B('Save as an Order'))]},
+  {cap:"From FIG?",alt:"In FIG’s Export, open Lists, choose the color counts, and copy the list. Here, choose My color list and paste it.",show:[[T('FIG'),S('Copy')],[S('My colour list'),I('paste',22)]]}
+]);
+H('t-ord',[
+  {cap:"Open an order.",alt:"Tap an order to open it. The app never places an order: you add each bag to the store’s cart yourself.",show:[P(T('Order 1')),K(T('Red, 2 bags'),T('Blue, 1 bag'))]},
+  {cap:"Buy, then tick.",alt:"Buy opens the bag’s page in a new tab. Tick In the cart so you know where you’ve got to.",show:[P(B('Buy')),I('link',24),L({on:'In the cart'})]},
+  {cap:"Cost is a guess.",alt:"Costs are estimates from the catalog’s date. The store’s cart has the real total, with tax and shipping.",show:[[I('money',26),T('about')],T('The cart is right')]},
+  {cap:"Send it on.",alt:"Set Bags Needed copies the order into the Catalog. Save list downloads it as a CSV file.",show:[[S('Set Bags Needed'),S('Save list')],I('page',26)]}
+]);
+H('t-xls',[
+  {cap:"Save a spreadsheet.",alt:"Tap the button to save the whole catalog as a spreadsheet, with a tab for each store and your bag counts filled in.",show:[P(I('save',26)),D('Beads')]},
+  {cap:"Open it anywhere.",alt:"It opens in Excel, Google Sheets, Numbers, and LibreOffice.",show:[D('Beads'),[I('computer',26),I('phone',26)]]},
+  {cap:"Bring counts back.",alt:"To bring edited counts back, use Open my bead sheet under My Counts and Colors in the Catalog.",show:[[I('pencil',22),D('Beads')],S('Open my bead sheet')]}
+]);
+}
 /* ==== APP CODE END ==== */
 
 start();
