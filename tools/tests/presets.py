@@ -1,9 +1,9 @@
-"""Checks for the presets (1.26, Kit request 13): python3 tests/presets.py (after node build.js; needs Node, and Playwright with Chromium).
+"""Checks for the presets (1.27, Kit request 13): python3 tests/presets.py (after node build.js; needs Node, and Playwright with Chromium).
 Each preset makes an app that opens clean at phone and computer sizes, in light and dark; the live example plays a whole game in a
 room, with a reload and a drop-out; the over-days example plays on one device and through a pretend Google Sheet; and the page
 starts from each preset, switches Playing Together, and keeps a game's own code.
     RELAY=ws://127.0.0.1:8787 python3 tests/presets.py     plays the room through a relay running here (see tests/rooms.py)"""
-import functools, http.server, json, os, pathlib, subprocess, tempfile, threading, time, urllib.parse
+import functools, http.server, json, os, pathlib, re, subprocess, tempfile, threading, time, urllib.parse
 from playwright.sync_api import sync_playwright
 
 KIT = pathlib.Path(__file__).resolve().parent.parent
@@ -26,6 +26,10 @@ listed = node('presets').stdout
 check([l.split()[0] for l in listed.splitlines()] == IDS, 'cli.js presets lists the five')
 r = node('new', '--preset', 'nope', str(TMP / 'x.html')); check(r.returncode and 'There is no preset' in r.stderr and not (TMP / 'x.html').exists(), 'an unknown preset stops with a plain message')
 for i in IDS: check(node('new', '--preset', i, str(TMP / f'{i}.html')).returncode == 0, f'cli.js makes {i}')
+LIVE = (TMP / 'live.html').read_text(); SHARED = 'wss://manifest-rooms.'
+check(LIVE.count(SHARED) > 0, 'a live game carries the shared relay')
+if not RELAY:   # the shared relay takes only the real site, so here the room runs between tabs
+    (TMP / 'live.html').write_text(re.sub(r'wss://manifest-rooms\.[a-z0-9.-]+', '', LIVE))
 if RELAY:
     s = json.loads(node('presets', 'live').stdout); s['rooms'] = {'max': 12, 'relay': RELAY}; (TMP / 'live.json').write_text(json.dumps(s)); node('new', str(TMP / 'live.json'), str(TMP / 'live.html'))
 HAS = {i: (TMP / f'{i}.html').read_text() for i in IDS}
@@ -45,6 +49,11 @@ NAMED = "[...document.querySelectorAll('#panel input')].filter(e=>!(e.labels&&e.
 def fits(p, where):
     a, b, c = p.evaluate(SMALL), p.evaluate(WIDE) or p.evaluate("(e=>e.scrollWidth>e.clientWidth?['scrolls sideways']:[])(document.querySelector('#panel'))"), p.evaluate(NAMED); check(not a and not b and not c, f'{where}: fits 380 px, 44 px targets, labelled boxes {a or ""}{b or ""}')
 
+def pics(p, name):
+    how = p.locator('#panel details', has_text='How to Play').first; p.wait_for_timeout(200)
+    if how.get_attribute('open') is None: how.locator('summary').first.click(); p.wait_for_timeout(200)
+    check(how.locator('.pk-pic').count() == 4 and how.locator('.pk-words').count() == 1, f'{name}: How to Play is four pictures, with the words under them'); fits(p, f'{name}, How to Play'); shot(p, f'{name}-how')
+
 with sync_playwright() as pw:
     br = pw.chromium.launch()
     for i in IDS:
@@ -59,7 +68,7 @@ with sync_playwright() as pw:
     # ---------- live: around one device, then a room ----------
     c = br.new_context(viewport={'width': 380, 'height': 800}, has_touch=True); h = page(c); nets = []
     h.on('websocket', lambda s: nets.append(s.url)); h.on('request', lambda q: nets.append(q.url) if not q.url.startswith(BASE) else None)
-    h.goto(BASE + 'live.html'); tap(h, 'Play'); fits(h, 'live, start'); shot(h, 'live-start'); tap(h, 'Play on This Device')
+    h.goto(BASE + 'live.html'); pics(h, 'live'); tap(h, 'Play'); fits(h, 'live, start'); shot(h, 'live-start'); tap(h, 'Play on This Device')
     for n in range(7): tap(h, '+3')
     check('Player 1 wins!' in board(h), 'one device: a whole game'); tap(h, 'Play Again'); check('0 of 21' in board(h) and 'Player 2, it' in board(h), 'one device: play again, the next player starts')
     check(not nets, 'one device never touches the network')
@@ -83,7 +92,7 @@ with sync_playwright() as pw:
 
     # ---------- over days: one device ----------
     c = br.new_context(viewport={'width': 380, 'height': 800}, has_touch=True); p = page(c); nets = []; p.on('request', lambda q: nets.append(q.url) if not q.url.startswith(BASE) else None)
-    p.goto(BASE + 'days.html'); tap(p, 'Play'); fits(p, 'days, start'); tap(p, 'Start a Family'); fits(p, 'days, new family'); shot(p, 'days-new')
+    p.goto(BASE + 'days.html'); pics(p, 'days'); tap(p, 'Play'); fits(p, 'days, start'); tap(p, 'Start a Family'); fits(p, 'days, new family'); shot(p, 'days-new')
     p.fill('#fam', 'The Oaks'); p.fill('#nick', 'Ann'); tap(p, 'Next'); check('on this device only' in board(p), 'the keeper sees where the moves go'); tap(p, 'I Promise'); wait(p, 'Waiting for a second')
     tap(p, 'Add a Player Here'); p.fill('#nick', 'Bob'); tap(p, 'Add'); wait(p, 'Ann, it’s your turn')
     for n in range(3): tap(p, '+3'); wait(p, f'{3*n+3} of 21')

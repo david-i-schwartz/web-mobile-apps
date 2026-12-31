@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Manifest (formerly HTML App Generator) from the command line, for Claude or any other AI (or a person) working on a computer.
      node cli.js new spec.json app.html             make an app from a spec
-     node cli.js presets                            list the setups a new app or game can start from (1.26)
+     node cli.js presets                            list the setups a new app or game can start from (1.27)
      node cli.js new --preset live game.html        make an app or game from one of them
      node cli.js presets live                       print that one's spec, to change and use with new
      node cli.js upgrade old-app.html app.html      remake an app on this core, keeping its spec and APP regions

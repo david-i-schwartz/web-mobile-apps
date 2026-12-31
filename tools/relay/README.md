@@ -6,9 +6,9 @@ It runs on the owner's own Cloudflare account, on the free Workers plan, as the 
 
 ## Put it online
 
-In the Cloudflare dashboard: **Workers & Pages**, **Create application**, **GitHub**, this repository. Set the root directory to `tools/relay`. The Worker's name must be `manifest-rooms`, as in `wrangler.jsonc`. After that, each push to `main` puts the newest version online. No key or token goes in this repository (house rule N7).
+It has been online since 31 December 2026, at `wss://manifest-rooms.david-i-schwartz.workers.dev`. The owner's AI assistant uploaded it through the Cloudflare connector, with the settings in `wrangler.jsonc`. It isn't linked to GitHub, so a change here goes online only when someone uploads it again, the same way or with `npx wrangler deploy` in this folder. No key or token goes in this repository (house rule N7).
 
-Then put the Worker's address, starting with `wss://`, in `ROOMS_RELAY` in `generate.js`, and release Manifest.
+If the address changes, put the new one, starting with `wss://`, in `ROOMS_RELAY` in `generate.js`, and release Manifest.
 
 ## Test it
 

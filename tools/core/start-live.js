@@ -80,4 +80,10 @@ function act(a){
   else if(a==='again'&&mode!=='player'&&again(G))changed()}
 GAME.action=act;
 GAME.state=()=>({mode,screen,G});
+/* How to Play as pictures; the words below fold up under them */
+GAME.pics=()=>[
+  {cap:'Open a room',alt:'One player opens a room and reads out its 5-letter code.',show:[PICS.btn('Open a Room'),PICS.say('ABCDE')]},
+  {cap:'Everyone else joins',alt:'Everyone else types the code on their own device to join.',show:[PICS.field('ABCDE'),PICS.btn('Join')]},
+  {cap:'Add 1, 2, or 3',alt:'On your turn, add 1, 2, or 3 to the total.',show:[PICS.text('12'),PICS.tap(PICS.btn('+3')),PICS.text('15')]},
+  {cap:'Reach 21 to win',alt:'Whoever reaches 21 wins.',show:[PICS.text('19'),PICS.btn('+2'),[PICS.text('21'),PICS.icon('star',26)]]}];
 GAME.how=()=>'<p>Take turns adding 1, 2, or 3 to the total. Whoever reaches 21 wins.</p><p>To play on your own devices, one player opens a room and reads out its 5-letter code. Everyone else joins with it. The room ends when that player closes it.</p>';

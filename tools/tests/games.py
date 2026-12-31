@@ -411,12 +411,12 @@ with sync_playwright() as p:
         route.fulfill(status=200, content_type='application/json', body=json.dumps(body))
     c = b.new_context(viewport={'width': 800, 'height': 600}); c.route('https://script.google.com/**', fake_sheet)
     pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(KEEPG); pg.wait_for_timeout(300)
-    r = pg.evaluate('''async()=>{const K=__K,id=K.newId(16),key=K.newKey();
+    r = pg.evaluate(r'''async()=>{const K=__K,id=K.newId(16),key=K.newKey();
       await K.open({id,key,kind:'local'});await K.put({hi:1});await K.put({hi:2});
       const got=await K.get(0),raw=await K.rows(0);
       const link=K.invite('https://example.org/g/',{n:'Fam'}),back=K.readInvite(link);
       const bad=K.readInvite('https://example.org/g/#j=nope');
-      return{got:got.map(x=>x.data.hi),seq:got.map(x=>x.seq),raw:raw[0][1].includes('hi'),back:back&&back.f===id&&back.k===key&&back.o.n==='Fam',bad,
+      return{got:got.map(x=>x.data.hi),seq:got.map(x=>x.seq),raw:[raw[0][1],...raw[0][1].split(/[^\w+\/=-]+/).map(p=>{try{return atob(p.replace(/-/g,'+').replace(/_/g,'/'))}catch(e){return''}})].some(t=>t.includes('"hi"')),back:back&&back.f===id&&back.k===key&&back.o.n==='Fam',bad,
         keys:Object.keys(localStorage).filter(k=>k.startsWith('keepg:ev:')).length,
         script:K.script(),good:K.goodUrl('https://script.google.com/macros/s/AB/exec'),evil:K.goodUrl('https://evil.example/exec')}}''')
     check(r['got'] == [1, 2] and r['seq'] == [1, 2], f'on one phone: put adds rows and get reads them back in order ({r["got"]})')

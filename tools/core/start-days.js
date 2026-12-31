@@ -112,5 +112,11 @@ GAME.action=act;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='board')pull(true)});
 setInterval(()=>{if(!document.hidden&&screen==='board'&&F&&F.kind==='sheet')pull(true)},60000);
 GAME.state=()=>({screen,G});
+/* How to Play as pictures; the words below fold up under them */
+GAME.pics=()=>[
+  {cap:'Start a family',alt:'One player, the keeper, starts the family and sends everyone the invite link.',show:[PICS.btn('Start a Family'),[PICS.icon('link',26),PICS.icon('people',28)]]},
+  {cap:'Add 1, 2, or 3',alt:'On your turn, add 1, 2, or 3 to the total.',show:[PICS.text('12'),PICS.tap(PICS.btn('+3')),PICS.text('15')]},
+  {cap:'Take your time',alt:'There is no hurry: a turn can wait for days.',show:[PICS.icon('calendar',28),PICS.btn('+1')]},
+  {cap:'Reach 21 to win',alt:'Whoever reaches 21 wins.',show:[PICS.text('19'),PICS.btn('+2'),[PICS.text('21'),PICS.icon('star',26)]]}];
 GAME.how=()=>'<p>Take turns adding 1, 2, or 3 to the total. Whoever reaches 21 wins.</p><p>There’s no hurry: a turn can wait for days. The keeper starts the family, and sends everyone the invite link.</p>';
 GAME.sections=[{id:'privacy',title:'Where Your Moves Are Kept',html:'<p>The keeper chooses: on one device, or in a Google Sheet in the keeper’s own account. The game contacts only that Sheet, and nothing until you’ve seen where it is.</p><p>Everything is locked with a family key before it’s sent. The key travels only in the invite link, so send that to family only. The keeper holds the key too, so this is a promise, not a vault.</p><p>Moves stay until the keeper deletes the Sheet, which ends the family for everyone. Leaving a family makes this device forget it.</p>'}];
