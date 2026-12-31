@@ -2,18 +2,20 @@
     python3 tests/rooms.py                      rooms between tabs (needs Node, and Playwright with Chromium)
     RELAY=ws://127.0.0.1:8787 python3 tests/rooms.py     and through a relay running here: in relay/, run
         npx wrangler dev --port 8787 --var "ORIGINS:http://127.0.0.1:8900"
-PORT (8900) is where this test serves the game: the relay must allow that address."""
+PORT (8900) is where this test serves the game: the relay must allow that address.
+For the live relay, which takes only the real site, set SITE too: the browser then shows the test game as a page of that
+site (nothing is published). Use RELAY=wss://<the relay> SITE=https://david-i-schwartz.github.io"""
 import functools, http.server, json, os, pathlib, subprocess, tempfile, threading
 from playwright.sync_api import sync_playwright
 
 KIT = pathlib.Path(__file__).resolve().parent.parent
 TMP = pathlib.Path(tempfile.mkdtemp())
-RELAY, PORT = os.environ.get('RELAY', ''), int(os.environ.get('PORT', '8900'))
+RELAY, PORT, SITE = os.environ.get('RELAY', ''), int(os.environ.get('PORT', '8900')), os.environ.get('SITE', '')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Quiet, directory=str(TMP)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = f'http://127.0.0.1:{PORT}/g.html'
+URL = SITE + '/rooms-check.html' if SITE else f'http://127.0.0.1:{PORT}/g.html'
 fails = []
 def check(ok, what):
     print(('ok ' if ok else 'FAIL ') + what)
@@ -34,21 +36,25 @@ subprocess.run(['node', str(KIT / 'build-parts.js'), str(parts), str(TMP / 'g.ht
 def got(p, js, ms=6000):
     try: p.wait_for_function(js, timeout=ms); return True
     except Exception: return False
+def context(b):
+    c = b.new_context()
+    if SITE: c.route(SITE + '/**', lambda r: r.fulfill(path=str(TMP / 'g.html'), content_type='text/html') if '/rooms-check.html' in r.request.url else r.abort())
+    return c
 has = lambda n, more='true': f"L.some(e=>e[0]==='{n}'&&{more})"
 
 def run(b, way):
     print(f'-- {way}')
     errors, socks = [], []
-    shared = b.new_context()
+    shared = context(b)
     def page():
-        p = (shared if way == 'tabs' else b.new_context()).new_page()
+        p = (shared if way == 'tabs' else context(b)).new_page()
         p.on('pageerror', lambda e: errors.append(str(e))); p.on('websocket', lambda w: socks.append(w.url))
         p.goto(URL); return p
     h, a, c = page(), page(), page()
     w = json.dumps(way)
     check(h.evaluate(f"(()=>{{try{{R.host({{way:{w},on:ON}});return false}}catch(e){{return /N2/.test(e.message)}}}})()"), 'a room can’t open before the notice is agreed to')
     n = h.evaluate(f"R.notice('nicknames',{w})")
-    check('nicknames' in n and (('127.0.0.1:' in n) if way == 'relay' else ('Nothing leaves this computer' in n)), 'the notice says what goes and where')
+    check('nicknames' in n and ((RELAY.split('//')[-1] in n) if way == 'relay' else ('Nothing leaves this computer' in n)), 'the notice says what goes and where')
     check(not socks, 'nothing touches the network before a room is opened')
     h.evaluate(f"R.agree();R.host({{way:{w},on:ON}})")
     check(got(h, has('open')), 'the host opens a room'); code = h.evaluate('R.code')
@@ -87,7 +93,7 @@ with sync_playwright() as p:
     run(b, 'tabs')
     if RELAY: run(b, 'relay')
     else: print('No RELAY given, so rooms were checked between tabs only.')
-    pg = b.new_page(); pg.goto(URL + '#room=bcdfg'); check(pg.evaluate('R.invited()') == 'BCDFG', 'an invite link carries the code')
+    pg = context(b).new_page(); pg.goto(URL + '#room=bcdfg'); check(pg.evaluate('R.invited()') == 'BCDFG', 'an invite link carries the code')
     if RELAY:
         pg.evaluate("const O=WebSocket;window.WebSocket=function(u){return new O('ws://127.0.0.1:9/')}"); pg.evaluate("R.agree();R.host({way:'relay',on:ON})")
         check(got(pg, has('closed', "/can’t be reached. You can still play around one device/.test(e[2])"), 15000), 'with the relay switched off, it says so and offers one-device play (N1)')
