@@ -16,10 +16,10 @@
  "name": "Vortex",
  "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
  "description": "",
- "version": "0.2",
+ "version": "0.2.1",
  "date": "1 January 2027",
  "accent": "#B5432A",
- "story": "The Vortex has swallowed the Starway. You are its last mail pilot, and you have one letter to deliver: to the Vortex.",
+ "story": "The Vortex has swallowed the Starway. You are Jason Delmar, its last mail pilot, and you have one letter to deliver: to the Vortex.",
  "canvasLabel": "A side-view space adventure. Messages from the aliens appear as text over it.",
  "playLabel": "Play",
  "orientation": "both",
@@ -86,13 +86,14 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2.1, 1 January 2027. The pilot has a name: Jason Delmar.",
   "Version 0.2, 1 January 2027. The first four aliens from Dave’s own pictures. Sizzlezorm and a blue Trinoid throw you up high, Linve takes the Quorum’s place, and Gustrall charges at you near the end of Copper Moon.",
   "Version 0.1.1, 1 January 2027. The first version on Dave’s Interesting Stuff. It plays the same as 0.1.",
   "Version 0.1, 31 December 2026. The first playable version: four stages (two kinds of ground adventure, one flight, and a finale), four friendly aliens, six hostile ones, and two big encounters. The aliens are stand-ins until their real pictures arrive."
  ],
  "credits": [
   "Game idea by Dave Schwartz. Built by Dave Schwartz with Claude, an AI from Anthropic.",
-  "Sizzlezorm, the Trinoid, Linve, and Gustrall are characters by Eugene Demaitre, used with permission.",
+  "Jason Delmar, Sizzlezorm, the Trinoid, Linve, and Gustrall are characters by Eugene Demaitre, used with permission.",
   "The other characters are made up for this game. Those four aliens are pictures supplied by Dave Schwartz. Everything else you see is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere."
  ],
  "license": "GPL-3.0",
@@ -356,7 +357,7 @@ body.talking #touch{visibility:hidden}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* VORTEX: Vortex 0.2. Made with Manifest 1.28 (game core 0.10).
+/* VORTEX: Vortex 0.2.1. Made with Manifest 1.28 (game core 0.10).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1549,7 +1550,7 @@ function readMap(st){const rows=Array(st.rows).fill('');let w=0;
 
 /* ---------- what the aliens say ---------- */
 const TALK={
-ooma:[{who:'ooma',text:'Mail pilot! I am Ooma. I glow, I float, and I worry.'},{who:'ooma',text:'The Vortex has swallowed the Starway, and your letter is addressed to the middle of it.'},{who:'ooma',text:'Zap what bites. But not every strange thing is an enemy, so when somebody has something to say, stop and talk.'}],
+ooma:[{who:'ooma',text:'Mail pilot! You must be Jason Delmar. I am Ooma. I glow, I float, and I worry.'},{who:'ooma',text:'The Vortex has swallowed the Starway, and your letter is addressed to the middle of it.'},{who:'ooma',text:'Zap what bites. But not every strange thing is an enemy, so when somebody has something to say, stop and talk.'}],
 oomaAgain:[{who:'ooma',text:'Mub is asleep in the pass ahead. Mub loves moonfruit. There are three between here and there.'}],
 mubNo:n=>[{who:'mub',text:'Mmmub. Mub is a bed. Mub is also in the way.',opts:[
   {label:'Please move?',then:[{who:'mub',text:'Beds do not move. Beds are moved BY things. Such as moonfruit. Mub needs three, and you have '+n+'.'}]},
@@ -1560,7 +1561,7 @@ sizzlezorm:[{who:'sizzlezorm',text:'I am Sizzlezorm. My arms are always up. It i
   {label:'Yes, please',then:[{who:'sizzlezorm',text:'Good answer! Jump on my head, and up you go.'}]},
   {label:'Is it safe?',then:[{who:'sizzlezorm',text:'The going up is very safe. Jump on my head when you are ready.'}]}]}],
 sizzlezormAgain:[{who:'sizzlezorm',text:'Jump on my head! Also, mind Gustrall, past the gaps. Gustrall charges first and reads the address later.'}],
-halt:[{who:'gustrall',text:'HALT! I am Gustrall, and nobody passes Gustrall. Especially not MAIL.'},{who:'gustrall',text:'I shall now lower my antlers and run at you. This is a courtesy warning.'}],
+halt:[{who:'gustrall',text:'HALT! I am Gustrall, and nobody passes Gustrall. Not even the famous Jason Delmar. Especially not with MAIL.'},{who:'gustrall',text:'I shall now lower my antlers and run at you. This is a courtesy warning.'}],
 yield:[{who:'gustrall',text:'Oof. Enough! Excellent aim. Terrible manners. I like you.'},{who:'gustrall',text:'One of my antlers is a chimney, you know. It makes me cross. Your ship is just ahead, pilot. Pass.'}],
 gusAgain:[{who:'gustrall',text:'I am guarding this spot from everyone who is not you.'}],
 linve:[{who:'linve',text:'My name is F’v’byxl Tdyn’v. You may say Linve. Everybody gives up and says Linve.'},
@@ -1576,7 +1577,7 @@ rage:[{who:'unread',text:'EVERYTHING IS ADDRESSED TO SOMEONE ELSE. I TAKE IT ALL
 calm:[{who:'unread',text:'My seals are gone. You have won. Why are you still standing there?',opts:[
   {label:'Hand over the letter',then:[{who:'unread',text:'It has my name on it. It has MY name on it.'}]},
   {label:'Read it aloud',then:[{who:'unread',text:'“Dear Vortex, we never wrote because we thought you were only weather. We are sorry. How are you?”'}]}]},
-  {who:'unread',text:'I am... better. Here, have your Starway back. All of it. I only wanted some mail.'}]};
+  {who:'unread',text:'I am... better. Here, have your Starway back. All of it. I only wanted some mail. Thank you, Jason Delmar.'}]};
 
 /* ---------- what is kept in this browser, tidied as it is read ---------- */
 const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
