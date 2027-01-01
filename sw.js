@@ -3,10 +3,10 @@
    An app's own sw.js looks after its folder once that app has been opened online; this one covers the rest.
    Online, a page comes from the network, so it's the newest. With no answer after WAIT ms, or no connection, it comes from the saved copy.
    Requests to other sites are never touched. */
-const NAME='dis-offline',WAIT=3000,APPS=["fig","big","tig","generator","iso-lab","milspeak","smils","torah-tutor","torah-teacher","seventh","shards","hex-cubes","iso-designer","year-planner","handbook","ipar","jam","shed","viz","z3","shopping-list","chores","rec","hja","turkey","miko","last-call","pablo","fbf","h4ckc0rps-studio","path","kyf","tfg","five-oclock","crypt","no-cairns","rit-cv-guide","fead","travel","semester-schedule","semester-setup","gccis-seed-grant","tell","six-at-the-scene","todoify","honeydo","where-were-we"];
+const NAME='dis-offline',WAIT=3000,APPS=["fig","big","tig","generator","iso-lab","milspeak","smils","torah-tutor","torah-teacher","seventh","shards","hex-cubes","iso-designer","year-planner","handbook","ipar","jam","shed","viz","z3","shopping-list","chores","rec","hja","turkey","miko","last-call","pablo","fbf","h4ckc0rps-studio","path","kyf","tfg","five-oclock","crypt","vortex","no-cairns","rit-cv-guide","fead","travel","semester-schedule","semester-setup","gccis-seed-grant","tell","six-at-the-scene","todoify","honeydo","where-were-we"];
 /* each file, and a mark made from its contents: only files that changed are fetched again, and each download is checked against its mark */
 const FILES={
- "./": "5302372dee85",
+ "./": "2137aa483875",
  "./manifest.webmanifest": "fb02c15ca2a7",
  "./icon-192.png": "70989e243179",
  "./icon-512.png": "2f71a8a6f6da",
@@ -17,7 +17,7 @@ const FILES={
  "./cyber-games/": "fb670caaeb75",
  "./family-games/": "9c067d3e1444",
  "./general-apps/": "600a3c5e4cf3",
- "./general-games/": "26e94af6a55d",
+ "./general-games/": "20d34cef65c8",
  "./make/": "9e58842f5bec",
  "./reference/": "a7a91301be2c",
  "./rit-stuff/": "5dbc6e621a5b",
@@ -199,6 +199,11 @@ const FILES={
  "./crypt/icon-192.png": "08c04c54b29f",
  "./crypt/icon-512.png": "c03494098b92",
  "./crypt/apple-touch-icon.png": "7fae6d3c3f27",
+ "./vortex/": "ea85f01ab86e",
+ "./vortex/manifest.webmanifest": "1f2e3fba1afd",
+ "./vortex/icon-192.png": "f8a3f6f9ecba",
+ "./vortex/icon-512.png": "20b81663a630",
+ "./vortex/apple-touch-icon.png": "65336e3666e8",
  "./no-cairns/": "d13c7964dc1d",
  "./no-cairns/manifest.webmanifest": "8f80e6c7f1f6",
  "./no-cairns/icon-192.png": "d7e0772556a7",

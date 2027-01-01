@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#B5432A">
+<meta name="generator" content="Manifest 1.28">
+<title>Vortex</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5432A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EVORT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "kind": "game",
+ "code": "VORTEX",
+ "name": "Vortex",
+ "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
+ "description": "",
+ "version": "0.1.1",
+ "date": "1 January 2027",
+ "accent": "#B5432A",
+ "story": "The Vortex has swallowed the Starway. You are its last mail pilot, and you have one letter to deliver: to the Vortex.",
+ "canvasLabel": "A side-view space adventure. Messages from the aliens appear as text over it.",
+ "playLabel": "Play",
+ "orientation": "both",
+ "layout": {
+  "deck": 160,
+  "float": 8,
+  "keys": 10
+ },
+ "look": {
+  "light": {
+   "bg": "#2A1838",
+   "panel": "#FFF4DD",
+   "ink": "#2A1838",
+   "muted": "#6A5568",
+   "accent": "#B5432A",
+   "btn": "#2A1838",
+   "btnInk": "#FFF4DD",
+   "line": "rgba(42,24,56,.24)",
+   "pad": "rgba(255,244,221,.95)",
+   "padInk": "#2A1838",
+   "padLine": "rgba(42,24,56,.5)"
+  },
+  "dark": {
+   "bg": "#150C20",
+   "panel": "#221530",
+   "ink": "#FFF0D6",
+   "muted": "#CDB9C4",
+   "accent": "#FFA766",
+   "btn": "#FFC65C",
+   "btnInk": "#2A1838",
+   "line": "rgba(255,240,214,.25)",
+   "pad": "rgba(34,21,48,.95)",
+   "padInk": "#FFF0D6",
+   "padLine": "rgba(255,240,214,.5)"
+  }
+ },
+ "controls": {
+  "stick": true,
+  "buttons": [
+   {
+    "id": "J",
+    "label": "JUMP",
+    "bg": "#FFC65C",
+    "ink": "#2A1838"
+   },
+   {
+    "id": "F",
+    "label": "ZAP",
+    "bg": "#4FC4B8",
+    "ink": "#10272B"
+   }
+  ],
+  "pad": null,
+  "swipe": null,
+  "start": "stick"
+ },
+ "music": true,
+ "hud": {
+  "wide": false,
+  "progress": {
+   "label": "Copper Moon",
+   "aria": "How far through the stage"
+  }
+ },
+ "make": null,
+ "changes": [
+  "Version 0.1.1, 1 January 2027. The first version on Dave’s Interesting Stuff. It plays the same as 0.1.",
+  "Version 0.1, 31 December 2026. The first playable version: four stages (two kinds of ground adventure, one flight, and a finale), four friendly aliens, six hostile ones, and two big encounters. The aliens are stand-ins until their real pictures arrive."
+ ],
+ "credits": [
+  "Game idea by Dave Schwartz. Built by Dave Schwartz with Claude, an AI from Anthropic.",
+  "The characters are made up for this game. Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere."
+ ],
+ "license": "GPL-3.0",
+ "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/vortex/",
+ "oldCodes": [],
+ "key": "vortex:",
+ "oldKeys": [],
+ "core": "0.10",
+ "generator": "1.28"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.28 (game core 0.10). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.9: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;font:17px/1.45 var(--font);color:var(--ink)}
+#c{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
+.hide{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
+padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+.ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
+#progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* game core 0.8 (Kit request 22): while a phone's keyboard is open, the top bar and the menus keep to the part of the screen above it */
+body.typing #hud{top:var(--kb-top,0px)}
+body.typing #overlay{top:var(--kb-top,0px);bottom:var(--kb-under,0px)}
+body.typing #touch:not(.hide),body.typing #pad{visibility:hidden}
+body.typing #joyZone,body.typing .tb,body.typing .pb{pointer-events:none}
+
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
+#touch{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;display:none}
+body.touch #touch:not(.hide){display:block}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
+.joy{position:absolute;border-radius:50%;pointer-events:none}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+#joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
+#joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
+#joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joyZone.idle .joy{opacity:.6}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
+.tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{filter:saturate(.5) brightness(.8)}   /* 0.4.1: solid, so the play area doesn't show through (was opacity .6) */
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* the panel for the menu, pause and the game's own screens */
+#overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;align-items:center;justify-content:center;
+padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
+#overlay[hidden]{display:none}
+#overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
+.panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+/* 0.10: the app's logo to the left of its title, their middles level however many lines the title takes. A longer title wraps under the title, not under the logo */
+.panel .logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:0 0 0 calc(var(--ls) + 12px);display:flex;flex-direction:column;justify-content:center;background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
+.b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+/* game core 0.4.2 (Kit request 5): a switched-off button looks switched off */
+.b:disabled,.b[aria-disabled="true"]{opacity:.5;border-style:dashed;cursor:not-allowed}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
+.links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
+.links li{margin:0 0 8px}
+.links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
+.links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+
+/* 1.18: the site's ribbon sits above the menu, the pause screen and the end screens, never over play */
+body.playing #ribbon.in-game{display:none}
+#ribbon.in-game~#overlay{padding-top:calc(64px + var(--sat))}
+/* ---------- picture instructions (picture part 1.0): core/pics.js draws them ---------- */
+.pk{--pa:var(--btn,var(--accent));--pai:var(--btnInk,var(--accent-ink,#fff));--pe:var(--edge,var(--line));display:grid;gap:10px;margin:2px 0 10px;color:var(--ink);text-align:left}
+.pk.pk-screen{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk.pk-rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px}
+.pk .pk-pic{margin:0;min-width:0}
+.pk .pk-pic canvas{position:static;display:block;width:100%;height:auto;touch-action:auto;border-radius:14px;border:2px solid var(--ink)}
+.pk .pk-pic figcaption{font-weight:800;font-size:16px;line-height:1.25;text-align:center;color:var(--ink);margin:4px 0 0}
+.pk .pk-row1{display:grid;gap:6px;align-content:start;padding:7px 10px 9px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.pk .pk-row1 figcaption{text-align:left;font-size:15px;margin:0}
+.pk .pk-vi{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;min-height:36px;font-size:14px;font-weight:400;line-height:1.25}
+.pk .pk-vi span,.pk .pk-vi i,.pk .pk-vi b{font-style:normal;box-sizing:border-box}
+.pk .pk-i{display:block;flex:none}
+.pk .pk-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.pk .pk-to{display:flex;flex:none;color:var(--accent)}
+.pk .pk-t{overflow-wrap:anywhere}
+.pk .pk-gone{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.pk .pk-f{border:1.5px solid var(--pe);border-radius:7px;background:var(--bg);padding:5px 7px;min-height:30px}
+.pk .pk-cur{display:inline-block;width:2px;height:14px;margin-left:1px;vertical-align:-2px;background:var(--pa)}
+.pk .pk-b1,.pk .pk-b2{display:inline-flex;align-items:center;gap:4px;min-height:30px;border-radius:99px;padding:4px 11px;font-weight:700;border:1.5px solid var(--pa);background:var(--pa);color:var(--pai)}
+.pk .pk-b2{background:transparent;color:var(--ink);border-color:var(--pe)}
+.pk .pk-b1 .pk-i,.pk .pk-b2 .pk-i{width:19px;height:19px}
+.pk .pk-ch{display:inline-flex;align-items:center;gap:4px;min-height:28px;border:1px solid var(--pe);background:var(--chip,transparent);border-radius:99px;padding:3px 9px}
+.pk .pk-ch .pk-i{color:var(--accent)}
+.pk .pk-tap{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:3px 7px;border:2.5px solid var(--pa);border-radius:10px;box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--pa);margin:3px}
+.pk .pk-li{display:grid;gap:5px;min-width:0}
+.pk .pk-row2{display:flex;align-items:center;gap:6px;min-width:0}
+.pk .pk-ck{display:inline-flex;align-items:center;justify-content:center;flex:none;width:17px;height:17px;border-radius:4px;border:1.5px solid var(--pe)}
+.pk .pk-ck.on{background:var(--pa);border-color:var(--pa);color:var(--pai)}
+.pk .pk-key{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;padding:3px 8px;border-radius:6px;border:1.5px solid var(--ink);border-bottom-width:4px;font-weight:800}
+.pk .pk-say{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border-radius:12px 12px 12px 2px;background:var(--ink);color:var(--panel);font-weight:700}
+.pk .pk-cols{display:inline-flex;gap:3px}
+.pk .pk-cols i{width:20px;height:20px;border-radius:50%;border:1px solid var(--pe)}
+.pk .pk-sl{position:relative;display:inline-block;width:84px;height:24px;margin:0 10px}
+.pk .pk-sl::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:4px;background:var(--pe)}
+.pk .pk-sl i{position:absolute;top:2px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--pa)}
+.pk .pk-tg{position:relative;display:inline-block;width:42px;height:24px;border-radius:99px;border:2px solid var(--pe)}
+.pk .pk-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--pe)}
+.pk .pk-tg.on{background:var(--pa);border-color:var(--pa)}
+.pk .pk-tg.on i{left:auto;right:3px;background:var(--pai)}
+.pk .pk-pg{display:inline-grid;gap:4px;align-content:start;width:52px;min-height:58px;padding:6px 5px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg)}
+.pk .pk-pg b{font-size:10px;line-height:1.1;overflow:hidden}
+.pk .pk-pg i{height:2.5px;border-radius:2px;background:var(--muted)}
+.pk .pk-pg i:last-child{width:60%}
+.pk .pk-gr{display:inline-grid;gap:2px}
+.pk .pk-grr{display:flex;gap:2px}
+.pk .pk-grr i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.pk .pk-grr i.pk-no{box-shadow:inset 0 0 0 1px var(--line)}
+.pk .pk-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;scrollbar-width:none;overscroll-behavior-x:contain}
+.pk .pk-strip::-webkit-scrollbar{display:none}
+.pk .pk-strip>.pk-pic{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.pk .pk-strip figcaption{font-size:21px;margin:8px 0 0}
+.pk .pk-flip{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pk .pk-arr{flex:none;width:60px;height:52px;border-radius:16px;border:3px solid var(--ink);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.pk .pk-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pk .pk-dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
+.pk .pk-dots i.on{background:var(--ink)}
+details.pk-words{margin:2px 0 0;border:0}
+details.pk-words>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;font-size:15px;font-weight:700;line-height:1.3;color:var(--ink);cursor:pointer;list-style:none}
+details.pk-words>summary::-webkit-details-marker{display:none}
+details.pk-words>summary::after{content:"+";width:24px;text-align:center;font-size:22px;font-weight:700;color:var(--muted)}
+details.pk-words[open]>summary::after{content:"\2212"}
+@media (forced-colors:active){.pk canvas,.pk .pk-i{forced-color-adjust:auto}}
+/* ---- VORTEX's colours and buttons (from the spec) and its logo ---- */
+:root{--bg:#2A1838;--panel:#FFF4DD;--ink:#2A1838;--muted:#6A5568;--accent:#B5432A;--btn:#2A1838;--btnInk:#FFF4DD;--line:rgba(42,24,56,.24);--pad:rgba(255,244,221,.95);--padInk:#2A1838;--padLine:rgba(42,24,56,.5)}
+@media (prefers-color-scheme:dark){:root{--bg:#150C20;--panel:#221530;--ink:#FFF0D6;--muted:#CDB9C4;--accent:#FFA766;--btn:#FFC65C;--btnInk:#2A1838;--line:rgba(255,240,214,.25);--pad:rgba(34,21,48,.95);--padInk:#FFF0D6;--padLine:rgba(255,240,214,.5)}}
+:root{--logo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2220%22%20fill%3D%22%23B5432A%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cdefs%3E%3Cpath%20id%3D%22b%22%20d%3D%22M13.49%2041.91h0M21.61%2041.91h0M13.49%2043.94h0M21.61%2043.94h0M13.49%2045.97h0M21.61%2045.97h0M13.49%2048h0M21.61%2048h0M13.49%2050.03h0M21.61%2050.03h0M15.52%2052.06h0M19.58%2052.06h0M17.55%2054.09h0M27.7%2041.91h0M29.73%2041.91h0M31.76%2041.91h0M25.67%2043.94h0M33.79%2043.94h0M25.67%2045.97h0M33.79%2045.97h0M25.67%2048h0M33.79%2048h0M25.67%2050.03h0M33.79%2050.03h0M25.67%2052.06h0M33.79%2052.06h0M27.7%2054.09h0M29.73%2054.09h0M31.76%2054.09h0M37.85%2041.91h0M39.88%2041.91h0M41.91%2041.91h0M43.94%2041.91h0M37.85%2043.94h0M45.97%2043.94h0M37.85%2045.97h0M45.97%2045.97h0M37.85%2048h0M39.88%2048h0M41.91%2048h0M43.94%2048h0M37.85%2050.03h0M41.91%2050.03h0M37.85%2052.06h0M43.94%2052.06h0M37.85%2054.09h0M45.97%2054.09h0M50.03%2041.91h0M52.06%2041.91h0M54.09%2041.91h0M56.12%2041.91h0M58.15%2041.91h0M54.09%2043.94h0M54.09%2045.97h0M54.09%2048h0M54.09%2050.03h0M54.09%2052.06h0M54.09%2054.09h0M62.21%2041.91h0M64.24%2041.91h0M66.27%2041.91h0M68.3%2041.91h0M70.33%2041.91h0M62.21%2043.94h0M62.21%2045.97h0M62.21%2048h0M64.24%2048h0M66.27%2048h0M68.3%2048h0M62.21%2050.03h0M62.21%2052.06h0M62.21%2054.09h0M64.24%2054.09h0M66.27%2054.09h0M68.3%2054.09h0M70.33%2054.09h0M74.39%2041.91h0M82.51%2041.91h0M74.39%2043.94h0M82.51%2043.94h0M76.42%2045.97h0M80.48%2045.97h0M78.45%2048h0M76.42%2050.03h0M80.48%2050.03h0M74.39%2052.06h0M82.51%2052.06h0M74.39%2054.09h0M82.51%2054.09h0%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.91%22%2F%3E%3Cuse%20href%3D%22%23b%22%20stroke%3D%22%23B5432A%22%20stroke-width%3D%220.61%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#bJ{background:#FFC65C;color:#2A1838}
+#bF{background:#4FC4B8;color:#10272B}
+/* ==== APP CSS START ==== */
+/* Vortex: hearts and stamps in the top bar, the message box, and the stage list */
+#hearts,#stamps{flex:none;display:flex;align-items:center;gap:2px;height:34px;padding:0 8px;border-radius:12px;background:rgba(20,10,30,.62);color:#FFF0D6;font-weight:900;font-size:16px}
+#hearts .off{opacity:.25}
+#hud .ib{width:46px;height:46px}
+#fill{background:linear-gradient(90deg,#FFC65C,#E8603C)}
+#bJ,#bF{border-color:#FFF0D6}
+#talk{position:fixed;z-index:4;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;padding:0 calc(10px + var(--sar)) calc(12px + var(--sab)) calc(10px + var(--sal))}
+#talk[hidden],body:not(.playing) #talk{display:none}
+#talkIn{display:flex;gap:12px;background:var(--panel);color:var(--ink);border:3px solid var(--accent);border-radius:20px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#face{flex:none;width:76px;height:76px;border-radius:50%;background:#2A1838;border:3px solid var(--ink)}
+#talkMain{flex:1;min-width:0}
+#who{margin:0;font-weight:900;color:var(--accent);font-size:16px}
+#words{margin:2px 0 10px;font-size:18px;line-height:1.35;min-height:2.7em}
+#picks{display:flex;flex-wrap:wrap;gap:8px}
+#picks button{flex:1 1 130px;min-height:48px;border-radius:14px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:17px;padding:6px 12px}
+#picks button.go{background:var(--btn);color:var(--btnInk)}
+.stages{display:grid;gap:8px;margin:0 0 10px}
+.stages .b{text-align:left;min-height:56px;line-height:1.2}
+.stages small{display:block;font-weight:600;font-size:14px}
+body.talking #touch{visibility:hidden}
+@media (max-height:520px){#words{min-height:0;font-size:16px}#face{width:56px;height:56px}#talkIn{padding:9px}}
+/* ==== APP CSS END ==== */
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="VORTEX">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.HOME_HUB={"name":"Dave's Interesting Stuff","short":"DIS","url":"../","back":"../general-games/","how":"../install/","flag":"dis:in"};</script>
+</head>
+<body>
+<style id="ribbon-css">#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
+#ribbon *{box-sizing:border-box}#ribbon [hidden]{display:none!important}
+#ribbon.in-app{position:relative}#ribbon.in-game{position:fixed}
+#ribbon .rb-row{display:flex;align-items:center;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px}
+#ribbon.in-app .rb-row{max-width:1180px}
+#ribbon .rb-row>a,#ribbon .rb-row>button,#ribbon-share .rb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--rbi);font:650 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}
+#ribbon .rb-mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--rbm);font-size:15px}#ribbon .rb-mid b{color:var(--rbi)}
+#ribbon svg{width:20px;height:20px;flex:none;display:block}
+#ribbon .rb-row>button[aria-expanded="true"]{background:var(--rbi);color:var(--rb)}
+#ribbon .rb-row>a:hover,#ribbon .rb-row>button[aria-expanded="false"]:hover,#ribbon-share .rb-b:hover{background:var(--rbc)}
+#ribbon a:focus-visible,#ribbon button:focus-visible,#ribbon input:focus-visible{outline:3px solid var(--rba);outline-offset:-2px}
+#ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
+#ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
+#ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
+#ribbon .rb-sp{flex:1}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:480px){#ribbon .rb-home{padding:0 4px 0 6px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
+@media print{#ribbon{display:none}}</style>
+<noscript><style>#ribbon.in-game,#ribbon .rb-share{display:none!important}</style></noscript>
+<nav id="ribbon" class="sitebar in-app in-game" aria-label="VORTEX">
+  <div class="rb-row"><a class="rb-back" href="../general-games/" aria-label="Back to DIS, Dave&#39;s Interesting Stuff">‹ <svg class="rb-logo" viewBox="-.5 -.5 171 71" fill-rule="evenodd" aria-hidden="true"><path style="--c:#B91C1C;--d:#da8787" d="M0 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M10 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#C2410C;--d:#da8d6e" d="M20 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M30 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#B34A00;--d:#d19367" d="M0 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#B45309;--d:#cc8a58" d="M40 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M40 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#A16207;--d:#bf9556" d="M40 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M10 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M70 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#7C5A1E;--d:#b19c78" d="M40 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M40 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M20 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M30 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M90 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#15803D;--d:#60a87b" d="M80 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#0F766E;--d:#5ba29c" d="M80 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#0E6B6B;--d:#6ea7a7" d="M80 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M70 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M130 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#475569;--d:#9099a5" d="M80 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M90 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M140 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M150 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#1D4ED8;--d:#7795e8" d="M160 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M130 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#3D4FB5;--d:#8b95d3" d="M140 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M150 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#5B4B8A;--d:#9c94b9" d="M130 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#6D28D9;--d:#b28eeb" d="M160 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M160 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M140 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M150 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/></svg></a><span class="rb-mid"><b>VORTEX</b><span class="rb-n"> Vortex</span></span><button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share VORTEX" data-url="https://david-i-schwartz.github.io/web-mobile-apps/vortex/" data-title="VORTEX: Vortex" data-text="A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg><span class="rb-w">Share</span></button></div>
+  <div id="ribbon-share" role="group" aria-label="Share VORTEX" hidden>
+    <p class="rb-h">Share VORTEX</p>
+    <p>This sends a link that opens VORTEX. Nothing you’ve made or saved goes with it.</p>
+    <input type="text" readonly value="https://david-i-schwartz.github.io/web-mobile-apps/vortex/" aria-label="Link to VORTEX">
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>
+  </div>
+</nav>
+<script>(function(){/* ---------- the ribbon: one bar at the top of every page of a site (1.18) ----------
+   The site build (web.js, ribbon()) writes the bar into the front page, the category pages and every app and game, whoever made
+   them; this script runs its Share button and fits the bar to a page it didn't make. It isn't part of an app's own file.
+   Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
+   bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
+   On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message. */
+function siteRibbon(){
+  const d=document,bar=d.getElementById('ribbon');if(!bar)return;
+  /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
+  if(bar.classList.contains('in-app')&&!bar.classList.contains('in-game')){
+    const fit=()=>{bar.style.margin=bar.style.width='';const w=d.documentElement.clientWidth,r=bar.getBoundingClientRect(),cs=getComputedStyle(d.body),top=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.marginTop)||0);
+      if(Math.abs(r.left)>0.5||Math.abs(r.width-w)>0.5){bar.style.width=w+'px';bar.style.marginLeft=-r.left+'px'}
+      if(top>0){bar.style.marginTop=-top+'px';bar.style.marginBottom=top+'px'}};
+    fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);   /* the page below isn't drawn yet the first time */
+  }
+  const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
+  const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
+  const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button,a').focus()}};
+  const body=(text?text+'\n\n':'')+url;
+  box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
+  const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  btn.addEventListener('click',async()=>{
+    if(!box.hidden){open(false);return}
+    if(phone&&navigator.share){try{await navigator.share({title,text:text||title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    open(true);
+  });
+  box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied. Paste it into an email or a text.'}
+    catch(x){const f=box.querySelector('input');f.focus();f.select();msg.textContent='Copy the link in the box above.'}
+  });
+  box.querySelector('[data-by=close]').addEventListener('click',()=>{open(false);btn.focus()});
+  /* keys typed here are for the panel, not for a game underneath */
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}e.stopPropagation()});
+  d.addEventListener('pointerdown',e=>{if(!box.hidden&&!bar.contains(e.target))open(false)});
+}
+
+siteRibbon();})();</script>
+
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Vortex can’t run here.</b></p><p>To play it, open this link in Safari or Chrome: <a href="https://david-i-schwartz.github.io/web-mobile-apps/vortex/">https://david-i-schwartz.github.io/web-mobile-apps/vortex/</a></p></div>
+<canvas id="c" role="img" aria-label="A side-view space adventure. Messages from the aliens appear as text over it."></canvas>
+
+<div id="hud" class="hide">
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+  <div id="prog">
+    <p id="progLbl">Copper Moon</p>
+    <div id="bar" role="progressbar" aria-label="How far through the stage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  </div>
+  <!-- ==== APP STAGE START ==== -->
+<div id="stamps" role="img" aria-label="Stamps: 0"></div><div id="hearts" role="img" aria-label="Hearts: 4 of 4"></div>
+<!-- ==== APP STAGE END ==== -->
+</div>
+
+<div id="touch" class="hide" aria-hidden="true">
+  <div id="joyZone" class="idle"><div id="joyBase" class="joy"></div><div id="joyKnob" class="joy"></div></div>
+  <button id="bF" class="tb tb2" type="button" tabindex="-1" data-b="F"><span>ZAP</span></button>
+  <button id="bJ" class="tb tb1" type="button" tabindex="-1" data-b="J"><span>JUMP</span></button>
+</div>
+<div id="safe"></div>
+
+<!-- ==== APP PANELS START ==== -->
+<div id="talk" hidden role="dialog" aria-labelledby="who" aria-describedby="words"><div id="talkIn"><canvas id="face" width="152" height="152" aria-hidden="true"></canvas><div id="talkMain"><p id="who"></p><p id="words"></p><div id="picks"></div></div></div></div>
+<!-- ==== APP PANELS END ==== -->
+<div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<script>
+/* VORTEX: Vortex 0.1.1. Made with Manifest 1.28 (game core 0.10).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,back:typeof hub.back==='string'&&hub.back?hub.back:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;   /* core 1.7.3: back, where ‹ goes (an app's category page); url stays the launcher itself */
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep()+(d.querySelector('#ribbon [data-share]')?' Use the browser’s own Share, not the one at the top of this page.':''),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.back}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  const rib=d.getElementById('ribbon');
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      if(rib&&/^(icons|back-icon)$/.test(el.getAttribute('data-hub'))){el.hidden=true;el.innerHTML='';return}   /* 1.18: the ribbon has them */
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.back)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  /* 1.18: with the site's ribbon, ‹ is always there (asking first in a game), and ↻ joins it inside the launcher; nothing floats */
+  if(rib){const a=rib.querySelector('.rb-back');if(a)a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=a.href}))ev.preventDefault()});
+    if(inHub){const b=d.createElement('button');b.type='button';b.textContent='↻';b.setAttribute('aria-label','Get the newest version of '+code);freshBy(b,null);if(a)a.after(b);else rib.querySelector('.rb-row').prepend(b)}}
+  if(inHub&&!rib&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.back)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ---------- saving a file (house rule 5): the same code in every app and game (Kit request 21) ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+
+/* ---------- game: the shell every game shares (game core 0.9: picture instructions) ----------
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
+   thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
+   layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
+   that plays one way only, and a question before Back or Refresh would end a run.
+   0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
+   switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
+   pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   0.6 (Kit request 16): a test can seed the game's random numbers (__gamecore.seed), step the game at a fixed timestep
+   (__gamecore.step) and compare a short hash of its state (__gamecore.hash), so a scripted playthrough gives the same
+   frame every time. Use rand() or rnd(a,b) for the game's random numbers and GAME.state for what the hash covers.
+   0.8 (Kit requests 21, 22 and 24): saveFile (core/save.js) for games that save a file; while a phone's keyboard is open, view is
+   the room above it, and the top bar and the menus stay there too; hud.wide in the spec for a top bar the width of the screen.
+   0.9 (Kit request 33): picture instructions (core/pics.js): a game that sets GAME.pics shows How to Play as pictures, on the menu
+   and on the pause screen, and its words fold up under In Words.
+   The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
+   change it in the kit, so every game gets the change. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+/* random numbers: rand() is Math.random until a test seeds it (game core 0.6), so play differs every time but a test can repeat it */
+let clockRand=null;
+const rand=()=>clockRand?clockRand():Math.random();
+const rnd=(a,b)=>a+rand()*(b-a);
+/* mulberry32: a small, fast generator that gives the same numbers for the same seed */
+function clockGen(n){let a=(n>>>0)||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
+
+/* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,DATE=SPEC.date,KEY=SPEC.key;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+let dark=mqDark.matches;
+if(mqDark.addEventListener)mqDark.addEventListener('change',e=>{dark=e.matches});
+const cv=$('c'),padEl=$('pad');
+
+/* ---------- saving: best effort; every key starts with the game's short name (house rule 4) ---------- */
+const store={ok:true,
+  get(k){try{return localStorage.getItem(KEY+k)}catch(e){this.ok=false;return null}},
+  set(k,v){try{localStorage.setItem(KEY+k,String(v))}catch(e){this.ok=false}},
+  del(k){try{localStorage.removeItem(KEY+k)}catch(e){}},
+  json(k,def){try{const v=JSON.parse(this.get(k)||'null');return v==null?def:v}catch(e){return def}}};
+/* a game that was renamed moves what this browser saved under its old names (SPEC.oldKeys) */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+store.set('v',VERSION);
+let soundOn=store.get('sound')!=='0';
+let musicOn=!!SPEC.music&&store.get('music')!=='0';   /* the Music button is there only when the spec says music: true */
+/* touch controls: the thumbstick with round buttons, or a bar of buttons (controls.pad). A game with both lets the player switch, and the choice is saved. */
+const PAD=SPEC.controls.pad,SWIPE=SPEC.controls.swipe,both=!!(PAD&&(SPEC.controls.stick||SPEC.controls.buttons.length));
+let ctl=PAD?(both&&['pad','stick'].includes(store.get('ctl'))?store.get('ctl'):SPEC.controls.start):'stick';
+const ctlLabel=()=>'Controls: '+(ctl==='stick'?'Thumb Stick':'Buttons');
+
+/* ---------- sound: everything is made here, nothing is loaded. A.tone and A.noise are quiet until a tap starts them. ---------- */
+const A={ctx:null,master:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.ctx.destination)}
+    if(this.ctx.state==='suspended')this.ctx.resume()}catch(e){this.ctx=null}},
+  /* a note sliding from f0 to f1 Hz */
+  tone(f0,f1,dur,type,vol,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+      gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(vol||0.3,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+dur+0.04)}catch(e){}},
+  /* a burst of hiss through a low-pass filter at freq Hz */
+  noise(dur,vol,freq,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();
+      s.buffer=buf;f.type='lowpass';f.frequency.value=freq||1000;gn.gain.value=vol||0.3;s.connect(f);f.connect(gn);gn.connect(this.master);s.start(t)}catch(e){}}};
+
+/* ---------- the hooks: the game's own code sets these ---------- */
+const GAME={
+  start:null,       /* () => begin a game (Play, Play Again, Start Over); call showPanel(null) when play begins */
+  update:null,      /* (dt) => one step of the game, dt in seconds (at most 0.05); not called while paused */
+  draw:null,        /* () => draw a frame on cv */
+  layout:null,      /* (view) => after the screen changes size; view is the play area left for the game (see below) */
+  inPlay:()=>false, /* () => true while the game is being played, so Pause and the game's keys work */
+  onPause:null,onResume:null,   /* () => as play stops and starts again */
+  toMenu:null,      /* () => tidy up before the menu shows */
+  key:null,         /* (key, down, event) => true if the game used the key; P and Escape are taken for Pause */
+  button:null,      /* (id, down) => a round touch button was pressed (down true) or let go */
+  stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
+  clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
+  how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  pics:null,        /* () => [pictures] that teach the game (see core/pics.js: {cap, alt, draw or show}); GAME.how is then the text under In Words */
+  picsAs:null,      /* 'screen' (all at once) or 'cards' (one at a time); left out, up to six share one screen */
+  keyNames:null,    /* {J: 'Space'}: the key that does what a touch button does, for the pictures on a computer; left out, it is the button's id */
+  menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
+  sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
+  action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
+  canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
+  swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
+  moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
+  onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
+  onStart:null,     /* () => once, just before the menu first shows */
+  state:null        /* () => a small plain object of what matters in the game (positions, score, level), for __gamecore.hash();
+                       without it the hash covers the canvas's pixels (game core 0.6) */
+};
+
+/* ---------- the screen: two layouts, and the parts of it kept clear ----------
+   view is the play area left for the game once the top bar, the thumbs, the notch, the home bar and the DIS corner are kept clear:
+   view.x, view.y, view.w, view.h (CSS pixels); view.mode: 'keys' (no touch controls), 'deck' (touch controls on a deck below
+   the play area: upright phones and tablets), 'float' (touch controls in the bottom corners over it: sideways phones) or
+   'pad' (a bar of buttons along the bottom, from controls.pad: the play area ends where the bar starts);
+   view.upright (taller than wide) and view.hub (the DIS bar is showing). SPEC.layout says how much room each mode leaves
+   under the play area for thumbs: {deck, float, keys}.
+   view.keyboard (0.8) is how tall a phone's keyboard is while the player types in a text box, otherwise 0. While it's open, view is
+   the room above it, the thumb controls are put away, and view.mode and view.upright stay as they were. */
+const LAY=SPEC.layout,ORIENT=SPEC.orientation;
+const view={x:0,y:0,w:0,h:0,mode:'keys',upright:true,hub:false,keyboard:0};
+/* the keyboard (Kit request 22): it covers the page without changing innerHeight on most phones, so it is measured with visualViewport.
+   Some browsers shrink the page instead: fullH remembers how tall it was, so typing never looks like the phone was turned. The browser may
+   also slide the page up to show the box, so the part that can be seen runs from top to end. A change under 100 px is an address bar. */
+let fullW=0,fullH=0,typedAt=-1e9;
+const TYPE_IN='textarea,input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=image]),[contenteditable]:not([contenteditable="false"])';
+const typingIn=()=>{const a=document.activeElement;return a&&a.matches&&a.matches(TYPE_IN)?a:null};
+function keyboardNow(){
+  const vv=window.visualViewport,w=window.innerWidth,h=window.innerHeight,now=performance.now(),box=typingIn();
+  if(box)typedAt=now;
+  if(w!==fullW||h>fullH||(!box&&now-typedAt>1000)){fullW=w;fullH=h}
+  const tall=Math.round(fullH-(vv?Math.min(h,vv.height*vv.scale):h));   /* times scale, so zooming in isn't a keyboard */
+  if(!box||tall<100)return{tall:0,top:0,end:h};
+  const top=vv?Math.max(0,vv.offsetTop):0;
+  return{tall,top,end:vv?Math.min(h,top+vv.height):h};
+}
+let W=0,H=0,DPR=1,hudB=60,safeT=0,safeB=0,safeL=0,safeR=0,touchUI=false;
+/* The site's launcher (DIS) adds Back and Refresh buttons at the top left (#hh-bar) when a game is opened from it on a Home Screen.
+   Keep the top bar and the menus clear of them: slide the top bar over if there's room (sideways phones, computers),
+   otherwise drop it below them (upright phones). Taken from Pablo vs. Oakley 0.5.1. */
+function clearCorner(){
+  const hb=document.getElementById('hh-bar'),hud=$('hud'),ov=$('overlay'),turn=$('turn');
+  hud.style.paddingLeft=hud.style.paddingTop='';ov.style.paddingTop='';if(turn)turn.style.paddingTop='';
+  let on=false;
+  if(hb&&getComputedStyle(hb).display!=='none'){
+    const r=hb.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+      on=true;
+      const h=hud.getBoundingClientRect(),cs=getComputedStyle(hud),padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+      const need=r.right+8-h.left,grow=hud.querySelector('#prog,.grow');   /* the left padding that clears the buttons */
+      const room=(grow?grow.getBoundingClientRect().width:0)-(need-padL);
+      if(need>padL){if(room>=120)hud.style.paddingLeft=need+'px';else hud.style.paddingTop=Math.max(padT,r.bottom+6-h.top)+'px'}
+      const os=getComputedStyle(ov),oL=parseFloat(os.paddingLeft)||0,oR=parseFloat(os.paddingRight)||0;
+      const pw=Math.min(460,W-oL-oR),pl=(W-pw)/2;
+      if(pl<r.right+4)ov.style.paddingTop=Math.max(parseFloat(os.paddingTop)||0,r.bottom+8)+'px';
+      if(turn)turn.style.paddingTop=(r.bottom+16)+'px';
+    }
+  }
+  document.body.classList.toggle('hub',on);
+  return on;
+}
+function layout(){
+  DPR=Math.min(window.devicePixelRatio||1,2.5);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const sf=getComputedStyle($('safe'));   /* measured, because env() alone can't be read from script */
+  safeT=parseFloat(sf.paddingTop)||0;safeB=parseFloat(sf.paddingBottom)||0;safeL=parseFloat(sf.paddingLeft)||0;safeR=parseFloat(sf.paddingRight)||0;
+  const kb=keyboardNow(),root=document.documentElement.style;
+  document.body.classList.toggle('typing',kb.tall>0);   /* game.css keeps the top bar and the menus between these two, and hides the thumb controls */
+  if(kb.tall){root.setProperty('--kb-top',kb.top+'px');root.setProperty('--kb-under',(H-kb.end)+'px')}
+  document.body.dataset.ctl=ctl;          /* body[data-ctl=pad] or body[data-ctl=stick]: set first, so the bar of buttons can be measured */
+  view.hub=clearCorner();
+  hudB=$('hud').getBoundingClientRect().bottom||60;
+  view.upright=fullH>=W;view.keyboard=kb.tall;
+  view.mode=!touchUI?'keys':ctl==='pad'?'pad':W>fullH&&fullH<520?'float':'deck';
+  /* where the play area ends: above the bar of buttons (measured) in pad mode, otherwise a set room under it */
+  const padTop=view.mode==='pad'&&padEl?padEl.getBoundingClientRect().top:0;
+  const endY=kb.tall?kb.end:view.mode==='pad'?(padTop||H-LAY.deck):H-LAY[view.mode]-safeB;
+  view.x=safeL;view.w=Math.max(0,W-safeL-safeR);view.y=hudB;view.h=Math.max(0,endY-hudB);
+  document.body.dataset.mode=view.mode;   /* so a game's CSS can follow it: body[data-mode=float] */
+  placeStick();
+  checkTurn();
+  if(GAME.layout)GAME.layout(view);
+}
+/* a game that plays one way only shows Turn Your Phone the other way on a phone (Safari can't lock the screen), and pauses */
+let turned=false;
+function checkTurn(){
+  const t=$('turn');if(!t)return;
+  const wrong=touchUI&&(ORIENT==='upright'?W>fullH&&fullH<520:ORIENT==='sideways'?fullH>W&&W<520:false);
+  if(wrong===turned)return;
+  turned=wrong;t.hidden=!wrong;
+  if(wrong){pause();say(t.textContent.trim())}
+}
+/* touch controls show on touch screens, and on any screen once it's touched; computers use the keys */
+function setTouch(){if(touchUI)return;touchUI=true;document.body.classList.add('touch');layout()}
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){touchUI=true;document.body.classList.add('touch')}
+addEventListener('touchstart',()=>{setTouch();A.init()},{passive:true});
+
+/* ---------- the thumbstick: pinned in the bottom-left corner (as in Miko Finds Hazel 0.3.2) ----------
+   Only touches inside its zone count, measured from the stick's middle, so a touch right of it moves right at once. */
+const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};
+const stickZone=$('joyZone'),stickBase=$('joyBase'),stickKnob=$('joyKnob'),STICK_R=54;
+function stickHome(){const h=stickZone.getBoundingClientRect().height||230+safeB;return{x:92+safeL,y:Math.max(70,h-92-safeB)}}   /* the zone's height, even while it's hidden */
+function placeStick(){if(!stickZone||stick.id!==null)return;const h=stickHome();
+  stickBase.style.left=stickKnob.style.left=h.x+'px';stickBase.style.top=stickKnob.style.top=h.y+'px'}
+function stickMove(e){
+  if(e.pointerId!==stick.id)return;
+  const r=stickZone.getBoundingClientRect();let dx=e.clientX-r.left-stick.ox,dy=e.clientY-r.top-stick.oy;const d=Math.hypot(dx,dy);
+  if(d>STICK_R){dx*=STICK_R/d;dy*=STICK_R/d}
+  stickKnob.style.left=(stick.ox+dx)+'px';stickKnob.style.top=(stick.oy+dy)+'px';
+  let jx=dx/STICK_R,jy=dy/STICK_R;if(Math.hypot(jx,jy)<0.18)jx=jy=0;
+  stick.x=jx;stick.y=jy;if(GAME.stick)GAME.stick(stick);
+}
+function stickEnd(){if(!stickZone)return;stick.id=null;stick.x=stick.y=0;stick.on=false;stickZone.classList.add('idle');placeStick();if(GAME.stick)GAME.stick(stick)}
+if(stickZone){
+  stickZone.addEventListener('pointerdown',e=>{
+    e.preventDefault();setTouch();A.init();if(stick.id!==null)return;
+    const h=stickHome();stick.id=e.pointerId;stick.ox=h.x;stick.oy=h.y;stick.on=true;stickZone.classList.remove('idle');
+    try{stickZone.setPointerCapture(e.pointerId)}catch(_){}
+    stickMove(e)});
+  stickZone.addEventListener('pointermove',stickMove);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stickZone.addEventListener(t,e=>{if(e.pointerId===stick.id)stickEnd()}));
+}
+/* running speed from the stick: nothing near the middle, then faster the farther out, full speed three-quarters of the way */
+const stickRun=x=>{const m=Math.abs(x);return m<0.18?0:Math.sign(x)*Math.min(1,(m-0.18)/0.57)};
+
+/* ---------- round touch buttons (from the spec), held down with a finger ---------- */
+document.querySelectorAll('#touch .tb').forEach(el=>{
+  const id=el.dataset.b;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(GAME.button)GAME.button(id,true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');
+    if(GAME.button)GAME.button(id,false)}));
+});
+$('touch').addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the bar of buttons (controls.pad): the same GAME.button(id, down) as the round buttons; the ids are the spec's ---------- */
+document.querySelectorAll('#pad .pb').forEach(el=>{
+  const id=el.dataset.p;let lastDown=-1e9;
+  const press=()=>{el.classList.add('down');if(GAME.button)GAME.button(id,true)};
+  const lift=()=>{if(!el.classList.contains('down'))return;el.classList.remove('down');if(GAME.button)GAME.button(id,false)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();lastDown=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,lift));
+  el.addEventListener('click',()=>{if(performance.now()-lastDown>700){press();lift()}});   /* a keyboard or a switch: Enter or Space is a click with no touch before it */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+/* change a button's words or look while playing, on the round button and the pad button with that id:
+   setBtn('E','Lay Egg'); setBtn('E','3',{fill:0.4,wait:true}); fill 0 to 1 shows a bar filling the button (null takes it away); wait and hot are looks (hot pulses). */
+function setBtn(id,label,o){
+  for(const el of [$('b'+id),$('p'+id)]){
+    if(!el)continue;
+    if(typeof label==='string'){const sp=el.querySelector('span');if(sp&&sp.textContent!==label)sp.textContent=label}
+    if(o){
+      if('fill' in o){if(o.fill==null||o.fill===false)el.classList.remove('filling');else{el.classList.add('filling');el.style.setProperty('--p',String(clamp(+o.fill||0,0,1)))}}
+      if('wait' in o)el.classList.toggle('wait',!!o.wait);
+      if('hot' in o)el.classList.toggle('hot',!!o.hot);
+    }
+  }
+}
+/* switching between the thumbstick and the bar of buttons (only when the game has both) */
+function setControls(c){if(!both||c===ctl||!['pad','stick'].includes(c))return;ctl=c;store.set('ctl',c);letGo();layout()}
+
+/* ---------- swipes (controls.swipe): left, right, up, down or tap, on the game itself, while it's being played ---------- */
+if(SWIPE){
+  let sw=null;
+  cv.addEventListener('pointerdown',e=>{if(!paused&&!panelName&&GAME.inPlay())sw={x:e.clientX,y:e.clientY,done:false,t:performance.now()}});
+  cv.addEventListener('pointermove',e=>{
+    if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(Math.abs(dx)<SWIPE.min&&Math.abs(dy)<SWIPE.min)return;
+    sw.done=true;if(GAME.swipe)GAME.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'))});
+  cv.addEventListener('pointerup',()=>{if(sw&&!sw.done&&performance.now()-sw.t<SWIPE.tap&&GAME.swipe)GAME.swipe('tap');sw=null});
+  cv.addEventListener('pointercancel',()=>{sw=null});
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+function clearInput(){stick.x=stick.y=0;gp.x=gp.y=0;for(const id in gp.down)gp.down[id]=false;if(GAME.clearInput)GAME.clearInput()}
+function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
+  document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
+
+/* ---------- words for screen readers, and the progress bar in the top bar ---------- */
+function say(m){const l=$('live');l.textContent='';l.textContent=m}
+let lastProg=-1;
+function setProg(p,force){const f=$('fill');if(!f)return;const v=Math.round(clamp(p,0,1)*100);if(v===lastProg&&!force)return;
+  lastProg=v;f.style.width=v+'%';$('bar').setAttribute('aria-valuenow',v)}
+
+/* ---------- menus and screens ----------
+   One panel over the game. The menu has the title, the story, Play, then sections that fold up and are remembered
+   (house rule 10): How to Play open, the rest closed to start. Pause has Keep Playing, Sound and Menu. */
+let panelName='menu',paused=false,manual=false;
+let leaveGo=null,leaveKind='',leaveBack=null;
+const fold={};
+const homeBox=$('homeHow');
+const soundLabel=()=>'Sound: '+(soundOn?'On':'Off');
+const soundBtn=()=>'<button class="b" data-a="sound" aria-pressed="'+soundOn+'">'+soundLabel()+'</button>';
+const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
+/* beside Sound: Music (if the spec says music), the Controls switch (if the game has a thumbstick and a bar of buttons), then the game's own extras */
+const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
+  +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
+const body=x=>typeof x==='function'?x():(x||'');
+const howText=()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'+(PAD_IDS.length||SPEC.controls&&SPEC.controls.stick?'<p class="muted">A game controller works too: the stick or the D-pad moves, '+PAD_IDS.slice(0,4).map((id,i)=>['A','B','X','Y'][i]+' is '+esc(padName(id))).join(', ')+(PAD_IDS.length?', and ':'')+'Start pauses.</p>':'');
+/* 0.9: with GAME.pics, the pictures teach and the words fold up under them */
+const hasPics=()=>typeof PICS!=='undefined'&&!!GAME.pics;
+const howHtml=()=>hasPics()?PICS.show(GAME.pics,GAME.picsAs)+PICS.words(howText()):howText();
+function allSections(){
+  const s=[{id:'how',title:'How to Play',open:true,html:howHtml}];
+  for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
+  const M=SPEC.make;
+  if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
+    +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
+      +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
+    +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+  return s;
+}
+function padName(id){const el=$('b'+id)||$('p'+id);const t=el&&(el.getAttribute('aria-label')||el.textContent||'').trim();return t||id}
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
+function menuHtml(){
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt" class="logo-h">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+    +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
+    +body(GAME.menuNotes)+allSections().map(det).join('')
+    +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
+}
+/* game core 0.4.2: inside another page (Manifest's preview, a Claude page) the game doesn't take the focus from that page unless it has it */
+function focusIn(el){try{if(window.top!==window&&!document.hasFocus())return;el.focus({preventScroll:true})}catch(e){}}
+function showPanel(name){
+  panelName=name;
+  const ov=$('overlay'),pn=$('panel'),on=!!name;
+  ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  document.body.classList.toggle('playing',!on);   /* the site's ribbon hides while playing */
+  $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
+  if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
+  const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div>'+(hasPics()?'<details class="howp"><summary>How to Play</summary><div>'+howHtml()+'</div></details>':'')+'<div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+  const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
+  const first=pn.querySelector('.go');if(first)focusIn(first);
+}
+function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
+/* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
+const hubShort=()=>{const h=window.HOME_HUB;return h&&h.short?String(h.short):'the launcher'};
+function leaveGuard(kind,go){
+  const busy=GAME.canLeave?!GAME.canLeave():paused||GAME.inPlay();
+  if(!busy)return true;
+  leaveBack=panelName;pause();
+  leaveGo=go;leaveKind=kind;showPanel('leave');say(kind==='back'?'Go back? This run will end.':'Get the newest version? This run will end.');
+  return false;
+}
+function leaveHtml(){
+  const back=leaveKind==='back';
+  return'<h2 id="pt">'+(back?'Go Back to '+esc(hubShort())+'?':'Get the Newest Version?')+'</h2><p>This run will end.</p>'
+    +'<div class="row"><button class="b go" data-a="stay">Keep Playing</button></div><div class="row"><button class="b" data-a="leave">'+(back?'Go Back':'Get It')+'</button></div>';
+}
+function stay(){leaveGo=null;if(leaveBack===null)resume();else showPanel(leaveBack)}
+function resume(){if(!paused)return;paused=false;A.init();if(GAME.onResume)GAME.onResume();showPanel(null);last=0}
+function toMenu(){paused=false;clearInput();if(GAME.toMenu)GAME.toMenu();showPanel('menu')}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){A.init();if(GAME.start)GAME.start()}
+  else if(a==='resume')resume();
+  else if(a==='menu')toMenu();
+  else if(a==='stay')stay();
+  else if(a==='leave'){const go=leaveGo;leaveGo=null;if(go)go()}
+  else if(a==='sound'){soundOn=!soundOn;store.set('sound',soundOn?'1':'0');b.textContent=soundLabel();b.setAttribute('aria-pressed',soundOn);
+    if(soundOn){A.init();A.tone(880,880,0.12,'sine',0.16)}}
+  else if(a==='music'){musicOn=!musicOn;store.set('music',musicOn?'1':'0');b.textContent=musicLabel();b.setAttribute('aria-pressed',musicOn);if(GAME.onMusic)GAME.onMusic(musicOn)}
+  else if(a==='ctl'){setControls(ctl==='stick'?'pad':'stick');b.textContent=ctlLabel();say(ctlLabel()+'.')}
+  else if(GAME.action)GAME.action(a,b);
+});
+$('panel').addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;
+  if(k&&k in fold){fold[k]=e.target.open;store.set('fold',JSON.stringify(fold))}},true);
+$('bP').addEventListener('click',pause);
+
+/* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key,t=e.target,onBtn=t&&t.closest&&t.closest('button,summary,a');
+  if(onBtn&&(k===' '||k==='Enter'))return;
+  /* game core 0.4.2 (Kit request 8): keys typed into a text box are the player's words, not Pause or the game's keys */
+  if(t&&(t.isContentEditable||(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))))return;
+  const pk=k==='p'||k==='P'||k==='Escape';
+  if(paused){if(pk){resume();e.preventDefault()}return}
+  if(!GAME.inPlay())return;
+  if(pk){pause();e.preventDefault();return}
+  if(GAME.key&&GAME.key(k,true,e)){e.preventDefault();A.init()}
+});
+addEventListener('keyup',e=>{if(GAME.key)GAME.key(e.key,false,e)});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+/* 0.8: the keyboard opened, closed or slid the page: lay out again, let go of what was held, and keep the box being typed in on show */
+function showBox(){const a=typingIn();if(!a||!view.keyboard)return;const k=keyboardNow(),r=a.getBoundingClientRect();
+  if(r.top<k.top+4||r.bottom>k.end-4)a.scrollIntoView({block:'nearest'})}
+function relayout(){const was=view.keyboard;layout();if(view.keyboard&&!was)letGo();if(view.keyboard!==was)showBox()}
+let kbSeen='',kbWait=0;
+function kbCheck(){kbWait=0;const k=keyboardNow(),s=k.tall?k.tall+','+k.top+','+k.end:'';if(s===kbSeen)return;kbSeen=s;relayout()}
+const kbSoon=()=>{if(!kbWait)kbWait=requestAnimationFrame(kbCheck)};
+if(window.visualViewport)for(const t of['resize','scroll'])visualViewport.addEventListener(t,kbSoon);
+addEventListener('focusin',()=>{if(view.keyboard)showBox();else kbSoon()});
+addEventListener('resize',relayout);
+addEventListener('load',layout);
+/* the DIS bar can arrive or leave after the page is drawn */
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==='hh-bar')))layout()}).observe(document.body,{childList:true})}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+/* some phones only allow sound after a finished tap */
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
+
+/* ---------- game controllers (game core 0.5): read each frame while one is connected. The left stick or the D-pad is the
+   thumbstick; A, B, X, Y, then the shoulder buttons are the game's buttons in the spec's order (round buttons, else the bar);
+   Start pauses and resumes. On a menu or pause screen the D-pad moves between buttons and A presses one; B is Keep Playing.
+   Standard mapping only (W3C Gamepad): buttons 0 to 3 face, 4 and 5 shoulders, 9 Start, 12 to 15 D-pad. */
+const PAD_IDS=(()=>{const r=[...document.querySelectorAll('#touch .tb')].map(e=>e.dataset.b);return r.length?r:[...document.querySelectorAll('#pad .pb')].map(e=>e.dataset.p)})();
+const PAD_FACE=[0,1,2,3,4,5];
+const gp={on:false,prev:{},down:{},x:0,y:0,moved:false};
+function padRead(){
+  let list=[];try{list=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[]}catch(e){list=[]}
+  const p=list.find(g=>g&&g.connected!==false);if(!p)return null;
+  const b=i=>{const x=p.buttons&&p.buttons[i];return!!(x&&(typeof x==='object'?x.pressed||x.value>0.5:x>0.5))};
+  let x=+(p.axes&&p.axes[0])||0,y=+(p.axes&&p.axes[1])||0;
+  if(b(14))x=-1;else if(b(15))x=1;
+  if(b(12))y=-1;else if(b(13))y=1;
+  return{x,y,b};
+}
+function padMenu(press){
+  const pn=$('panel');if(!pn)return;
+  const items=[...pn.querySelectorAll('button:not([disabled]),summary,a[href]')].filter(e=>e.offsetParent!==null);
+  if(!items.length)return;
+  const at=items.indexOf(document.activeElement);
+  if(press(12)||press(13)){const n=at<0?0:(at+(press(13)?1:-1)+items.length)%items.length;items[n].focus()}
+  else if(press(0)){(at>=0?items[at]:pn.querySelector('.go')||items[0]).click()}
+  else if(press(1)&&panelName==='paused')resume();
+}
+function padPoll(){
+  const r=padRead();
+  if(!r){if(gp.on){gp.on=false;padRelease()}return}
+  if(!gp.on){gp.on=true;say('Game controller connected.')}
+  const now={};for(const i of [0,1,2,3,4,5,9,12,13,14,15])now[i]=r.b(i);
+  const press=i=>now[i]&&!gp.prev[i];
+  if(Object.keys(now).some(press))A.init();
+  if(press(9)){if(paused)resume();else if(!panelName&&GAME.inPlay())pause()}
+  else if(panelName&&!turned)padMenu(press);
+  else if(!paused&&!panelName){
+    /* the stick: only while no finger is on the thumbstick */
+    if(stick.id===null){let x=r.x,y=r.y;const m=Math.hypot(x,y);if(m<0.18)x=y=0;else if(m>1){x/=m;y/=m}
+      if(x!==gp.x||y!==gp.y){gp.x=x;gp.y=y;stick.x=x;stick.y=y;stick.on=!!(x||y);if(GAME.stick)GAME.stick(stick)}}
+    PAD_FACE.forEach((i,n)=>{const id=PAD_IDS[n];if(!id||now[i]===!!gp.down[id])return;gp.down[id]=now[i];
+      for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.toggle(el.id[0]==='b'?'on':'down',now[i]);
+      if(GAME.button)GAME.button(id,now[i])});
+  }
+  gp.prev=now;
+}
+function padRelease(){
+  if(gp.x||gp.y){gp.x=gp.y=0;if(stick.id===null){stick.x=stick.y=0;stick.on=false;if(GAME.stick)GAME.stick(stick)}}
+  for(const id in gp.down)if(gp.down[id]){gp.down[id]=false;for(const el of [$('b'+id),$('p'+id)])if(el)el.classList.remove('on','down');if(GAME.button)GAME.button(id,false)}
+}
+addEventListener('gamepaddisconnected',()=>{if(!padRead()){gp.on=false;padRelease()}});
+
+/* ---------- the frame loop ---------- */
+let last=0,clockTime=0,clockFrames=0;   /* game time in seconds and frames run, counted only while the game updates */
+function clockTick(dt){if(paused||!GAME.update)return;GAME.update(dt);clockTime+=dt;clockFrames++}
+function frame(ts){
+  const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual){padPoll();clockTick(dt);if(GAME.draw)GAME.draw()}   /* with the clock stopped, only step() draws (game core 0.6), so a draw that uses chance can't drift */
+  requestAnimationFrame(frame);
+}
+/* ---------- a seeded clock for tests (game core 0.6, Kit request 16) ----------
+   seed(n): the game's random numbers (rand, rnd, and Math.random unless {math:false}) come from seed n; seed(null) puts them back.
+   step(n, dt): stops the clock (manual) and runs n frames of GAME.update at dt seconds each (default 1/60, at most 0.05), then
+   draws once; a paused game doesn't move. While the clock is stopped the screen is drawn only by step(). hash(): 8 hex digits from GAME.state() if the game has it, otherwise from the canvas. */
+const clockReal=Math.random;
+function clockSeed(n,o){
+  if(n==null){clockRand=null;Math.random=clockReal;return null}
+  clockRand=clockGen(Math.floor(+n)||0);
+  Math.random=o&&o.math===false?clockReal:clockRand;
+  return Math.floor(+n)||0;
+}
+function clockStep(n,dt){
+  manual=true;n=Math.max(0,Math.min(100000,Math.floor(n==null?1:+n)||0));
+  dt=clamp(+dt||1/60,0.001,0.05);
+  for(let i=0;i<n;i++)clockTick(dt);
+  if(GAME.draw)GAME.draw();
+  return{frames:clockFrames,time:clockTime};
+}
+function clockFnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+function clockHash(){
+  if(GAME.state){let o;try{o=GAME.state()}catch(e){o={error:String(e)}}
+    return clockFnv(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v))}
+  try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let h=0x811c9dc5;
+    for(let i=0;i<d.length;i+=4){h^=d[i]|d[i+1]<<8|d[i+2]<<16;h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')}
+  catch(e){return'00000000'}
+}
+/* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
+const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
+  get ctl(){return ctl},get musicOn(){return musicOn},
+  get gamepad(){return{on:gp.on,x:gp.x,y:gp.y,down:{...gp.down}}},padPoll,
+  get time(){return clockTime},get frames(){return clockFrames},seed:clockSeed,step:clockStep,hash:clockHash,rand,
+  pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
+window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
+
+function boot(){
+  const saved=store.json('fold',{});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
+  layout();
+  if(GAME.onStart)GAME.onStart();
+  showPanel('menu');
+  requestAnimationFrame(frame);
+}
+
+/* ---------- pics: picture instructions (picture part 1.0, Kit request 33) ----------
+   How to Play and ? help shown as pictures instead of text. An app or game gives a list of pictures; this part lays them out,
+   labels them for screen readers, and keeps the full text one tap away under In Words. It uses nothing else on the page, so an app
+   that Manifest didn't make can carry this file and pics.css too.
+   One picture: {cap, alt, show} or {cap, alt, draw}
+     cap    two to five words shown with it: 'Hop over.'
+     alt    the whole instruction as a sentence, for screen readers: 'Press Jump to hop over logs.' (needed: without it the console shows an error)
+     show   the app's own pieces, drawn as markup: a list of steps with an arrow between them; a step that is a list sits side by side.
+            show: [[PICS.field('milk, eggs'), PICS.btn('Add')], PICS.list('milk', 'eggs')]
+     draw   (c, w, h, k) => paint it on a canvas w by h (160 x 112, or 320 x 200 on cards); k has ready-made pieces (below).
+            In a game, c is the game's own context, so the game's own drawing functions work as they are.
+   A game sets GAME.pics = () => [pictures] and keeps its text in GAME.how; the core shows the pictures in How to Play and on the pause
+   screen. GAME.picsAs = 'cards' or 'screen' picks the layout (up to six share one screen, more become cards). GAME.keyNames =
+   {J: 'Space'} says which key does what a touch button does.
+   An app calls PICS.help('t-list', [pictures]) once for each ? help box: the box's own text folds up under In Words.
+   Anywhere else: PICS.show(pictures, 'rows' | 'screen' | 'cards') and PICS.words(html) return markup. */
+const PICS=(()=>{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let n=0,sets=[],due=0;
+  const TILE=[160,112],CARD=[320,200],SHARP=3;
+  /* the device and the canvas a picture is drawn for; a game fills these in at the end of this file */
+  const host={mode:()=>matchMedia('(pointer: coarse)').matches?'pad':'keys',button:()=>null,onArt:null,
+    say:t=>{const l=document.getElementById('live')||document.getElementById('sr');if(l){l.textContent='';l.textContent=t}}};
+
+  /* ----- icons: 24 x 24 line drawings made for this part ----- */
+  const I={
+    go:'M3 12h17M13 5l7 7-7 7',back:'M21 12H4M11 5l-7 7 7 7',up:'M12 21V4M5 11l7-7 7 7',down:'M12 3v17M5 13l7 7 7-7',
+    check:'M4 13l5 5L20 6',x:'M5 5l14 14M19 5L5 19',plus:'M12 4v16M4 12h16',minus:'M4 12h16',
+    search:'M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 1 0 0-13M15.500 15.500L21 21',pencil:'M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4',
+    trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',save:'M12 3v12M7 10l5 5 5-5M4 16v4h16v-4',open:'M3 19V5h6l2 3h10v11z',
+    share:'M12 15V3M7 7l5-4 5 4M5 12v8h14v-8',print:'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z',copy:'M8 8h12v13H8zM16 8V3H4v13h4',paste:'M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6M9 16h6',
+    undo:'M8 4L3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4',redo:'M16 4l5 5-5 5M21 9H10a6 6 0 0 0 0 12h4',refresh:'M20 5v5h-5M20 10a8 8 0 1 0 0 5',
+    gear:'M12 8.500a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.700 2.700M16.300 16.300L19 19M19 5l-2.700 2.700M7.700 16.300L5 19',
+    photo:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 8.500h.01',camera:'M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7',
+    phone:'M7 2h10v20H7zM11 19h2',computer:'M3 4h18v12H3zM9 20h6M12 16v4',mic:'M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',
+    sound:'M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6M18.500 6a8 8 0 0 1 0 12',quiet:'M3 9v6h4l5 4V5L7 9zM16 9l5 6M21 9l-5 6',play:'M7 4l13 8-13 8z',pause:'M8 4v16M16 4v16',stop:'M6 6h12v12H6z',music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3M20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3',
+    person:'M12 3a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9M3.500 21a8.500 7 0 0 1 17 0',people:'M8 4a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7M1.500 20a6.500 6 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M17.500 14.500a6.500 6 0 0 1 5 5.500',
+    clock:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l4 2',calendar:'M3 5h18v16H3zM3 10h18M8 2v5M16 2v5',mail:'M3 5h18v14H3zM3 6l9 7 9-7',link:'M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l1-1',
+    page:'M5 2h9l5 5v15H5zM14 2v5h5M8 12h8M8 16h8',list:'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01',grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+    star:'M12 3l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.500l-5.700 3.100 1.200-6.400L2.800 9.700l6.400-.8z',heart:'M12 20.500C5 15.500 2.500 12 2.500 8.500a4.700 4.700 0 0 1 9.500-1.500 4.700 4.700 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12z',pin:'M12 22c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12M12 7.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5',
+    eye:'M1.500 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',bulb:'M8.500 16a7 7 0 1 1 7 0v2h-7zM10 21.500h4',flag:'M5 22V3h14l-3 5 3 5H5',money:'M2 6h20v12H2zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M5.500 12h.01M18.500 12h.01',chart:'M3 3v18h18M8 17v-6M13 17V7M18 17v-9',
+    move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',dice:'M4 4h16v16H4zM8.500 8.500h.01M15.500 15.500h.01M12 12h.01M15.500 8.500h.01M8.500 15.500h.01',
+    talk:'M3 4h18v12H11l-5 5v-5H3z',warn:'M12 3l10 18H2zM12 9.500v5M12 17.800h.01',crop:'M6 2v16h16M2 6h16v16',drop:'M12 2.500c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0c0-3.500 2.500-6.500 6.500-11.500',brush:'M20 3L10 13M8 13c-3 0-4 2-4 4 0 1.500-1 2.500-2 3 5 1.500 9-1 9-4z',
+    finger:'M9 22c-1.500-3-4.500-5.500-4.500-7.500 0-1.500 2-2 3.500 0V4.500a1.800 1.800 0 0 1 3.600 0V11c0-1.500 3-1.500 3 .3 0-1.500 2.700-1.300 2.700.5 0-1.200 2.200-1 2.200.8V17c0 2-1 3.500-1.500 5z'};
+  const icon=(name,size)=>'<svg class="pk-i" width="'+(size||24)+'" height="'+(size||24)+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(I[name]||I.star)+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ----- pieces for show: plain text is escaped, so words from the app are safe; every piece returns markup ----- */
+  const sp=(cls,inner)=>'<span class="'+cls+'">'+inner+'</span>';
+  const inner=x=>Array.isArray(x)?x.map(inner).join(''):String(x);
+  const text=t=>sp('pk-t',esc(t));
+  const field=t=>sp('pk-f',esc(t)+'<i class="pk-cur"></i>');                         /* a text box with words in it */
+  const btn=t=>sp('pk-b1',/^<svg/.test(t)?t:esc(t));                                /* the app's main button */
+  const soft=t=>sp('pk-b2',/^<svg/.test(t)?t:esc(t));                               /* its other buttons */
+  const chip=(t,ic)=>sp('pk-ch',(ic?icon(ic,16):'')+esc(t));
+  const tap=x=>sp('pk-tap',inner(x));                                               /* a ring round the thing to tap */
+  const gone=t=>sp('pk-t pk-gone',esc(t));                                            /* crossed out */
+  const row=(t,on,cross)=>sp('pk-row2','<i class="pk-ck'+(on?' on':'')+'">'+(on?icon('check',13):'')+'</i>'+(cross?gone(t):text(t)));
+  const list=(...a)=>sp('pk-li',a.map(t=>t&&typeof t==='object'?row(t.done||t.on,true,!!t.done):row(t)).join(''));     /* list('milk', {done: 'eggs'}, {on: 'tea'}): done is ticked and crossed out, on is only ticked */
+  const stack=(...a)=>sp('pk-li',a.map(x=>sp('pk-row2',inner(x))).join(''));          /* any pieces, one under the other */
+  const key=t=>sp('pk-key',esc(t));
+  const bubble=t=>sp('pk-say',/^<svg/.test(t)?t:esc(t));                               /* a speech bubble */
+  const color=(...a)=>sp('pk-cols',a.map(h=>'<i style="background:'+esc(h)+'"></i>').join(''));
+  const slide=p=>sp('pk-sl','<i style="left:'+Math.max(0,Math.min(100,+p||0))+'%"></i>');
+  const toggle=on=>sp('pk-tg'+(on?' on':''),'<i></i>');
+  const page=t=>sp('pk-pg',(t?'<b>'+esc(t)+'</b>':'')+'<i></i><i></i><i></i>');     /* a finished page or file */
+  const cells=(...rows)=>sp('pk-gr',rows.map(r=>sp('pk-grr',r.map(h=>h?'<i style="background:'+esc(h)+'"></i>':'<i class="pk-no"></i>').join(''))).join(''));    /* a small grid of colours; '' is an empty cell */
+  const steps=a=>a.map(s=>sp('pk-st',inner(s))).join(sp('pk-to',icon('go',20)));
+
+  /* ----- one picture, and the three layouts ----- */
+  function pic(p,set,i,size){
+    if(!p.alt){console.error('PICS: the picture "'+p.cap+'" needs an alt sentence for screen readers.')}
+    const say=esc(p.alt||p.cap),cap='<figcaption aria-hidden="true">'+esc(p.cap)+'</figcaption>';
+    if(p.draw)return'<figure class="pk-pic"><canvas data-pic="'+set+'-'+i+'" width="'+size[0]*SHARP+'" height="'+size[1]*SHARP+'" role="img" aria-label="'+say+'"></canvas>'+cap+'</figure>';
+    return'<figure class="pk-pic pk-row1">'+cap+'<div class="pk-v" role="img" aria-label="'+say+'"><div class="pk-vi" aria-hidden="true">'+steps(p.show||[])+'</div></div></figure>';
+  }
+  function show(list,as){
+    if(typeof list==='function')list=list();
+    as=as||(list.every(p=>!p.draw)?'rows':list.length>6?'cards':'screen');
+    const id='p'+(++n),size=as==='cards'?CARD:TILE;
+    sets.push({id,list,size});soon();
+    const all=list.map((p,i)=>pic(p,id,i,size)).join('');
+    if(as!=='cards')return'<div class="pk pk-'+as+'">'+all+'</div>';
+    return'<div class="pk pk-deck"><div class="pk-strip" tabindex="0" role="group" aria-label="Picture instructions, '+list.length+' cards">'+all+'</div><div class="pk-flip"><button class="pk-arr" type="button" data-pflip="-1" aria-label="Last picture">'+icon('back',26)
+      +'</button><span class="pk-dots" aria-hidden="true">'+list.map((p,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><button class="pk-arr" type="button" data-pflip="1" aria-label="Next picture">'+icon('go',26)+'</button></div></div>';
+  }
+  const words=h=>h?'<details class="pk-words"><summary>In Words</summary><div>'+h+'</div></details>':'';
+  /* a ? help box: the pictures go first, and the text it already has folds up under In Words */
+  function help(id,list,as){
+    const el=typeof id==='string'?document.getElementById(id):id;if(!el||el.querySelector('.pk'))return;
+    const had=[...el.childNodes],some=el.textContent.trim();
+    el.insertAdjacentHTML('beforeend',show(list,as)+(some?words(' '):''));
+    if(some){const d=el.querySelector('.pk-words>div');had.forEach(x=>d.appendChild(x))}
+  }
+
+  /* ----- drawing the canvas pictures: after they are on the page, and again when the controls or the colours change ----- */
+  function soon(){if(!due)due=setTimeout(()=>{due=0;paint()},0)}
+  function paint(){
+    const all=[...document.querySelectorAll('canvas[data-pic]')];
+    all.forEach(cv=>{const[a,i]=cv.dataset.pic.split('-'),s=sets.find(s=>s.id===a);if(!s)return;
+      const[w,h]=s.size,x=cv.getContext('2d'),f=s.list[+i].draw;
+      const draw=c=>f(c,w,h,kit(c));
+      if(host.onArt)host.onArt(x,cv,w,h,draw);else{x.setTransform(SHARP,0,0,SHARP,0,0);x.clearRect(0,0,w,h);x.save();draw(x);x.restore()}});
+    if(sets.length>40){const live=new Set(all.map(c=>c.dataset.pic.split('-')[0]));sets=sets.filter((s,i)=>live.has(s.id)||i>sets.length-9)}
+  }
+  new MutationObserver(()=>{if(sets.length)soon()}).observe(document.body,{attributes:true,attributeFilter:['class','data-ctl']});
+  new MutationObserver(()=>{if(sets.length)soon()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(sets.length)soon()});
+  const at=st=>Math.round(st.scrollLeft/Math.max(1,st.clientWidth));
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-pflip]');if(!b)return;
+    const st=b.closest('.pk-deck').querySelector('.pk-strip'),len=st.children.length,k=(at(st)+(+b.dataset.pflip)+len)%len;
+    st.scrollTo({left:k*st.clientWidth,behavior:calm?'auto':'smooth'});
+    host.say(st.children[k].querySelector('[role=img]').getAttribute('aria-label'))});
+  document.addEventListener('scroll',e=>{const st=e.target;if(!st.classList||!st.classList.contains('pk-strip'))return;const k=at(st);
+    st.parentNode.querySelectorAll('.pk-dots i').forEach((d,i)=>d.className=i===k?'on':'')},true);
+
+  /* ----- k: ready-made pieces for draw, on the same canvas; x, y is each piece's middle ----- */
+  const INK='#2b1d12';
+  function kit(c){
+    const rr=(x,y,w,h,r)=>{r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+    const paintIt=(fill,line,lw)=>{c.lineJoin='round';if(fill){c.fillStyle=fill;c.fill()}if(line){c.lineWidth=lw||2;c.strokeStyle=line;c.stroke()}};
+    const box=(x,y,w,h,r,fill,line,lw)=>{rr(x-w/2,y-h/2,w,h,r||0);paintIt(fill,line,lw)};
+    const circ=(x,y,r,fill,line,lw)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);paintIt(fill,line,lw)};
+    const line=(pts,col,lw)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.lineCap=c.lineJoin='round';c.strokeStyle=col||INK;c.lineWidth=lw||2;c.stroke()};
+    const poly=(pts,fill,ln,lw)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();paintIt(fill,ln,lw)};
+    /* words that always fit: size shrinks until they are no wider than max */
+    const word=(t,x,y,size,col,edge,max)=>{t=String(t);c.textAlign='center';c.textBaseline='middle';const set=()=>{c.font='900 '+size+'px ui-rounded,system-ui,sans-serif'};set();
+      while(max&&size>7&&c.measureText(t).width>max){size-=0.5;set()}
+      if(edge){c.lineJoin='round';c.lineWidth=Math.max(2,size/4);c.strokeStyle=edge;c.strokeText(t,x,y)}c.fillStyle=col||INK;c.fillText(t,x,y)};
+    const ico=(name,x,y,size,col,lw)=>{c.save();c.translate(x-size/2,y-size/2);c.scale(size/24,size/24);c.lineCap=c.lineJoin='round';c.strokeStyle=col||INK;c.lineWidth=lw||2.4;c.stroke(new Path2D(I[name]||I.star));c.restore()};
+    /* a pointing finger whose tip is at x, y */
+    const finger=(x,y,s)=>{c.save();c.translate(x,y);c.rotate(-0.25);c.scale(s||1,s||1);c.translate(0,7);c.beginPath();c.moveTo(-9,30);c.lineTo(-9,2);c.arc(0,2,9,Math.PI,0);c.lineTo(9,24);c.quadraticCurveTo(28,24,28,42);c.quadraticCurveTo(28,64,6,64);c.quadraticCurveTo(-18,64,-24,44);c.quadraticCurveTo(-24,34,-9,36);c.closePath();paintIt('#ffd8a8',INK,4);c.restore()};
+    const cap=(t,x,y,w)=>{w=w||(String(t).length>2?14+String(t).length*8:28);box(x,y+2,w,27,6,'#8b8f98','#2b2f36',1.6);box(x,y-1,w,25,6,'#fff','#2b2f36',1.6);word(t,x,y-0.500,13,'#1f2328',null,w-6)};
+    /* a dashed path from a, bending towards b, to c, with an arrowhead */
+    const path=(ax,ay,bx,by,cx,cy,col)=>{const a=Math.atan2(cy-by,cx-bx);for(const[ink,w]of[['rgba(20,20,20,.75)',7],[col||'#fff',3.6]]){c.strokeStyle=c.fillStyle=ink;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.setLineDash([7,8]);c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(bx,by,cx,cy);c.stroke();c.setLineDash([]);
+      c.beginPath();c.moveTo(cx+Math.cos(a)*9,cy+Math.sin(a)*9);c.lineTo(cx+Math.cos(a+2.3)*9,cy+Math.sin(a+2.3)*9);c.lineTo(cx+Math.cos(a-2.3)*9,cy+Math.sin(a-2.3)*9);c.closePath();if(w>5){c.lineWidth=4;c.stroke()}c.fill()}};
+    /* a fat arrow: this, then that */
+    const then=(x,y,s,col)=>{c.save();c.translate(x,y);c.scale(s||1,s||1);poly([[-14,-6],[0,-6],[0,-15],[17,0],[0,15],[0,6],[-14,6]],col||'#ffd43b',INK,2.6);c.restore()};
+    /* the control to press, as it looks on this device: a key, a round button, or a button from the bar */
+    const press=(id,x,y,s)=>{const b=host.button(id)||{label:id,key:id},m=host.mode();c.save();c.translate(x,y);c.scale(s||1,s||1);
+      if(m==='keys')cap(b.key,0,0);
+      else if(m==='stick'){circ(0,0,21,b.bg||'#fff',INK,1.6);circ(0,0,19,null,'#fff',2);word(b.label,0,1,12,b.ink||INK,null,33)}
+      else{box(0,0,82,29,8,b.bg||'#fffaf0',b.edge||INK,2);word(b.label,0,1,14,b.ink||INK,null,74)}
+      c.restore()};
+    /* moving: which is any of l, r, u, d, in the way this device moves. ids names the bar's own buttons for them: {l: 'L', r: 'R'} */
+    const move=(which,x,y,s,ids)=>{const m=host.mode(),D={l:['←',-1,0],r:['→',1,0],u:['↑',0,-1],d:['↓',0,1]},on=[...which].filter(d=>D[d]);c.save();c.translate(x,y);c.scale(s||1,s||1);
+      const tip=(px,py,dx,dy,r,col)=>poly([[px+dx*r,py+dy*r],[px-dx*r*0.7-dy*r*0.9,py-dy*r*0.7-dx*r*0.9],[px-dx*r*0.7+dy*r*0.9,py-dy*r*0.7+dx*r*0.9]],col);
+      if(m==='stick'){circ(0,0,20,'rgba(255,255,255,.4)',INK,1.6);circ(0,0,18.500,null,'#fff',2);const one=on.length===1?D[on[0]]:[0,0,0];circ(one[1]*8,one[2]*8,9,'#fff',INK,1.6);
+        for(const d of on)for(const[r,col]of[[8,INK],[5.500,'#fff']])tip(D[d][1]*29,D[d][2]*29,D[d][1],D[d][2],r,col)}
+      else{const flat=on.filter(d=>D[d][1]),tall=on.filter(d=>D[d][2]),put=(d,px,py)=>{const b=m==='pad'?host.button(ids&&ids[d])||{}:null;
+          if(b){box(px,py,40,28,8,b.bg||'#fffaf0',b.edge||INK,2);tip(px,py,D[d][1],D[d][2],7,b.ink||INK)}
+          else{box(px,py+2,28,27,6,'#8b8f98','#2b2f36',1.6);box(px,py-1,28,25,6,'#fff','#2b2f36',1.6);tip(px,py-1,D[d][1],D[d][2],6,'#1f2328')}},step=m==='pad'?46:32;
+        const mid=flat.length&&tall.length?step:0;
+        flat.forEach((d,i)=>put(d,mid?D[d][1]*step:(i-(flat.length-1)/2)*step,mid&&tall.length>1?15:mid?15:0));
+        tall.forEach((d,i)=>put(d,mid?0:(i-(tall.length-1)/2)*step,mid?(d==='u'?-15:15):0))}
+      c.restore()};
+    return{c,ink:INK,rr,box,circ,line,poly,word,icon:ico,finger,key:cap,path,then,press,move,mode:host.mode()};
+  }
+
+  /* ----- in a game: this device's controls, and the game's own canvas to draw on ----- */
+  if(typeof GAME!=='undefined'&&typeof touchUI!=='undefined'){
+    const C=SPEC.controls||{},look={};
+    for(const b of[...(C.pad?C.pad.rows.flat():[]),...(C.buttons||[])])look[b.id]=look[b.id]||{label:b.label};
+    host.mode=()=>!touchUI?'keys':ctl==='stick'?'stick':'pad';
+    host.button=id=>{if(!id)return null;const m=host.mode(),el=document.getElementById((m==='pad'?'p':'b')+id)||document.getElementById('b'+id)||document.getElementById('p'+id);
+      const s=el?getComputedStyle(el):null,L=[...(m==='pad'&&C.pad?C.pad.rows.flat():[]),...(C.buttons||[])].find(b=>b.id===id)||look[id]||{label:id};
+      return{label:L.label,key:(GAME.keyNames||{})[id]||id,bg:s&&s.backgroundColor,ink:s&&s.color,edge:s&&m==='pad'?s.borderTopColor:null}};
+    /* draw on the game's own canvas, copy the result, and let the game draw its next frame over it. Its context is the one the
+       game's drawing functions already use. */
+    const art=cv.getContext('2d');
+    if(art)host.onArt=(x,out,w,h,draw)=>{
+      const s=Math.min(SHARP,cv.width/w,cv.height/h),W1=Math.round(w*s),H1=Math.round(h*s);if(!(W1>0&&H1>0))return;
+      /* what the game had there goes back afterwards, and chance is fenced off, so a picture never changes the game or a seeded test */
+      const keep=document.createElement('canvas');keep.width=W1;keep.height=H1;keep.getContext('2d').drawImage(cv,0,0,W1,H1,0,0,W1,H1);
+      const r0=clockRand,m0=Math.random;clockRand=clockGen(7);Math.random=clockGen(7);
+      art.save();try{art.setTransform(s,0,0,s,0,0);art.globalAlpha=1;art.globalCompositeOperation='source-over';art.shadowBlur=0;art.shadowColor='transparent';art.filter='none';art.setLineDash([]);
+        art.beginPath();art.rect(0,0,w,h);art.clip();art.clearRect(0,0,w,h);draw(art);
+        x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,out.width,out.height);x.drawImage(cv,0,0,W1,H1,0,0,out.width,out.height)}
+      finally{art.restore();clockRand=r0;Math.random=m0;
+        art.save();art.setTransform(1,0,0,1,0,0);art.globalAlpha=1;art.filter='none';art.shadowColor='transparent';art.globalCompositeOperation='copy';art.beginPath();art.rect(0,0,W1,H1);art.clip();art.drawImage(keep,0,0);art.restore()}};
+  }
+  return{show,words,help,paint,kit,icon,icons:Object.keys(I),host,text,field,btn,soft,chip,tap,gone,list,stack,key,say:bubble,color,slide,toggle,page,cells};
+})();
+
+/* ==== APP CODE START ==== */
+(()=>{
+/* pictures that replace the drawn aliens, by alien id */
+const ART={};
+/* ---------- drawing: flat poster shapes in the style of old space paperbacks ---------- */
+const g=cv.getContext('2d'),PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos;
+let c=g;   /* the context being drawn on: the game's, or the small portrait's */
+const INK='#22122E',CREAM='#FFF0D6',GOLD='#FFC65C',RUST='#E8603C',TEAL='#4FC4B8';
+function fill(col,line,w){if(col){c.fillStyle=col;c.fill()}if(line!==0){c.strokeStyle=line||INK;c.lineWidth=w||2.5;c.lineJoin=c.lineCap='round';c.stroke()}}
+function oval(x,y,rx,ry,col,line,w,rot){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot||0,0,TAU);fill(col,line,w)}
+function poly(p,col,line,w,open){c.beginPath();for(let i=0;i<p.length;i+=2)i?c.lineTo(p[i],p[i+1]):c.moveTo(p[i],p[i+1]);if(!open)c.closePath();fill(col,line,w)}
+function box(x,y,w,h,r,col,line,lw){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();fill(col,line,lw)}
+function seg(x1,y1,x2,y2,col,w){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col||INK;c.lineWidth=w||2.5;c.lineCap='round';c.stroke()}
+function star(x,y,r,col,n,inner,line){c.beginPath();n=n||4;for(let i=0;i<n*2;i++){const a=-PI/2+i*PI/n,q=i%2?r*(inner||.28):r;c.lineTo(x+cos(a)*q,y+sin(a)*q)}c.closePath();fill(col,line===undefined?0:line,2)}
+function eye(x,y,r,dx,dy,iris,lid){oval(x,y,r,r,CREAM);oval(x+(dx||0)*r*.35,y+(dy||0)*r*.35,r*.52,r*.52,iris||INK,0);oval(x+(dx||0)*r*.35-r*.14,y+(dy||0)*r*.35-r*.18,r*.15,r*.15,'#fff',0);
+  if(lid){c.save();c.beginPath();c.rect(x-r-2,y-r-2,r*2+4,(r*2+4)*lid);c.clip();oval(x,y,r,r,iris||RUST);c.restore()}}
+const at=(x,y,fn,rot,sx,sy)=>{c.save();c.translate(x,y);if(rot)c.rotate(rot);if(sx||sy)c.scale(sx||1,sy||sx||1);fn();c.restore()};
+
+/* ---------- the aliens ----------
+   Each has a name, a size in world units (w, h), and draw(t, s), drawn with its feet at 0,0 and its middle at x = 0.
+   s holds what it is doing: face (1 right, -1 left), open (0 to 1), look (x, y).
+   To use a real picture, save it as art/<id>.png and build again: see build.js. */
+const ALIENS={
+ooma:{name:'Ooma',w:46,h:62,draw(t,s){const b=sin(t*2)*3-6;
+  for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*5,b-26);c.bezierCurveTo(i*6+sin(t*3+i)*5,b-16,i*5-sin(t*3+i)*6,b-8,i*7+sin(t*2.4+i)*5,b+2);c.strokeStyle=i%2?'#FF9E7A':'#FFD79A';c.lineWidth=3;c.lineCap='round';c.stroke()}
+  c.globalAlpha*=.25;oval(0,b-38,34+sin(t*4)*2,30,GOLD,0);c.globalAlpha*=4;
+  c.beginPath();c.moveTo(-23,b-26);c.bezierCurveTo(-27,b-66,27,b-66,23,b-26);c.quadraticCurveTo(15,b-20,11,b-26);c.quadraticCurveTo(5,b-20,0,b-26);c.quadraticCurveTo(-5,b-20,-11,b-26);c.quadraticCurveTo(-16,b-20,-23,b-26);c.closePath();fill('#FF9E7A');
+  const k=(t%4)>3.85?.9:0;eye(-10,b-36,5,.6,0,INK,k);eye(1,b-43,6.5,.6,0,INK,k);eye(12,b-36,5,.6,0,INK,k);star(0,b-61,7,GOLD,4,.35,INK)}},
+mub:{name:'Mub',w:96,h:66,draw(t,s){const f=s.open||0,h=62-f*48,w=47+f*14,br=sin(t*1.6)*2*(1-f);
+  c.beginPath();c.moveTo(-w,0);c.bezierCurveTo(-w-7,-h*.7,-w+5,-h-br,-w+18,-h-br);for(let i=0;i<4;i++){const x=-w+18+(2*w-36)*(i+.5)/4;c.quadraticCurveTo(x,-h-br-7*(1-f),x+(2*w-36)/8,-h-br)}c.bezierCurveTo(w-5,-h-br,w+7,-h*.7,w,0);c.closePath();fill('#9C7BC9');
+  for(let r=0;r<2;r++)for(let i=0;i<5;i++)if(h>30){const x=-w*.72+i*w*.36+(r?8:0),y=-h*.38+r*13;oval(x,y,2.4,2.4,'#6D4E9C',0)}
+  const k=f>.5?1:.45+.15*sin(t*.9);for(let i=0;i<6;i++)eye(-w*.7+i*w*.28,-h*.72,Math.min(6,h*.3),-.5,.2,'#5A3D86',k);
+  c.beginPath();c.moveTo(-14,-h*.14-4);c.quadraticCurveTo(0,-h*.14+(f>.5?6:-9),14,-h*.14-4);fill(0,INK,3)}},
+quorum:{name:'The Quorum',w:58,h:62,draw(t,s){for(let i=0;i<9;i++){const row=i<4?0:i<7?1:i<8?2:3,n=[4,3,1,1][row],k=i-[0,4,7,8][row],x=(k-(n-1)/2)*15,y=-8-row*14-Math.abs(sin(t*2.2+i*.7))*4,col=['#7FD6C2','#E9B872','#D98BA5'][i%3];
+  oval(x,y,8.5,7.5,col);if(i%2)eye(x,y-1,3.8,sin(t+i),0);else{c.beginPath();c.arc(x,y-1,3.5,.1,PI-.1);fill('#5A2340',INK,1.5)}}}},
+lull:{name:'Lull',w:190,h:90,draw(t,s){c.translate(0,-45);
+  c.beginPath();c.moveTo(-95,sin(t)*6);c.bezierCurveTo(-50,-50+sin(t*1.3)*14,40,-46,92,0);c.bezierCurveTo(40,40,-40,46+sin(t*1.3)*12,-95,sin(t)*6);c.closePath();fill('#3E7FA8');
+  for(let i=0;i<7;i++){const x=-60+i*20,y=sin(t*2+i*.8)*7;c.globalAlpha*=.3;oval(x,y,11,11,GOLD,0);c.globalAlpha/=.3;oval(x,y,5.5,5.5,i%2?GOLD:'#FF9E7A',INK,2)}
+  eye(74,-7,6,1,0);eye(66,10,4.5,1,0);eye(58,-17,4.5,1,0)}},
+snapdisk:{name:'Snapdisk',w:34,h:34,draw(t,s){c.translate(0,-17);c.rotate(s.spin||0);c.beginPath();for(let i=0;i<20;i++){const a=i*TAU/20,q=i%2?17:12.5;c.lineTo(cos(a)*q,sin(a)*q)}c.closePath();fill('#D6453D');oval(0,0,10.5,10.5,'#7A1F2B');
+  c.rotate(-(s.spin||0));eye(0,0,7.5,s.face||-1,0,'#1B6E68',.18)}},
+spitpod:{name:'Spitpod',w:38,h:46,draw(t,s){const q=s.open||0,d=s.face||-1;
+  for(const k of[-1,1]){c.beginPath();c.moveTo(0,-2);c.quadraticCurveTo(k*16,-16,k*21,-3);c.quadraticCurveTo(k*10,0,0,0);fill('#2F8F6B')}
+  c.beginPath();c.moveTo(-5,-3);c.quadraticCurveTo(-9,-14,-2,-22);c.lineTo(6,-22);c.quadraticCurveTo(2,-12,6,-3);c.closePath();fill('#54B98A');
+  at(2,-27,()=>{c.beginPath();c.moveTo(-12,-3);c.bezierCurveTo(-14,13,12,13,10,0);c.lineTo(18+q*4,-13-q*5);c.quadraticCurveTo(2,-9,-9-q*3,-17-q*4);c.closePath();fill('#C7D94B');oval(4,-14-q*3,11+q*2,4+q*3,'#5B2143',INK,2.5,.15);for(let i=0;i<3;i++)oval(-6+i*6,1,1.9,2.6,INK,0)},0,-d,1)}},
+shardwing:{name:'Shardwing',w:40,h:30,draw(t,s){c.translate(0,-15);const f=sin(t*11)*.7;
+  for(const k of[-1,1])at(k*3,0,()=>{poly([0,-3,k*22,-12,k*13,0],'#B9F0FF');poly([0,3,k*17,10,k*13,0],'#6CC3E8')},k*f*.6);
+  poly([0,-13,8,0,0,14,-8,0],'#F7C7E4');c.beginPath();c.ellipse(0,0,2.6,6.5,0,0,TAU);fill('#A31D57',INK,2)}},
+zizzer:{name:'Zizzer',w:36,h:36,draw(t,s){c.translate(0,-18);const o=s.open||0;if(o>.02){c.beginPath();for(let i=0;i<24;i++){const a=i*TAU/24+t*.5,q=i%2?10+o*13:10;c.lineTo(cos(a)*q,sin(a)*q)}c.closePath();fill(GOLD)}
+  oval(0,0,9+o*4,9+o*4,o>.5?RUST:'#8C6BC4');for(let i=0;i<4;i++){const a=t+i*TAU/4;oval(cos(a)*4.5,sin(a)*4.5,2.1,2.1,CREAM,INK,1.2)}}},
+dart:{name:'Clatter Dart',w:46,h:28,draw(t,s){c.translate(0,-14);poly([-25,0,2,-9,20,-14,13,0,20,14,2,9],'#C93F4E');poly([-25,0,-5,-5,-5,5],CREAM);oval(4,0,6.5,5,'#7FE0D0');for(let i=0;i<3;i++)oval(2+i*2.4,sin(t*6+i)*1.5,1.1,1.1,INK,0);poly([15,-5,25+sin(t*40)*5,0,15,5],GOLD,0)}},
+weaver:{name:'Clatter Weaver',w:50,h:40,draw(t,s){c.translate(0,-20);for(let i=0;i<5;i++){const a=i*TAU/5+t*2;seg(0,0,cos(a)*21,sin(a)*19,INK,4);oval(cos(a)*21,sin(a)*19,4.5,4.5,GOLD)}oval(0,0,14,11,'#6E4AA5');oval(0,-3,8,6,'#7FE0D0');oval(-3,-3,2,2,INK,0);oval(3,-3,2,2,INK,0)}},
+tollkeeper:{name:'The Tollkeeper',w:170,h:170,draw(t,s){c.translate(0,-85);const o=s.open||0;
+  for(let r=0;r<2;r++)at(0,0,()=>{const R=r?60:80;c.beginPath();c.arc(0,0,R,0,TAU);c.strokeStyle=INK;c.lineWidth=17;c.stroke();c.strokeStyle=r?'#D98E3B':'#3C9A93';c.lineWidth=12;c.stroke();for(let i=0;i<(r?6:9);i++){const a=i*TAU/(r?6:9);at(cos(a)*R,sin(a)*R,()=>{oval(0,0,7,7,r?GOLD:CREAM,INK,2);seg(0,-3,0,3,INK,2)},a)}},(r?-1:1)*t*.7);
+  oval(0,0,43,43,'#F3E3C2');oval(s.look?s.look[0]*12:-12,s.look?s.look[1]*12:0,22,22,RUST);oval(s.look?s.look[0]*15:-15,s.look?s.look[1]*15:0,10,13,INK,0);
+  const L=1-o;c.save();c.beginPath();c.arc(0,0,43,0,TAU);c.clip();c.beginPath();c.rect(-46,-46,92,46*L);fill('#8A3B5E');c.beginPath();c.rect(-46,46-46*L,92,46*L+2);fill('#8A3B5E');c.restore();c.beginPath();c.arc(0,0,43,0,TAU);fill(0,INK,4)}},
+unread:{name:'The Vortex',w:180,h:180,draw(t,s){c.translate(0,-90);const calm=s.open||0;
+  for(let a=0;a<3;a++)for(let i=0;i<9;i++){const q=i/9,an=a*TAU/3+q*3.2-t*(calm?.25:.9),R=34+q*56;at(cos(an)*R,sin(an)*R,()=>envelope(0,0,15-q*6,calm?CREAM:['#E9B3C4','#B59AE0','#8FD3D8'][a]),an+t*.4)}
+  oval(0,0,36,36,calm?'#4B6FB5':'#4A1F66',INK,4);eye(0,0,24,s.look?s.look[0]:0,s.look?s.look[1]:0,calm?'#2E7C86':'#B5305C',calm?0:.28);
+  if(calm){c.beginPath();c.moveTo(12,20);c.quadraticCurveTo(7,31,13,33);c.quadraticCurveTo(19,30,12,20);fill('#9FE3FF',INK,1.5)}}}};
+function envelope(x,y,r,col){poly([x-r,y-r*.66,x+r,y-r*.66,x+r,y+r*.66,x-r,y+r*.66],col||CREAM,INK,1.8);poly([x-r,y-r*.66,x,y+r*.15,x+r,y-r*.66],0,INK,1.8,true)}
+const IMG={};for(const k in ART)if(ALIENS[k]){const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ART[k]}
+/* a picture keeps its shape, stands on the same feet, breathes a little, and faces left unless s.face is 1 */
+function alien(id,x,y,t,s,k){const a=ALIENS[id],im=IMG[id];s=s||{};c.save();c.translate(x,y);if(k)c.scale(k,k);
+  if(im){const q=Math.min(a.w*1.15/im.naturalWidth,a.h*1.15/im.naturalHeight),w=im.naturalWidth*q,h=im.naturalHeight*q,b=1+sin(t*2.5)*.025,flat=id==='mub'?1-(s.open||0)*.75:1;if(s.face===1)c.scale(-1,1);if(s.spin){c.translate(0,-h/2);c.rotate(s.spin);c.translate(0,h/2)}c.scale(2-b,b*flat);
+    c.drawImage(im,-w/2,-h,w,h);if(s.open>.5&&(id==='zizzer'||id==='tollkeeper')){c.beginPath();c.ellipse(0,-h/2,w*.56,h*.56,0,0,TAU);fill(0,GOLD,4)}}
+  else a.draw(t,s);c.restore()}
+
+/* ---------- the pilot and the ship ---------- */
+function pilot(x,y,o){at(x,y,()=>{c.scale(o.face,1);const run=o.run,a=o.air?.7:sin(run)*.75;
+  const leg=(px,r)=>at(px,-15,()=>{box(-3.5,-2,7,13,3,'#E8603C');box(-4,8,11,7,3,CREAM)},-r);
+  leg(-3,o.air?-.5:-a);
+  at(-9,-29,()=>{box(-7,0,11,13,3,'#8B5A3C');seg(-6,4,3,4,INK,2)},.1);
+  c.beginPath();c.moveTo(-4,-34);c.quadraticCurveTo(-16,-36+sin(o.t*9)*3,-25-Math.abs(o.vx||0)*.03,-31+sin(o.t*8)*4);c.lineTo(-22,-26+sin(o.t*8)*4);c.quadraticCurveTo(-12,-29,-3,-30);c.closePath();fill(TEAL);
+  leg(4,o.air?.6:a);box(-8,-32,16,19,6,'#E8603C');box(-4,-28,9,6,2,GOLD,INK,1.5);
+  oval(1,-41,11.5,11.5,'#CFF3F0');oval(2,-40,6.8,7.4,'#B97A56',0);c.beginPath();c.arc(1.500,-42,7.6,PI,TAU);fill('#3B1E2B',0);oval(5,-40,1.3,1.9,INK,0);c.beginPath();c.arc(1,-41,8.5,-1.1,-.2);fill(0,'#fff',2);seg(-4,-52,-6,-58);oval(-6,-59,2.4,2.4,GOLD);
+  const up=o.up?-1.35+(o.diag?.65:0):0;at(4,-27,()=>{box(-3,-3.500,11,7,3,'#E8603C');poly([7,-4,17,-4,17,-6,20,-6,20,2,17,2,17,0,11,1,10,6,7,6],TEAL,INK,2);oval(13,-2,1.500,1.500,GOLD,0)},up);
+  if(o.boots){c.beginPath();c.moveTo(-4,0);c.lineTo(0,9+rnd(0,6));c.lineTo(5,0);c.closePath();fill(GOLD,RUST,2)}})}
+function ship(x,y,t,tilt){at(x,y,()=>{c.beginPath();c.moveTo(-24,-5);c.lineTo(-38-Math.random()*12,0);c.lineTo(-24,5);c.closePath();fill(GOLD,RUST,2);
+  poly([-12,-7,-28,-21,-20,-4],RUST);poly([-12,7,-28,21,-20,4],RUST);
+  c.beginPath();c.moveTo(-25,-7);c.quadraticCurveTo(8,-16,32,0);c.quadraticCurveTo(8,16,-25,7);c.closePath();fill(CREAM);c.beginPath();c.moveTo(18,-7);c.quadraticCurveTo(26,-4,32,0);c.quadraticCurveTo(26,4,18,7);c.closePath();fill(RUST);
+  oval(5,-3,7.5,6,'#8FE0DA');oval(6,-2.500,3.500,3.800,'#B97A56',0);poly([-20,1,-2,3,-20,9],TEAL);envelope(-13,-3,5,CREAM)},tilt)}
+const heartPath=(x,y,r)=>{c.beginPath();c.moveTo(x,y+r);c.bezierCurveTo(x-r*1.7,y-r*.2,x-r*.8,y-r*1.2,x,y-r*.35);c.bezierCurveTo(x+r*.8,y-r*1.2,x+r*1.7,y-r*.2,x,y+r);c.closePath()};
+function stamp(x,y,t){at(x,y,()=>{c.beginPath();const n=3,s=8;for(let e=0;e<4;e++){c.rotate(PI/2);for(let i=0;i<n;i++)c.arc(-s+(i+.5)*s*2/n,-s,s/n,PI,0,false)}c.closePath();fill(CREAM,INK,1.8);star(0,0,6,RUST,5,.45)},0,Math.max(.25,Math.abs(cos(t*2.2))),1)}
+
+/* ---------- the far view behind each stage ---------- */
+const SKY={moon:['#2B1742','#8E3348','#EE8B4D','#FFD08A'],drift:['#0D1030','#1C1950','#3A2267','#1B4560'],glass:['#06262F','#0F5560','#3CA39A','#CFF0D8'],heart:['#12061F','#351046','#6B1D5E','#B03A63']};
+function backdrop(kind,x,y,w,h,px,t){const s=SKY[kind],gr=c.createLinearGradient(0,y,0,y+h);s.forEach((k,i)=>gr.addColorStop(i/3,k));c.fillStyle=gr;c.fillRect(x,y,w,h);
+  const base=y+h;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+  const n=kind==='drift'?70:38;for(let i=0;i<n;i++){const sx=x+((hash(i)*1600-px*(.03+.1*hash(i+9))*(kind==='drift'?4:1))%(w+40)+w+40)%(w+40)-20,sy=y+hash(i+50)*h*(kind==='drift'?1:.6),r=1+hash(i+70)*1.800;if(i%9===0)star(sx,sy,r*4,CREAM);else{c.fillStyle=CREAM;c.globalAlpha=.4+.5*hash(i+33);c.fillRect(sx,sy,r,r);c.globalAlpha=1}}
+  const planet=(cx,cy,R,a,b,ring)=>{if(ring){c.beginPath();c.ellipse(cx,cy,R*1.75,R*.42,-.28,PI,TAU);c.strokeStyle=CREAM;c.lineWidth=R*.1;c.stroke()}c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();c.fillStyle=a;c.fillRect(cx-R,cy-R,R*2,R*2);c.fillStyle=b;for(let i=0;i<6;i++)c.fillRect(cx-R,cy-R*.5+i*R*.29,R*2,R*(.03+i*.028));c.restore();if(ring){c.beginPath();c.ellipse(cx,cy,R*1.75,R*.42,-.28,0,PI);c.strokeStyle=CREAM;c.lineWidth=R*.1;c.stroke()}};
+  const ridge=(f,hh,wv,col,seed)=>{c.beginPath();c.moveTo(x,base);for(let i=-1;i<=w/wv+2;i++){const q=Math.floor(px*f/wv)+i,sx=x+q*wv-px*f;c.lineTo(sx,base-hh*(.45+.55*hash(q+seed)));if(kind==='moon')c.lineTo(sx+wv*.55,base-hh*(.45+.55*hash(q+seed)))}c.lineTo(x+w,base);c.closePath();c.fillStyle=col;c.fill()};
+  const towers=(f,gap,col,seed)=>{for(let i=-1;i<=w/gap+1;i++){const q=Math.floor(px*f/gap)+i,sx=x+q*gap-px*f+hash(q+seed)*gap*.4,hh=h*(.25+.25*hash(q*3+seed));c.fillStyle=col;c.beginPath();c.moveTo(sx-9,base);c.lineTo(sx-2,base-hh);c.lineTo(sx+2,base-hh);c.lineTo(sx+9,base);c.fill();c.beginPath();c.ellipse(sx,base-hh*.78,26,6,0,0,TAU);c.fill();c.beginPath();c.arc(sx,base-hh*.79,13,PI,0);c.fill();c.beginPath();c.arc(sx,base-hh-4,4,0,TAU);c.fill()}};
+  if(kind==='moon'){planet(x+w*.72-px*.02,y+h*.34,Math.min(w,h)*.2,'#FFC46E','#E8743F',true);ridge(.12,h*.42,150,'#B9493F',3);towers(.2,210,'#7C2B45',5);ridge(.34,h*.24,90,'#5A1F3D',8)}
+  if(kind==='drift'){planet(x+w*.3-px*.01%w,y+h*.72,Math.min(w,h)*.24,'#2F8C92','#1E5F78',true);vortex(x+w*.85,y+h*.24,Math.min(w,h)*.2,t,.5)}
+  if(kind==='glass'){planet(x+w*.25-px*.015,y+h*.22,Math.min(w,h)*.1,'#FFE6B0','#F0B889');for(let L=0;L<2;L++){const f=L?.32:.15,gap=L?95:130;for(let i=-1;i<=w/gap+1;i++){const q=Math.floor(px*f/gap)+i,sx=x+q*gap-px*f,hh=h*(.3+.35*hash(q+L*40))*(L?.7:1);c.fillStyle=L?'#0F4B58':'#2A8A88';c.beginPath();c.moveTo(sx,base);c.lineTo(sx+gap*.3,base-hh);c.lineTo(sx+gap*.48,base-hh*.82);c.lineTo(sx+gap*.9,base);c.fill();c.fillStyle=L?'#1A6672':'#4DB0A4';c.beginPath();c.moveTo(sx+gap*.3,base-hh);c.lineTo(sx+gap*.48,base-hh*.82);c.lineTo(sx+gap*.42,base);c.fill()}}}
+  if(kind==='heart'){vortex(x+w*.5,y+h*.38,Math.max(w,h)*.5,t,1);ridge(.25,h*.16,70,'#26092F',4)}
+  c.restore()}
+function vortex(x,y,R,t,a){c.save();c.globalAlpha*=a;const sp=reduce?0:t;for(let i=0;i<5;i++){c.beginPath();for(let k=0;k<=40;k++){const q=k/40,an=i*TAU/5+q*4.5-sp*.25,r=R*(.08+q*q*.95);c.lineTo(x+cos(an)*r,y+sin(an)*r*.62)}c.strokeStyle=['#FFC65C','#E8603C','#4FC4B8','#D65A8A','#FFF0D6'][i];c.lineWidth=R*.05;c.globalAlpha=a*.34;c.stroke()}c.globalAlpha=a;oval(x,y,R*.1,R*.062,'#12061F',0);c.restore()}
+
+/* ---------- the stages ----------
+   Ground stages are drawn in letters, 32 units to a letter. Each piece is a few rows that sit on the bottom of the stage, and the
+   pieces join left to right. tools/reach.js checks that every stamp, every moonfruit, and the way out can be reached.
+     #  ground      =  ledge you can jump up through    ~  glass that cracks     ^  spikes      W  rising wind
+     H  ledge that slides sideways     V  ledge that goes up and down            i  falling crystal
+     S  start       C  checkpoint      E  way out       o  stamp     f  moonfruit     +  heart
+     O  Ooma        M  Mub             Q  the Quorum    a  snapdisk  p  spitpod       w  shardwing  z  zizzer   B  the last arena */
+const T=32;
+const MOON=[`
+.....................o.o......
+....................=====.....
+.........o.o.o................
+..S...O...........##..........
+##############################
+##############################`,`
+.......oo.............f.......
+..............................
+......................##......
+.C..........a........####.....
+######...#####################
+######...#####################`,`
+........o.o...................
+.......=====........oo........
+..............................
+..........................f...
+......^^.....C....^^........p.
+##############################
+##############################`,`
+............f............
+...........===...........
+.........................
+......===.......===......
+....................a....
+#########################
+#########################`,`
+.....######....
+.....######....
+.....######....
+.....######....
+.....######....
+.....######....
+.....######....
+.....######....
+.C....M........
+...............
+###############
+###############`,`
+.........o.o.........o.o...............
+.......................................
+.......................................
+.C.......................a......z......
+######.......######.......#############
+######.......######.......#############`,`
+.............o.o.............
+............=====............
+.....................o.......
+.......==..........====......
+......................p....E.
+#############################
+#############################`];
+const GLASS=[`
+....................o....
+.........................
+....................##...
+..S....Q........##..##...
+#########################
+#########################`,`
+........o.o........
+...................
+...................
+.C.................
+####.~~~~~~~~~.####
+####...........####
+####...........####`,`
+...................o.........
+..................===........
+..............................
+..................W..........
+..................W..........
+..........w.......W..........
+..................W..........
+..................W..........
+.......^^.........W....####..
+#######################......
+#############################
+#############################`,`
+..............o.............
+............................
+............................
+.C...........................
+####...H.......H......#######
+####..................#######
+####..................#######`,`
+#########################
+##..i....i.....i....i..##
+..........................
+..........o....o..........
+..........................
+.+.....^^....z....^^......
+##########################
+##########################`,`
+...............................o.o.......
+..............................=====......
+.........................................
+.........W..........w....................
+.........W...............................
+.........W.....===...W......W............
+.C.......W...........W......W............
+####.....W...........W......W......######
+####.....W...........W......W......######
+####.....W...........W......W......######`,`
+..........o...................
+..............................
+.......................w......
+...V.........V................
+.........a..............p..E..
+..........######..############
+####......######..############
+####......######..############`];
+const HEART=[`
+...........o..............
+...........................
+..........====............
+..S...............z........
+######...............######
+######......###......######
+######......###......######`,`
+.......o.......o..........
+..........................
+.......................w..
+.C........................
+####..~~~..H.......~~~.####
+####...................####
+####...................####`,`
+..........W..o..............
+..........W.................
+..........W....====.........
+..........W.............a...
+..........W.........########
+....z.....W.........########
+.+........W.........########
+#########...........########
+#########...........########`,`
+.C......B....................
+.............................
+.............................
+.............................
+...........====....====......
+.............................
+.............................
+#############################
+#############################`];
+/* The flight: [seconds, what, height from 0 to 1, more]. */
+const DRIFT=[
+[1,'stamp',.5],[2,'rock',.2,1],[2.6,'rock',.75,1.3],[3.6,'rock',.45,.8],[4.5,'stamp',.25],[4.9,'stamp',.25],[5.3,'stamp',.25],[5.8,'rock',.65,1.5],[6.6,'rock',.15,1],
+[8,'dart',.3],[8.8,'dart',.5],[9.6,'dart',.7],[11,'rock',.35,1.2],[12,'dart',.2],[12.4,'dart',.8],[13.5,'stamp',.5],
+[15,'gate',.35],[17.8,'gate',.65],[18,'stamp',.65],[20.6,'gate',.4],[22.5,'heart',.5],
+[24,'weaver',.35],[26,'weaver',.65],[28,'rock',.2,1.6],[28.6,'rock',.8,1.6],[30,'dart',.5],[30.5,'dart',.3],[30.5,'dart',.7],
+[34,'lull',.5],[35,'say','Hold your fire. That one is a friend.'],[36.5,'stamp',.3],[37.3,'stamp',.45],[38.1,'stamp',.6],[38.9,'stamp',.45],
+[43,'check'],[43.5,'mine',.3],[44.3,'mine',.7],[45.1,'mine',.5],[46.5,'weaver',.5],[48,'mine',.2],[48.5,'mine',.8],
+[50,'gate',.3],[52.4,'gate',.6],[52.6,'stamp',.6],[54.8,'gate',.35],[57.2,'gate',.65],[59,'heart',.5],
+[61,'dart',.2],[61.3,'dart',.35],[61.6,'dart',.5],[61.9,'dart',.65],[62.2,'dart',.8],[64,'weaver',.25],[64.5,'weaver',.75],[67,'rock',.5,1.8],[70,'boss',.5]];
+const STAGES=[
+{id:'moon',name:'Copper Moon',note:'On foot: make friends, and mind the Snapdisks.',map:MOON,rows:12,sky:'moon',ground:['#6B2C3A','#F0A55B','#4A1D30']},
+{id:'drift',name:'The Drift',note:'In the ship: rocks, raiders, and a toll to pay.',fly:DRIFT,sky:'drift'},
+{id:'glass',name:'Glasswind',note:'On foot: wind, cracking glass, and sliding ledges.',map:GLASS,rows:16,boots:true,sky:'glass',ground:['#0E4450','#A6F0DA','#082B36']},
+{id:'heart',name:'The Middle of the Vortex',short:'The Middle',note:'On foot, nearly weightless: deliver the letter.',map:HEART,rows:13,boots:true,low:.72,sky:'heart',ground:['#3A1450','#FF8F6B','#210A30']}];
+/* joins a stage's pieces, and lists everything in them */
+function readMap(st){const rows=Array(st.rows).fill('');let w=0;
+  for(const p of st.map){const l=p.split('\n').slice(1),pw=Math.max(...l.map(x=>x.length));w+=pw;
+    for(let r=0;r<st.rows;r++){const k=r-(st.rows-l.length);rows[r]+=(k>=0?l[k]:'').padEnd(pw,'.')}}
+  const grid=[],things=[];for(let r=0;r<st.rows;r++){grid.push([]);for(let q=0;q<w;q++){const ch=rows[r][q];grid[r].push('#=~^W'.includes(ch)?ch:'.');if(!'.#=~^W'.includes(ch))things.push({ch,x:q*T+T/2,y:(r+1)*T,q,r})}}
+  return{grid,things,w,rows:st.rows,W:w*T,H:st.rows*T}}
+
+/* ---------- what the aliens say ---------- */
+const TALK={
+ooma:[{who:'ooma',text:'Mail pilot! I am Ooma. I glow, I float, and I worry.'},{who:'ooma',text:'The Vortex has swallowed the Starway, and your letter is addressed to the middle of it.'},{who:'ooma',text:'Zap what bites. But not every strange thing is an enemy, so when somebody has something to say, stop and talk.'}],
+oomaAgain:[{who:'ooma',text:'Mub is asleep in the pass ahead. Mub loves moonfruit. There are three between here and there.'}],
+mubNo:n=>[{who:'mub',text:'Mmmub. Mub is a bed. Mub is also in the way.',opts:[
+  {label:'Please move?',then:[{who:'mub',text:'Beds do not move. Beds are moved BY things. Such as moonfruit. Mub needs three, and you have '+n+'.'}]},
+  {label:'Are you comfortable?',then:[{who:'mub',text:'Nobody ever asks Mub that. Yes. Very. Bring three moonfruit, and Mub will share. You have '+n+'.'}]}]}],
+mubYes:[{who:'mub',text:'Three moonfruit! Mub will lie flat. Walk on Mub. It is nice.'},{who:'mub',text:'Also, take these Boost Boots. Mub has no feet. In the air, press Jump a second time.'}],
+mubAgain:[{who:'mub',text:'Mmmub. Flat Mub is the best Mub.'}],
+quorum:[{who:'quorum',text:'We. Are. The. Quorum. We. Say. One. Word. Each.'},{who:'quorum',text:'One question, and we vote on your answer. What is heavier: a full mailbag, or an empty one?',opts:[
+  {label:'A full one',then:[{who:'quorum',text:'Five to four in favor. Practical! Take this heart. You will carry more now.'}]},
+  {label:'An empty one',then:[{who:'quorum',text:'Five to four in favor. We felt that one. Take this heart. You will carry more now.'}]}]},{who:'quorum',text:'The wind here lifts. The glass here cracks. Keep. Moving. Please. Thank. You.'}],
+quorumAgain:[{who:'quorum',text:'We. Voted. You. Are. Doing. Fine.'}],
+toll:[{who:'tollkeeper',text:'HALT. The toll to enter the Vortex is one thousand years of waiting. Exact change only.'}],
+paid:[{who:'tollkeeper',text:'Oh. My eye. Fine, toll waived. Nobody has gone in since the letters stopped.'}],
+rage:[{who:'unread',text:'EVERYTHING IS ADDRESSED TO SOMEONE ELSE. I TAKE IT ALL IN, AND NONE OF IT IS MINE.'}],
+calm:[{who:'unread',text:'My seals are gone. You have won. Why are you still standing there?',opts:[
+  {label:'Hand over the letter',then:[{who:'unread',text:'It has my name on it. It has MY name on it.'}]},
+  {label:'Read it aloud',then:[{who:'unread',text:'“Dear Vortex, we never wrote because we thought you were only weather. We are sorry. How are you?”'}]}]},
+  {who:'unread',text:'I am... better. Here, have your Starway back. All of it. I only wanted some mail.'}]};
+
+/* ---------- what is kept in this browser, tidied as it is read ---------- */
+const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
+const sv=(()=>{const s=store.json('save',{})||{},b=Array.isArray(s.best)?s.best:[];return{open:int(s.open,0,3,0),best:STAGES.map((_,i)=>int(b[i],0,99,0)),won:s.won===true,easy:s.easy===true}})();
+const keep=()=>store.set('save',JSON.stringify(sv));
+
+/* ---------- the state of play ---------- */
+let G=null,S=1,vw=640,vh=360,clock=0;
+const held={l:0,r:0,u:0,d:0,j:0,f:0};let jumpNow=false,fireNow=false;
+const maxHp=()=>(sv.easy?6:4)+(G&&G.extra?1:0);
+const sfx={jump:()=>A.tone(300,560,.13,'triangle',.16),boost:()=>{A.tone(420,980,.2,'triangle',.16);A.noise(.16,.1,1400)},zap:()=>A.tone(1150,420,.09,'square',.045),hit:()=>A.tone(260,160,.07,'square',.07),pop:()=>{A.tone(520,110,.2,'sawtooth',.1);A.noise(.16,.14,1300)},
+  hurt:()=>{A.tone(240,80,.3,'sawtooth',.16);A.noise(.18,.16,600)},stamp:()=>{A.tone(988,988,.08,'sine',.16);A.tone(1319,1319,.16,'sine',.16,.07)},good:()=>[523,659,784,1047].forEach((f,i)=>A.tone(f,f,.22,'triangle',.16,i*.1)),talk:()=>A.tone(rnd(300,520),rnd(260,640),.12,'sine',.12),
+  boom:()=>{A.noise(.6,.3,420);A.tone(160,40,.5,'sawtooth',.16)},crack:()=>A.noise(.12,.12,3800)};
+/* a slow spooky tune for each stage: 16 steps of bass and lead, in half steps from A */
+const TUNES={moon:[.2,[0,,0,,7,,0,,5,,5,,3,,7,],[12,,15,,19,,17,15,,12,,10,,,,,]],drift:[.15,[0,0,,0,3,3,,3,5,5,,5,7,7,,7],[19,,,17,,15,,,12,,15,,17,,19,,]],glass:[.24,[0,,,,5,,,,3,,,,7,,,],[24,,19,,15,,19,,22,,17,,14,,17,,]],heart:[.19,[0,,1,,0,,,,0,,1,,6,,5,],[12,,13,,,,18,17,,,13,,12,,,,]]};
+let tuneAt=0,tuneStep=0;
+function tune(){if(!musicOn||!soundOn||!A.ctx||!G||manual)return;const now=A.ctx.currentTime,u=TUNES[G.st.sky];if(tuneAt<now-.5)tuneAt=now+.05;
+  while(tuneAt<now+.2){const i=tuneStep%16,b=u[1][i],l=u[2][i],d=tuneAt-now,bar=Math.floor(tuneStep/16)%4;if(b!=null)A.tone(110*2**(b/12),110*2**(b/12),u[0]*1.700,'triangle',.07,d);if(l!=null&&bar%2===0){const f=110*2**((l+(bar===2&&i>7?2:0))/12);A.tone(f*.985,f,u[0]*2.200,'sine',.05,d)}tuneStep++;tuneAt+=u[0]}}
+
+function fresh(i,from){const st=STAGES[i],o={i,st,t:0,stamps:0,fruit:0,falls:0,hp:0,extra:false,boots:!!st.boots,inv:0,shots:[],foes:[],bad:[],bits:[],items:[],npcs:[],plats:[],ice:[],cracks:{},shake:0,total:0,cam:{x:0,y:0},banner:3,note:'',noteT:0,over:false};
+  G=o;if(st.map){const m=readMap(st);Object.assign(o,{m,hero:null,ck:null,mub:null,boss:null,arena:0});
+    for(const q of m.things){const{ch,x,y}=q;
+      if(ch==='S'){o.hero=newHero(x,y);o.ck={x,y}}else if(ch==='C')o.items.push({k:'flag',x,y,on:false});
+      else if('of+'.includes(ch)){o.items.push({k:{o:'stamp',f:'fruit','+':'heart'}[ch],x,y:y-T/2,got:false});if(ch==='o')o.total++}
+      else if('OMQ'.includes(ch)){const id={O:'ooma',M:'mub',Q:'quorum'}[ch],n={id,x:ch==='M'?x+T:x,y:ch==='M'?y+T:y,met:false,open:0};o.npcs.push(n);if(ch==='M')o.mub=n}
+      else if('apwz'.includes(ch)){const id={a:'snapdisk',p:'spitpod',w:'shardwing',z:'zizzer'}[ch];o.foes.push({id,x,y:ch==='z'?y-10:y,x0:x,y0:y,vx:ch==='a'?-60:0,vy:0,hp:{a:2,p:3,w:1,z:2}[ch],t:hash(q.q)*6,s:{face:-1,open:0,spin:0},cool:1.500})}
+      else if(ch==='H'||ch==='V')o.plats.push({v:ch==='V',x0:x-T*1.5,y0:y-T,ph:q.q*.7,x:0,y:0,w:T*3});
+      else if(ch==='i')o.ice.push({x,y:y-T,y0:y-T,vy:0,st:0,t:0});else if(ch==='E')o.exit={x,y};else if(ch==='B')o.arena=x}
+  }else{Object.assign(o,{ship:{x:90,y:200,vx:0,vy:0,tilt:0},ev:0,pulse:1,ring:null,ckT:0,lull:null,boss:null,FH:400});o.total=st.fly.filter(e=>e[1]==='stamp').length}
+  o.hp=maxHp();setPlats(0);return o}
+const newHero=(x,y)=>({x:x-10,y:y-46,w:20,h:46,vx:0,vy:0,face:1,ground:false,coy:0,buf:0,boost:true,cut:false,kb:0,plat:-1,run:0,cool:0,up:false,safe:{x:x-10,y:y-46},air:0});
+
+/* ---------- moving on foot: one step, used by the game and by the checker in tools/ ---------- */
+const platAt=(p,t)=>p.v?{x:p.x0,y:p.y0-62+Math.cos(t*1.100+p.ph)*62}:{x:p.x0+sin(t*.9+p.ph)*66,y:p.y0};
+function setPlats(t){for(const p of G.plats){const a=platAt(p,t);p.dx=a.x-p.x;p.dy=a.y-p.y;p.x=a.x;p.y=a.y}}
+const cell=(q,r)=>r<0||r>=G.m.rows?'.':q<0||q>=G.m.w?'#':G.m.grid[r][q];
+const solid=(q,r)=>{const k=cell(q,r);return k==='#'||(k==='~'&&!(G.cracks[q+','+r]>.55))};
+function blocks(h){const o=[];if(G.mub&&!G.mub.open)o.push({x:G.mub.x-46,y:G.mub.y-64,w:92,h:64});
+  if(G.boss&&G.boss.on){o.push({x:G.arenaX-40,y:-400,w:40,h:1200},{x:G.arenaX+G.arenaW,y:-400,w:40,h:1200})}return o}
+function stepHero(h,i,dt,plats){
+  let ev='';const low=G.st.low||1,top=185;
+  if(h.kb>0)h.kb-=dt;else{const want=i.x*top,acc=(h.ground?1900:1250)*dt;h.vx+=clamp(want-h.vx,-acc,acc);if(Math.abs(i.x)>.2)h.face=i.x>0?1:-1}
+  if(h.ground){h.coy=.1;h.boost=true}else h.coy-=dt;
+  h.buf=i.press?.13:h.buf-dt;
+  if(h.buf>0){if(h.coy>0){h.vy=-560*Math.sqrt(low);h.coy=0;h.buf=0;h.cut=true;h.plat=-1;h.ground=false;ev='jump'}else if(G.boots&&h.boost){h.vy=-500*Math.sqrt(low);h.boost=false;h.buf=0;h.cut=true;ev='boost'}}
+  if(h.cut&&!i.jump&&h.vy<-210*low){h.vy=-210*low;h.cut=false}if(h.vy>=0)h.cut=false;
+  const mq=Math.floor((h.x+h.w/2)/T),mr=Math.floor((h.y+h.h*.6)/T);
+  if(cell(mq,mr)==='W'||cell(mq,mr+1)==='W'){h.vy=Math.max(-330,h.vy-3300*dt);h.boost=true}
+  h.vy=Math.min(620,h.vy+1500*low*dt);
+  if(h.plat>=0){h.x+=plats[h.plat].dx;h.y=plats[h.plat].y-h.h}
+  const bl=blocks(h);
+  h.x+=h.vx*dt;
+  {const r0=Math.floor(h.y/T),r1=Math.floor((h.y+h.h-.01)/T);for(let r=r0;r<=r1;r++){if(h.vx>=0){const q=Math.floor((h.x+h.w)/T);if(solid(q,r)){h.x=q*T-h.w-.01;h.vx=0}}if(h.vx<=0){const q=Math.floor(h.x/T);if(solid(q,r)){h.x=(q+1)*T+.01;h.vx=0}}}
+   for(const b of bl)if(h.x+h.w>b.x&&h.x<b.x+b.w&&h.y+h.h>b.y+1&&h.y<b.y+b.h){h.x=h.x+h.w/2<b.x+b.w/2?b.x-h.w-.01:b.x+b.w+.01;h.vx=0}}
+  const feet=h.y+h.h;h.y+=h.vy*dt;h.ground=false;h.plat=-1;
+  const q0=Math.floor((h.x+1)/T),q1=Math.floor((h.x+h.w-1)/T);
+  if(h.vy>=0){const r=Math.floor((h.y+h.h)/T);for(let q=q0;q<=q1;q++){const k=cell(q,r);if(solid(q,r)||(k==='='&&feet<=r*T+.5)){if(feet<=r*T+14){h.y=r*T-h.h;h.vy=0;h.ground=true;if(k==='~')h.on=q+','+r}}}
+    if(!h.ground)plats.forEach((p,n)=>{if(h.x+h.w>p.x&&h.x<p.x+p.w&&feet<=p.y+Math.max(7,-p.dy+5)&&h.y+h.h>=p.y-.5){h.y=p.y-h.h;h.vy=0;h.ground=true;h.plat=n}});
+    for(const b of bl)if(h.x+h.w>b.x&&h.x<b.x+b.w&&feet<=b.y+6&&h.y+h.h>=b.y){h.y=b.y-h.h;h.vy=0;h.ground=true}
+  }else{const r=Math.floor(h.y/T);for(let q=q0;q<=q1;q++)if(solid(q,r)){h.y=(r+1)*T+.01;h.vy=0}}
+  h.air=h.ground?0:h.air+dt;
+  return ev}
+const spiked=h=>{const r=Math.floor((h.y+h.h-6)/T);for(let q=Math.floor((h.x+5)/T);q<=Math.floor((h.x+h.w-5)/T);q++)if(cell(q,r)==='^'&&h.y+h.h>r*T+13)return true;return false};
+
+/* ---------- small helpers ---------- */
+const mid=h=>({x:h.x+h.w/2,y:h.y+h.h/2});
+function burst(x,y,n,cols,v){for(let i=0;i<n&&G.bits.length<160;i++){const a=rnd(0,TAU),q=rnd(.3,1)*(v||150);G.bits.push({x,y,vx:cos(a)*q,vy:sin(a)*q,t:0,life:rnd(.3,.7),r:rnd(2,5),c:cols[i%cols.length]})}}
+const shake=n=>{if(!reduce)G.shake=Math.max(G.shake,n)};
+function note(m){G.note=m;G.noteT=3.500;say(m)}
+function hurt(n){if(G.inv>0||G.over)return false;G.hp-=n;G.inv=1.400;sfx.hurt();shake(7);hud();if(G.hp<=0)fail();return true}
+function bump(from){if(!hurt(1)||G.hp<=0)return;const h=G.hero;h.vx=(mid(h).x<from?-1:1)*200;h.vy=-230;h.kb=.2;h.ground=false;h.plat=-1}
+function fail(){G.falls++;const o=G,hp=maxHp();o.shots=[];o.bad=[];note('Back to the last flag.');
+  if(o.m){o.hero=newHero(o.ck.x,o.ck.y);if(o.boss&&!o.boss.calm)o.boss=null}
+  else{o.foes=[];o.t=o.ckT;o.ev=o.st.fly.findIndex(e=>e[0]>o.ckT);o.boss=null;o.lull=null;o.items=o.items.filter(i=>i.keep);Object.assign(o.ship,{x:90,y:o.FH/2,vx:0,vy:0});o.pulse=1}
+  o.hp=hp;o.inv=2;hud()}
+function hud(){const n=maxHp(),h=$('hearts');h.innerHTML=Array.from({length:n},(_,i)=>'<svg class="'+(i<G.hp?'':'off')+'" width="'+(n>5?15:19)+'" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18C3 12 1 9 1 6a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 19 6c0 3-2 6-9 12z" fill="#F0705A"/></svg>').join('');h.setAttribute('aria-label','Hearts: '+Math.max(0,G.hp)+' of '+n);
+  const s=$('stamps');s.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2z" fill="#FFF0D6" stroke="#E8603C" stroke-width="2.500" stroke-dasharray="3 2"/><path d="M10 5l1.500 3.500 3.500.3-2.700 2.300.9 3.600L10 12.700 6.800 14.700l.9-3.600L5 8.800l3.500-.3z" fill="#E8603C"/></svg>'+G.stamps;s.setAttribute('aria-label','Stamps: '+G.stamps+' of '+G.total)}
+
+/* ---------- talking ---------- */
+let chat=null;
+function talk(nodes,done){clearInput();chat={q:nodes.slice(),done,t:0};document.body.classList.add('talking');$('talk').hidden=false;nextLine()}
+function nextLine(then){if(!chat)return;if(then)chat.q=then.concat(chat.q);const n=chat.q.shift();
+  if(!n){const d=chat.done;chat=null;$('talk').hidden=true;document.body.classList.remove('talking');focusIn(cv);if(d)d();return}
+  chat.n=n;chat.at=clock;const a=ALIENS[n.who];$('who').textContent=a.name;$('words').textContent=n.text;sfx.talk();say(a.name+' says: '+n.text);
+  const p=$('picks');p.innerHTML='';(n.opts||[{label:chat.q.length?'Next':'OK'}]).forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o.label;if(!n.opts)b.className='go';b.onclick=()=>{A.init();nextLine(o.then)};p.appendChild(b);if(!i)focusIn(b)});face()}
+function face(){if(!chat||!chat.n)return;const f=$('face').getContext('2d'),a=ALIENS[chat.n.who],k=118/Math.max(a.w,a.h),was=c;c=f;f.setTransform(1,0,0,1,0,0);f.clearRect(0,0,152,152);alien(chat.n.who,76,76+a.h*k/2,clock,{face:-1,open:chat.n.who==='tollkeeper'?1:chat.n.who==='mub'&&G.mub&&G.mub.open?1:chat.n.who==='unread'&&G.boss&&G.boss.calm?1:0},k);c=was}
+function near(){const h=G.hero,m=mid(h);if(G.boss&&G.boss.calm&&!G.boss.done&&Math.abs(m.x-G.boss.x)<90)return G.boss;return G.npcs.find(n=>Math.abs(m.x-n.x)<(n.id==='mub'?78:54)&&Math.abs(h.y+h.h-n.y)<80)}
+function chatWith(n){
+  if(n===G.boss){talk(TALK.calm,()=>{G.boss.done=true;finish()});return}
+  if(n.id==='ooma'){talk(n.met?TALK.oomaAgain:TALK.ooma.concat(TALK.oomaAgain));n.met=true}
+  if(n.id==='quorum'){if(n.met)talk(TALK.quorumAgain);else talk(TALK.quorum,()=>{n.met=true;G.extra=true;G.hp=maxHp();sfx.good();hud();note('One more heart.')})}
+  if(n.id==='mub'){if(n.open)talk(TALK.mubAgain);else if(G.fruit>=3)talk(TALK.mubYes,()=>{n.open=.01;G.boots=true;sfx.good();note('Boost Boots: press Jump again in the air.')});else{n.met=true;talk(TALK.mubNo(G.fruit))}}}
+
+/* ---------- a ground stage, one step ---------- */
+function shoot(){const h=G.hero;h.cool=.2;const up=held.u>.45,diag=up&&Math.abs(h.vx)>60,a=up?(diag?-PI/4:-PI/2):0,f=h.face;G.shots.push({x:h.x+h.w/2+cos(a)*18*f,y:h.y+20+sin(a)*20,vx:cos(a)*520*f,vy:sin(a)*520,t:0});sfx.zap()}
+function pop(f){f.dead=true;sfx.pop();burst(f.x,f.y-16,12,[GOLD,RUST,CREAM]);if(rand()<.12)G.items.push({k:'heart',x:f.x,y:f.y-20,got:false})}
+const touch=(h,x,y,r)=>{const dx=clamp(x,h.x,h.x+h.w)-x,dy=clamp(y,h.y,h.y+h.h)-y;return dx*dx+dy*dy<r*r};
+function walk(dt){
+  const h=G.hero,i={x:clamp(held.r-held.l,-1,1),jump:!!held.j,press:jumpNow},who=near();jumpNow=false;
+  setPlats(G.t);const ev=stepHero(h,i,dt,G.plats);if(ev)sfx[ev]();if(ev==='boost')burst(mid(h).x,h.y+h.h,6,[GOLD,RUST],90);
+  h.up=held.u>.45;h.run+=Math.abs(h.vx)*dt*.075;h.cool-=dt;
+  setBtn('F',who?'TALK':'ZAP',{hot:!!who});
+  if(who&&fireNow){fireNow=false;chatWith(who);return}fireNow=false;
+  if(held.f&&h.cool<=0&&!who)shoot();
+  /* the first time you come close, a friend speaks up */
+  if(who&&!who.met&&who.id!=='mub'&&who!==G.boss&&h.ground){chatWith(who);return}
+  if(h.ground&&h.plat<0){const q=Math.floor(mid(h).x/T),r=Math.round((h.y+h.h)/T);if([-1,0,1].every(d=>cell(q+d,r)==='#'&&cell(q+d,r-1)!=='^'&&!G.foes.some(f=>!f.dead&&Math.abs(f.x-mid(h).x)<50)))h.safe={x:h.x,y:h.y}}
+  if(h.y>G.m.H+40){const d=h.safe;G.inv=0;hurt(1);if(G.hp>0&&G.hero===h)Object.assign(h,{x:d.x,y:d.y,vx:0,vy:0,kb:0,plat:-1})}
+  if(G.hero!==h)return;
+  if(spiked(h)&&G.inv<=0){bump(mid(h).x+h.face*5);if(G.hero!==h)return}
+  for(const k in G.cracks){const v=G.cracks[k]+=dt;if(v>.55&&v-dt<=.55){sfx.crack();const[q,r]=k.split(',').map(Number);burst(q*T+16,r*T+10,6,['#CFF0D8','#8FE0DA'],80)}if(v>3.200)delete G.cracks[k]}
+  if(h.ground&&h.on){if(!(h.on in G.cracks))G.cracks[h.on]=0;h.on=null}
+  for(const d of G.ice){d.t+=dt;if(!d.st&&Math.abs(mid(h).x-d.x)<46&&h.y>d.y)d.st=1,d.t=0;if(d.st===1&&d.t>.45){d.st=2;d.vy=0}if(d.st===2){d.vy+=900*dt;d.y+=d.vy*dt;if(touch(h,d.x,d.y+22,11))bump(d.x);if(solid(Math.floor(d.x/T),Math.floor((d.y+34)/T))){d.st=3;d.t=0;sfx.crack();burst(d.x,d.y+30,8,['#CFF0D8','#8FE0DA'],110)}}if(d.st===3&&d.t>3)Object.assign(d,{st:0,y:d.y0,vy:0})}
+  if(G.hero!==h)return;
+  if(G.mub&&G.mub.open)G.mub.open=Math.min(1,G.mub.open+dt*1.500);
+  for(const it of G.items){if(it.k==='flag'){if(!it.on&&Math.abs(mid(h).x-it.x)<26&&Math.abs(h.y+h.h-it.y)<70){it.on=true;G.ck={x:it.x,y:it.y};sfx.good();note('Checkpoint.')}}else take(it,touch(h,it.x,it.y,17))}
+  for(const f of G.foes){if(f.dead||Math.abs(f.x-mid(h).x)>760)continue;f.t+=dt;f.hit=Math.max(0,(f.hit||0)-dt);const dx=mid(h).x-f.x,s=f.s;
+    let hx=f.x,hy=f.y-16,r=14;
+    if(f.id==='snapdisk'){f.x+=f.vx*dt;s.spin+=f.vx*dt/15;s.face=f.vx>0?1:-1;const q=Math.floor((f.x+Math.sign(f.vx)*17)/T),rr=Math.floor((f.y-4)/T);if(solid(q,rr)||!solid(q,rr+1)||cell(q,rr)==='^'||Math.abs(f.x-f.x0)>180&&(f.x-f.x0)*f.vx>0)f.vx*=-1}
+    else if(f.id==='spitpod'){s.face=dx>0?1:-1;f.cool-=dt;s.open=clamp(1-f.cool*2.500,0,1);if(f.cool<=0&&Math.abs(dx)<330){f.cool=2.300;const tt=1;G.bad.push({k:'seed',x:f.x+s.face*12,y:f.y-38,vx:clamp(dx/tt,-210,210),vy:-330,g:640,t:0,r:7});A.tone(190,420,.12,'sine',.1)}if(f.cool<-.1)f.cool=.4;hy=f.y-22}
+    else if(f.id==='shardwing'){const go=Math.abs(dx)<300;f.x+=(go?Math.sign(dx)*62:cos(f.t)*30)*dt;f.y=f.y0+sin(f.t*2)*24+(go?clamp(h.y-f.y0+20,-60,90)*.7*Math.min(1,f.t*.2):0);r=12}
+    else if(f.id==='zizzer'){const k=(f.t%3.400);s.open=k<1.700?0:clamp((k-1.700)*4,0,1)*clamp((3.400-k)*4,0,1);f.y=f.y0-10+sin(f.t*1.500)*9;hy=f.y-18;r=10+s.open*13}
+    if(touch(h,hx,hy,r)&&(f.id!=='zizzer'||s.open>.35)){bump(f.x);if(G.hero!==h)return}}
+  for(const b of G.shots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt;if(solid(Math.floor(b.x/T),Math.floor(b.y/T))){b.dead=true;burst(b.x,b.y,3,[TEAL,CREAM],70)}
+    if(G.mub&&!G.mub.open&&Math.abs(b.x-G.mub.x)<46&&b.y>G.mub.y-64){b.dead=true;if(G.noteT<=0)note('“Hmph,” says Mub. Talk instead.')}
+    for(const f of G.foes)if(!f.dead&&!b.dead&&Math.hypot(b.x-f.x,b.y-(f.y-16))<22){b.dead=true;if(f.id==='zizzer'&&f.s.open>.5){burst(b.x,b.y,2,[GOLD],60);continue}f.hit=.12;if(--f.hp<=0)pop(f);else sfx.hit()}}
+  if(G.arena&&!G.boss&&h.x>G.arena+40&&h.ground)wake();
+  if(G.boss)storm(dt);if(G.hero!==h)return;
+  for(const b of G.bad){b.t+=dt;b.vy+=(b.g||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.k!=='wave'&&solid(Math.floor(b.x/T),Math.floor(b.y/T))){b.dead=true;burst(b.x,b.y,4,['#C7D94B',CREAM],70)}if(b.t>6||(b.k==='wave'&&(b.x<G.arenaX+8||b.x>G.arenaX+G.arenaW-8)))b.dead=true;
+    if(!b.dead&&touch(h,b.x,b.y,b.r)){if(b.k!=='wave')b.dead=true;bump(b.x);if(G.hero!==h)return}}
+  sweep();
+  if(G.exit&&Math.abs(mid(h).x-G.exit.x)<20&&Math.abs(h.y+h.h-G.exit.y)<60)return finish();
+  setProg(mid(h).x/(G.exit?G.exit.x:G.m.W))}
+function take(it,hit){if(it.got||!hit)return;it.got=true;if(it.k==='stamp'){G.stamps++;sfx.stamp()}else if(it.k==='fruit'){G.fruit++;sfx.stamp();note('Moonfruit: '+G.fruit+' of 3.')}else{G.hp=Math.min(maxHp(),G.hp+1);sfx.good()}hud()}
+function sweep(){G.shots=G.shots.filter(b=>!b.dead&&b.t<(G.m?1.1:3));G.bad=G.bad.filter(b=>!b.dead);if(G.m)G.foes=G.foes.filter(f=>!f.dead)}
+
+/* ---------- the last encounter ---------- */
+function wake(){const w=14*T;G.arenaX=G.arena-T*.5+T;G.arenaW=w;const fl=(G.m.rows-2)*T;G.boss={id:'unread',on:true,x:G.arenaX+w/2,y:fl-180,fl,t:0,cool:2.600,n:0,calm:0,seals:[0,1,2,3].map(i=>({a:i*PI/2,hp:sv.easy?4:6,x:0,y:0,hit:0}))};
+  talk(TALK.rage)}
+function storm(dt){const b=G.boss,h=G.hero,m=mid(h);b.t+=dt;const left=b.seals.filter(s=>s.hp>0);
+  if(b.calm){b.calm=Math.min(1,b.calm+dt*.7);return}
+  for(const s of b.seals){s.a+=dt*(.5+.18*(4-left.length));s.x=b.x+cos(s.a)*104;s.y=b.y+sin(s.a)*66;s.hit=Math.max(0,s.hit-dt);if(s.hp>0)for(const q of G.shots)if(!q.dead&&Math.hypot(q.x-s.x,q.y-s.y)<23){q.dead=true;s.hit=.12;if(--s.hp<=0){sfx.boom();shake(9);burst(s.x,s.y,20,[RUST,GOLD,CREAM],210);if(left.length===3)G.items.push({k:'heart',x:b.x,y:b.fl-20,got:false})}else sfx.hit()}}
+  if(!b.seals.some(s=>s.hp>0)){b.calm=.01;G.bad=[];sfx.good();note('The storm stops. Talk to it.');return}
+  b.cool-=dt;if(b.cool<=0){b.n++;const k=b.n%3;b.cool=(sv.easy?3.5:2.8)-.14*(4-left.length);
+    if(k===1)for(let i=-1;i<=1;i++)G.bad.push({k:'mail',x:clamp(m.x+i*92,G.arenaX+20,G.arenaX+G.arenaW-20),y:b.fl-290,vx:0,vy:30,g:150,t:0,r:10});
+    if(k===2)for(const d of[-1,1])G.bad.push({k:'wave',x:b.x+d*10,y:b.fl-9,vx:d*150,vy:0,t:0,r:11});
+    if(k===0){const a=Math.atan2(m.y-b.y,m.x-b.x);for(const o of[-.3,.3])G.bad.push({k:'mail',x:b.x,y:b.y,vx:cos(a+o)*112,vy:sin(a+o)*112,t:0,r:9})}
+    A.tone(130,70,.3,'sawtooth',.1)}}
+
+/* ---------- the flight, one step ---------- */
+const speed=()=>clamp(vw/660,.72,1.150);
+function fly(dt){
+  const s=G.ship,k=speed(),e=G.st.fly;G.pulse=Math.min(1,G.pulse+dt/8);
+  const ix=clamp(held.r-held.l,-1,1),iy=clamp(held.d-held.u,-1,1);s.vx+=(ix*230-s.vx)*Math.min(1,dt*9);s.vy+=(iy*250-s.vy)*Math.min(1,dt*9);s.x=clamp(s.x+s.vx*dt,38+thumbs()*.75,vw*.72);s.y=clamp(s.y+s.vy*dt,18,G.FH-18);s.tilt=s.vy/900;s.cool=(s.cool||0)-dt;
+  setBtn('J','PULSE',{fill:G.pulse<1?1-G.pulse:null,wait:G.pulse<1});setBtn('F','ZAP',{hot:false});
+  if(held.f&&s.cool<=0){s.cool=.16;G.shots.push({x:s.x+34,y:s.y,vx:620,vy:0,t:0});sfx.zap()}fireNow=false;
+  if(jumpNow&&G.pulse>=1){G.pulse=0;G.ring={x:s.x,y:s.y,r:10};sfx.boom();shake(5)}jumpNow=false;
+  if(G.ring){G.ring.r+=620*dt;for(const b of G.bad)if(Math.hypot(b.x-G.ring.x,b.y-G.ring.y)<G.ring.r)b.dead=true;for(const f of G.foes)if(!f.rung&&f.id!=='gate'&&Math.hypot(f.x-G.ring.x,f.y-G.ring.y)<G.ring.r){f.rung=true;harm(f,4)}if(G.boss&&!G.ring.b&&G.boss.x-G.ring.x<G.ring.r+40){G.ring.b=true;harm(G.boss,5)}if(G.ring.r>vw)G.ring=null}else for(const f of G.foes)f.rung=false;
+  while(!G.boss&&G.ev<e.length&&e[G.ev][0]<=G.t){const[,w,y,z]=e[G.ev++],X=vw+60,Y=30+(typeof y==='number'?y:0)*(G.FH-60);
+    if(w==='stamp'||w==='heart')G.items.push({k:w,x:X,y:Y,got:false});
+    else if(w==='say')note(y);else if(w==='check'){G.ckT=G.t;G.items.forEach(i=>{i.keep=false});sfx.good();note('Checkpoint.')}
+    else if(w==='lull')G.lull={x:vw+120,y:Y};
+    else if(w==='boss'){G.boss={id:'tollkeeper',x:vw+120,y:G.FH/2,hp:sv.easy?34:48,max:sv.easy?34:48,t:0,open:0,cool:1.500,s:{open:0,look:[-1,0]},hit:0};G.ckT=69.500;talk(TALK.toll)}
+    else G.foes.push({id:w,x:X,y:Y,y0:Y,t:0,z:z||1,hp:w==='rock'?Math.round(z*3):{dart:2,weaver:5,mine:2,gate:99}[w],r:w==='rock'?17*z:{dart:15,weaver:18,mine:14,gate:0}[w],spin:hash(G.ev)*6,cool:1.100,s:{face:-1,open:0}})}
+  for(const it of G.items){it.x-=105*k*dt;take(it,Math.hypot(it.x-s.x,it.y-s.y)<32)}G.items=G.items.filter(i=>i.x>-40&&!i.got);
+  if(G.lull){G.lull.x-=62*k*dt;if(G.lull.x<-150)G.lull=null}
+  const ram=(x,y,r)=>Math.hypot((x-s.x)*.8,y-s.y)<r+11;
+  for(const f of G.foes){f.t+=dt;f.hit=Math.max(0,(f.hit||0)-dt);
+    if(f.id==='rock'){f.x-=(95+20/f.z)*k*dt;f.spin+=dt*.7}
+    if(f.id==='dart'){f.x-=(205)*k*dt;f.y+=clamp(s.y-f.y,-1,1)*34*dt}
+    if(f.id==='weaver'){f.x-=(f.x>vw*.72?120:34)*k*dt;f.y=clamp(f.y0+sin(f.t*1.700)*70,24,G.FH-24);f.cool-=dt;if(f.cool<=0&&f.x<vw-10){f.cool=1.900;aim(f.x-18,f.y,150)}}
+    if(f.id==='mine'){f.x-=82*k*dt;f.y=f.y0+sin(f.t*1.300)*26;f.spin+=dt}
+    if(f.id==='gate'){f.x-=112*k*dt;f.gap=62;f.y=clamp(f.y0+sin(f.t*.8)*22,80,G.FH-80);if(Math.abs(f.x-s.x)<40&&Math.abs(s.y-f.y)>f.gap-9)hurt(1)}
+    else if(ram(f.x,f.y,f.r)){if(hurt(1))harm(f,3)}
+    if(G.ship!==s||G.t===G.ckT)return;if(f.x<-80)f.dead=true}
+  for(const b of G.shots){b.x+=b.vx*dt;b.t+=dt;if(b.x>vw+20)b.dead=true;for(const f of G.foes)if(!b.dead&&!f.dead){if(f.id==='gate'){if(Math.abs(b.x-f.x)<22&&Math.abs(b.y-f.y)>f.gap)b.dead=true}else if(Math.hypot(b.x-f.x,b.y-f.y)<f.r+8){b.dead=true;harm(f,1)}}
+    const B=G.boss;if(B&&!b.dead&&Math.hypot(b.x-B.x,b.y-B.y)<(B.open>.4?46:88)){if(B.open>.4)harm(B,1);else burst(b.x,b.y,2,[TEAL,CREAM],60);b.dead=true}}
+  for(const b of G.bad){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<-20||b.t>9||b.y<-30||b.y>G.FH+30)b.dead=true;if(!b.dead&&ram(b.x,b.y,b.r-4)){b.dead=true;const was=G.falls;hurt(1);if(G.falls!==was)return}}
+  if(G.boss)toll(dt);
+  G.foes=G.foes.filter(f=>!f.dead);sweep();setProg(G.boss?1-G.boss.hp/G.boss.max:G.t/70)}
+function aim(x,y,v){const a=Math.atan2(G.ship.y-y,G.ship.x-x);G.bad.push({k:'orb',x,y,vx:cos(a)*v,vy:sin(a)*v,t:0,r:8})}
+function harm(f,n){if(f.id==='tollkeeper'&&f.open<=.4)return;f.hp-=n;f.hit=.1;if(f.hp>0){sfx.hit();return}if(f.id==='tollkeeper'){if(f.done)return;f.done=true;sfx.boom();burst(f.x,f.y,40,[GOLD,RUST,TEAL,CREAM],260);G.bad=[];G.foes=[];talk(TALK.paid,finish);return}f.dead=true;sfx.pop();burst(f.x,f.y,f.id==='rock'?9:13,f.id==='rock'?['#8C7AA8','#5C4C7C']:[GOLD,RUST,CREAM],150)}
+function toll(dt){const b=G.boss,angry=b.hp<b.max*.5;b.t+=dt;b.hit=Math.max(0,b.hit-dt);b.x+=(vw-96-thumbs()-b.x)*Math.min(1,dt*1.500);b.y=G.FH/2+sin(b.t*(angry?.9:.6))*(G.FH/2-95);
+  const k=b.t%6.400;b.open=k>2.700?clamp((k-2.700)*3,0,1)*clamp((6.400-k)*3,0,1):0;b.s.open=b.open;const a=Math.atan2(G.ship.y-b.y,G.ship.x-b.x);b.s.look=[cos(a),sin(a)];
+  b.cool-=dt;if(b.cool<=0&&b.x<vw-60){if(b.open>.4){b.cool=angry?.75:1.050;aim(b.x-40,b.y,165)}else{b.cool=1.500;for(let i=-2;i<=2;i++){const q=PI+i*.3+sin(b.t)*.15;G.bad.push({k:'coin',x:b.x-60,y:b.y,vx:cos(q)*130,vy:sin(q)*130,t:0,r:9})}}A.tone(220,140,.12,'square',.05)}
+  const s=G.ship;if(Math.hypot(b.x-s.x,b.y-s.y)<96)hurt(1)}
+
+/* ---------- the hooks ---------- */
+function begin(i){fresh(i);chat=null;$('talk').hidden=true;document.body.classList.remove('talking');clearInput();$('progLbl').textContent=G.st.short||G.st.name;$('bar').setAttribute('aria-label',G.st.name);setBtn('J',G.st.fly?'PULSE':'JUMP',{fill:null,wait:false});hud();showPanel(null);layout();
+  if(G.hero){G.cam.y=-1e4;for(let n=0;n<40;n++)follow(.16)}say(G.st.name+'. '+G.st.note);setProg(0,true)}
+function finish(){if(G.over)return;G.over=true;const i=G.i;sv.best[i]=Math.max(sv.best[i],G.stamps);sv.open=Math.max(sv.open,Math.min(3,i+1));if(i===3)sv.won=true;keep();clearInput();sfx.good();showPanel(i===3?'win':'clear');say(i===3?'The letter is delivered. You win.':G.st.name+' is clear.')}
+GAME.start=()=>begin(sv.won?0:sv.open);
+GAME.inPlay=()=>!!G&&!G.over&&!panelName;
+GAME.update=dt=>{clock+=dt;if(!G||panelName){return}tune();if(chat){chat.t+=dt;return}
+  G.t+=dt;G.inv=Math.max(0,G.inv-dt);G.banner-=dt;G.noteT-=dt;G.shake=Math.max(0,G.shake-dt*22);
+  for(const b of G.bits){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=(G.m?260:0)*dt}G.bits=G.bits.filter(b=>b.t<b.life);
+  if(G.m)walk(dt);else fly(dt);follow(dt)};
+GAME.layout=v=>{const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(v.mode==='float'?300:340),v.w/430);S=Math.max(.2,S);vw=v.w/S;vh=v.h/S;if(f){const o=G.FH;G.FH=clamp(vh,360,600);if(o!==G.FH)G.ship.y*=G.FH/o}if(G)follow(1)};
+/* on a phone held sideways the thumbs sit over the bottom corners: this much room, in world units, keeps play out from under them */
+const thumbs=()=>view.mode==='float'?215/S:0;
+function follow(dt){if(!G||!G.m){return}const h=G.hero,m=G.m,th=thumbs(),cx=clamp(h.x+h.w/2-vw/2+h.face*36,-th*.75,Math.max(0,m.W-vw+th));let tx=cx;if(G.boss&&vw>=G.arenaW-60)tx=G.boss.x-vw/2;else if(G.boss)tx=clamp(tx,G.arenaX-10,G.arenaX+G.arenaW+10-vw);
+  const ty=G.boss&&vh<m.H?G.boss.fl-vh+26:vh>=m.H?m.H-vh+Math.min(90,(vh-m.H)*.4):clamp(h.y-vh*.55,-40,m.H-vh);const q=Math.min(1,dt*6);G.cam.x+=(tx-G.cam.x)*q;G.cam.y+=(ty-G.cam.y)*(Math.abs(ty-G.cam.y)>vh*.45?1:q)}
+GAME.clearInput=()=>{for(const k in held)held[k]=0;jumpNow=fireNow=false};
+GAME.stick=s=>{if(chat){const b=[...$('picks').children],i=b.indexOf(document.activeElement);if(Math.abs(s.x)>.7&&!chat.mv){chat.mv=true;const n=b[(i+(s.x>0?1:-1)+b.length)%b.length];if(n)n.focus()}else if(Math.abs(s.x)<.3)chat.mv=false;return}
+  const fl=G&&G.st.fly,x=fl?s.x:stickRun(s.x);held.r=Math.max(0,x);held.l=Math.max(0,-x);held.u=Math.max(0,-s.y);held.d=Math.max(0,s.y)};
+GAME.button=(id,d)=>{if(chat){if(d&&clock-chat.at>.25){const b=[...$('picks').children];(b.includes(document.activeElement)?document.activeElement:b[0]).click()}return}
+  if(id==='J'){held.j=d?1:0;if(d)jumpNow=true}if(id==='F'){held.f=d?1:0;if(d)fireNow=true}};
+const KEYS={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d',' ':'j',z:'j',k:'j',x:'f',j:'f',Enter:'f'};
+GAME.key=(k,d,e)=>{const q=KEYS[k.length===1?k.toLowerCase():k];if(!q)return false;if(chat){if(d&&!(e&&e.repeat)){if(q==='f'||q==='j')GAME.button('F',true);else if(q==='l'||q==='r'){chat.mv=false;GAME.stick({x:q==='l'?-1:1,y:0});chat.mv=false}}return true}
+  if(q==='j'){if(d&&!held.j)jumpNow=true}if(q==='f'&&d&&!held.f)fireNow=true;held[q]=d?1:0;return true};
+GAME.toMenu=()=>{G=null;chat=null;$('talk').hidden=true;document.body.classList.remove('talking')};
+GAME.state=()=>G?{i:G.i,t:G.t,hp:G.hp,s:G.stamps,x:G.hero?G.hero.x:G.ship.x,y:G.hero?G.hero.y:G.ship.y,f:G.foes.length}:{};
+GAME.canLeave=()=>!G||G.over;
+GAME.menuNotes=()=>(store.ok?'':'<p class="muted">This browser isn’t saving, so your place will be lost when you close the page.</p>')+(sv.open&&!sv.won?'<p class="muted">Play goes on from stage '+(sv.open+1)+', '+STAGES[sv.open].name+'.</p>':sv.won?'<p class="muted">Letter delivered. Play starts the story again.</p>':'');
+GAME.sections=[{id:'stages',title:'Stages',open:false,html:()=>'<div class="stages">'+STAGES.map((s,i)=>'<button class="b" data-a="go'+i+'"'+(i>sv.open?' disabled':'')+'>'+(i+1)+'. '+esc(s.name)+'<small>'+esc(i>sv.open?'Finish the stage before this one first.':s.note+(sv.best[i]?' Best: '+sv.best[i]+' stamps.':''))+'</small></button>').join('')+'</div>'},
+ {id:'folk',title:'Who You May Meet',open:false,html:'<p><b>Ooma</b> glows, floats, and worries. <b>Mub</b> is a bed. <b>The Quorum</b> is nine pebbles and one vote each. <b>Lull</b> drifts through the dark, and is kind.</p><p>Snapdisks roll, Spitpods lob, and Shardwings swoop. A Zizzer can be zapped only while its spikes are in.</p>'}];
+GAME.moreButtons=w=>w==='menu'?'<button class="b" data-a="easy">Hearts: '+(sv.easy?'6, Gentle':'4, Standard')+'</button>':'';
+GAME.action=(a,b)=>{if(/^go\d$/.test(a)){A.init();begin(+a[2])}else if(a==='easy'){sv.easy=!sv.easy;keep();b.textContent='Hearts: '+(sv.easy?'6, Gentle':'4, Standard')}else if(a==='next'){begin(Math.min(3,G.i+1))}else if(a==='again')begin(G.i)};
+GAME.panel=n=>{const s=G.stamps+' of '+G.total+' stamps';if(n==='clear'){const x=STAGES[G.i+1];return'<h2 id="pt">'+esc(G.st.name)+' Is Clear</h2><p class="lead">You found '+s+'.</p><p>Next: <b>'+esc(x.name)+'</b>. '+esc(x.note)+'</p><div class="row"><button class="b go" data-a="next">Next Stage</button></div><div class="row"><button class="b" data-a="again">Play It Again</button><button class="b" data-a="menu">Menu</button></div>'}
+  if(n==='win')return'<h2 id="pt">Delivered</h2><p class="lead">The Starway is open again, and the Vortex has a pen pal.</p><p>You found '+s+' here, and '+sv.best.reduce((a,b)=>a+b,0)+' across your best runs.</p><div class="row"><button class="b go" data-a="menu">Menu</button></div><div class="row"><button class="b" data-a="again">Play It Again</button></div>';return''};
+GAME.keyNames={J:'Space',F:'X'};
+GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>When your hearts run out, you go back to the last flag with all of them. You can’t lose the game.</p>';
+GAME.pics=()=>[
+ {cap:'Run and jump.',alt:'Use the thumbstick or the arrow keys to run, and the Jump button or Space to jump over gaps and spikes.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.4,h*.52,{face:1,run:1,air:true,t:1,vx:150});spikes(w*.44,h*.78)})},
+ {cap:'Zap what bites.',alt:'Hold Zap, or the X key, to fire. Hold up to aim up.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.22,h*.78,{face:1,run:0,t:1});for(const q of[.42,.54])bolt(w*q,h*.78-28,1,0);alien('snapdisk',w*.78,h*.78,1,{face:-1})})},
+ {cap:'Talk to friends.',alt:'Beside a friendly alien, the Zap button turns into Talk. On a computer, press X or Enter.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.28,h*.78,{face:1,run:0,t:1});alien('ooma',w*.7,h*.78,1,{});box(w*.34,8,36,22,8,CREAM);for(let i=0;i<3;i++)oval(w*.34+9+i*9,19,2.5,2.5,INK,0)})},
+ {cap:'Fly and Pulse.',alt:'In the ship, steer with the thumbstick or arrow keys, hold Zap to fire, and press Jump to send out a Pulse that clears shots.',draw:(x,w,h)=>art(x,w,h,()=>{for(const r of[34,50])oval(w*.32,h*.5,r,r,0,TEAL,3);ship(w*.32,h*.5,1,0);alien('dart',w*.83,h*.6,1,{})},'drift')}];
+function art(x,w,h,fn,sky){const was=c;c=x;x.save();backdrop(sky||'moon',0,0,w,h,0,1);fn();x.restore();c=was}
+function ground(w,h){c.fillStyle='#6B2C3A';c.fillRect(0,h*.78,w,h);c.fillStyle='#F0A55B';c.fillRect(0,h*.78,w,5)}
+function spikes(x,y){for(let i=0;i<2;i++)poly([x+i*16-16,y,x+i*16-8,y-20,x+i*16,y],CREAM,INK,2)}
+function bolt(x,y,vx,vy){at(x,y,()=>{c.globalAlpha*=.4;oval(0,0,12,5.5,TEAL,0);c.globalAlpha/=.4;oval(0,0,8,2.8,CREAM,TEAL,1.5)},Math.atan2(vy,vx))}
+
+/* ---------- drawing a frame ---------- */
+GAME.draw=()=>{c=g;c.setTransform(DPR,0,0,DPR,0,0);const bot=Math.min(H,view.y+view.h+(view.mode==='deck'||view.mode==='pad'?0:60));c.fillStyle='#1B0F27';c.fillRect(0,0,W,H);
+  if(!G){menuArt();return}
+  c.save();c.beginPath();c.rect(0,0,W,bot);c.clip();const sh=G.shake,jx=sh?rnd(-sh,sh)*.5:0,jy=sh?rnd(-sh,sh)*.5:0;
+  backdrop(G.st.sky,0,0,W,bot,G.m?G.cam.x*S:G.t*120,clock);
+  if(G.m)drawWalk(jx,jy);else drawFly(jx,jy);
+  c.setTransform(DPR,0,0,DPR,0,0);banner();c.restore();if(chat)face()};
+function menuArt(){backdrop('heart',0,0,W,H,clock*12,clock);const k=clamp(Math.min(W,H)/520,.8,1.700);ship(W*.5+sin(clock*.5)*W*.3,H*.16+sin(clock*.9)*14,clock,sin(clock*.5+1.500)*.12);alien('ooma',W*.12,H*.86,clock,{},k);alien('quorum',W*.9,H*.96,clock,{},k)}
+function banner(){const w=Math.min(W-24,460);c.textAlign='center';c.textBaseline='middle';const y=view.y+12;
+  const line=(m,yy,size,a)=>{c.globalAlpha=a;c.font='800 '+size+'px system-ui,sans-serif';let lines=[''];for(const q of m.split(' ')){const n=(lines[lines.length-1]+' '+q).trim();if(c.measureText(n).width>w-34&&lines[lines.length-1])lines.push(q);else lines[lines.length-1]=n}const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*(size+6)+14;box(W/2-bw/2,yy,bw,bh,14,'rgba(27,15,39,.9)',GOLD,2);c.fillStyle=CREAM;lines.forEach((l,i)=>c.fillText(l,W/2,yy+7+(size+6)*(i+.5)));c.globalAlpha=1};
+  if(G.banner>0)line((G.i+1)+'. '+G.st.name,y,24,clamp(G.banner*2,0,1));else if(G.noteT>0)line(G.note,y,18,clamp(G.noteT*2,0,1));
+  if(G.st.fly&&!touchUI){const bw=150;box(W/2-bw/2,view.y+view.h-26,bw,14,7,'rgba(27,15,39,.8)',CREAM,2);if(G.pulse>.04)box(W/2-bw/2+2,view.y+view.h-24,(bw-4)*G.pulse,10,5,G.pulse<1?TEAL:GOLD,0);c.font='800 14px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('Pulse: Space',W/2,view.y+view.h-36)}}
+function bits(){for(const b of G.bits){c.globalAlpha=1-b.t/b.life;c.fillStyle=b.c;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.fill()}c.globalAlpha=1}
+function item(it){if(it.got)return;const y=it.y+sin(clock*3+it.x)*3;if(it.k==='stamp')stamp(it.x,y,clock+it.x*.01);else if(it.k==='heart'){heartPath(it.x,y,10);fill('#F0705A')}else if(it.k==='fruit'){oval(it.x,y,11,11,'#F7E38B');c.beginPath();c.arc(it.x+3,y-2,7,-.5,2.2);fill(0,'#C99B3B',2);seg(it.x,y-11,it.x+4,y-17,INK,3);oval(it.x+8,y-16,5,2.8,'#54B98A')}
+  else if(it.k==='flag'){seg(it.x,it.y,it.x,it.y-46,INK,5);seg(it.x,it.y,it.x,it.y-46,CREAM,2);const f=it.on?sin(clock*6)*3:0;poly([it.x,it.y-46,it.x+26,it.y-40+f,it.x,it.y-28],it.on?TEAL:'#8C7A86')}}
+function enemyShot(b){if(b.k==='seed')oval(b.x,b.y,b.r,b.r,'#C7D94B');else if(b.k==='mail')at(b.x,b.y,()=>{c.globalAlpha=.45;oval(0,0,17,17,RUST,0);c.globalAlpha=1;envelope(0,0,12,CREAM)},sin(b.t*5)*.4);else if(b.k==='wave'){const d=Math.sign(b.vx);c.beginPath();c.moveTo(b.x-d*20,b.y+9);c.quadraticCurveTo(b.x+d*4,b.y+4,b.x+d*2,b.y-18);c.quadraticCurveTo(b.x+d*17,b.y-6,b.x+d*13,b.y+9);c.closePath();fill(RUST)}else{oval(b.x,b.y,b.r,b.r,b.k==='coin'?GOLD:RUST,INK,2.500);oval(b.x,b.y,b.r*.45,b.r*.45,CREAM,0)}}
+function drawWalk(jx,jy){const m=G.m,K=S*DPR,ox=Math.round((view.x-G.cam.x*S+jx)*DPR),oy=Math.round((view.y-G.cam.y*S+jy)*DPR);c.setTransform(K,0,0,K,ox,oy);
+  const x0=-ox/K,x1=x0+W/S,y1=(H*DPR-oy)/K,q0=Math.floor(x0/T),q1=Math.ceil(x1/T),tile=(q,r)=>q<0||q>=m.w?(r>=m.rows-2||r>=m.rows-5&&(q<-1||q>m.w)?'#':'.'):m.grid[r][q],[body,lip,deep]=G.st.ground;
+  /* wind, behind everything */
+  for(let q=q0;q<=q1;q++)for(let r=0;r<m.rows;r++)if(tile(q,r)==='W'){c.fillStyle='rgba(207,240,216,.2)';c.fillRect(q*T,r*T,T,T);for(let i=0;i<2;i++){const yy=r*T+T-((clock*(reduce?30:120)+i*16+q*7)%T);seg(q*T+9+i*14,yy,q*T+9+i*14,yy-9,'rgba(255,255,255,.75)',2.500)}}
+  for(let r=0;r<m.rows;r++)for(let q=q0;q<=q1;q++){const k=tile(q,r),x=q*T,y=r*T;if(k==='.'||k==='W')continue;
+    if(k==='#'){const up=r>0&&tile(q,r-1)==='#';c.fillStyle=body;c.fillRect(x,y,T+.6,T+.6);if(hash(q*7+r*31)>.6){c.fillStyle=deep;c.globalAlpha=.55;c.beginPath();c.ellipse(x+16,y+18,9*hash(q+r),4,0,0,TAU);c.fill();c.globalAlpha=1}
+      if(!up){c.fillStyle=lip;c.fillRect(x,y,T+.6,7);c.fillStyle=INK;c.globalAlpha=.25;c.fillRect(x,y+7,T,3);c.globalAlpha=1;if(hash(q*3+1)>.62){seg(x+12,y,x+9,y-7,lip,3);seg(x+14,y,x+17,y-9,lip,3)}}
+      if(r===m.rows-1){c.fillStyle=deep;c.fillRect(x-.3,y+T-8,T+.6,Math.max(8,y1-y-T+9))}
+      if(tile(q-1,r)!=='#'){c.fillStyle=deep;c.fillRect(x,y,4,r===m.rows-1?y1-y:T)}if(tile(q+1,r)!=='#'){c.fillStyle=deep;c.fillRect(x+T-4,y,4,r===m.rows-1?y1-y:T)}}
+    else if(k==='='){box(x-1,y,T+2,11,3,lip,INK,2);seg(x+16,y+11,x+16,y+17,INK,2)}
+    else if(k==='^')for(let i=0;i<2;i++)poly([x+i*16,y+T,x+i*16+8,y+9,x+i*16+16,y+T],CREAM,INK,2);
+    else if(k==='~'){const v=G.cracks[q+','+r]||0;if(v<.55){const jig=v>0&&!reduce?rnd(-1.500,1.500):0;c.globalAlpha=.88;box(x+1+jig,y,T-2,16,3,'#BFF3EE');c.globalAlpha=1;if(v>0){seg(x+8,y+2,x+14,y+13,INK,2);seg(x+14,y+6,x+23,y+12,INK,2)}else seg(x+7,y+5,x+16,y+5,'#fff',2)}else if(v>2.500){c.globalAlpha=.3;box(x+1,y,T-2,16,3,'#BFF3EE');c.globalAlpha=1}}}
+  for(const p of G.plats){box(p.x,p.y,p.w,13,6,GOLD);oval(p.x+p.w/2,p.y+13,20,8,RUST);oval(p.x+p.w/2,p.y+19,6+sin(clock*9)*2,4,CREAM,0)}
+  for(const d of G.ice)if(d.st<3){const j=d.st===1&&!reduce?rnd(-2,2):0;poly([d.x-12+j,d.y,d.x+12+j,d.y,d.x+j,d.y+36],'#CFF7F2')}
+  if(G.exit){const e=G.exit;c.globalAlpha=.3;oval(e.x,e.y-36,34+sin(clock*3)*3,44,GOLD,0);c.globalAlpha=1;if(G.i===0)at(e.x+8,e.y-37,()=>ship(0,0,clock,0),-.25);else{oval(e.x,e.y-36,22,36,'#2B1742',GOLD,5);vortex(e.x,e.y-36,26,clock*3,1)}}
+  for(const it of G.items)item(it);
+  const B=G.boss;if(B){alien('unread',B.x,B.y+90,B.t,{open:B.calm,look:(()=>{const a=Math.atan2(mid(G.hero).y-B.y,mid(G.hero).x-B.x);return[cos(a),sin(a)]})()});
+    for(const s of B.seals)if(s.hp>0){seg(B.x+(s.x-B.x)*.38,B.y+(s.y-B.y)*.38,s.x,s.y,'#FFC65C',2);oval(s.x,s.y,20,20,s.hit?CREAM:'#B5305C',INK,3);star(s.x,s.y,12,GOLD,5,.45);c.beginPath();c.arc(s.x,s.y,25,-PI/2,-PI/2+TAU*s.hp/(sv.easy?4:6));c.strokeStyle=CREAM;c.lineWidth=3;c.stroke()}
+    if(!B.calm)for(const e of[G.arenaX,G.arenaX+G.arenaW]){c.globalAlpha=.5;for(let i=0;i<9;i++)oval(e,B.fl-14-i*42,7+sin(clock*5+i)*3,20,'#D65A8A',0);c.globalAlpha=1}}
+  const who=!chat&&near();for(const n of G.npcs){alien(n.id,n.x,n.y,clock,{open:n.open});if(!chat&&(n===who||!n.met&&!n.open)){const a=ALIENS[n.id],y=n.y-(n.open?14:a.h)-20+sin(clock*4)*3;box(n.x-16,y-12,32,20,8,CREAM);for(let i=0;i<3;i++)oval(n.x-8+i*8,y-2,2.2,2.2,INK,0)}}
+  if(B&&B.calm&&!B.done&&!chat){const y=B.y+108+sin(clock*4)*4;box(B.x-16,y-12,32,20,8,CREAM);for(let i=0;i<3;i++)oval(B.x-8+i*8,y-2,2.2,2.2,INK,0)}
+  for(const f of G.foes)if(f.x>x0-60&&f.x<x1+60)alien(f.id,f.x+(f.hit?rnd(-2,2):0),f.y,f.t,f.s);
+  for(const b of G.shots)bolt(b.x,b.y,b.vx,b.vy);for(const b of G.bad)enemyShot(b);
+  const h=G.hero;if(!(G.inv>0&&!chat&&Math.floor(clock*12)%2&&!reduce)){c.globalAlpha=G.inv>0&&reduce?.6:1;pilot(h.x+h.w/2,h.y+h.h,{face:h.face,run:Math.abs(h.vx)>12?h.run*2:0,air:h.air>.06,t:clock,vx:h.vx,up:h.up,diag:h.up&&Math.abs(h.vx)>60,boots:!h.boost&&h.vy<0});c.globalAlpha=1}
+  bits()}
+function drawFly(jx,jy){const K=S*DPR,ty=view.y+(view.h-G.FH*S)/2;c.setTransform(K,0,0,K,(view.x+jx)*DPR,(ty+jy)*DPR);
+  if(vh>G.FH+4){c.fillStyle='rgba(255,240,214,.35)';for(let i=0;i<vw/24;i++){c.fillRect(i*24,-3,12,2);c.fillRect(i*24,G.FH+1,12,2)}}
+  if(G.lull)alien('lull',G.lull.x,G.lull.y+45,clock,{face:-1});   /* Lull swims the same way you fly */
+  for(const it of G.items)item(it);
+  for(const f of G.foes){const j=f.hit?rnd(-2,2):0;
+    if(f.id==='rock')at(f.x+j,f.y,()=>{const p=[];for(let i=0;i<9;i++){const a=i*TAU/9,q=f.r*(.85+.3*hash(i+f.z*10));p.push(cos(a)*q,sin(a)*q)}poly(p,'#7D6A9E');oval(-f.r*.3,-f.r*.2,f.r*.25,f.r*.2,'#5C4C7C',0);oval(f.r*.3,f.r*.3,f.r*.18,f.r*.14,'#5C4C7C',0)},f.spin);
+    else if(f.id==='mine')at(f.x+j,f.y,()=>{for(let i=0;i<8;i++){const a=i*TAU/8;seg(cos(a)*10,sin(a)*10,cos(a)*18,sin(a)*18,INK,4)}oval(0,0,12,12,'#4A3A66');oval(0,0,5,5,Math.floor(f.t*3)%2?RUST:GOLD,INK,2)},f.spin);
+    else if(f.id==='gate'){for(const d of[-1,1]){const y=f.y+d*f.gap,e=d<0?-60:G.FH+60;box(f.x-17,Math.min(y,e),34,Math.abs(e-y),4,'#3C6E8A');for(let i=0;i<5;i++)seg(f.x-17,y+d*(24+i*36),f.x+17,y+d*(24+i*36),INK,2);oval(f.x,y,25,9,GOLD)}c.globalAlpha=.25;seg(f.x,f.y-f.gap,f.x,f.y+f.gap,TEAL,3);c.globalAlpha=1}
+    else alien(f.id,f.x+j,f.y+ALIENS[f.id].h/2,f.t,f.s)}
+  if(G.boss){const b=G.boss;alien('tollkeeper',b.x+(b.hit?rnd(-3,3):0),b.y+85,b.t,b.s)}
+  for(const b of G.shots)bolt(b.x,b.y,b.vx,b.vy);for(const b of G.bad)enemyShot(b);
+  if(G.ring){c.globalAlpha=clamp(1-G.ring.r/vw,.1,1);oval(G.ring.x,G.ring.y,G.ring.r,G.ring.r,0,TEAL,7);c.globalAlpha=1}
+  const s=G.ship;if(!(G.inv>0&&!chat&&Math.floor(clock*12)%2&&!reduce)){c.globalAlpha=G.inv>0&&reduce?.6:1;ship(s.x,s.y,clock,s.tilt);c.globalAlpha=1}
+  bits()}
+/* for the checkers in tools/ */
+window.__vortex={get G(){return G},get chat(){return chat},held,STAGES,T,begin,stepHero,platAt,cell,solid,spiked,near,sv,GAME,get vw(){return vw},jump:()=>{jumpNow=true},fire:()=>{fireNow=true},next:i=>{const b=$('picks').children;b[Math.min(i||0,b.length-1)].click()}};
+
+})();
+/* ==== APP CODE END ==== */
+
+boot();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

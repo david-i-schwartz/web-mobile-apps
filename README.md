@@ -70,6 +70,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`pablo/`](https://david-i-schwartz.github.io/web-mobile-apps/pablo/): PABLO, Pablo vs. Oakley
 - [`five-oclock/`](https://david-i-schwartz.github.io/web-mobile-apps/five-oclock/): SHAVE, Five O'Clock Shadow of the Colossus
 - [`crypt/`](https://david-i-schwartz.github.io/web-mobile-apps/crypt/): CRYPT, Crypt Deck
+- [`vortex/`](https://david-i-schwartz.github.io/web-mobile-apps/vortex/): VORTEX, Vortex
 - [`no-cairns/`](https://david-i-schwartz.github.io/web-mobile-apps/no-cairns/): CAIRN, No Cairns!
 
 ### Make Your Own

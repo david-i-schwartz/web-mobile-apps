@@ -1,0 +1,28 @@
+{
+  "name": "VORTEX: Vortex",
+  "short_name": "VORTEX",
+  "description": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#B5432A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
