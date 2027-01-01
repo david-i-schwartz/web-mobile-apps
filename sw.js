@@ -199,7 +199,7 @@ const FILES={
  "./crypt/icon-192.png": "08c04c54b29f",
  "./crypt/icon-512.png": "c03494098b92",
  "./crypt/apple-touch-icon.png": "7fae6d3c3f27",
- "./vortex/": "ea85f01ab86e",
+ "./vortex/": "803366357046",
  "./vortex/manifest.webmanifest": "1f2e3fba1afd",
  "./vortex/icon-192.png": "f8a3f6f9ecba",
  "./vortex/icon-512.png": "20b81663a630",
