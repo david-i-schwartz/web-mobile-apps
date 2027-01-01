@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F6E6A">
-<meta name="generator" content="Manifest 1.28.1">
+<meta name="generator" content="Manifest 1.28.2">
 <title>SITE: Site Shortcuts</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F6E6A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESITE%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -144,11 +144,11 @@
  "oldKeys": [],
  "ext": ".site.json",
  "core": "1.10.1",
- "generator": "1.28.1"
+ "generator": "1.28.2"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.28.1 (core 1.10.1). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.28.2 (core 1.10.1). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -381,6 +381,7 @@ details.group>.q.fq{top:4px;right:6px}
 #ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
 #ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-hs{margin:6px 0 0;padding-top:8px;border-top:1px solid var(--rbl)}#ribbon-share .rb-hs a{display:flex;width:max-content;align-items:center;min-height:44px;color:var(--rba);font-weight:700}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
 #ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
@@ -395,8 +396,9 @@ details.group>.q.fq{top:4px;right:6px}
     <p class="rb-h">Share SITE</p>
     <p>This sends a link that opens SITE. Nothing you’ve made or saved goes with it.</p>
     <input type="text" readonly value="https://david-i-schwartz.github.io/web-mobile-apps/site-shortcuts/" aria-label="Link to SITE">
-    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="send" hidden>Send This Link</button><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
     <p class="rb-s" role="status"></p>
+    <p class="rb-hs" hidden>Want DIS on your Home Screen? This button can’t do that. <a href="../install/">Show Me How</a></p>
   </div>
 </nav>
 <script>(function(){/* ---------- the ribbon: one bar at the top of every page of a site (1.18) ----------
@@ -405,7 +407,9 @@ details.group>.q.fq{top:4px;right:6px}
    Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
    bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
    On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
-   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message. */
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message.
+   1.28.2: in a browser on an iPhone or iPad, Share opens the panel first, with Send This Link (the share sheet) and a line that leads to
+   the Home Screen steps, because the sheet a page opens has no Add to Home Screen. Opened from the Home Screen, it goes straight to the sheet. */
 function siteRibbon(){
   const d=document,bar=d.getElementById('ribbon');if(!bar)return;
   /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
@@ -418,13 +422,20 @@ function siteRibbon(){
   const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
   const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
   const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
-  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button,a').focus()}};
+  const ua=navigator.userAgent||'',hs=box.querySelector('.rb-hs'),send=box.querySelector('[data-by=send]');
+  let home=navigator.standalone===true;try{home=home||matchMedia('(display-mode: standalone)').matches}catch(x){}
+  const steps=!!hs&&!home&&(/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button:not([hidden]),a:not([hidden])').focus()}};
   const body=(text?text+'\n\n':'')+url;
   box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
   const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  const sheet=async()=>{try{await navigator.share({title,text:text||title,url});return true}catch(e){return!!e&&e.name==='AbortError'}};
+  if(steps){hs.hidden=false;
+    if(navigator.share){send.hidden=false;box.querySelector('[data-by=email]').hidden=sms.hidden=true;   /* the sheet has both */
+      send.addEventListener('click',async()=>{if(await sheet())open(false);else msg.textContent='That didn’t open. Use Copy Link instead.'})}}
   btn.addEventListener('click',async()=>{
     if(!box.hidden){open(false);return}
-    if(phone&&navigator.share){try{await navigator.share({title,text:text||title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    if(!steps&&phone&&navigator.share&&await sheet())return;
     open(true);
   });
   box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
@@ -496,10 +507,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">SITE 1.3, made with Manifest 1.28.1. One file, no server: everything stays in this browser.</p>
+<p class="foot">SITE 1.3, made with Manifest 1.28.2. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* SITE: Site Shortcuts 1.3. Made with Manifest 1.28.1 (core 1.10.1).
+/* SITE: Site Shortcuts 1.3. Made with Manifest 1.28.2 (core 1.10.1).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';

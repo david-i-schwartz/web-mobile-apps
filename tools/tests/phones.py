@@ -360,6 +360,35 @@ with sync_playwright() as p:
     for a in C.get('apps', []):
         if a.get('ribbon') is False: check('id="ribbon"' not in open(os.path.join(SITE, a['folder'], 'index.html'), encoding='utf-8').read(), a['folder'] + ': held back, no ribbon')
     ctx.close()
+    # 1.28.2: on an iPhone or iPad, Share opens the panel first, with Send This Link and the way to the Home Screen steps
+    if C.get('share') is True and C.get('app'):
+        FAKE = "window.__sent=[];navigator.share=async d=>{window.__sent.push(d)};"
+        bad = []
+        for u in [p for p in PAGES if not next((a for a in C.get('apps', []) if a.get('folder') and a['folder'] + '/' == p and a.get('share') is False), None)]:
+            pg = None
+            ctx, pg, errs = open_as(br, 'iphone-27', u, init=FAKE) if u in ('', PAGES[1], 'tig/') else (None, None, None)
+            if pg is None:
+                t = open(os.path.join(SITE, u, 'index.html'), encoding='utf-8').read()
+                if 'class="rb-hs" hidden>' not in t or 'href="../install/">Show Me How' not in t: bad.append(u)
+                continue
+            pg.evaluate("document.getElementById('hh')&&document.getElementById('hh').remove()")
+            pg.locator('#ribbon [data-share]').click(); pg.wait_for_timeout(100)
+            b = pg.locator('#ribbon-share'); a = b.locator('.rb-hs a')
+            if not (b.is_visible() and a.is_visible() and pg.evaluate('window.__sent.length') == 0): bad.append(u + ' panel')
+            box = b.bounding_box()
+            if box['x'] < 0 or box['x'] + box['width'] > 390.5 or any(not x['width'] or x['height'] < 43.5 for x in [e.bounding_box() for e in b.locator('.rb-b:visible, a:visible').all()]): bad.append(u + ' size')
+            if u == 'tig/': pg.screenshot(path=os.path.join(OUT, 'phone-iphone-share.png'))
+            b.locator('[data-by=send]').click(); pg.wait_for_timeout(100)
+            s = pg.evaluate('window.__sent')
+            if len(s) != 1 or s[0]['url'] != C['base'] + u or b.is_visible(): bad.append(u + ' send')
+            pg.locator('#ribbon [data-share]').click(); a.click(); pg.wait_for_load_state()
+            if not pg.url.split('#')[0].endswith('/install/'): bad.append(u + ' steps ' + pg.url)
+            if errs: bad.append(u + ' ' + errs[0])
+            ctx.close()
+        check(not bad, 'iPhone: Share opens the panel, Send This Link sends the page, and Show Me How leads to the steps' + (': ' + '; '.join(bad[:4]) if bad else ''))
+        ctx, pg, errs = open_as(br, 'iphone-27', 'tig/', init=FAKE + "Object.defineProperty(navigator,'standalone',{get:()=>true});")
+        pg.evaluate("document.querySelector('#ribbon [data-share]').click()"); pg.wait_for_timeout(100)
+        check(pg.evaluate('window.__sent.length') == 1 and not pg.locator('#ribbon-share').is_visible(), 'from the Home Screen, Share goes straight to the share sheet'); ctx.close()
     print('== Android Chrome')
     ctx, pg, errs = open_as(br, 'android', 'tig/')
     t = card(pg).inner_text(); check('Add to Home screen' in t and 'Install app' in t, 'Android steps without an install prompt')
