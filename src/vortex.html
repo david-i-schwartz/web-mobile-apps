@@ -16,7 +16,7 @@
  "name": "Vortex",
  "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
  "description": "",
- "version": "0.2.2",
+ "version": "0.2.3",
  "date": "1 January 2027",
  "accent": "#B5432A",
  "story": "The Vortex has swallowed the Starway. You are Jason Delmar, its last mail pilot, and you have one letter to deliver: to the Vortex.",
@@ -86,6 +86,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2.3, 1 January 2027. Every boss has a big life bar with its name and what to do now. The Tollkeeper’s eye reddens and cracks as you win, glows when it is open, and is much easier. Gustrall is easier too. There are more hearts along the way, and a glowing helmet in every stage is an extra life.",
   "Version 0.2.2, 1 January 2027. Pinching or double-tapping during play no longer zooms the page and hides the buttons. Copper Moon is gentler, lives are counted, Continue goes on after you run out, and the first two stages give hints as you play.",
   "Version 0.2.1, 1 January 2027. The pilot has a name: Jason Delmar.",
   "Version 0.2, 1 January 2027. The first four aliens from Dave’s own pictures. Sizzlezorm and a blue Trinoid throw you up high, Linve takes the Quorum’s place, and Gustrall charges at you near the end of Copper Moon.",
@@ -361,7 +362,7 @@ body.playing,body.playing #hud,body.playing #hud *,#talk,#talk *{touch-action:no
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* VORTEX: Vortex 0.2.2. Made with Manifest 1.28 (game core 0.10).
+/* VORTEX: Vortex 0.2.3. Made with Manifest 1.28 (game core 0.10).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1293,10 +1294,13 @@ zizzer:{name:'Zizzer',w:36,h:36,draw(t,s){c.translate(0,-18);const o=s.open||0;i
   oval(0,0,9+o*4,9+o*4,o>.5?RUST:'#8C6BC4');for(let i=0;i<4;i++){const a=t+i*TAU/4;oval(cos(a)*4.5,sin(a)*4.5,2.1,2.1,CREAM,INK,1.2)}}},
 dart:{name:'Clatter Dart',w:46,h:28,draw(t,s){c.translate(0,-14);poly([-25,0,2,-9,20,-14,13,0,20,14,2,9],'#C93F4E');poly([-25,0,-5,-5,-5,5],CREAM);oval(4,0,6.5,5,'#7FE0D0');for(let i=0;i<3;i++)oval(2+i*2.4,sin(t*6+i)*1.5,1.1,1.1,INK,0);poly([15,-5,25+sin(t*40)*5,0,15,5],GOLD,0)}},
 weaver:{name:'Clatter Weaver',w:50,h:40,draw(t,s){c.translate(0,-20);for(let i=0;i<5;i++){const a=i*TAU/5+t*2;seg(0,0,cos(a)*21,sin(a)*19,INK,4);oval(cos(a)*21,sin(a)*19,4.5,4.5,GOLD)}oval(0,0,14,11,'#6E4AA5');oval(0,-3,8,6,'#7FE0D0');oval(-3,-3,2,2,INK,0);oval(3,-3,2,2,INK,0)}},
-tollkeeper:{name:'The Tollkeeper',w:170,h:170,draw(t,s){c.translate(0,-85);const o=s.open||0;
-  for(let r=0;r<2;r++)at(0,0,()=>{const R=r?60:80;c.beginPath();c.arc(0,0,R,0,TAU);c.strokeStyle=INK;c.lineWidth=17;c.stroke();c.strokeStyle=r?'#D98E3B':'#3C9A93';c.lineWidth=12;c.stroke();for(let i=0;i<(r?6:9);i++){const a=i*TAU/(r?6:9);at(cos(a)*R,sin(a)*R,()=>{oval(0,0,7,7,r?GOLD:CREAM,INK,2);seg(0,-3,0,3,INK,2)},a)}},(r?-1:1)*t*.7);
-  oval(0,0,43,43,'#F3E3C2');oval(s.look?s.look[0]*12:-12,s.look?s.look[1]*12:0,22,22,RUST);oval(s.look?s.look[0]*15:-15,s.look?s.look[1]*15:0,10,13,INK,0);
-  const L=1-o;c.save();c.beginPath();c.arc(0,0,43,0,TAU);c.clip();c.beginPath();c.rect(-46,-46,92,46*L);fill('#8A3B5E');c.beginPath();c.rect(-46,46-46*L,92,46*L+2);fill('#8A3B5E');c.restore();c.beginPath();c.arc(0,0,43,0,TAU);fill(0,INK,4)}},
+tollkeeper:{name:'The Tollkeeper',w:170,h:170,draw(t,s){c.translate(0,-85);const o=s.open||0,d=s.hurt||0;   /* d: 0 unhurt to 1 beaten. Coins drop off the rings, the eye reddens, and cracks spread */
+  if(o>.4){c.globalAlpha*=.3;oval(0,0,54+sin(t*9)*4,54+sin(t*9)*4,GOLD,0);c.globalAlpha/=.3}
+  for(let r=0;r<2;r++)at(0,0,()=>{const R=r?60:80;c.beginPath();c.arc(0,0,R,0,TAU);c.strokeStyle=INK;c.lineWidth=17;c.stroke();c.strokeStyle=r?'#D98E3B':'#3C9A93';c.lineWidth=12;c.stroke();for(let i=0;i<(r?6:9);i++){if((i*5+r*3)%9/9<d)continue;const a=i*TAU/(r?6:9);at(cos(a)*R,sin(a)*R,()=>{oval(0,0,7,7,r?GOLD:CREAM,INK,2);seg(0,-3,0,3,INK,2)},a)}},(r?-1:1)*t*.7);
+  oval(0,0,43,43,d<.34?'#F3E3C2':d<.67?'#F6C3A0':'#F29A86');oval(s.look?s.look[0]*12:-12,s.look?s.look[1]*12:0,22,22,RUST);oval(s.look?s.look[0]*15:-15,s.look?s.look[1]*15:0,10,13,INK,0);
+  const L=1-o;c.save();c.beginPath();c.arc(0,0,43,0,TAU);c.clip();c.beginPath();c.rect(-46,-46,92,46*L);fill('#8A3B5E');c.beginPath();c.rect(-46,46-46*L,92,46*L+2);fill('#8A3B5E');c.restore();c.beginPath();c.arc(0,0,43,0,TAU);fill(0,INK,4);
+  const CR=[[-30,-31,-20,-18,-26,-8,-14,2],[33,-28,20,-20,24,-8,12,-2],[-28,32,-16,22,-20,12,-8,10],[30,31,18,24,22,12,10,12],[0,-43,5,-30,-4,-22,3,-14]];for(let i=0;i<CR.length;i++)if(d>(i+.5)/6)poly(CR[i],0,INK,3,true);
+  if(s.hit>0){c.globalAlpha*=.6;oval(0,0,46,46,'#fff',0);c.globalAlpha/=.6}}},
 sizzlezorm:{name:'Sizzlezorm',w:48,h:80,toss:1,head:[.5,.42,1.02],draw(){}},
 gustrall:{name:'Gustrall',w:92,h:92,head:[.3,.24,.6],draw(){}},
 linve:{name:'Linve',w:34,h:80,head:[.5,.19,1.02],draw(){}},
@@ -1353,7 +1357,7 @@ function vortex(x,y,R,t,a){c.save();c.globalAlpha*=a;const sp=reduce?0:t;for(let
    pieces join left to right. tools/reach.js checks that every stamp, every moonfruit, and the way out can be reached.
      #  ground      =  ledge you can jump up through    ~  glass that cracks     ^  spikes      W  rising wind
      H  ledge that slides sideways     V  ledge that goes up and down            i  falling crystal
-     S  start       C  checkpoint      E  way out       o  stamp     f  moonfruit     +  heart
+     S  start       C  checkpoint      E  way out       o  stamp     f  moonfruit     +  heart     L  extra life
      R  Sizzlezorm      N  Trinoid      G  Gustrall
      O  Ooma        M  Mub             Q  Linve         a  snapdisk  p  spitpod       w  shardwing  z  zizzer   B  the last arena */
 const T=32;
@@ -1367,10 +1371,10 @@ const MOON=[`
 .......oo.............f.......
 ..............................
 ......................##......
-.C..........a........####.....
+.C..........a......+.####.....
 ######...#####################
 ######...#####################`,`
-.........o.o......
+.........oLo......
 ........=====.....
 ..................
 ..................
@@ -1402,7 +1406,7 @@ const MOON=[`
 .....######....
 .....######....
 .....######....
-.C....M........
+.C.+..M........
 ...............
 ###############
 ###############`,`
@@ -1436,7 +1440,7 @@ const GLASS=[`
 ........o.o........
 ...................
 ...................
-.C.................
+.C.+...............
 ####.~~~~~~~~~.####
 ####...........####
 ####...........####`,`
@@ -1452,7 +1456,7 @@ const GLASS=[`
 #######################......
 #############################
 #############################`,`
-..........o.o......
+..........oLo......
 .........=====.....
 ...................
 ...................
@@ -1493,7 +1497,7 @@ const GLASS=[`
 ..............................
 .......................w......
 ...V.........V................
-.........a..............p..E..
+.........a.+............p..E..
 ..........######..############
 ####......######..############
 ####......######..############`];
@@ -1508,7 +1512,7 @@ const HEART=[`
 .......o.......o..........
 ..........................
 .......................w..
-.C........................
+.C.+......................
 ####..~~~..H.......~~~.####
 ####...................####
 ####...................####`,`
@@ -1521,7 +1525,7 @@ const HEART=[`
 .+........W.........########
 #########...........########
 #########...........########`,`
-.C......B....................
+.C.+.L..B....................
 .............................
 .............................
 .............................
@@ -1534,12 +1538,12 @@ const HEART=[`
 const DRIFT=[
 [1,'stamp',.5],[2,'rock',.2,1],[2.6,'rock',.75,1.3],[3.6,'rock',.45,.8],[4.5,'stamp',.25],[4.9,'stamp',.25],[5.3,'stamp',.25],[5.8,'rock',.65,1.5],[6.6,'rock',.15,1],
 [8,'dart',.3],[8.8,'dart',.5],[9.6,'dart',.7],[11,'rock',.35,1.2],[12,'dart',.2],[12.4,'dart',.8],[13.5,'stamp',.5],
-[15,'gate',.35],[17.8,'gate',.65],[18,'stamp',.65],[20.6,'gate',.4],[22.5,'heart',.5],
+[14.3,'heart',.35],[15,'gate',.35],[17.8,'gate',.65],[18,'stamp',.65],[20.6,'gate',.4],[22.5,'heart',.5],
 [24,'weaver',.35],[26,'weaver',.65],[28,'rock',.2,1.6],[28.6,'rock',.8,1.6],[30,'dart',.5],[30.5,'dart',.3],[30.5,'dart',.7],
-[34,'lull',.5],[35,'say','Hold your fire. That one is a friend.'],[36.5,'stamp',.3],[37.3,'stamp',.45],[38.1,'stamp',.6],[38.9,'stamp',.45],
-[43,'check'],[43.5,'mine',.3],[44.3,'mine',.7],[45.1,'mine',.5],[46.5,'weaver',.5],[48,'mine',.2],[48.5,'mine',.8],
+[33,'heart',.3],[34,'lull',.5],[35,'say','Hold your fire. That one is a friend.'],[36.5,'stamp',.3],[37.3,'stamp',.45],[38.1,'stamp',.6],[38.9,'stamp',.45],
+[41.5,'life',.5],[43,'check'],[43.5,'mine',.3],[44.3,'mine',.7],[45.1,'mine',.5],[46.5,'weaver',.5],[47.4,'heart',.6],[48,'mine',.2],[48.5,'mine',.8],
 [50,'gate',.3],[52.4,'gate',.6],[52.6,'stamp',.6],[54.8,'gate',.35],[57.2,'gate',.65],[59,'heart',.5],
-[61,'dart',.2],[61.3,'dart',.35],[61.6,'dart',.5],[61.9,'dart',.65],[62.2,'dart',.8],[64,'weaver',.25],[64.5,'weaver',.75],[67,'rock',.5,1.8],[70,'boss',.5]];
+[61,'dart',.2],[61.3,'dart',.35],[61.6,'dart',.5],[61.9,'dart',.65],[62.2,'dart',.8],[64,'weaver',.25],[64.5,'weaver',.75],[67,'rock',.5,1.8],[68.5,'heart',.5],[70,'boss',.5]];
 const STAGES=[
 {id:'moon',name:'Copper Moon',note:'On foot: make friends, and mind the Snapdisks.',map:MOON,rows:12,sky:'moon',ground:['#6B2C3A','#F0A55B','#4A1D30']},
 {id:'drift',name:'The Drift',note:'In the ship: rocks, raiders, and a toll to pay.',fly:DRIFT,sky:'drift'},
@@ -1607,10 +1611,10 @@ function fresh(i,from){const st=STAGES[i],o={i,st,t:0,stamps:0,fruit:0,falls:0,l
   G=o;if(st.map){const m=readMap(st);Object.assign(o,{m,hero:null,ck:null,mub:null,boss:null,arena:0});
     for(const q of m.things){const{ch,x,y}=q;
       if(ch==='S'){o.hero=newHero(x,y);o.ck={x,y}}else if(ch==='C')o.items.push({k:'flag',x,y,on:false});
-      else if('of+'.includes(ch)){o.items.push({k:{o:'stamp',f:'fruit','+':'heart'}[ch],x,y:y-T/2,got:false});if(ch==='o')o.total++}
+      else if('of+L'.includes(ch)){o.items.push({k:{o:'stamp',f:'fruit','+':'heart',L:'life'}[ch],x,y:y-T/2,got:false});if(ch==='o')o.total++}
       else if('OMQRN'.includes(ch)){const id={O:'ooma',M:'mub',Q:'linve',R:'sizzlezorm',N:'trinoid'}[ch],n={id,x:ch==='M'?x+T:x,y:ch==='M'?y+T:y,met:false,open:0};o.npcs.push(n);if(ch==='M')o.mub=n}
       else if('apwz'.includes(ch)){const id={a:'snapdisk',p:'spitpod',w:'shardwing',z:'zizzer'}[ch];o.foes.push({id,x,y:ch==='z'?y-10:y,x0:x,y0:y,vx:ch==='a'?(i?-60:-42):0,vy:0,hp:{a:i?2:1,p:i?3:2,w:1,z:i?2:1}[ch],t:hash(q.q)*6,s:{face:-1,open:0,spin:0},cool:1.500})}
-      else if(ch==='G')o.foes.push({id:'gustrall',x,y,x0:x,y0:y,vx:0,hp:sv.easy?6:10,max:sv.easy?6:10,t:0,mode:'wait',mt:0,s:{face:-1}});
+      else if(ch==='G')o.foes.push({id:'gustrall',x,y,x0:x,y0:y,vx:0,hp:sv.easy?5:9,max:sv.easy?5:9,t:0,mode:'wait',mt:0,s:{face:-1}});
       else if(ch==='H'||ch==='V')o.plats.push({v:ch==='V',x0:x-T*1.5,y0:y-T,ph:q.q*.7,x:0,y:0,w:T*3});
       else if(ch==='i')o.ice.push({x,y:y-T,y0:y-T,vy:0,st:0,t:0});else if(ch==='E')o.exit={x,y};else if(ch==='B')o.arena=x}
   }else{Object.assign(o,{ship:{x:90,y:200,vx:0,vy:0,tilt:0},ev:0,pulse:1,ring:null,ckT:0,lull:null,boss:null,FH:400});o.total=st.fly.filter(e=>e[1]==='stamp').length}
@@ -1684,7 +1688,7 @@ function chatWith(n){
 
 /* ---------- a ground stage, one step ---------- */
 function shoot(){const h=G.hero;h.cool=.2;const up=held.u>.45,diag=up&&Math.abs(h.vx)>60,a=up?(diag?-PI/4:-PI/2):0,f=h.face;G.shots.push({x:h.x+h.w/2+cos(a)*18*f,y:h.y+20+sin(a)*20,vx:cos(a)*520*f,vy:sin(a)*520,t:0});sfx.zap()}
-function pop(f){f.dead=true;sfx.pop();burst(f.x,f.y-16,12,[GOLD,RUST,CREAM]);if(rand()<.12)G.items.push({k:'heart',x:f.x,y:f.y-20,got:false})}
+function pop(f){f.dead=true;sfx.pop();burst(f.x,f.y-16,12,[GOLD,RUST,CREAM]);if(rand()<.2)G.items.push({k:'heart',x:f.x,y:f.y-20,got:false})}
 const touch=(h,x,y,r)=>{const dx=clamp(x,h.x,h.x+h.w)-x,dy=clamp(y,h.y,h.y+h.h)-y;return dx*dx+dy*dy<r*r};
 function walk(dt){
   const h=G.hero,i={x:clamp(held.r-held.l,-1,1),jump:!!held.j,press:jumpNow},who=near();jumpNow=false;
@@ -1731,7 +1735,9 @@ function charge(f,dt,h){const dx=mid(h).x-f.x,lim=f.x0-370,rim=f.x0+190;f.mt-=dt
   else if(f.mt<=0){f.mode='paw';f.mt=sv.easy?1.300:f.hp<f.max/2?.75:1}
   return false}
 function settle(f,words){f.dead=true;G.bad=[];G.npcs.push({id:'gustrall',x:f.x,y:f.y,met:true,open:0,face:f.s.face});sweep();sfx.good();talk(words||TALK.yield,()=>note('Gustrall lets you pass.'))}
-function take(it,hit){if(it.got||!hit)return;it.got=true;if(it.k==='stamp'){G.stamps++;sfx.stamp()}else if(it.k==='fruit'){G.fruit++;sfx.stamp();note(G.fruit>2?'Moonfruit: '+G.fruit+'. One to spare.':'Moonfruit: '+G.fruit+' of 2.')}else{G.hp=Math.min(maxHp(),G.hp+1);sfx.good()}hud()}
+function take(it,hit){if(it.got||!hit)return;
+  if(it.k==='heart'&&G.m&&G.hp>=maxHp()){if(!it.told){it.told=true;note('Your hearts are full. This one will wait here.')}return}   /* on foot, a heart you don't need stays put */
+  it.got=true;if(it.k==='life'){G.lives=Math.min(9,G.lives+1);sfx.good();note('An extra life! You have '+G.lives+'.');hud();return}if(it.k==='stamp'){G.stamps++;sfx.stamp()}else if(it.k==='fruit'){G.fruit++;sfx.stamp();note(G.fruit>2?'Moonfruit: '+G.fruit+'. One to spare.':'Moonfruit: '+G.fruit+' of 2.')}else{G.hp=Math.min(maxHp(),G.hp+1);sfx.good()}hud()}
 function sweep(){G.shots=G.shots.filter(b=>!b.dead&&b.t<(G.m?1.1:3));G.bad=G.bad.filter(b=>!b.dead);if(G.m)G.foes=G.foes.filter(f=>!f.dead)}
 
 /* ---------- the last encounter ---------- */
@@ -1757,10 +1763,10 @@ function fly(dt){
   if(jumpNow&&G.pulse>=1){G.pulse=0;G.ring={x:s.x,y:s.y,r:10};sfx.boom();shake(5)}jumpNow=false;
   if(G.ring){G.ring.r+=620*dt;for(const b of G.bad)if(Math.hypot(b.x-G.ring.x,b.y-G.ring.y)<G.ring.r)b.dead=true;for(const f of G.foes)if(!f.rung&&f.id!=='gate'&&Math.hypot(f.x-G.ring.x,f.y-G.ring.y)<G.ring.r){f.rung=true;harm(f,4)}if(G.boss&&!G.ring.b&&G.boss.x-G.ring.x<G.ring.r+40){G.ring.b=true;harm(G.boss,5)}if(G.ring.r>vw)G.ring=null}else for(const f of G.foes)f.rung=false;
   while(!G.boss&&G.ev<e.length&&e[G.ev][0]<=G.t){const[,w,y,z]=e[G.ev++],X=vw+60,Y=30+(typeof y==='number'?y:0)*(G.FH-60);
-    if(w==='stamp'||w==='heart')G.items.push({k:w,x:X,y:Y,got:false});
+    if(w==='stamp'||w==='heart'||w==='life')G.items.push({k:w,x:X,y:Y,got:false});
     else if(w==='say')note(y);else if(w==='check'){G.ckT=G.t;G.items.forEach(i=>{i.keep=false});sfx.good();note('Checkpoint.')}
     else if(w==='lull')G.lull={x:vw+120,y:Y};
-    else if(w==='boss'){G.boss={id:'tollkeeper',x:vw+120,y:G.FH/2,hp:sv.easy?34:48,max:sv.easy?34:48,t:0,open:0,cool:1.500,s:{open:0,look:[-1,0]},hit:0};G.ckT=69.500;talk(TALK.toll)}
+    else if(w==='boss'){G.boss={id:'tollkeeper',x:vw+120,y:G.FH/2,hp:sv.easy?18:36,max:sv.easy?18:36,t:0,open:0,cool:1.500,s:{open:0,look:[-1,0]},hit:0};G.ckT=69.500;talk(TALK.toll)}
     else G.foes.push({id:w,x:X,y:Y,y0:Y,t:0,z:z||1,hp:w==='rock'?Math.round(z*3):{dart:2,weaver:5,mine:2,gate:99}[w],r:w==='rock'?17*z:{dart:15,weaver:18,mine:14,gate:0}[w],spin:hash(G.ev)*6,cool:1.100,s:{face:-1,open:0}})}
   for(const it of G.items){it.x-=105*k*dt;take(it,Math.hypot(it.x-s.x,it.y-s.y)<32)}G.items=G.items.filter(i=>i.x>-40&&!i.got);
   if(G.lull){G.lull.x-=62*k*dt;if(G.lull.x<-150)G.lull=null}
@@ -1774,15 +1780,15 @@ function fly(dt){
     else if(ram(f.x,f.y,f.r)){if(hurt(1))harm(f,3)}
     if(G.ship!==s||G.t===G.ckT)return;if(f.x<-80)f.dead=true}
   for(const b of G.shots){b.x+=b.vx*dt;b.t+=dt;if(b.x>vw+20)b.dead=true;for(const f of G.foes)if(!b.dead&&!f.dead){if(f.id==='gate'){if(Math.abs(b.x-f.x)<22&&Math.abs(b.y-f.y)>f.gap)b.dead=true}else if(Math.hypot(b.x-f.x,b.y-f.y)<f.r+8){b.dead=true;harm(f,1)}}
-    const B=G.boss;if(B&&!b.dead&&Math.hypot(b.x-B.x,b.y-B.y)<(B.open>.4?46:88)){if(B.open>.4)harm(B,1);else burst(b.x,b.y,2,[TEAL,CREAM],60);b.dead=true}}
+    const B=G.boss;if(B&&!b.dead&&Math.hypot(b.x-B.x,b.y-B.y)<(B.open>.4?46:88)){if(B.open>.4)harm(B,1);else{burst(b.x,b.y,2,[TEAL,CREAM],60);if(!(B.clank>G.t)){B.clank=G.t+.35;A.tone(900,1300,.05,'triangle',.05)}}b.dead=true}}
   for(const b of G.bad){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<-20||b.t>9||b.y<-30||b.y>G.FH+30)b.dead=true;if(!b.dead&&ram(b.x,b.y,b.r-4)){b.dead=true;const was=G.falls;hurt(1);if(G.falls!==was)return}}
   if(G.boss)toll(dt);
   G.foes=G.foes.filter(f=>!f.dead);sweep();setProg(G.boss?1-G.boss.hp/G.boss.max:G.t/70)}
 function aim(x,y,v){const a=Math.atan2(G.ship.y-y,G.ship.x-x);G.bad.push({k:'orb',x,y,vx:cos(a)*v,vy:sin(a)*v,t:0,r:8})}
 function harm(f,n){if(f.id==='tollkeeper'&&f.open<=.4)return;f.hp-=n;f.hit=.1;if(f.hp>0){sfx.hit();return}if(f.id==='tollkeeper'){if(f.done)return;f.done=true;sfx.boom();burst(f.x,f.y,40,[GOLD,RUST,TEAL,CREAM],260);G.bad=[];G.foes=[];talk(TALK.paid,finish);return}f.dead=true;sfx.pop();burst(f.x,f.y,f.id==='rock'?9:13,f.id==='rock'?['#8C7AA8','#5C4C7C']:[GOLD,RUST,CREAM],150)}
-function toll(dt){const b=G.boss,angry=b.hp<b.max*.5;b.t+=dt;b.hit=Math.max(0,b.hit-dt);b.x+=(vw-96-thumbs()-b.x)*Math.min(1,dt*1.500);b.y=G.FH/2+sin(b.t*(angry?.9:.6))*(G.FH/2-95);
-  const k=b.t%6.400;b.open=k>2.700?clamp((k-2.700)*3,0,1)*clamp((6.400-k)*3,0,1):0;b.s.open=b.open;const a=Math.atan2(G.ship.y-b.y,G.ship.x-b.x);b.s.look=[cos(a),sin(a)];
-  b.cool-=dt;if(b.cool<=0&&b.x<vw-60){if(b.open>.4){b.cool=angry?.75:1.050;aim(b.x-40,b.y,165)}else{b.cool=1.500;for(let i=-2;i<=2;i++){const q=PI+i*.3+sin(b.t)*.15;G.bad.push({k:'coin',x:b.x-60,y:b.y,vx:cos(q)*130,vy:sin(q)*130,t:0,r:9})}}A.tone(220,140,.12,'square',.05)}
+function toll(dt){const b=G.boss,angry=b.hp<b.max*.5;b.t+=dt;b.hit=Math.max(0,b.hit-dt);b.x+=(vw-96-thumbs()-b.x)*Math.min(1,dt*1.500);b.y=G.FH/2+sin(b.t*(sv.easy?.5:angry?.9:.6))*(G.FH/2-95)*(sv.easy?.75:1);
+  if(!b.gave&&b.hp<=b.max/2){b.gave=true;G.items.push({k:'heart',x:b.x-70,y:b.y,got:false});note('It dropped a heart. Grab it!')}const shut=sv.easy?1.600:2.500,k=b.t%6.400;b.open=k>shut?clamp((k-shut)*3,0,1)*clamp((6.400-k)*3,0,1):0;b.s.hurt=1-b.hp/b.max;b.s.hit=b.hit;if(b.hp<b.max*.67&&!reduce&&Math.random()<dt*(angry?9:4))burst(b.x+rnd(-60,60),b.y+rnd(-60,60),1,['#8C7A86','#5C4C7C'],50);b.s.open=b.open;const a=Math.atan2(G.ship.y-b.y,G.ship.x-b.x);b.s.look=[cos(a),sin(a)];
+  b.cool-=dt;if(b.cool<=0&&b.x<vw-60){if(b.open>.4){b.cool=sv.easy?1.700:angry?.85:1.100;aim(b.x-40,b.y,sv.easy?120:160)}else{b.cool=sv.easy?2.200:1.500;const fan=sv.easy?1:2;for(let i=-fan;i<=fan;i++){const q=PI+i*(sv.easy?.42:.3)+sin(b.t)*.15;G.bad.push({k:'coin',x:b.x-60,y:b.y,vx:cos(q)*(sv.easy?100:130),vy:sin(q)*(sv.easy?100:130),t:0,r:9})}}A.tone(220,140,.12,'square',.05)}
   const s=G.ship;if(Math.hypot(b.x-s.x,b.y-s.y)<96)hurt(1)}
 
 /* ---------- help hints, in the first two stages: each shows when its moment comes, until it is done or has had its time ---------- */
@@ -1801,6 +1807,8 @@ const HINTS=[[
  ['spit',()=>foeNear('spitpod',300),()=>!foeNear('spitpod',330),()=>'A Spitpod lobs seeds. Keep moving, and zap it.'],
  ['ziz',()=>foeNear('zizzer',240),()=>!foeNear('zizzer',280),()=>'Zap a Zizzer only while its spikes are in.'],
  ['fruit',()=>!G.fruit&&G.items.some(i=>i.k==='fruit'&&Math.abs(i.x-G.hero.x)<230),()=>G.fruit>0,()=>'The yellow moonfruit is for Mub. Pick up two.'],
+ ['life',()=>G.items.some(i=>i.k==='life'&&!i.got&&Math.abs(i.x-G.hero.x)<190),()=>!G.items.some(i=>i.k==='life'&&!i.got),()=>'The glowing helmet is an extra life. Get thrown up to it.'],
+ ['heal',()=>G.hp<maxHp()&&G.items.some(i=>i.k==='heart'&&!i.got&&Math.abs(i.x-G.hero.x)<230),()=>G.hp>=maxHp(),()=>'Hearts heal you. Pick it up.'],
  ['throw',()=>G.npcs.some(n=>n.id==='sizzlezorm'&&n.met&&Math.abs(n.x-G.hero.x)<200),()=>G.hero.vy<-600,()=>'Jump up and land on Sizzlezorm’s head.'],
 ],[
  ['steer',()=>G.t>.3,()=>G.t>5,()=>keysOr('Steer with the stick. Hold ZAP to shoot.','Steer with the arrow keys. Hold X to shoot.')],
@@ -1856,7 +1864,7 @@ GAME.panel=n=>{const s=G.stamps+' of '+G.total+' stamps';if(n==='clear'){const x
   if(n==='out')return'<h2 id="pt">Out of Lives</h2><p class="lead">Want to keep going? Continue starts you at the last flag with '+LIVES+' new lives. You keep your '+G.stamps+(G.stamps===1?' stamp':' stamps')+'.</p><div class="row"><button class="b go" data-a="cont">Continue</button></div><div class="row"><button class="b" data-a="again">Start This Stage Over</button><button class="b" data-a="menu">Menu</button></div>';
   if(n==='win')return'<h2 id="pt">Delivered</h2><p class="lead">The Starway is open again, and the Vortex has a pen pal.</p><p>You found '+s+' here, and '+sv.best.reduce((a,b)=>a+b,0)+' across your best runs.</p><div class="row"><button class="b go" data-a="menu">Menu</button></div><div class="row"><button class="b" data-a="again">Play It Again</button></div>';return''};
 GAME.keyNames={J:'Space',F:'X'};
-GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>You have '+LIVES+' lives in each stage. When your hearts run out, you lose a life and go back to the last flag. Out of lives? Choose Continue, and go on from that flag with '+LIVES+' more, as often as you like.</p>';
+GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>Pick up hearts to heal. On foot, a heart waits if you don’t need it yet. A glowing helmet is an extra life, and there is one in every stage.</p><p>You have '+LIVES+' lives in each stage. When your hearts run out, you lose a life and go back to the last flag. Out of lives? Choose Continue, and go on from that flag with '+LIVES+' more, as often as you like.</p>';
 GAME.pics=()=>[
  {cap:'Run and jump.',alt:'Use the thumbstick or the arrow keys to run, and the Jump button or Space to jump over gaps and spikes.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.4,h*.52,{face:1,run:1,air:true,t:1,vx:150});spikes(w*.44,h*.78)})},
  {cap:'Zap what bites.',alt:'Hold Zap, or the X key, to fire. Hold up to aim up.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.22,h*.78,{face:1,run:0,t:1});for(const q of[.42,.54])bolt(w*q,h*.78-28,1,0);alien('snapdisk',w*.78,h*.78,1,{face:-1})})},
@@ -1879,9 +1887,22 @@ function banner(){const w=Math.min(W-24,460);c.textAlign='center';c.textBaseline
   const line=(m,yy,size,a)=>{c.globalAlpha=a;c.font='800 '+size+'px system-ui,sans-serif';let lines=[''];for(const q of m.split(' ')){const n=(lines[lines.length-1]+' '+q).trim();if(c.measureText(n).width>w-34&&lines[lines.length-1])lines.push(q);else lines[lines.length-1]=n}const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*(size+6)+14;box(W/2-bw/2,yy,bw,bh,14,'rgba(27,15,39,.9)',GOLD,2);c.fillStyle=CREAM;lines.forEach((l,i)=>c.fillText(l,W/2,yy+7+(size+6)*(i+.5)));c.globalAlpha=1};
   if(G.banner>0)line((G.i+1)+'. '+G.st.name,y,24,clamp(G.banner*2,0,1));else if(G.noteT>0)line(G.note,y,18,clamp(G.noteT*2,0,1));else if(G.hint&&G.hint.m&&!chat)line(G.hint.m,y,18,clamp(G.hint.t*4,0,1));
   if(G.st.fly&&!touchUI){const bw=150;box(W/2-bw/2,view.y+view.h-26,bw,14,7,'rgba(27,15,39,.8)',CREAM,2);if(G.pulse>.04)box(W/2-bw/2+2,view.y+view.h-24,(bw-4)*G.pulse,10,5,G.pulse<1?TEAL:GOLD,0);c.font='800 14px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('Pulse: Space',W/2,view.y+view.h-36)}}
-function livesChip(){const x=W-safeR-84,y=view.y+8;box(x,y,74,34,12,'rgba(20,10,30,.62)',0);at(x+21,y+18,()=>{oval(0,0,11.500,11.500,'#CFF3F0');oval(1,1,6.800,7.400,'#B97A56',0);c.beginPath();c.arc(.5,-1,7.600,PI,TAU);fill('#3B1E2B',0);oval(4,1,1.300,1.900,INK,0)});c.font='900 18px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('× '+G.lives,x+51,y+18)}
+/* the boss at hand, for the life bar: every boss uses the same one */
+function bossNow(){const b=G.boss;if(b&&G.st.fly)return b.done?null:{b,name:'The Tollkeeper',now:b.hp,max:b.max,hit:b.hit>0,cue:b.open>.4?'EYE OPEN: ZAP!':'Eye shut',good:b.open>.4,parts:3};
+  if(b&&b.on&&!b.calm){const full=sv.easy?4:6;return{b,name:'The Vortex',now:b.seals.reduce((a,s)=>a+Math.max(0,s.hp),0),max:full*4,hit:b.seals.some(s=>s.hit>0),cue:'Seals left: '+b.seals.filter(s=>s.hp>0).length,good:true,parts:4}}
+  const f=G.m&&G.foes.find(f=>f.id==='gustrall'&&!f.dead&&f.mode!=='wait'&&Math.abs(f.x-G.hero.x)<620);return f?{b:f,name:'Gustrall',now:f.hp,max:f.max,hit:f.hit>0,cue:f.mode==='run'?'JUMP!':f.mode==='puff'?'Puffed out: ZAP!':'Get ready',good:f.mode==='puff',parts:f.max}:null}
+function bossBar(){const o=bossNow();if(!o)return;const b=o.b,x0=safeL+10,w=view.mode==='float'?Math.min(W-470,380):Math.min(W-safeR-96-x0,460),side=view.mode==='float',q=clamp(o.now/o.max,0,1);
+  /* held sideways, the bar sits at the bottom, between the thumbs, so it never covers the boss */
+  const x=W>760||side?(W-w)/2:x0,y=side?view.y+view.h-38:view.y+8;
+  /* the part just lost stays pale for a moment, so each hit can be seen */
+  b.trail=b.trail==null?q:b.trail>q?Math.max(q,b.trail-.012):q;
+  box(x,y,w,36,12,'rgba(27,15,39,.92)',o.hit?'#fff':GOLD,o.hit?4:2);const bx=x+8,bw=w-16;box(bx,y+20,bw,10,4,'#4A2A4E',0);if(b.trail>0)box(bx,y+20,bw*b.trail,10,4,CREAM,0);if(q>0)box(bx,y+20,bw*q,10,4,q>.5?'#F0705A':q>.25?'#FF9A3C':'#FFD23C',0);
+  for(let i=1;i<o.parts;i++)seg(bx+bw*i/o.parts,y+20,bx+bw*i/o.parts,y+30,'#1B0F27',2);
+  c.textAlign='left';c.font='900 13px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText(o.name,bx,y+11);c.textAlign='right';c.fillStyle=o.good?GOLD:'#CDB9C4';c.fillText(o.cue,bx+bw,y+11);c.textAlign='center';
+  const part=Math.ceil(q*4);if(b.told==null)b.told=4;if(part<b.told&&part>0){b.told=part;say(o.name+': '+['','a quarter','half','three quarters'][part]+' of its life left.')}}
+function livesChip(){bossBar();const x=W-safeR-84,y=view.y+8;box(x,y,74,34,12,'rgba(20,10,30,.62)',0);at(x+21,y+18,()=>{oval(0,0,11.500,11.500,'#CFF3F0');oval(1,1,6.800,7.400,'#B97A56',0);c.beginPath();c.arc(.5,-1,7.600,PI,TAU);fill('#3B1E2B',0);oval(4,1,1.300,1.900,INK,0)});c.font='900 18px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('× '+G.lives,x+51,y+18)}
 function bits(){for(const b of G.bits){c.globalAlpha=1-b.t/b.life;c.fillStyle=b.c;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.fill()}c.globalAlpha=1}
-function item(it){if(it.got)return;const y=it.y+sin(clock*3+it.x)*3;if(it.k==='stamp')stamp(it.x,y,clock+it.x*.01);else if(it.k==='heart'){heartPath(it.x,y,10);fill('#F0705A')}else if(it.k==='fruit'){oval(it.x,y,11,11,'#F7E38B');c.beginPath();c.arc(it.x+3,y-2,7,-.5,2.2);fill(0,'#C99B3B',2);seg(it.x,y-11,it.x+4,y-17,INK,3);oval(it.x+8,y-16,5,2.8,'#54B98A')}
+function item(it){if(it.got)return;const y=it.y+sin(clock*3+it.x)*3;if(it.k==='stamp')stamp(it.x,y,clock+it.x*.01);else if(it.k==='heart'){heartPath(it.x,y,12);fill('#F0705A');oval(it.x-5,y-4,2.5,2,'#FFD0C4',0)}else if(it.k==='life'){c.globalAlpha=.35;oval(it.x,y,21+sin(clock*4)*2,21+sin(clock*4)*2,GOLD,0);c.globalAlpha=1;oval(it.x,y,14,14,'#CFF3F0',GOLD,3);at(it.x+1,y+1,()=>{oval(0,0,7.5,8,'#B97A56',0);c.beginPath();c.arc(-.5,-2,8.3,PI,TAU);fill('#3B1E2B',0);oval(3,0,1.400,2,INK,0)})}else if(it.k==='fruit'){oval(it.x,y,11,11,'#F7E38B');c.beginPath();c.arc(it.x+3,y-2,7,-.5,2.2);fill(0,'#C99B3B',2);seg(it.x,y-11,it.x+4,y-17,INK,3);oval(it.x+8,y-16,5,2.8,'#54B98A')}
   else if(it.k==='flag'){seg(it.x,it.y,it.x,it.y-46,INK,5);seg(it.x,it.y,it.x,it.y-46,CREAM,2);const f=it.on?sin(clock*6)*3:0;poly([it.x,it.y-46,it.x+26,it.y-40+f,it.x,it.y-28],it.on?TEAL:'#8C7A86')}}
 function enemyShot(b){if(b.k==='seed')oval(b.x,b.y,b.r,b.r,'#C7D94B');else if(b.k==='mail')at(b.x,b.y,()=>{c.globalAlpha=.45;oval(0,0,17,17,RUST,0);c.globalAlpha=1;envelope(0,0,12,CREAM)},sin(b.t*5)*.4);else if(b.k==='wave'){const d=Math.sign(b.vx);c.beginPath();c.moveTo(b.x-d*20,b.y+9);c.quadraticCurveTo(b.x+d*4,b.y+4,b.x+d*2,b.y-18);c.quadraticCurveTo(b.x+d*17,b.y-6,b.x+d*13,b.y+9);c.closePath();fill(RUST)}else{oval(b.x,b.y,b.r,b.r,b.k==='coin'?GOLD:RUST,INK,2.500);oval(b.x,b.y,b.r*.45,b.r*.45,CREAM,0)}}
 function drawWalk(jx,jy){const m=G.m,K=S*DPR,ox=Math.round((view.x-G.cam.x*S+jx)*DPR),oy=Math.round((view.y-G.cam.y*S+jy)*DPR);c.setTransform(K,0,0,K,ox,oy);
