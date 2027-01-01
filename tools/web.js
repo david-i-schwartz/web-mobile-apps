@@ -162,6 +162,7 @@ const RIBBON_CSS=`#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--
 #ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
 #ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-hs{margin:6px 0 0;padding-top:8px;border-top:1px solid var(--rbl)}#ribbon-share .rb-hs a{display:flex;width:max-content;align-items:center;min-height:44px;color:var(--rba);font-weight:700}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
 #ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
@@ -194,8 +195,9 @@ function ribbon(o){
     <p class="rb-h">Share ${what}</p>
     <p>${s.note||`This sends a link that opens ${what}. Nothing you’ve made or saved goes with it.`}</p>
     <input type="text" readonly value="${esc(s.url)}" aria-label="Link to ${what}">
-    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
-    <p class="rb-s" role="status"></p>
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="send" hidden>Send This Link</button><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>${s.how?`
+    <p class="rb-hs" hidden>Want ${esc(s.hub)} on your Home Screen? This button can’t do that. <a href="${esc(s.how)}">Show Me How</a></p>`:''}
   </div>`:''}
 </nav>`;
 }
@@ -225,7 +227,7 @@ homeHint({code:${JSON.stringify(info.code)},name:${JSON.stringify(info.name)},ur
   /* 1.18: the ribbon, first thing in the body. The app's own file isn't changed */
   if(given&&given.ribbon){const r=given.ribbon,game=info.generated&&info.spec.kind==='game';
     const nav=ribbon({kind:game?'game':'app',label:info.code,back:r.back,middle:`<span class="rb-mid"><b>${esc(info.code)}</b><span class="rb-n"> ${esc(info.name)}</span></span>`,
-      share:r.share&&info.url?{short:info.code,url:info.url,title:`${info.code}: ${info.name}`,text:info.tagline||''}:null});
+      share:r.share&&info.url?{short:info.code,url:info.url,title:`${info.code}: ${info.name}`,text:info.tagline||'',how:given.hub&&given.hub.how,hub:given.hub&&given.hub.short}:null});
     const put='<style id="ribbon-css">'+RIBBON_CSS+'</style>\n<noscript><style>#ribbon.in-game,#ribbon .rb-share{display:none!important}</style></noscript>\n'+nav+'\n<script>(function(){'+ribbonJs(files)+'})();</script>\n';
     const m=/<body\b[^>]*>/i.exec(page);if(!m)throw new Error(info.code+' has no <body> tag to put the ribbon in');
     page=page.slice(0,m.index+m[0].length)+'\n'+put+page.slice(m.index+m[0].length)}
@@ -667,7 +669,7 @@ ${[`${what}${app?' is '+app.name+',':' is'} made by Dave Schwartz with Claude.`]
   const pageUrl=site.share&&/^https:/.test(site.base||'')?site.base+(hub?hub.folder+'/':''):'',pageName=hub?hub.name:app?app.name:site.title;
   const bar=`${ribbon({kind:'site',label:what,full:true,logo:hub?'':logo,back:back&&{short:back.short,url:back.url,logo:hub?logo:up1},
     middle:`${app?`<button type="button" class="rb-new" aria-label="Get the newest version of ${esc(what)}" hidden>↻</button>`:''}<span class="rb-sp"></span>${barButton('instructions','Instructions')}${app&&!hub?barButton('saves','Saves'):''}${barButton('credits','Credits')}`,
-    share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.'}:null})}
+    share:pageUrl?{short:hub?hub.name:what,url:pageUrl,title:hub?`${hub.name} on ${what}`:pageName,text:hub?hub.blurb:site.tagline,note:hub?'This sends a link to this page and the apps on it.':'This sends a link to this page and everything on it.',how:app?(hub?'../':'')+'install/':'',hub:app&&app.short}:null})}
 <noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>`;
   return`<!DOCTYPE html>
 <html lang="en">

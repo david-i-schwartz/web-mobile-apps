@@ -234,6 +234,7 @@ details.group>.q.fq{top:4px;right:6px}
 #ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
 #ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
 #ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-hs{margin:6px 0 0;padding-top:8px;border-top:1px solid var(--rbl)}#ribbon-share .rb-hs a{display:flex;width:max-content;align-items:center;min-height:44px;color:var(--rba);font-weight:700}
 #ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
 #ribbon .rb-sp{flex:1}
 #ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
@@ -280,8 +281,9 @@ header{max-width:760px}body{padding-bottom:28px}
     <p class="rb-h">Share Teaching</p>
     <p>This sends a link to this page and the apps on it.</p>
     <input type="text" readonly value="https://david-i-schwartz.github.io/web-mobile-apps/teaching/" aria-label="Link to Teaching">
-    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="send" hidden>Send This Link</button><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
     <p class="rb-s" role="status"></p>
+    <p class="rb-hs" hidden>Want DIS on your Home Screen? This button can’t do that. <a href="../install/">Show Me How</a></p>
   </div>
 </nav>
 <noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>
@@ -422,7 +424,9 @@ header{max-width:760px}body{padding-bottom:28px}
    Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
    bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
    On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
-   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message. */
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message.
+   1.28.2: in a browser on an iPhone or iPad, Share opens the panel first, with Send This Link (the share sheet) and a line that leads to
+   the Home Screen steps, because the sheet a page opens has no Add to Home Screen. Opened from the Home Screen, it goes straight to the sheet. */
 function siteRibbon(){
   const d=document,bar=d.getElementById('ribbon');if(!bar)return;
   /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
@@ -435,13 +439,20 @@ function siteRibbon(){
   const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
   const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
   const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
-  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button,a').focus()}};
+  const ua=navigator.userAgent||'',hs=box.querySelector('.rb-hs'),send=box.querySelector('[data-by=send]');
+  let home=navigator.standalone===true;try{home=home||matchMedia('(display-mode: standalone)').matches}catch(x){}
+  const steps=!!hs&&!home&&(/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button:not([hidden]),a:not([hidden])').focus()}};
   const body=(text?text+'\n\n':'')+url;
   box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
   const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  const sheet=async()=>{try{await navigator.share({title,text:text||title,url});return true}catch(e){return!!e&&e.name==='AbortError'}};
+  if(steps){hs.hidden=false;
+    if(navigator.share){send.hidden=false;box.querySelector('[data-by=email]').hidden=sms.hidden=true;   /* the sheet has both */
+      send.addEventListener('click',async()=>{if(await sheet())open(false);else msg.textContent='That didn’t open. Use Copy Link instead.'})}}
   btn.addEventListener('click',async()=>{
     if(!box.hidden){open(false);return}
-    if(phone&&navigator.share){try{await navigator.share({title,text:text||title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    if(!steps&&phone&&navigator.share&&await sheet())return;
     open(true);
   });
   box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
