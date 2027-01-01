@@ -105,6 +105,8 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`torah-teacher/`](https://david-i-schwartz.github.io/web-mobile-apps/torah-teacher/): TTEACH, Torah Tutor Teacher
 - [MOT](https://david-i-schwartz.github.io/engineeringification/mechanics-lab/): Mechanics Overlay Tutorial, on another site
 - [MOTE](https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/): Mechanics Overlay Tutorial, Engines Edition, on another site
+- [GPHYS](https://david-i-schwartz.github.io/engineeringification/game-physics/): Game Physics Tutorial, on another site
+- [GRAPH](https://david-i-schwartz.github.io/engineeringification/graphics-tutorial/): Graphics Tutorial, on another site
 
 ### Websites
 
