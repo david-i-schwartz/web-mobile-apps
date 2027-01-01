@@ -16,7 +16,7 @@
  "name": "Vortex",
  "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
  "description": "",
- "version": "0.2.4",
+ "version": "0.2.5",
  "date": "1 January 2027",
  "accent": "#B5432A",
  "story": "The Vortex has swallowed the Starway. You are Jason Delmar, its last mail pilot, and you have one letter to deliver: to the Vortex.",
@@ -86,6 +86,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2.5, 1 January 2027. Sizzlezorm and the Trinoid throw you almost twice as high, and there are stamps up there.",
   "Version 0.2.4, 1 January 2027. Glasswind, the third stage, is gentler: resting places in the wind and between the sliding ledges, slower cracks and crystals, more flags, no hearts lost for falling, rising wind four times as wide, and hints as you play. Zapped enemies sometimes leave a winged boot, which gives you triple jumps for 30 seconds.",
   "Version 0.2.3, 1 January 2027. Every boss has a big life bar with its name and what to do now. The Tollkeeper’s eye reddens and cracks as you win, glows when it is open, and is much easier. Gustrall is easier too. There are more hearts along the way, and a glowing helmet in every stage is an extra life.",
   "Version 0.2.2, 1 January 2027. Pinching or double-tapping during play no longer zooms the page and hides the buttons. Copper Moon is gentler, lives are counted, Continue goes on after you run out, and the first two stages give hints as you play.",
@@ -363,7 +364,7 @@ body.playing,body.playing #hud,body.playing #hud *,#talk,#talk *{touch-action:no
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* VORTEX: Vortex 0.2.4. Made with Manifest 1.28 (game core 0.10).
+/* VORTEX: Vortex 0.2.5. Made with Manifest 1.28 (game core 0.10).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1599,7 +1600,7 @@ const LIVES=3,CRACK=1.100,TRIPLE=30,FADE=10;   /* CRACK: how long cracking glass
 let G=null,S=1,vw=640,vh=360,clock=0;
 const held={l:0,r:0,u:0,d:0,j:0,f:0};let jumpNow=false,fireNow=false;
 const maxHp=()=>(sv.easy?6:4)+(G&&G.extra?1:0);
-const sfx={jump:()=>A.tone(300,560,.13,'triangle',.16),toss:()=>{A.tone(260,1250,.35,'triangle',.18);A.noise(.12,.1,900)},boost:()=>{A.tone(420,980,.2,'triangle',.16);A.noise(.16,.1,1400)},zap:()=>A.tone(1150,420,.09,'square',.045),hit:()=>A.tone(260,160,.07,'square',.07),pop:()=>{A.tone(520,110,.2,'sawtooth',.1);A.noise(.16,.14,1300)},
+const sfx={jump:()=>A.tone(300,560,.13,'triangle',.16),toss:()=>{A.tone(180,1500,.55,'triangle',.2);A.tone(90,260,.2,'sine',.2);A.noise(.3,.14,900)},boost:()=>{A.tone(420,980,.2,'triangle',.16);A.noise(.16,.1,1400)},zap:()=>A.tone(1150,420,.09,'square',.045),hit:()=>A.tone(260,160,.07,'square',.07),pop:()=>{A.tone(520,110,.2,'sawtooth',.1);A.noise(.16,.14,1300)},
   hurt:()=>{A.tone(240,80,.3,'sawtooth',.16);A.noise(.18,.16,600)},stamp:()=>{A.tone(988,988,.08,'sine',.16);A.tone(1319,1319,.16,'sine',.16,.07)},good:()=>[523,659,784,1047].forEach((f,i)=>A.tone(f,f,.22,'triangle',.16,i*.1)),talk:()=>A.tone(rnd(300,520),rnd(260,640),.12,'sine',.12),
   boom:()=>{A.noise(.6,.3,420);A.tone(160,40,.5,'sawtooth',.16)},crack:()=>A.noise(.12,.12,3800)};
 /* a slow spooky tune for each stage: 16 steps of bass and lead, in half steps from A */
@@ -1613,7 +1614,7 @@ function fresh(i,from){const st=STAGES[i],o={i,st,t:0,stamps:0,fruit:0,falls:0,l
     for(const q of m.things){const{ch,x,y}=q;
       if(ch==='S'){o.hero=newHero(x,y);o.ck={x,y}}else if(ch==='C')o.items.push({k:'flag',x,y,on:false});
       else if('of+L'.includes(ch)){o.items.push({k:{o:'stamp',f:'fruit','+':'heart',L:'life'}[ch],x,y:y-T/2,got:false});if(ch==='o')o.total++}
-      else if('OMQRN'.includes(ch)){const id={O:'ooma',M:'mub',Q:'linve',R:'sizzlezorm',N:'trinoid'}[ch],n={id,x:ch==='M'?x+T:x,y:ch==='M'?y+T:y,met:false,open:0};o.npcs.push(n);if(ch==='M')o.mub=n}
+      else if('OMQRN'.includes(ch)){const id={O:'ooma',M:'mub',Q:'linve',R:'sizzlezorm',N:'trinoid'}[ch],n={id,x:ch==='M'?x+T:x,y:ch==='M'?y+T:y,met:false,open:0};o.npcs.push(n);if(ch==='M')o.mub=n;if(ALIENS[id].toss)for(const up of[260,340,420]){o.items.push({k:'stamp',x,y:y-up,got:false});o.total++}}
       else if('apwz'.includes(ch)){const id={a:'snapdisk',p:'spitpod',w:'shardwing',z:'zizzer'}[ch];o.foes.push({id,x,y:ch==='z'?y-10:y,x0:x,y0:y,vx:ch==='a'?(i===3?-60:-42):0,vy:0,hp:{a:i===3?2:1,p:i===3?3:2,w:1,z:i===3?2:1}[ch],t:hash(q.q)*6,s:{face:-1,open:0,spin:0},cool:1.500})}
       else if(ch==='G')o.foes.push({id:'gustrall',x,y,x0:x,y0:y,vx:0,hp:sv.easy?5:9,max:sv.easy?5:9,t:0,mode:'wait',mt:0,s:{face:-1}});
       else if(ch==='H'||ch==='V')o.plats.push({v:ch==='V',x0:x-T*1.5,y0:y-T,ph:q.q*.7,x:0,y:0,w:T*3});
@@ -1651,7 +1652,7 @@ function stepHero(h,i,dt,plats){
     if(!h.ground)plats.forEach((p,n)=>{if(h.x+h.w>p.x&&h.x<p.x+p.w&&feet<=p.y+Math.max(7,-p.dy+5)&&h.y+h.h>=p.y-.5){h.y=p.y-h.h;h.vy=0;h.ground=true;h.plat=n}});
     for(const b of bl)if(h.x+h.w>b.x&&h.x<b.x+b.w&&feet<=b.y+6&&h.y+h.h>=b.y){h.y=b.y-h.h;h.vy=0;h.ground=true}
     /* a Trinoid, once met, throws whoever lands on top */
-    if(!h.ground)for(const n of G.npcs)if(ALIENS[n.id].toss&&n.met&&Math.abs(h.x+h.w/2-n.x)<27&&feet<=n.y-46&&h.y+h.h>=n.y-52&&h.vy>40){h.y=n.y-52-h.h;h.vy=-850*Math.sqrt(low);h.cut=false;h.buf=0;h.boost=h.third=true;ev='toss'}
+    if(!h.ground)for(const n of G.npcs)if(ALIENS[n.id].toss&&n.met&&Math.abs(h.x+h.w/2-n.x)<27&&feet<=n.y-46&&h.y+h.h>=n.y-52&&h.vy>40){h.y=n.y-52-h.h;h.vy=-1150*Math.sqrt(low);h.cut=false;h.buf=0;h.boost=h.third=true;ev='toss'}
   }else{const r=Math.floor(h.y/T);for(let q=q0;q<=q1;q++)if(solid(q,r)){h.y=(r+1)*T+.01;h.vy=0}}
   h.air=h.ground?0:h.air+dt;
   return ev}
@@ -1696,7 +1697,9 @@ function boot(f){G.popped=0;const q=Math.floor(f.x/T);let y=f.y-20;for(let r=Mat
 const touch=(h,x,y,r)=>{const dx=clamp(x,h.x,h.x+h.w)-x,dy=clamp(y,h.y,h.y+h.h)-y;return dx*dx+dy*dy<r*r};
 function walk(dt){
   const h=G.hero,i={x:clamp(held.r-held.l,-1,1),jump:!!held.j,press:jumpNow},who=near();jumpNow=false;
-  G.triple=Math.max(0,G.triple-dt);setPlats(G.t);const ev=stepHero(h,i,dt,G.plats);if(ev)sfx[ev]();if(ev==='boost')burst(mid(h).x,h.y+h.h,6,[GOLD,RUST],90);
+  G.triple=Math.max(0,G.triple-dt);setPlats(G.t);const ev=stepHero(h,i,dt,G.plats);if(ev)sfx[ev]();if(ev==='toss'){const f=mid(h);burst(f.x,h.y+h.h,26,[GOLD,RUST,TEAL,CREAM],300);shake(8);const n=G.npcs.find(n=>ALIENS[n.id].toss&&Math.abs(n.x-f.x)<40);if(n)n.push=.35;note(['Wheee!','Up you go!','Boing!'][Math.floor(rnd(0,3))]);G.noteT=1.500}
+  for(const n of G.npcs)if(n.push>0)n.push-=dt;if(h.vy<-520)G.bits.push({x:mid(h).x+rnd(-8,8),y:h.y+h.h,vx:rnd(-20,20),vy:90,t:0,life:.5,r:rnd(3,7),c:[GOLD,RUST,CREAM][Math.floor(rnd(0,3))]});
+  if(ev==='boost')burst(mid(h).x,h.y+h.h,6,[GOLD,RUST],90);
   h.up=held.u>.45;h.run+=Math.abs(h.vx)*dt*.075;h.cool-=dt;
   setBtn('F',who?'TALK':'ZAP',{hot:!!who});
   if(who&&fireNow){fireNow=false;chatWith(who);return}fireNow=false;
@@ -1855,7 +1858,7 @@ GAME.layout=v=>{const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(
 /* on a phone held sideways the thumbs sit over the bottom corners: this much room, in world units, keeps play out from under them */
 const thumbs=()=>view.mode==='float'?215/S:0;
 function follow(dt){if(!G||!G.m){return}const h=G.hero,m=G.m,th=thumbs(),cx=clamp(h.x+h.w/2-vw/2+h.face*36,-th*.75,Math.max(0,m.W-vw+th));let tx=cx;if(G.boss&&vw>=G.arenaW-60)tx=G.boss.x-vw/2;else if(G.boss)tx=clamp(tx,G.arenaX-10,G.arenaX+G.arenaW+10-vw);
-  const ty=G.boss&&vh<m.H?G.boss.fl-vh+26:vh>=m.H?m.H-vh+Math.min(90,(vh-m.H)*.4):clamp(h.y-vh*.55,-40,m.H-vh);const q=Math.min(1,dt*6);G.cam.x+=(tx-G.cam.x)*q;G.cam.y+=(ty-G.cam.y)*(Math.abs(ty-G.cam.y)>vh*.45?1:q)}
+  let ty=G.boss&&vh<m.H?G.boss.fl-vh+26:vh>=m.H?m.H-vh+Math.min(90,(vh-m.H)*.4):clamp(h.y-vh*.55,-40,m.H-vh);ty=Math.min(ty,h.y-vh*.3);const q=Math.min(1,dt*(h.vy<-520?12:6));G.cam.x+=(tx-G.cam.x)*q;G.cam.y+=(ty-G.cam.y)*(Math.abs(ty-G.cam.y)>vh*.45?1:q)}
 GAME.clearInput=()=>{for(const k in held)held[k]=0;jumpNow=fireNow=false};
 GAME.stick=s=>{if(chat){const b=[...$('picks').children],i=b.indexOf(document.activeElement);if(Math.abs(s.x)>.7&&!chat.mv){chat.mv=true;const n=b[(i+(s.x>0?1:-1)+b.length)%b.length];if(n)n.focus()}else if(Math.abs(s.x)<.3)chat.mv=false;return}
   const fl=G&&G.st.fly,x=fl?s.x:stickRun(s.x);held.r=Math.max(0,x);held.l=Math.max(0,-x);held.u=Math.max(0,-s.y);held.d=Math.max(0,s.y)};
@@ -1938,7 +1941,7 @@ function drawWalk(jx,jy){const m=G.m,K=S*DPR,ox=Math.round((view.x-G.cam.x*S+jx)
   const B=G.boss;if(B){alien('unread',B.x,B.y+90,B.t,{open:B.calm,look:(()=>{const a=Math.atan2(mid(G.hero).y-B.y,mid(G.hero).x-B.x);return[cos(a),sin(a)]})()});
     for(const s of B.seals)if(s.hp>0){seg(B.x+(s.x-B.x)*.38,B.y+(s.y-B.y)*.38,s.x,s.y,'#FFC65C',2);oval(s.x,s.y,20,20,s.hit?CREAM:'#B5305C',INK,3);star(s.x,s.y,12,GOLD,5,.45);c.beginPath();c.arc(s.x,s.y,25,-PI/2,-PI/2+TAU*s.hp/(sv.easy?4:6));c.strokeStyle=CREAM;c.lineWidth=3;c.stroke()}
     if(!B.calm)for(const e of[G.arenaX,G.arenaX+G.arenaW]){c.globalAlpha=.5;for(let i=0;i<9;i++)oval(e,B.fl-14-i*42,7+sin(clock*5+i)*3,20,'#D65A8A',0);c.globalAlpha=1}}
-  const who=!chat&&near();for(const n of G.npcs){alien(n.id,n.x,n.y,clock,{open:n.open,face:n.face});if(!chat&&(n===who||!n.met&&!n.open)){const a=ALIENS[n.id],y=n.y-(n.open?14:a.h)-20+sin(clock*4)*3;box(n.x-16,y-12,32,20,8,CREAM);for(let i=0;i<3;i++)oval(n.x-8+i*8,y-2,2.2,2.2,INK,0)}}
+  const who=!chat&&near();for(const n of G.npcs){const sq=n.push>0?sin(n.push/.35*PI)*.3:0;at(n.x,n.y,()=>alien(n.id,0,0,clock,{open:n.open,face:n.face}),0,1-sq*.5,1+sq);if(!chat&&(n===who||!n.met&&!n.open)){const a=ALIENS[n.id],y=n.y-(n.open?14:a.h)-20+sin(clock*4)*3;box(n.x-16,y-12,32,20,8,CREAM);for(let i=0;i<3;i++)oval(n.x-8+i*8,y-2,2.2,2.2,INK,0)}}
   if(B&&B.calm&&!B.done&&!chat){const y=B.y+108+sin(clock*4)*4;box(B.x-16,y-12,32,20,8,CREAM);for(let i=0;i<3;i++)oval(B.x-8+i*8,y-2,2.2,2.2,INK,0)}
   for(const f of G.foes)if(f.x>x0-60&&f.x<x1+60){if(f.id==='gustrall')drawGus(f);else alien(f.id,f.x+(f.hit?rnd(-2,2):0),f.y,f.t,f.s)}
   for(const b of G.shots)bolt(b.x,b.y,b.vx,b.vy);for(const b of G.bad)enemyShot(b);
