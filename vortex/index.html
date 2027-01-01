@@ -16,7 +16,7 @@
  "name": "Vortex",
  "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
  "description": "",
- "version": "0.2.1",
+ "version": "0.2.2",
  "date": "1 January 2027",
  "accent": "#B5432A",
  "story": "The Vortex has swallowed the Starway. You are Jason Delmar, its last mail pilot, and you have one letter to deliver: to the Vortex.",
@@ -86,15 +86,16 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2.2, 1 January 2027. Pinching or double-tapping during play no longer zooms the page and hides the buttons. Copper Moon is gentler, lives are counted, Continue goes on after you run out, and the first two stages give hints as you play.",
   "Version 0.2.1, 1 January 2027. The pilot has a name: Jason Delmar.",
   "Version 0.2, 1 January 2027. The first four aliens from Dave’s own pictures. Sizzlezorm and a blue Trinoid throw you up high, Linve takes the Quorum’s place, and Gustrall charges at you near the end of Copper Moon.",
   "Version 0.1.1, 1 January 2027. The first version on Dave’s Interesting Stuff. It plays the same as 0.1.",
   "Version 0.1, 31 December 2026. The first playable version: four stages (two kinds of ground adventure, one flight, and a finale), four friendly aliens, six hostile ones, and two big encounters. The aliens are stand-ins until their real pictures arrive."
  ],
  "credits": [
-  "Game idea by Dave Schwartz. Built by Dave Schwartz with Claude, an AI from Anthropic.",
-  "Jason Delmar, Sizzlezorm, the Trinoid, Linve, and Gustrall are characters by Eugene Demaitre, used with permission.",
-  "The other characters are made up for this game. Those four aliens are pictures supplied by Dave Schwartz. Everything else you see is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere."
+  "Game idea by Eugene “Gene” Demaitre, with Dave Schwartz and Claude, an AI from Anthropic. Built by Dave Schwartz with Claude.",
+  "Jason Delmar, Sizzlezorm, the Trinoid, Linve, and Gustrall are characters by Eugene Demaitre, used with permission. The pictures of the last four are by Gene too.",
+  "The other characters are made up for this game. Everything else you see, including Jason in his space suit, is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere."
  ],
  "license": "GPL-3.0",
  "homeUrl": "https://david-i-schwartz.github.io/web-mobile-apps/vortex/",
@@ -324,6 +325,9 @@ details.pk-words[open]>summary::after{content:"\2212"}
 .stages small{display:block;font-weight:600;font-size:14px}
 body.talking #touch{visibility:hidden}
 @media (max-height:520px){#words{min-height:0;font-size:16px}#face{width:56px;height:56px}#talkIn{padding:9px}}
+
+/* fingers on the bar or the message box never zoom the page during play */
+body.playing,body.playing #hud,body.playing #hud *,#talk,#talk *{touch-action:none}
 /* ==== APP CSS END ==== */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -435,7 +439,7 @@ siteRibbon();})();</script>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* VORTEX: Vortex 0.2.1. Made with Manifest 1.28.1 (game core 0.10.1).
+/* VORTEX: Vortex 0.2.2. Made with Manifest 1.28.1 (game core 0.10.1).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1460,7 +1464,7 @@ const MOON=[`
 .......=====........oo........
 ..............................
 ..........................f...
-......^^.....C....^^........p.
+......^^.....C....^^......p...
 ##############################
 ##############################`,`
 ............f............
@@ -1486,8 +1490,8 @@ const MOON=[`
 .......................................
 .......................................
 .C.......................a......z......
-######.......######.......#############
-######.......######.......#############`,`
+######...######.....###################
+######...######.....###################`,`
 ............o.o............
 ...........=====...........
 ...........................
@@ -1499,7 +1503,7 @@ const MOON=[`
 ............=====............
 .....................o.......
 .......==..........====......
-......................p....E.
+.C..........................E.
 #############################
 #############################`];
 const GLASS=[`
@@ -1631,11 +1635,11 @@ function readMap(st){const rows=Array(st.rows).fill('');let w=0;
 /* ---------- what the aliens say ---------- */
 const TALK={
 ooma:[{who:'ooma',text:'Mail pilot! You must be Jason Delmar. I am Ooma. I glow, I float, and I worry.'},{who:'ooma',text:'The Vortex has swallowed the Starway, and your letter is addressed to the middle of it.'},{who:'ooma',text:'Zap what bites. But not every strange thing is an enemy, so when somebody has something to say, stop and talk.'}],
-oomaAgain:[{who:'ooma',text:'Mub is asleep in the pass ahead. Mub loves moonfruit. There are three between here and there.'}],
+oomaAgain:[{who:'ooma',text:'Mub is asleep in the pass ahead. Mub loves moonfruit. Mub will want two, and there are three between here and there.'}],
 mubNo:n=>[{who:'mub',text:'Mmmub. Mub is a bed. Mub is also in the way.',opts:[
-  {label:'Please move?',then:[{who:'mub',text:'Beds do not move. Beds are moved BY things. Such as moonfruit. Mub needs three, and you have '+n+'.'}]},
-  {label:'Are you comfortable?',then:[{who:'mub',text:'Nobody ever asks Mub that. Yes. Very. Bring three moonfruit, and Mub will share. You have '+n+'.'}]}]}],
-mubYes:[{who:'mub',text:'Three moonfruit! Mub will lie flat. Walk on Mub. It is nice.'},{who:'mub',text:'Also, take these Boost Boots. Mub has no feet. In the air, press Jump a second time.'}],
+  {label:'Please move?',then:[{who:'mub',text:'Beds do not move. Beds are moved BY things. Such as moonfruit. Mub needs two, and you have '+n+'.'}]},
+  {label:'Are you comfortable?',then:[{who:'mub',text:'Nobody ever asks Mub that. Yes. Very. Bring two moonfruit, and Mub will share. You have '+n+'.'}]}]}],
+mubYes:[{who:'mub',text:'Moonfruit! Mub will lie flat. Walk on Mub. It is nice.'},{who:'mub',text:'Also, take these Boost Boots. Mub has no feet. In the air, press Jump a second time.'}],
 mubAgain:[{who:'mub',text:'Mmmub. Flat Mub is the best Mub.'}],
 sizzlezorm:[{who:'sizzlezorm',text:'I am Sizzlezorm. My arms are always up. It is not a cheer. It is just where arms go.'},{who:'sizzlezorm',text:'I throw things. Rocks. Lunch. Mail. Would you like to be thrown?',opts:[
   {label:'Yes, please',then:[{who:'sizzlezorm',text:'Good answer! Jump on my head, and up you go.'}]},
@@ -1643,6 +1647,7 @@ sizzlezorm:[{who:'sizzlezorm',text:'I am Sizzlezorm. My arms are always up. It i
 sizzlezormAgain:[{who:'sizzlezorm',text:'Jump on my head! Also, mind Gustrall, past the gaps. Gustrall charges first and reads the address later.'}],
 halt:[{who:'gustrall',text:'HALT! I am Gustrall, and nobody passes Gustrall. Not even the famous Jason Delmar. Especially not with MAIL.'},{who:'gustrall',text:'I shall now lower my antlers and run at you. This is a courtesy warning.'}],
 yield:[{who:'gustrall',text:'Oof. Enough! Excellent aim. Terrible manners. I like you.'},{who:'gustrall',text:'One of my antlers is a chimney, you know. It makes me cross. Your ship is just ahead, pilot. Pass.'}],
+mercy:[{who:'gustrall',text:'You again? You are still standing? I am tired, and my antlers itch.'},{who:'gustrall',text:'Fine. You have courage. Your ship is just ahead, pilot. Pass.'}],
 gusAgain:[{who:'gustrall',text:'I am guarding this spot from everyone who is not you.'}],
 linve:[{who:'linve',text:'My name is F’v’byxl Tdyn’v. You may say Linve. Everybody gives up and says Linve.'},
   {who:'linve',text:'I walk on two arms and fold the other two. So I know about carrying. What is heavier: a full mailbag, or an empty one?',opts:[
@@ -1661,8 +1666,9 @@ calm:[{who:'unread',text:'My seals are gone. You have won. Why are you still sta
 
 /* ---------- what is kept in this browser, tidied as it is read ---------- */
 const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
-const sv=(()=>{const s=store.json('save',{})||{},b=Array.isArray(s.best)?s.best:[];return{open:int(s.open,0,3,0),best:STAGES.map((_,i)=>int(b[i],0,99,0)),won:s.won===true,easy:s.easy===true}})();
-const keep=()=>store.set('save',JSON.stringify(sv));
+const sv=(()=>{const s=store.json('save',{})||{},b=Array.isArray(s.best)?s.best:[];return{open:int(s.open,0,3,0),best:STAGES.map((_,i)=>int(b[i],0,99,0)),won:s.won===true,easy:s.hearts!=='standard'}})();
+const keep=()=>store.set('save',JSON.stringify({...sv,hearts:sv.easy?'gentle':'standard'}));
+const LIVES=3;
 
 /* ---------- the state of play ---------- */
 let G=null,S=1,vw=640,vh=360,clock=0;
@@ -1677,14 +1683,14 @@ let tuneAt=0,tuneStep=0;
 function tune(){if(!musicOn||!soundOn||!A.ctx||!G||manual)return;const now=A.ctx.currentTime,u=TUNES[G.st.sky];if(tuneAt<now-.5)tuneAt=now+.05;
   while(tuneAt<now+.2){const i=tuneStep%16,b=u[1][i],l=u[2][i],d=tuneAt-now,bar=Math.floor(tuneStep/16)%4;if(b!=null)A.tone(110*2**(b/12),110*2**(b/12),u[0]*1.700,'triangle',.07,d);if(l!=null&&bar%2===0){const f=110*2**((l+(bar===2&&i>7?2:0))/12);A.tone(f*.985,f,u[0]*2.200,'sine',.05,d)}tuneStep++;tuneAt+=u[0]}}
 
-function fresh(i,from){const st=STAGES[i],o={i,st,t:0,stamps:0,fruit:0,falls:0,hp:0,extra:false,boots:!!st.boots,inv:0,shots:[],foes:[],bad:[],bits:[],items:[],npcs:[],plats:[],ice:[],cracks:{},shake:0,total:0,cam:{x:0,y:0},banner:3,note:'',noteT:0,over:false};
+function fresh(i,from){const st=STAGES[i],o={i,st,t:0,stamps:0,fruit:0,falls:0,lives:LIVES,hint:null,hinted:{},hp:0,extra:false,boots:!!st.boots,inv:0,shots:[],foes:[],bad:[],bits:[],items:[],npcs:[],plats:[],ice:[],cracks:{},shake:0,total:0,cam:{x:0,y:0},banner:3,note:'',noteT:0,over:false};
   G=o;if(st.map){const m=readMap(st);Object.assign(o,{m,hero:null,ck:null,mub:null,boss:null,arena:0});
     for(const q of m.things){const{ch,x,y}=q;
       if(ch==='S'){o.hero=newHero(x,y);o.ck={x,y}}else if(ch==='C')o.items.push({k:'flag',x,y,on:false});
       else if('of+'.includes(ch)){o.items.push({k:{o:'stamp',f:'fruit','+':'heart'}[ch],x,y:y-T/2,got:false});if(ch==='o')o.total++}
       else if('OMQRN'.includes(ch)){const id={O:'ooma',M:'mub',Q:'linve',R:'sizzlezorm',N:'trinoid'}[ch],n={id,x:ch==='M'?x+T:x,y:ch==='M'?y+T:y,met:false,open:0};o.npcs.push(n);if(ch==='M')o.mub=n}
-      else if('apwz'.includes(ch)){const id={a:'snapdisk',p:'spitpod',w:'shardwing',z:'zizzer'}[ch];o.foes.push({id,x,y:ch==='z'?y-10:y,x0:x,y0:y,vx:ch==='a'?-60:0,vy:0,hp:{a:2,p:3,w:1,z:2}[ch],t:hash(q.q)*6,s:{face:-1,open:0,spin:0},cool:1.500})}
-      else if(ch==='G')o.foes.push({id:'gustrall',x,y,x0:x,y0:y,vx:0,hp:sv.easy?8:12,max:sv.easy?8:12,t:0,mode:'wait',mt:0,s:{face:-1}});
+      else if('apwz'.includes(ch)){const id={a:'snapdisk',p:'spitpod',w:'shardwing',z:'zizzer'}[ch];o.foes.push({id,x,y:ch==='z'?y-10:y,x0:x,y0:y,vx:ch==='a'?(i?-60:-42):0,vy:0,hp:{a:i?2:1,p:i?3:2,w:1,z:i?2:1}[ch],t:hash(q.q)*6,s:{face:-1,open:0,spin:0},cool:1.500})}
+      else if(ch==='G')o.foes.push({id:'gustrall',x,y,x0:x,y0:y,vx:0,hp:sv.easy?6:10,max:sv.easy?6:10,t:0,mode:'wait',mt:0,s:{face:-1}});
       else if(ch==='H'||ch==='V')o.plats.push({v:ch==='V',x0:x-T*1.5,y0:y-T,ph:q.q*.7,x:0,y:0,w:T*3});
       else if(ch==='i')o.ice.push({x,y:y-T,y0:y-T,vy:0,st:0,t:0});else if(ch==='E')o.exit={x,y};else if(ch==='B')o.arena=x}
   }else{Object.assign(o,{ship:{x:90,y:200,vx:0,vy:0,tilt:0},ev:0,pulse:1,ring:null,ckT:0,lull:null,boss:null,FH:400});o.total=st.fly.filter(e=>e[1]==='stamp').length}
@@ -1701,8 +1707,8 @@ function blocks(h){const o=[];if(G.mub&&!G.mub.open)o.push({x:G.mub.x-46,y:G.mub
 function stepHero(h,i,dt,plats){
   let ev='';const low=G.st.low||1,top=185;
   if(h.kb>0)h.kb-=dt;else{const want=i.x*top,acc=(h.ground?1900:1250)*dt;h.vx+=clamp(want-h.vx,-acc,acc);if(Math.abs(i.x)>.2)h.face=i.x>0?1:-1}
-  if(h.ground){h.coy=.1;h.boost=true}else h.coy-=dt;
-  h.buf=i.press?.13:h.buf-dt;
+  if(h.ground){h.coy=.14;h.boost=true}else h.coy-=dt;
+  h.buf=i.press?.16:h.buf-dt;
   if(h.buf>0){if(h.coy>0){h.vy=-560*Math.sqrt(low);h.coy=0;h.buf=0;h.cut=true;h.plat=-1;h.ground=false;ev='jump'}else if(G.boots&&h.boost){h.vy=-500*Math.sqrt(low);h.boost=false;h.buf=0;h.cut=true;ev='boost'}}
   if(h.cut&&!i.jump&&h.vy<-210*low){h.vy=-210*low;h.cut=false}if(h.vy>=0)h.cut=false;
   const mq=Math.floor((h.x+h.w/2)/T),mr=Math.floor((h.y+h.h*.6)/T);
@@ -1730,13 +1736,13 @@ const mid=h=>({x:h.x+h.w/2,y:h.y+h.h/2});
 function burst(x,y,n,cols,v){for(let i=0;i<n&&G.bits.length<160;i++){const a=rnd(0,TAU),q=rnd(.3,1)*(v||150);G.bits.push({x,y,vx:cos(a)*q,vy:sin(a)*q,t:0,life:rnd(.3,.7),r:rnd(2,5),c:cols[i%cols.length]})}}
 const shake=n=>{if(!reduce)G.shake=Math.max(G.shake,n)};
 function note(m){G.note=m;G.noteT=3.500;say(m)}
-function hurt(n){if(G.inv>0||G.over)return false;G.hp-=n;G.inv=1.400;sfx.hurt();shake(7);hud();if(G.hp<=0)fail();return true}
+function hurt(n){if(G.inv>0||G.over)return false;G.hp-=n;G.inv=2;sfx.hurt();shake(7);hud();if(G.hp<=0)fail();return true}
 function bump(from){if(!hurt(1)||G.hp<=0)return;const h=G.hero;h.vx=(mid(h).x<from?-1:1)*200;h.vy=-230;h.kb=.2;h.ground=false;h.plat=-1}
-function fail(){G.falls++;const o=G,hp=maxHp();o.shots=[];o.bad=[];note('Back to the last flag.');
-  if(o.m){o.hero=newHero(o.ck.x,o.ck.y);if(o.boss&&!o.boss.calm)o.boss=null;for(const f of o.foes)if(f.id==='gustrall'&&f.mode!=='wait')Object.assign(f,{x:f.x0,mode:'paw',mt:1.500})}
+function fail(){G.falls++;G.lives--;const o=G,hp=maxHp();o.shots=[];o.bad=[];o.hint=null;o.hinted={};note(o.lives>1?'Back to the last flag. '+o.lives+' lives left.':'Back to the last flag. Last life!');
+  if(o.m){o.hero=newHero(o.ck.x,o.ck.y);if(o.boss&&!o.boss.calm)o.boss=null;for(const f of o.foes)if(f.id==='gustrall'&&f.mode!=='wait'){f.lost=(f.lost||0)+1;Object.assign(f,{x:f.x0,mode:'wait',met:true})}}
   else{o.foes=[];o.t=o.ckT;o.ev=o.st.fly.findIndex(e=>e[0]>o.ckT);o.boss=null;o.lull=null;o.items=o.items.filter(i=>i.keep);Object.assign(o.ship,{x:90,y:o.FH/2,vx:0,vy:0});o.pulse=1}
-  o.hp=hp;o.inv=2;hud()}
-function hud(){const n=maxHp(),h=$('hearts');h.innerHTML=Array.from({length:n},(_,i)=>'<svg class="'+(i<G.hp?'':'off')+'" width="'+(n>5?15:19)+'" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18C3 12 1 9 1 6a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 19 6c0 3-2 6-9 12z" fill="#F0705A"/></svg>').join('');h.setAttribute('aria-label','Hearts: '+Math.max(0,G.hp)+' of '+n);
+  o.hp=hp;o.inv=2;hud();if(o.lives<=0){clearInput();o.noteT=0;sfx.boom();showPanel('out');say('Out of lives. Choose Continue to go on from the last flag with '+LIVES+' more.')}}
+function hud(){const n=maxHp(),h=$('hearts');h.innerHTML=Array.from({length:n},(_,i)=>'<svg class="'+(i<G.hp?'':'off')+'" width="'+(n>5?15:19)+'" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18C3 12 1 9 1 6a4.500 4.500 0 0 1 9-1.500A4.500 4.500 0 0 1 19 6c0 3-2 6-9 12z" fill="#F0705A"/></svg>').join('');h.setAttribute('aria-label','Hearts: '+Math.max(0,G.hp)+' of '+n+'. Lives: '+G.lives);
   const s=$('stamps');s.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2z" fill="#FFF0D6" stroke="#E8603C" stroke-width="2.500" stroke-dasharray="3 2"/><path d="M10 5l1.500 3.500 3.500.3-2.700 2.300.9 3.600L10 12.700 6.800 14.700l.9-3.600L5 8.800l3.500-.3z" fill="#E8603C"/></svg>'+G.stamps;s.setAttribute('aria-label','Stamps: '+G.stamps+' of '+G.total)}
 
 /* ---------- talking ---------- */
@@ -1754,7 +1760,7 @@ function chatWith(n){
   if(ALIENS[n.id].toss){if(n.met)talk(TALK[n.id+'Again']);else talk(TALK[n.id],()=>{n.met=true;note('Jump on '+(n.id==='trinoid'?'the Trinoid':ALIENS[n.id].name)+' to be thrown.')})}
   if(n.id==='gustrall')talk(TALK.gusAgain);
   if(n.id==='linve'){if(n.met)talk(TALK.linveAgain);else talk(TALK.linve,()=>{n.met=true;G.extra=true;G.hp=maxHp();sfx.good();hud();note('One more heart.')})}
-  if(n.id==='mub'){if(n.open)talk(TALK.mubAgain);else if(G.fruit>=3)talk(TALK.mubYes,()=>{n.open=.01;G.boots=true;sfx.good();note('Boost Boots: press Jump again in the air.')});else{n.met=true;talk(TALK.mubNo(G.fruit))}}}
+  if(n.id==='mub'){if(n.open)talk(TALK.mubAgain);else if(G.fruit>=2)talk(TALK.mubYes,()=>{n.open=.01;G.boots=true;sfx.good();note('Boost Boots: press Jump again in the air.')});else{n.met=true;talk(TALK.mubNo(G.fruit))}}}
 
 /* ---------- a ground stage, one step ---------- */
 function shoot(){const h=G.hero;h.cool=.2;const up=held.u>.45,diag=up&&Math.abs(h.vx)>60,a=up?(diag?-PI/4:-PI/2):0,f=h.face;G.shots.push({x:h.x+h.w/2+cos(a)*18*f,y:h.y+20+sin(a)*20,vx:cos(a)*520*f,vy:sin(a)*520,t:0});sfx.zap()}
@@ -1770,7 +1776,7 @@ function walk(dt){
   /* the first time you come close, a friend speaks up */
   if(who&&!who.met&&who.id!=='mub'&&who!==G.boss&&h.ground){chatWith(who);return}
   if(h.ground&&h.plat<0){const q=Math.floor(mid(h).x/T),r=Math.round((h.y+h.h)/T);if([-1,0,1].every(d=>cell(q+d,r)==='#'&&cell(q+d,r-1)!=='^'&&!G.foes.some(f=>!f.dead&&Math.abs(f.x-mid(h).x)<50)))h.safe={x:h.x,y:h.y}}
-  if(h.y>G.m.H+40){const d=h.safe;G.inv=0;hurt(1);if(G.hp>0&&G.hero===h)Object.assign(h,{x:d.x,y:d.y,vx:0,vy:0,kb:0,plat:-1})}
+  if(h.y>G.m.H+40){const d=h.safe;G.inv=0;if(G.i)hurt(1);else{sfx.hurt();shake(5);G.inv=1}if(G.hp>0&&G.hero===h)Object.assign(h,{x:d.x,y:d.y,vx:0,vy:0,kb:0,plat:-1})}
   if(G.hero!==h)return;
   if(spiked(h)&&G.inv<=0){bump(mid(h).x+h.face*5);if(G.hero!==h)return}
   for(const k in G.cracks){const v=G.cracks[k]+=dt;if(v>.55&&v-dt<=.55){sfx.crack();const[q,r]=k.split(',').map(Number);burst(q*T+16,r*T+10,6,['#CFF0D8','#8FE0DA'],80)}if(v>3.200)delete G.cracks[k]}
@@ -1782,7 +1788,7 @@ function walk(dt){
   for(const f of G.foes){if(f.dead||Math.abs(f.x-mid(h).x)>760)continue;f.t+=dt;f.hit=Math.max(0,(f.hit||0)-dt);const dx=mid(h).x-f.x,s=f.s;
     let hx=f.x,hy=f.y-16,r=14;
     if(f.id==='snapdisk'){f.x+=f.vx*dt;s.spin+=f.vx*dt/15;s.face=f.vx>0?1:-1;const q=Math.floor((f.x+Math.sign(f.vx)*17)/T),rr=Math.floor((f.y-4)/T);if(solid(q,rr)||!solid(q,rr+1)||cell(q,rr)==='^'||Math.abs(f.x-f.x0)>180&&(f.x-f.x0)*f.vx>0)f.vx*=-1}
-    else if(f.id==='spitpod'){s.face=dx>0?1:-1;f.cool-=dt;s.open=clamp(1-f.cool*2.500,0,1);if(f.cool<=0&&Math.abs(dx)<330){f.cool=2.300;const tt=1;G.bad.push({k:'seed',x:f.x+s.face*12,y:f.y-38,vx:clamp(dx/tt,-210,210),vy:-330,g:640,t:0,r:7});A.tone(190,420,.12,'sine',.1)}if(f.cool<-.1)f.cool=.4;hy=f.y-22}
+    else if(f.id==='spitpod'){s.face=dx>0?1:-1;f.cool-=dt;s.open=clamp(1-f.cool*2.500,0,1);if(f.cool<=0&&Math.abs(dx)<330){f.cool=G.i?2.300:3.400;const tt=1;G.bad.push({k:'seed',x:f.x+s.face*12,y:f.y-38,vx:clamp(dx/tt,-210,210),vy:-330,g:640,t:0,r:7});A.tone(190,420,.12,'sine',.1)}if(f.cool<-.1)f.cool=.4;hy=f.y-22}
     else if(f.id==='shardwing'){const go=Math.abs(dx)<300;f.x+=(go?Math.sign(dx)*62:cos(f.t)*30)*dt;f.y=f.y0+sin(f.t*2)*24+(go?clamp(h.y-f.y0+20,-60,90)*.7*Math.min(1,f.t*.2):0);r=12}
     else if(f.id==='gustrall'){if(charge(f,dt,h))return;if(f.mode!=='run')continue;hy=f.y-30;r=25}
     else if(f.id==='zizzer'){const k=(f.t%3.400);s.open=k<1.700?0:clamp((k-1.700)*4,0,1)*clamp((3.400-k)*4,0,1);f.y=f.y0-10+sin(f.t*1.500)*9;hy=f.y-18;r=10+s.open*13}
@@ -1795,17 +1801,17 @@ function walk(dt){
   for(const b of G.bad){b.t+=dt;b.vy+=(b.g||0)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.k!=='wave'&&solid(Math.floor(b.x/T),Math.floor(b.y/T))){b.dead=true;burst(b.x,b.y,4,['#C7D94B',CREAM],70)}if(b.t>6||(b.k==='wave'&&(b.x<G.arenaX+8||b.x>G.arenaX+G.arenaW-8)))b.dead=true;
     if(!b.dead&&touch(h,b.x,b.y,b.r)){if(b.k!=='wave')b.dead=true;bump(b.x);if(G.hero!==h)return}}
   sweep();
-  if(G.exit&&Math.abs(mid(h).x-G.exit.x)<20&&Math.abs(h.y+h.h-G.exit.y)<60){if(!G.foes.some(f=>f.id==='gustrall'&&!f.dead))return finish();if(G.noteT<=0)note('Gustrall won’t let the ship leave. Go back and sort it out.')}
+  if(G.exit&&Math.abs(mid(h).x-G.exit.x)<20&&Math.abs(h.y+h.h-G.exit.y)<60)return finish();
   setProg(mid(h).x/(G.exit?G.exit.x:G.m.W))}
 /* Gustrall: paws the ground, runs at you, gets winded. Jump over, and zap. */
 function charge(f,dt,h){const dx=mid(h).x-f.x,lim=f.x0-370,rim=f.x0+190;f.mt-=dt;
-  if(f.mode==='wait'){f.s.face=dx>0?1:-1;if(Math.abs(dx)<300&&h.ground&&Math.abs(h.y+h.h-f.y)<50){f.mode='paw';f.mt=1.200;talk(TALK.halt);return true}return false}
-  if(f.mode==='paw'){f.s.face=dx>0?1:-1;if(Math.abs(dx)>520)f.mt=Math.max(f.mt,.5);if(f.mt<=0){f.mode='run';f.vx=f.s.face*(sv.easy?225:270);f.mt=2.200;A.tone(150,320,.3,'sawtooth',.12)}}
-  else if(f.mode==='run'){f.x+=f.vx*dt;if(Math.random()<dt*20)burst(f.x-f.s.face*30,f.y-4,1,['#F0A55B'],60);if(f.mt<=0||f.x<lim||f.x>rim||dx*f.vx<0&&Math.abs(dx)>130){f.x=clamp(f.x,lim,rim);f.mode='puff';f.mt=sv.easy?1.900:1.400}}
-  else if(f.mt<=0){f.mode='paw';f.mt=f.hp<f.max/2?.75:1}
+  if(f.mode==='wait'){f.s.face=dx>0?1:-1;if(Math.abs(dx)<300&&h.ground&&Math.abs(h.y+h.h-f.y)<50){if(f.lost>1){settle(f,TALK.mercy);return true}f.mode='paw';f.mt=1.600;if(!f.met)talk(TALK.halt);return true}return false}
+  if(f.mode==='paw'){f.s.face=dx>0?1:-1;if(Math.abs(dx)>520)f.mt=Math.max(f.mt,.5);if(f.mt<=0){f.mode='run';f.vx=f.s.face*(sv.easy?195:260);f.mt=2.200;A.tone(150,320,.3,'sawtooth',.12)}}
+  else if(f.mode==='run'){f.x+=f.vx*dt;if(Math.random()<dt*20)burst(f.x-f.s.face*30,f.y-4,1,['#F0A55B'],60);if(f.mt<=0||f.x<lim||f.x>rim||dx*f.vx<0&&Math.abs(dx)>130){f.x=clamp(f.x,lim,rim);f.mode='puff';f.mt=sv.easy?2.600:1.500}}
+  else if(f.mt<=0){f.mode='paw';f.mt=sv.easy?1.300:f.hp<f.max/2?.75:1}
   return false}
-function settle(f){f.dead=true;G.bad=[];G.npcs.push({id:'gustrall',x:f.x,y:f.y,met:true,open:0,face:f.s.face});sweep();sfx.good();talk(TALK.yield,()=>note('Gustrall lets you pass.'))}
-function take(it,hit){if(it.got||!hit)return;it.got=true;if(it.k==='stamp'){G.stamps++;sfx.stamp()}else if(it.k==='fruit'){G.fruit++;sfx.stamp();note('Moonfruit: '+G.fruit+' of 3.')}else{G.hp=Math.min(maxHp(),G.hp+1);sfx.good()}hud()}
+function settle(f,words){f.dead=true;G.bad=[];G.npcs.push({id:'gustrall',x:f.x,y:f.y,met:true,open:0,face:f.s.face});sweep();sfx.good();talk(words||TALK.yield,()=>note('Gustrall lets you pass.'))}
+function take(it,hit){if(it.got||!hit)return;it.got=true;if(it.k==='stamp'){G.stamps++;sfx.stamp()}else if(it.k==='fruit'){G.fruit++;sfx.stamp();note(G.fruit>2?'Moonfruit: '+G.fruit+'. One to spare.':'Moonfruit: '+G.fruit+' of 2.')}else{G.hp=Math.min(maxHp(),G.hp+1);sfx.good()}hud()}
 function sweep(){G.shots=G.shots.filter(b=>!b.dead&&b.t<(G.m?1.1:3));G.bad=G.bad.filter(b=>!b.dead);if(G.m)G.foes=G.foes.filter(f=>!f.dead)}
 
 /* ---------- the last encounter ---------- */
@@ -1859,6 +1865,42 @@ function toll(dt){const b=G.boss,angry=b.hp<b.max*.5;b.t+=dt;b.hit=Math.max(0,b.
   b.cool-=dt;if(b.cool<=0&&b.x<vw-60){if(b.open>.4){b.cool=angry?.75:1.050;aim(b.x-40,b.y,165)}else{b.cool=1.500;for(let i=-2;i<=2;i++){const q=PI+i*.3+sin(b.t)*.15;G.bad.push({k:'coin',x:b.x-60,y:b.y,vx:cos(q)*130,vy:sin(q)*130,t:0,r:9})}}A.tone(220,140,.12,'square',.05)}
   const s=G.ship;if(Math.hypot(b.x-s.x,b.y-s.y)<96)hurt(1)}
 
+/* ---------- help hints, in the first two stages: each shows when its moment comes, until it is done or has had its time ---------- */
+const keysOr=(touch,keys)=>touchUI?touch:keys;
+const ahead=(h,n,f)=>{const q=Math.floor((h.x+10)/T),r=Math.floor((h.y+h.h+4)/T);for(let d=0;d<=n;d++)if(f(q+h.face*d,r))return true;return false};
+const pit=(q,r)=>q>0&&q<G.m.w&&!solid(q,r)&&cell(q,r)!=='='&&!solid(q,r+1);
+const foeNear=(id,d)=>G.foes.some(f=>f.id===id&&!f.dead&&Math.abs(f.x-G.hero.x-10)<d&&Math.abs(f.y-G.hero.y-46)<90);
+const HINTS=[[
+ ['run',()=>G.t>.3,()=>G.hero.x>G.ck.x+70,()=>keysOr('Push the stick to the right to run.','Hold the right arrow key to run.')],
+ ['gus',()=>G.foes.some(f=>f.id==='gustrall'&&f.mode!=='wait'),()=>!G.foes.some(f=>f.id==='gustrall'),()=>{const f=G.foes.find(f=>f.id==='gustrall');return!f?'':f.mode==='puff'?'Out of breath! '+keysOr('Hold ZAP.','Hold X to zap.'):'Here comes a charge. '+keysOr('JUMP','Press Space to jump')+' over it!'},60],
+ ['wide',()=>G.boots&&G.hero.ground&&ahead(G.hero,2,(q,r)=>[0,1,2,3].every(d=>pit(q+d*G.hero.face,r))),()=>!G.hero.boost,()=>keysOr('Wide gap! JUMP, then JUMP again in the air.','Wide gap! Press Space, then Space again in the air.')],
+ ['gap',()=>G.hero.ground&&ahead(G.hero,3,pit),()=>G.hero.air>.25,()=>keysOr('A gap. Keep running, and hold JUMP near the edge.','A gap. Keep running, and hold Space near the edge.')],
+ ['spikes',()=>G.hero.ground&&ahead(G.hero,4,(q,r)=>cell(q,r-1)==='^'),()=>G.hero.air>.25,()=>'Spikes! Run, and '+keysOr('hold JUMP','hold Space')+' to clear them.'],
+ ['wall',()=>G.hero.ground&&ahead(G.hero,3,(q,r)=>solid(q,r-1)),()=>G.hero.air>.25,()=>keysOr('Hold JUMP to jump higher.','Hold Space to jump higher.')],
+ ['snap',()=>foeNear('snapdisk',260),()=>!foeNear('snapdisk',300),()=>keysOr('A Snapdisk! Face it, and hold ZAP.','A Snapdisk! Face it, and hold X to zap.')],
+ ['spit',()=>foeNear('spitpod',300),()=>!foeNear('spitpod',330),()=>'A Spitpod lobs seeds. Keep moving, and zap it.'],
+ ['ziz',()=>foeNear('zizzer',240),()=>!foeNear('zizzer',280),()=>'Zap a Zizzer only while its spikes are in.'],
+ ['fruit',()=>!G.fruit&&G.items.some(i=>i.k==='fruit'&&Math.abs(i.x-G.hero.x)<230),()=>G.fruit>0,()=>'The yellow moonfruit is for Mub. Pick up two.'],
+ ['throw',()=>G.npcs.some(n=>n.id==='sizzlezorm'&&n.met&&Math.abs(n.x-G.hero.x)<200),()=>G.hero.vy<-600,()=>'Jump up and land on Sizzlezorm’s head.'],
+],[
+ ['steer',()=>G.t>.3,()=>G.t>5,()=>keysOr('Steer with the stick. Hold ZAP to shoot.','Steer with the arrow keys. Hold X to shoot.')],
+ ['rock',()=>G.foes.some(f=>f.id==='rock')&&G.t>5,()=>G.t>9,()=>'Fly around the rocks, or break them with zaps.'],
+ ['dart',()=>G.foes.some(f=>f.id==='dart'),()=>G.t>13,()=>'Raiders! Get level with them, and keep zapping.'],
+ ['gate',()=>G.foes.some(f=>f.id==='gate'&&f.x>G.ship.x),()=>!G.foes.some(f=>f.id==='gate'&&f.x>G.ship.x),()=>'A gate. Fly through the gap in the middle.'],
+ ['weaver',()=>G.foes.some(f=>f.id==='weaver'),()=>G.pulse<.5,()=>keysOr('Too much at once? PULSE clears the shots.','Too much at once? Space sends a Pulse that clears the shots.')],
+ ['mine',()=>G.foes.some(f=>f.id==='mine'),()=>!G.foes.some(f=>f.id==='mine'),()=>'Mines bob up and down. Zap them from far away.'],
+ ['eye',()=>!!G.boss,()=>!G.boss,()=>G.boss&&G.boss.open>.4?'The eye is open. Zap it now!':'The eye is shut. Dodge until it opens.',40],
+]];
+function hints(dt){const L=HINTS[G.i];if(G.hint){const a=G.hint;a.t+=dt;if(a.t>1.200&&a.h[2]()||a.t>(a.h[4]||8)){G.hint=null;return}const m=a.h[3]();if(m&&m!==a.m){a.m=m;say(m)}if(a.t>1)for(const h of L){if(h===a.h)break;if(!G.hinted[h[0]]&&h[1]()){G.hint=null;break}}if(G.hint)return}
+  for(const h of L)if(!G.hinted[h[0]]&&h[1]()){G.hinted[h[0]]=true;G.hint={h,t:0,m:''};return}}
+
+/* ---------- no zooming while playing: on a zoomed page the buttons are off the screen, and the game looks frozen ---------- */
+const vpTag=document.querySelector('meta[name=viewport]'),vpWas=vpTag&&vpTag.content;let vpNow=false;
+function holdZoom(){const on=document.body.classList.contains('playing');if(on!==vpNow){vpNow=on;if(vpTag)vpTag.content=on?vpWas+',maximum-scale=1,user-scalable=no':vpWas}}
+new MutationObserver(holdZoom).observe(document.body,{attributes:true,attributeFilter:['class']});
+for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>{if(vpNow)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(vpNow&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+
 /* ---------- the hooks ---------- */
 function begin(i){fresh(i);chat=null;$('talk').hidden=true;document.body.classList.remove('talking');clearInput();$('progLbl').textContent=G.st.short||G.st.name;$('bar').setAttribute('aria-label',G.st.name);setBtn('J',G.st.fly?'PULSE':'JUMP',{fill:null,wait:false});hud();showPanel(null);layout();
   if(G.hero){G.cam.y=-1e4;for(let n=0;n<40;n++)follow(.16)}say(G.st.name+'. '+G.st.note);setProg(0,true)}
@@ -1868,8 +1910,8 @@ GAME.inPlay=()=>!!G&&!G.over&&!panelName;
 GAME.update=dt=>{clock+=dt;if(!G||panelName){return}tune();if(chat){chat.t+=dt;return}
   G.t+=dt;G.inv=Math.max(0,G.inv-dt);G.banner-=dt;G.noteT-=dt;G.shake=Math.max(0,G.shake-dt*22);
   for(const b of G.bits){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=(G.m?260:0)*dt}G.bits=G.bits.filter(b=>b.t<b.life);
-  if(G.m)walk(dt);else fly(dt);follow(dt)};
-GAME.layout=v=>{const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(v.mode==='float'?300:340),v.w/430);S=Math.max(.2,S);vw=v.w/S;vh=v.h/S;if(f){const o=G.FH;G.FH=clamp(vh,360,600);if(o!==G.FH)G.ship.y*=G.FH/o}if(G)follow(1)};
+  if(G.m)walk(dt);else fly(dt);follow(dt);if(G.i<2&&!G.over&&!chat)hints(dt)};
+GAME.layout=v=>{const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(v.mode==='float'?300:340),v.w/clamp(v.w*.7,460,650));S=Math.max(.2,S);vw=v.w/S;vh=v.h/S;if(f){const o=G.FH;G.FH=clamp(vh,360,600);if(o!==G.FH)G.ship.y*=G.FH/o}if(G)follow(1)};
 /* on a phone held sideways the thumbs sit over the bottom corners: this much room, in world units, keeps play out from under them */
 const thumbs=()=>view.mode==='float'?215/S:0;
 function follow(dt){if(!G||!G.m){return}const h=G.hero,m=G.m,th=thumbs(),cx=clamp(h.x+h.w/2-vw/2+h.face*36,-th*.75,Math.max(0,m.W-vw+th));let tx=cx;if(G.boss&&vw>=G.arenaW-60)tx=G.boss.x-vw/2;else if(G.boss)tx=clamp(tx,G.arenaX-10,G.arenaX+G.arenaW+10-vw);
@@ -1889,11 +1931,12 @@ GAME.menuNotes=()=>(store.ok?'':'<p class="muted">This browser isn’t saving, s
 GAME.sections=[{id:'stages',title:'Stages',open:false,html:()=>'<div class="stages">'+STAGES.map((s,i)=>'<button class="b" data-a="go'+i+'"'+(i>sv.open?' disabled':'')+'>'+(i+1)+'. '+esc(s.name)+'<small>'+esc(i>sv.open?'Finish the stage before this one first.':s.note+(sv.best[i]?' Best: '+sv.best[i]+' stamps.':''))+'</small></button>').join('')+'</div>'},
  {id:'folk',title:'Who You May Meet',open:false,html:'<p><b>Ooma</b> glows, floats, and worries. <b>Sizzlezorm</b> and the other <b>Trinoid</b> throw things, and will throw you. <b>Mub</b> is a bed. <b>Linve</b> walks on two arms and folds the other two. <b>Lull</b> drifts through the dark, and is kind.</p><p>Snapdisks roll, Spitpods lob, and Shardwings swoop. <b>Gustrall</b> charges: jump over, then zap. A Zizzer can be zapped only while its spikes are in.</p>'}];
 GAME.moreButtons=w=>w==='menu'?'<button class="b" data-a="easy">Hearts: '+(sv.easy?'6, Gentle':'4, Standard')+'</button>':'';
-GAME.action=(a,b)=>{if(/^go\d$/.test(a)){A.init();begin(+a[2])}else if(a==='easy'){sv.easy=!sv.easy;keep();b.textContent='Hearts: '+(sv.easy?'6, Gentle':'4, Standard')}else if(a==='next'){begin(Math.min(3,G.i+1))}else if(a==='again')begin(G.i)};
+GAME.action=(a,b)=>{if(/^go\d$/.test(a)){A.init();begin(+a[2])}else if(a==='easy'){sv.easy=!sv.easy;keep();b.textContent='Hearts: '+(sv.easy?'6, Gentle':'4, Standard')}else if(a==='next'){begin(Math.min(3,G.i+1))}else if(a==='again')begin(G.i);else if(a==='cont'){G.lives=LIVES;G.inv=2.500;clearInput();hud();showPanel(null);layout();note('Back at the last flag, with '+LIVES+' lives.')}};
 GAME.panel=n=>{const s=G.stamps+' of '+G.total+' stamps';if(n==='clear'){const x=STAGES[G.i+1];return'<h2 id="pt">'+esc(G.st.name)+' Is Clear</h2><p class="lead">You found '+s+'.</p><p>Next: <b>'+esc(x.name)+'</b>. '+esc(x.note)+'</p><div class="row"><button class="b go" data-a="next">Next Stage</button></div><div class="row"><button class="b" data-a="again">Play It Again</button><button class="b" data-a="menu">Menu</button></div>'}
+  if(n==='out')return'<h2 id="pt">Out of Lives</h2><p class="lead">Want to keep going? Continue starts you at the last flag with '+LIVES+' new lives. You keep your '+G.stamps+(G.stamps===1?' stamp':' stamps')+'.</p><div class="row"><button class="b go" data-a="cont">Continue</button></div><div class="row"><button class="b" data-a="again">Start This Stage Over</button><button class="b" data-a="menu">Menu</button></div>';
   if(n==='win')return'<h2 id="pt">Delivered</h2><p class="lead">The Starway is open again, and the Vortex has a pen pal.</p><p>You found '+s+' here, and '+sv.best.reduce((a,b)=>a+b,0)+' across your best runs.</p><div class="row"><button class="b go" data-a="menu">Menu</button></div><div class="row"><button class="b" data-a="again">Play It Again</button></div>';return''};
 GAME.keyNames={J:'Space',F:'X'};
-GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>When your hearts run out, you go back to the last flag with all of them. You can’t lose the game.</p>';
+GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>You have '+LIVES+' lives in each stage. When your hearts run out, you lose a life and go back to the last flag. Out of lives? Choose Continue, and go on from that flag with '+LIVES+' more, as often as you like.</p>';
 GAME.pics=()=>[
  {cap:'Run and jump.',alt:'Use the thumbstick or the arrow keys to run, and the Jump button or Space to jump over gaps and spikes.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.4,h*.52,{face:1,run:1,air:true,t:1,vx:150});spikes(w*.44,h*.78)})},
  {cap:'Zap what bites.',alt:'Hold Zap, or the X key, to fire. Hold up to aim up.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.22,h*.78,{face:1,run:0,t:1});for(const q of[.42,.54])bolt(w*q,h*.78-28,1,0);alien('snapdisk',w*.78,h*.78,1,{face:-1})})},
@@ -1912,10 +1955,11 @@ GAME.draw=()=>{c=g;c.setTransform(DPR,0,0,DPR,0,0);const bot=Math.min(H,view.y+v
   if(G.m)drawWalk(jx,jy);else drawFly(jx,jy);
   c.setTransform(DPR,0,0,DPR,0,0);banner();c.restore();if(chat)face()};
 function menuArt(){backdrop('heart',0,0,W,H,clock*12,clock);const k=clamp(Math.min(W,H)/520,.8,1.700);ship(W*.5+sin(clock*.5)*W*.3,H*.16+sin(clock*.9)*14,clock,sin(clock*.5+1.500)*.12);alien('ooma',W*.12,H*.86,clock,{},k);alien('sizzlezorm',W*.9,H*.97,clock,{},k)}
-function banner(){const w=Math.min(W-24,460);c.textAlign='center';c.textBaseline='middle';const y=view.y+12;
+function banner(){const w=Math.min(W-24,460);c.textAlign='center';c.textBaseline='middle';const y=view.y+52;livesChip();
   const line=(m,yy,size,a)=>{c.globalAlpha=a;c.font='800 '+size+'px system-ui,sans-serif';let lines=[''];for(const q of m.split(' ')){const n=(lines[lines.length-1]+' '+q).trim();if(c.measureText(n).width>w-34&&lines[lines.length-1])lines.push(q);else lines[lines.length-1]=n}const bw=Math.max(...lines.map(l=>c.measureText(l).width))+32,bh=lines.length*(size+6)+14;box(W/2-bw/2,yy,bw,bh,14,'rgba(27,15,39,.9)',GOLD,2);c.fillStyle=CREAM;lines.forEach((l,i)=>c.fillText(l,W/2,yy+7+(size+6)*(i+.5)));c.globalAlpha=1};
-  if(G.banner>0)line((G.i+1)+'. '+G.st.name,y,24,clamp(G.banner*2,0,1));else if(G.noteT>0)line(G.note,y,18,clamp(G.noteT*2,0,1));
+  if(G.banner>0)line((G.i+1)+'. '+G.st.name,y,24,clamp(G.banner*2,0,1));else if(G.noteT>0)line(G.note,y,18,clamp(G.noteT*2,0,1));else if(G.hint&&G.hint.m&&!chat)line(G.hint.m,y,18,clamp(G.hint.t*4,0,1));
   if(G.st.fly&&!touchUI){const bw=150;box(W/2-bw/2,view.y+view.h-26,bw,14,7,'rgba(27,15,39,.8)',CREAM,2);if(G.pulse>.04)box(W/2-bw/2+2,view.y+view.h-24,(bw-4)*G.pulse,10,5,G.pulse<1?TEAL:GOLD,0);c.font='800 14px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('Pulse: Space',W/2,view.y+view.h-36)}}
+function livesChip(){const x=W-safeR-84,y=view.y+8;box(x,y,74,34,12,'rgba(20,10,30,.62)',0);at(x+21,y+18,()=>{oval(0,0,11.500,11.500,'#CFF3F0');oval(1,1,6.800,7.400,'#B97A56',0);c.beginPath();c.arc(.5,-1,7.600,PI,TAU);fill('#3B1E2B',0);oval(4,1,1.300,1.900,INK,0)});c.font='900 18px system-ui,sans-serif';c.fillStyle=CREAM;c.fillText('× '+G.lives,x+51,y+18)}
 function bits(){for(const b of G.bits){c.globalAlpha=1-b.t/b.life;c.fillStyle=b.c;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.fill()}c.globalAlpha=1}
 function item(it){if(it.got)return;const y=it.y+sin(clock*3+it.x)*3;if(it.k==='stamp')stamp(it.x,y,clock+it.x*.01);else if(it.k==='heart'){heartPath(it.x,y,10);fill('#F0705A')}else if(it.k==='fruit'){oval(it.x,y,11,11,'#F7E38B');c.beginPath();c.arc(it.x+3,y-2,7,-.5,2.2);fill(0,'#C99B3B',2);seg(it.x,y-11,it.x+4,y-17,INK,3);oval(it.x+8,y-16,5,2.8,'#54B98A')}
   else if(it.k==='flag'){seg(it.x,it.y,it.x,it.y-46,INK,5);seg(it.x,it.y,it.x,it.y-46,CREAM,2);const f=it.on?sin(clock*6)*3:0;poly([it.x,it.y-46,it.x+26,it.y-40+f,it.x,it.y-28],it.on?TEAL:'#8C7A86')}}
@@ -1964,7 +2008,7 @@ function drawFly(jx,jy){const K=S*DPR,ty=view.y+(view.h-G.FH*S)/2;c.setTransform
   const s=G.ship;if(!(G.inv>0&&!chat&&Math.floor(clock*12)%2&&!reduce)){c.globalAlpha=G.inv>0&&reduce?.6:1;ship(s.x,s.y,clock,s.tilt);c.globalAlpha=1}
   bits()}
 /* for the checkers in tools/ */
-window.__vortex={get G(){return G},get chat(){return chat},held,STAGES,T,begin,stepHero,platAt,cell,solid,spiked,near,sv,GAME,get vw(){return vw},jump:()=>{jumpNow=true},fire:()=>{fireNow=true},next:i=>{const b=$('picks').children;b[Math.min(i||0,b.length-1)].click()}};
+window.__vortex={get G(){return G},get chat(){return chat},held,STAGES,T,begin,stepHero,platAt,cell,solid,spiked,near,sv,GAME,get vw(){return vw},get hint(){return G&&G.hint&&G.hint.m},jump:()=>{jumpNow=true},fire:()=>{fireNow=true},next:i=>{const b=$('picks').children;b[Math.min(i||0,b.length-1)].click()}};
 
 })();
 /* ==== APP CODE END ==== */
