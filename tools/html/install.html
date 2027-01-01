@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3D4FB5">
 <title>Put DIS on Your Home Screen</title>
-<!-- DIS install helper 0.2 (28 Nov 2026). One file: no outside code, fonts or pictures, and no network calls.
+<!-- DIS install helper 0.3 (1 Jan 2027). One file: no outside code, fonts or pictures, and no network calls.
      It lives one folder below the DIS front page (install/), so every link to DIS is "../" and nothing names a web address.
      SITE HEAD: when the site is built, DIS's manifest and Home Screen icon links go here, so that adding this page
      to the Home Screen adds DIS itself (the manifest's start_url is the front page). -->
@@ -135,6 +135,7 @@ details.fold>*{box-sizing:border-box}
   <symbol id="g-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5.2 7.7 4.9 5 5v12c2.7-.1 5 .2 7 1.5 2-1.3 4.3-1.6 7-1.5V5c-2.7-.1-5 .2-7 1.5zM12 6.5v12"/></g></symbol>
   <symbol id="g-reload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12a6.5 6.5 0 1 1-2-4.7"/><path d="M18.6 4.2v4.3h-4.3"/></g></symbol>
   <symbol id="g-pagemenu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="8.5" rx="2"/><path d="M5 16.5h14M5 20.2h9"/></g></symbol>
+  <symbol id="g-lines" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h11M4 12h16M4 17h9"/></g></symbol>
   <symbol id="g-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></g></symbol>
   <symbol id="g-new" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
   <symbol id="g-sidebar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9.5 5v14"/></g></symbol>
@@ -181,7 +182,7 @@ details.fold>*{box-sizing:border-box}
         <svg class="thumb" viewBox="0 0 300 104" aria-hidden="true" focusable="false">
           <rect x="8" y="-80" width="284" height="178" rx="40" class="s-body"/><rect x="18" y="-70" width="264" height="158" rx="30" class="s-chrome"/>
           <circle cx="46" cy="48" r="18" class="s-pill"/><use href="#g-back" x="35" y="38" width="20" height="20"/>
-          <rect x="72" y="30" width="156" height="36" rx="18" class="s-pill"/><use href="#g-pagemenu" x="81" y="39" width="18" height="18" class="dim"/><rect x="112" y="45" width="76" height="6" rx="3" class="s-ln"/><use href="#g-reload" x="204" y="40" width="16" height="16" class="dim"/>
+          <rect x="72" y="30" width="156" height="36" rx="18" class="s-pill"/><use href="#g-lines" x="81" y="39" width="18" height="18" class="dim"/><rect x="112" y="45" width="76" height="6" rx="3" class="s-ln"/><use href="#g-reload" x="204" y="40" width="16" height="16" class="dim"/>
           <circle cx="254" cy="48" r="19" class="s-hi"/><circle cx="254" cy="48" r="19" class="s-ring0"/><use href="#g-tabs" x="243" y="37" width="22" height="22" class="hot"/>
         </svg>
         <span class="card-t">A Tabs button on the right</span>
@@ -233,6 +234,7 @@ details.fold>*{box-sizing:border-box}
         <ol class="steps">
           <li>Tap the <b>three dots</b> <svg class="ic" aria-hidden="true" focusable="false"><use href="#g-dots"/></svg> to the right of the address bar.</li>
           <li>Tap <b>Share</b>.</li>
+          <li>Tap <b>View More</b>, the round button with a down arrow. If you don’t see it, skip this step.</li>
           <li>Scroll down the list and tap <b>Add to Home Screen</b>.</li>
           <li>If you see <b>Open as Web App</b>, make sure it is switched on. Leave the name as DIS.</li>
           <li>Tap <b>Add</b>.</li>
@@ -251,13 +253,15 @@ details.fold>*{box-sizing:border-box}
       <div class="filmslot"></div>
       <div>
         <ol class="steps">
-          <li>Tap the small button at the <b>left end of the address bar</b>. Apple calls it the Page Menu.</li>
+          <li>Tap the <b>three lines</b> at the left end of the address bar, at the bottom of the screen. Apple calls it the Page Menu.</li>
           <li>Tap <b>Share</b>.</li>
+          <li>Tap <b>View More</b>, the round button with a down arrow. If you don’t see it, skip this step.</li>
           <li>Scroll down the list and tap <b>Add to Home Screen</b>.</li>
           <li>If you see <b>Open as Web App</b>, make sure it is switched on. Leave the name as DIS.</li>
           <li>Tap <b>Add</b>.</li>
         </ol>
         <p class="then">DIS is now on your Home Screen. Open it from there from now on.</p>
+        <p class="sub"><b>Only got a list of people and apps to send to?</b> That was the Share at the top of our page, which just sends a link. Use Safari’s own, as in step 1.</p>
         <p class="sub"><b>Another way to reach Share:</b> press and hold the address bar, then tap Share.</p>
         <p class="sub"><b>No Add to Home Screen in the list?</b> Scroll to the very bottom, tap <b>Edit Actions</b>, then tap the plus beside Add to Home Screen.</p>
         <a class="again" href="#pick"><span aria-hidden="true">‹</span>&nbsp;Pick a different screen</a>
@@ -332,9 +336,10 @@ details.fold>*{box-sizing:border-box}
 
   <details class="group fold" id="about">
     <summary><h2>About This Version</h2></summary>
+    <p><b>0.3</b>, 1 January 2027. View More, the extra tap Safari asks for on newer iPhones, and a note about telling Safari’s Share from the one on our pages.</p>
     <p><b>0.2</b>, 28 November 2026. Steps and a short film for Chrome on iPhone and iPad. Chrome now opens its own steps instead of being sent to Safari, and Edge and Firefox get a line of their own.</p>
     <p><b>0.1</b>, 28 November 2026. First version: three iPhone screens and the iPad, each as a short film, as pictures you can see all at once, and as plain steps.</p>
-    <p>The pictures are sketches drawn for this page, not screenshots, so your screen will look a little different. The steps follow Apple’s iPhone and iPad User Guides for iOS 18, 26 and 27 and Google’s Chrome Help, read on 28 November 2026.</p>
+    <p>The pictures are sketches drawn for this page, not screenshots, so your screen will look a little different. The steps follow Apple’s iPhone and iPad User Guides for iOS 18, 26 and 27 and Google’s Chrome Help, read on 28 November 2026. View More and the three lines follow other people’s iOS 27 guides and photos of an iPhone 17e, 1 January 2027.</p>
     <p class="sub">Direction by Dave Schwartz. Pictures and code by Claude.</p>
   </details>
 </main>
@@ -416,7 +421,7 @@ function barA(hot){
 /* the Compact layout: iOS 26 has three dots on the right, iOS 27 has Tabs there */
 function barBC(right,hot){
   return'<rect x="18" y="288" width="264" height="78" class="s-chrome"/><path d="M18 288h264" class="s-edge"/><circle cx="46" cy="322" r="18" class="s-pill"/>'+use('back',45,322,20)+
-    '<rect x="72" y="304" width="156" height="36" rx="18" class="s-pill"/>'+use('pagemenu',90,322,18,hot==='menu'?'hot':'dim')+bar(112,319,76)+use('reload',212,322,16,'dim')+
+    '<rect x="72" y="304" width="156" height="36" rx="18" class="s-pill"/>'+use(right==='tabs'?'lines':'pagemenu',90,322,18,hot==='menu'?'hot':'dim')+bar(112,319,76)+use('reload',212,322,16,'dim')+
     '<circle cx="254" cy="322" r="18" class="s-pill"/>'+use(right,254,322,22,hot==='right'?'hot':'');
 }
 /* a small menu with one named row; the grey rows stand for whatever else the menu holds */
@@ -444,6 +449,15 @@ function sheet(){
     else list+=bar(42,y+14,[96,120,84,132,104,90,112,0,100,124][i])+'<rect x="246" y="'+(y+9)+'" width="16" height="16" rx="4" class="s-ln"/>';
     list+='<path d="M42 '+(y+34)+'h222" class="s-div"/>'}
   return s+'<g clip-path="url(#CL)"><g class="s-list scroll" style="--off:-150px">'+list+'</g></g>';
+}
+/* from iOS 26, Safari's Compact layout opens a short sheet first: View More is the round button on the right */
+function shortSheet(){
+  var top=146,s='<rect x="18" y="-60" width="264" height="424" class="s-dimmer"/><rect x="18" y="'+top+'" width="264" height="240" rx="22" class="s-sheet"/><rect x="134" y="'+(top+8)+'" width="32" height="5" rx="2.5" class="s-ln"/>'+
+    tile(34,top+24,30,8,0)+txt(74,top+37,12,'Dave’s Interesting Stuff','b')+bar(74,top+45,90);
+  for(var i=0;i<4;i++){var x=55+i*63,y=top+112;
+    s+=i===3?'<circle cx="'+x+'" cy="'+y+'" r="20" class="s-hi"/><path d="M'+(x-7)+' '+(y-3)+'l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tap)"/>'+txt(x-2,y+38,11,'View More','b','middle')
+      :'<circle cx="'+x+'" cy="'+y+'" r="20" class="s-pill"/>'+bar(x-16,y+30,32)}
+  return s;
 }
 /* the Add to Home Screen screen: the icon, its name, the Open as Web App switch and Add */
 function dialog(x,y,w,h,hot){
@@ -486,9 +500,11 @@ var SCENES={
   a:[{li:0,tap:[150,318],draw:P(function(){return page()+barA(true)})}].concat(tail(1)),
   chrome:[{li:0,tap:[248,76],draw:function(){return phoneTop(chromePage())}}].concat(tail(1)),
   b:[{li:0,tap:[254,322],draw:P(function(){return page()+barBC('dots','right')})},
-     {li:1,tap:[250,148],draw:P(function(){return page()+barBC('dots')+menu(112,124,162,4,{at:0,label:'Share'},'share')})}].concat(tail(2)),
+     {li:1,tap:[250,148],draw:P(function(){return page()+barBC('dots')+menu(112,124,162,4,{at:0,label:'Share'},'share')})},
+     {li:2,tap:[244,258,0,22],draw:P(function(){return page()+shortSheet()})}].concat(tail(3)),
   c:[{li:0,tap:[90,322],draw:P(function(){return page()+barBC('tabs','menu')})},
-     {li:1,tap:[164,148],draw:P(function(){return page()+barBC('tabs')+menu(26,124,162,4,{at:0,label:'Share'},'share')})}].concat(tail(2)),
+     {li:1,tap:[164,148],draw:P(function(){return page()+barBC('tabs')+menu(26,124,162,4,{at:0,label:'Share'},'share')})},
+     {li:2,tap:[244,258,0,22],draw:P(function(){return page()+shortSheet()})}].concat(tail(3)),
   ipad:[{li:0,tap:[306,41],draw:T(function(){return padPage(true)})},
      {li:1,tap:[348,202],draw:T(function(){return padPage()+menu(192,70,180,4,{at:3,label:'View More'})})},
      {li:2,tap:[348,166],draw:T(function(){return padPage()+menu(172,70,200,6,{at:2,label:'Add to Home Screen'},'plus')})},

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1B2C">
-<meta name="generator" content="Manifest 1.28">
+<meta name="generator" content="Manifest 1.28.1">
 <title>FRANK: Saints &amp; Winos Band Portal</title>
 <script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%238E1B2C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3EFRAN%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -135,12 +135,12 @@
  "key": "frank:",
  "oldKeys": [],
  "ext": ".frank.json",
- "core": "1.10",
- "generator": "1.28"
+ "core": "1.10.1",
+ "generator": "1.28.1"
 }
 </script>
 <style>
-/* ==== CORE CSS: made by Manifest 1.28 (core 1.10). Upgrade it with the generator rather than editing it here. ==== */
+/* ==== CORE CSS: made by Manifest 1.28.1 (core 1.10.1). Upgrade it with the generator rather than editing it here. ==== */
 /* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
@@ -524,10 +524,10 @@ siteRibbon();})();</script>
     </details>
   </div>
 </main>
-<p class="foot">FRANK 0.3.1, made with Manifest 1.28. One file, no server: everything stays in this browser.</p>
+<p class="foot">FRANK 0.3.1, made with Manifest 1.28.1. One file, no server: everything stays in this browser.</p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <script>
-/* FRANK: Saints & Winos Band Portal 0.3.1. Made with Manifest 1.28 (core 1.10).
+/* FRANK: Saints & Winos Band Portal 0.3.1. Made with Manifest 1.28.1 (core 1.10.1).
    The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -731,21 +731,23 @@ function homeHint(cfg){
   const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
   const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
     plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    more:svg('<circle cx="12" cy="12" r="9"/><path d="M8 10.5l4 4 4-4"/>'),
     compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
   let prompt=null;
   /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
   function shareStep(){
     if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
-    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right).`;
     const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
-    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari>=27)return`Tap the three lines at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
     if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
     if(safari)return`Tap ${I.share} <b>Share</b>.`;
     return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
   }
   function steps(){
     if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep()+(d.querySelector('#ribbon [data-share]')?' Use the browser’s own Share, not the one at the top of this page.':''),
-      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      /* 1.10.1: from iOS 26, Safari's Compact layout folds the list away behind View More */
+      (!iosOther&&(safari>=26||!safari)?`Tap ${I.more} <b>View More</b>, if you see it, then`:'Scroll down and tap')+` ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
       'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
     if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
       `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
@@ -765,7 +767,7 @@ function homeHint(cfg){
   function cardHtml(){
     return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
       `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
-      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">Safari can hide its Share button. Show Me How has pictures of where it is.</p>')+
       `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
   }
   function html(withTitle){

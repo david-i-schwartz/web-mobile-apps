@@ -230,7 +230,7 @@ with sync_playwright() as p:
         ctx, pg, errs = open_as(br, 'iphone', 'tig/')
         check(card(pg).is_visible(), 'the card shows')
         t = card(pg).inner_text(); go = card(pg).locator('a.hh-go')
-        check(f'Get All of {N}' in t and f'Put {S} on your Home Screen' in t and 'No Share button? Open this page in Safari first.' in t, f'it offers {S}: every app behind one icon, and says to use Safari')
+        check(f'Get All of {N}' in t and f'Put {S} on your Home Screen' in t and 'Safari can hide its Share button.' in t, f'it offers {S}: every app behind one icon, and says Show Me How finds Safari\'s Share')
         check(go.inner_text() == 'Show Me How' and go.get_attribute('href') == '../install/', 'Show Me How goes to the pictures, by a relative link')
         check(all(card(pg).locator(f'[data-hh="{b}"]').count() == 1 for b in ('done', 'later')), 'it has Already Did It and Not Now')
         r = [b.bounding_box() for b in card(pg).locator('a, button').all()]; check(all(b['height'] >= 43.5 and b['width'] >= 43.5 for b in r), 'its buttons are at least 44 px')
@@ -247,12 +247,12 @@ with sync_playwright() as p:
         card(pg).locator('[data-hh="done"]').click(); pg.wait_for_timeout(100)
         check(pg.evaluate("localStorage.getItem('tig:homeHint')") == 'done', 'Already Did It is remembered for good, under the app\'s own key')
         pg.evaluate("localStorage.setItem('tig:homeHint','done')"); pg.reload(); pg.wait_for_timeout(400); check(card(pg).count() == 0, 'and the card stays away'); ctx.close()
-        for ua, want, what in [('iphone-27', 'left end of the address bar', 'Safari 27: the button at the left end of the address bar'),
+        for ua, want, what in [('iphone-27', 'three lines at the left end of the address bar', 'Safari 27: the three lines at the left end of the address bar'),
                                ('iphone-18', 'Tap Share.', 'Safari 18: Share in the bar')]:
-            ctx, pg, errs = open_as(br, ua, 'tig/'); check(want in how(pg), what); ctx.close()
+            ctx, pg, errs = open_as(br, ua, 'tig/'); t = how(pg); check(want in t, what); check(('View More' in t) == (ua == 'iphone-27'), what.split(':')[0] + (': then View More' if ua == 'iphone-27' else ': no View More step')); ctx.close()
         print('== iPad (reports itself as a Mac with a touch screen)')
         ctx, pg, errs = open_as(br, 'ipad', 'tig/', 1024, 1366, init="Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5})")
-        t = how(pg); check('top right' in t and 'View More' in t and card(pg).count() == 1 and f'Get All of {N}' in card(pg).inner_text(), f'iPad: Share at the top right, then View More; the card offers {S}')
+        t = how(pg); check('top right' in t and 'View More' in t and t.count('View More') == 1 and card(pg).count() == 1 and f'Get All of {N}' in card(pg).inner_text(), f'iPad: Share at the top right, then View More; the card offers {S}')
         pg.screenshot(path=os.path.join(OUT, 'phone-ipad-tig.png')); ctx.close()
         print('== iPhone Chrome')
         ctx, pg, errs = open_as(br, 'iphone-chrome', 'tig/')

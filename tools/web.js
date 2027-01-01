@@ -603,7 +603,7 @@ ${cardsOf(g.apps)}
   const ic=p=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
   const I={share:ic('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:ic('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
     plus:ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:ic('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
-    compass:ic('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>'),tabs:ic('<rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4.5 8.5v9A2.5 2.5 0 0 0 7 20h9"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/>')};
+    more:ic('<circle cx="12" cy="12" r="9"/><path d="M8 10.5l4 4 4-4"/>'),compass:ic('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>'),tabs:ic('<rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4.5 8.5v9A2.5 2.5 0 0 0 7 20h9"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/>')};
   const help=`<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
     <div class="howto-body group">
       <h2>Instructions</h2>
@@ -616,12 +616,12 @@ ${cardsOf(g.apps)}
             <ul>
               <li>In the bar at the bottom? Tap it.</li>
               <li>${I.dots} Three dots to the right of the address bar instead? Tap them, then tap <b>Share</b>.</li>
-              <li>${I.tabs} A Tabs button there instead? Tap the small button at the left end of the address bar, then tap <b>Share</b>.</li>
-              <li>On an iPad, Share is at the top right. Tap it, then tap <b>View More</b>.</li>
+              <li>${I.tabs} A Tabs button there instead? Tap the three lines at the left end of the address bar, then tap <b>Share</b>.</li>
+              <li>On an iPad, Share is at the top right.</li>
               <li>Using Chrome? Share is at the right end of Chrome’s address bar.</li>
             </ul>
           </li>
-          <li>Scroll down the list and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Scroll to the bottom, tap <b>Edit Actions</b> and add it.</li>
+          <li>Tap ${I.more} <b>View More</b>, if you see it. Then tap ${I.plus} <b>Add to Home Screen</b>. Not there? Scroll to the bottom, tap <b>Edit Actions</b> and add it.</li>
           <li>If you see <b>Open as Web App</b>, make sure it is switched on.</li>
           <li>Tap <b>Add</b>.</li>
         </ol>
