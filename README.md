@@ -107,6 +107,9 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [MOTE](https://david-i-schwartz.github.io/engineeringification/mechanics-lab-engines/): Mechanics Overlay Tutorial, Engines Edition, on another site
 - [GPHYS](https://david-i-schwartz.github.io/engineeringification/game-physics/): Game Physics Tutorial, on another site
 - [GRAPH](https://david-i-schwartz.github.io/engineeringification/graphics-tutorial/): Graphics Tutorial, on another site
+- [CAI](https://david-i-schwartz.github.io/engineeringification/classic-ai/): Classic AI, on another site
+- [LS](https://david-i-schwartz.github.io/engineeringification/all-the-ls/): All the Ls, on another site
+- [VIBE](https://david-i-schwartz.github.io/engineeringification/vibe-coding/): Vibe Coding, on another site
 
 ### Websites
 
