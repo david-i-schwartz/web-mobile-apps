@@ -110,6 +110,10 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [CAI](https://david-i-schwartz.github.io/engineeringification/classic-ai/): Classic AI, on another site
 - [LS](https://david-i-schwartz.github.io/engineeringification/all-the-ls/): All the Ls, on another site
 - [VIBE](https://david-i-schwartz.github.io/engineeringification/vibe-coding/): Vibe Coding, on another site
+- [SIGG](https://david-i-schwartz.github.io/engineeringification/siggraph-guide/): Finding Your Way in SIGGRAPH, on another site
+- [DTWIN](https://david-i-schwartz.github.io/engineeringification/digital-twins/): Digital Engineering and Digital Twins, on another site
+- [XRT](https://david-i-schwartz.github.io/engineeringification/xr-tutorial/): XR Tutorial, on another site
+- [DVIZ](https://david-i-schwartz.github.io/engineeringification/data-visualization/): Data Visualization Tutorial, on another site
 
 ### Websites
 
