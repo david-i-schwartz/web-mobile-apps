@@ -16,7 +16,7 @@
  "name": "Vortex",
  "tagline": "A retro space opera: run, jump, and fly through four stages to deliver one letter to the middle of a hungry Vortex.",
  "description": "",
- "version": "0.2.6",
+ "version": "0.2.7",
  "date": "1 January 2027",
  "accent": "#B5432A",
  "story": "The Vortex has swallowed the Starway. You are Jason Delmar, its last mail pilot, and you have one letter to deliver: to the Vortex.",
@@ -86,6 +86,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2.7, 1 January 2027. A bag button on the play screen opens the Inventory, and the game waits while you look.",
   "Version 0.2.6, 1 January 2027. An Inventory, on the menu and the pause screen: weapons, armor, propulsion, quest items, characters you’ve met, lore, and bosses you’ve overcome. Some of it is empty for now. Also far fewer spikes: two in the whole game, down from eight, and one falling crystal instead of two. Rising wind is twice as wide again and reaches over the ledges, so running into it is enough, and the widest gaps are shorter.",
   "Version 0.2.5, 1 January 2027. Sizzlezorm and the Trinoid throw you almost twice as high, and there are stamps up there.",
   "Version 0.2.4, 1 January 2027. Glasswind, the third stage, is gentler: resting places in the wind and between the sliding ledges, slower cracks and crystals, more flags, no hearts lost for falling, rising wind four times as wide, and hints as you play. Zapped enemies sometimes leave a winged boot, which gives you triple jumps for 30 seconds.",
@@ -341,6 +342,8 @@ body.playing,body.playing #hud,body.playing #hud *,#talk,#talk *{touch-action:no
 .bag li b{display:block}
 .bag canvas{flex:none;width:60px;height:60px;border-radius:50%;background:#4A3160;border:2px solid var(--ink)}
 .row.stay{position:sticky;bottom:-18px;background:var(--panel);padding:8px 0 20px;margin-bottom:-18px}
+#hud #bB{position:fixed;right:calc(12px + var(--sar));top:150px;touch-action:none}
+body.talking #bB{display:none}
 /* ==== APP CSS END ==== */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -444,7 +447,7 @@ siteRibbon();})();</script>
     <div id="bar" role="progressbar" aria-label="How far through the stage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
   </div>
   <!-- ==== APP STAGE START ==== -->
-<div id="stamps" role="img" aria-label="Stamps: 0"></div><div id="hearts" role="img" aria-label="Hearts: 4 of 4"></div>
+<div id="stamps" role="img" aria-label="Stamps: 0"></div><div id="hearts" role="img" aria-label="Hearts: 4 of 4"></div><button class="ib" id="bB" type="button" aria-label="Inventory"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="8" width="18" height="15" rx="4" fill="currentColor"/><path d="M4 14h18" stroke="var(--pad)" stroke-width="2"/><rect x="10.500" y="12" width="5" height="5" rx="1.500" fill="var(--pad)"/></svg></button>
 <!-- ==== APP STAGE END ==== -->
 </div>
 
@@ -463,7 +466,7 @@ siteRibbon();})();</script>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* VORTEX: Vortex 0.2.6. Made with Manifest 1.28.2 (game core 0.10.1).
+/* VORTEX: Vortex 0.2.7. Made with Manifest 1.28.2 (game core 0.10.1).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -1959,7 +1962,7 @@ GAME.update=dt=>{clock+=dt;if(!G||panelName){return}tune();if(chat){chat.t+=dt;r
   G.t+=dt;G.inv=Math.max(0,G.inv-dt);G.banner-=dt;G.noteT-=dt;G.shake=Math.max(0,G.shake-dt*22);
   for(const b of G.bits){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=(G.m?260:0)*dt}G.bits=G.bits.filter(b=>b.t<b.life);
   if(G.m)walk(dt);else fly(dt);follow(dt);if(G.i<3&&!G.over&&!chat)hints(dt)};
-GAME.layout=v=>{const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(v.mode==='float'?300:340),v.w/clamp(v.w*.7,460,650));S=Math.max(.2,S);vw=v.w/S;vh=v.h/S;if(f){const o=G.FH;G.FH=clamp(vh,360,600);if(o!==G.FH)G.ship.y*=G.FH/o}if(G)follow(1)};
+GAME.layout=v=>{$('bB').style.top=v.y+(W<560?140:50)+'px';const f=G&&G.st.fly;S=f?Math.min(v.h/380,v.w/470):Math.min(v.h/(v.mode==='float'?300:340),v.w/clamp(v.w*.7,460,650));S=Math.max(.2,S);vw=v.w/S;vh=v.h/S;if(f){const o=G.FH;G.FH=clamp(vh,360,600);if(o!==G.FH)G.ship.y*=G.FH/o}if(G)follow(1)};
 /* on a phone held sideways the thumbs sit over the bottom corners: this much room, in world units, keeps play out from under them */
 const thumbs=()=>view.mode==='float'?215/S:0;
 function follow(dt){if(!G||!G.m){return}const h=G.hero,m=G.m,th=thumbs(),cx=clamp(h.x+h.w/2-vw/2+h.face*36,-th*.75,Math.max(0,m.W-vw+th));let tx=cx;if(G.boss&&vw>=G.arenaW-60)tx=G.boss.x-vw/2;else if(G.boss)tx=clamp(tx,G.arenaX-10,G.arenaX+G.arenaW+10-vw);
@@ -1970,7 +1973,7 @@ GAME.stick=s=>{if(chat){const b=[...$('picks').children],i=b.indexOf(document.ac
 GAME.button=(id,d)=>{if(chat){if(d&&clock-chat.at>.25){const b=[...$('picks').children];(b.includes(document.activeElement)?document.activeElement:b[0]).click()}return}
   if(id==='J'){held.j=d?1:0;if(d)jumpNow=true}if(id==='F'){held.f=d?1:0;if(d)fireNow=true}};
 const KEYS={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d',' ':'j',z:'j',k:'j',x:'f',j:'f',Enter:'f'};
-GAME.key=(k,d,e)=>{if((k==='i'||k==='I')&&d&&!chat&&GAME.inPlay()){pause();openBag('paused');return true}const q=KEYS[k.length===1?k.toLowerCase():k];if(!q)return false;if(chat){if(d&&!(e&&e.repeat)){if(q==='f'||q==='j')GAME.button('F',true);else if(q==='l'||q==='r'){chat.mv=false;GAME.stick({x:q==='l'?-1:1,y:0});chat.mv=false}}return true}
+GAME.key=(k,d,e)=>{if((k==='i'||k==='I')&&d&&!chat&&GAME.inPlay()){bagNow();return true}const q=KEYS[k.length===1?k.toLowerCase():k];if(!q)return false;if(chat){if(d&&!(e&&e.repeat)){if(q==='f'||q==='j')GAME.button('F',true);else if(q==='l'||q==='r'){chat.mv=false;GAME.stick({x:q==='l'?-1:1,y:0});chat.mv=false}}return true}
   if(q==='j'){if(d&&!held.j)jumpNow=true}if(q==='f'&&d&&!held.f)fireNow=true;held[q]=d?1:0;return true};
 GAME.toMenu=()=>{G=null;chat=null;$('talk').hidden=true;document.body.classList.remove('talking')};
 GAME.state=()=>G?{i:G.i,t:G.t,hp:G.hp,s:G.stamps,x:G.hero?G.hero.x:G.ship.x,y:G.hero?G.hero.y:G.ship.y,f:G.foes.length}:{};
@@ -2002,16 +2005,19 @@ let bagFrom='menu';
 function bagHtml(){return'<h2 id="pt">Inventory</h2><div class="bag">'+BAG.map(s=>{const got=s.things.filter(t=>sv.bag.includes(t[0])),n=got.length,left=s.hide?s.things.length-n:0;
   return'<details'+(n?' open':'')+'><summary><span>'+esc(s.title)+'</span><small>'+(s.hide?n+' of '+s.things.length:n||'Empty')+'</small></summary><div>'+(n?'':'<p class="muted">'+esc(s.none)+'</p>')
     +(n?'<ul>'+got.map(t=>'<li><canvas width="152" height="152" data-i="'+t[0]+'" aria-hidden="true"></canvas><span><b>'+esc(t[1])+'</b>'+esc(t[2])+'</span></li>').join('')+'</ul>':'')
-    +(n&&left?'<p class="muted">'+left+' more to find.</p>':'')+'</div></details>'}).join('')+'</div><div class="row stay"><button class="b go" data-a="bagback">Back</button></div>'}
+    +(n&&left?'<p class="muted">'+left+' more to find.</p>':'')+'</div></details>'}).join('')+'</div><div class="row stay"><button class="b go" data-a="bagback">'+(bagFrom==='play'?'Keep Playing':'Back')+'</button></div>'}
+/* the bag button, and the I key: the game waits while the inventory is open, and Back goes straight on playing */
+function bagNow(){if(chat||!GAME.inPlay())return;pause();openBag('play')}
+$('bB').addEventListener('click',bagNow);
 function openBag(from){bagFrom=from;showPanel('bag');const was=c;for(const s of BAG)for(const t of s.things){const v=$('panel').querySelector('[data-i="'+t[0]+'"]');if(!v)continue;c=v.getContext('2d');if(!(t[4]&&portrait(t[4]))){c.save();c.translate(76,76);t[3]();c.restore()}}c=was;say('Inventory.')}
 GAME.moreButtons=w=>'<button class="b" data-a="bag'+w+'">Inventory</button>'+(w==='menu'?'<button class="b" data-a="easy">Hearts: '+(sv.easy?'6, Gentle':'4, Standard')+'</button>':'');
-GAME.action=(a,b)=>{if(a==='bagmenu'||a==='bagpaused')openBag(a.slice(3));else if(a==='bagback')showPanel(bagFrom);else if(/^go\d$/.test(a)){A.init();begin(+a[2])}else if(a==='easy'){sv.easy=!sv.easy;keep();b.textContent='Hearts: '+(sv.easy?'6, Gentle':'4, Standard')}else if(a==='next'){begin(Math.min(3,G.i+1))}else if(a==='again')begin(G.i);else if(a==='cont'){G.lives=LIVES;G.inv=2.500;clearInput();hud();showPanel(null);layout();note('Back at the last flag, with '+LIVES+' lives.')}};
+GAME.action=(a,b)=>{if(a==='bagmenu'||a==='bagpaused')openBag(a.slice(3));else if(a==='bagback'){if(bagFrom==='play')resume();else showPanel(bagFrom)}else if(/^go\d$/.test(a)){A.init();begin(+a[2])}else if(a==='easy'){sv.easy=!sv.easy;keep();b.textContent='Hearts: '+(sv.easy?'6, Gentle':'4, Standard')}else if(a==='next'){begin(Math.min(3,G.i+1))}else if(a==='again')begin(G.i);else if(a==='cont'){G.lives=LIVES;G.inv=2.500;clearInput();hud();showPanel(null);layout();note('Back at the last flag, with '+LIVES+' lives.')}};
 GAME.hubOn=n=>n!=='bag';
 GAME.panel=n=>{if(n==='bag')return bagHtml();const s=G.stamps+' of '+G.total+' stamps';if(n==='clear'){const x=STAGES[G.i+1];return'<h2 id="pt">'+esc(G.st.name)+' Is Clear</h2><p class="lead">You found '+s+'.</p><p>Next: <b>'+esc(x.name)+'</b>. '+esc(x.note)+'</p><div class="row"><button class="b go" data-a="next">Next Stage</button></div><div class="row"><button class="b" data-a="again">Play It Again</button><button class="b" data-a="menu">Menu</button></div>'}
   if(n==='out')return'<h2 id="pt">Out of Lives</h2><p class="lead">Want to keep going? Continue starts you at the last flag with '+LIVES+' new lives. You keep your '+G.stamps+(G.stamps===1?' stamp':' stamps')+'.</p><div class="row"><button class="b go" data-a="cont">Continue</button></div><div class="row"><button class="b" data-a="again">Start This Stage Over</button><button class="b" data-a="menu">Menu</button></div>';
   if(n==='win')return'<h2 id="pt">Delivered</h2><p class="lead">The Starway is open again, and the Vortex has a pen pal.</p><p>You found '+s+' here, and '+sv.best.reduce((a,b)=>a+b,0)+' across your best runs.</p><div class="row"><button class="b go" data-a="menu">Menu</button></div><div class="row"><button class="b" data-a="again">Play It Again</button></div>';return''};
 GAME.keyNames={J:'Space',F:'X'};
-GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses, and I opens the Inventory.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>Pick up hearts to heal. On foot, a heart waits if you don’t need it yet. A glowing helmet is an extra life, and there is one in every stage. On foot, a zapped enemy sometimes leaves a winged boot. Take it before it stops blinking, and you can jump three times in a row for '+TRIPLE+' seconds.</p><p>You have '+LIVES+' lives in each stage. When your hearts run out, you lose a life and go back to the last flag. Out of lives? Choose Continue, and go on from that flag with '+LIVES+' more, as often as you like.</p><p>The Inventory, on the menu and the pause screen, keeps what you’ve found, who you’ve met, and which bosses you’ve overcome.</p>';
+GAME.how=()=>'<p><b>On a phone or tablet:</b> the thumbstick moves you. JUMP jumps, and ZAP fires while you hold it. Push the stick up to aim up. Beside a friend, ZAP turns into TALK.</p><p><b>On a computer:</b> the arrow keys or W, A, S, and D move you and aim up, Space jumps, and X or Enter zaps and talks. P pauses, and I opens the Inventory.</p><p>In the ship, the jump button sends out a Pulse that clears shots and hurts everything. It takes eight seconds to refill.</p><p>Pick up hearts to heal. On foot, a heart waits if you don’t need it yet. A glowing helmet is an extra life, and there is one in every stage. On foot, a zapped enemy sometimes leaves a winged boot. Take it before it stops blinking, and you can jump three times in a row for '+TRIPLE+' seconds.</p><p>You have '+LIVES+' lives in each stage. When your hearts run out, you lose a life and go back to the last flag. Out of lives? Choose Continue, and go on from that flag with '+LIVES+' more, as often as you like.</p><p>The Inventory keeps what you’ve found, who you’ve met, and which bosses you’ve overcome. Press the bag under your lives to open it. The game waits while you look.</p>';
 GAME.pics=()=>[
  {cap:'Run and jump.',alt:'Use the thumbstick or the arrow keys to run, and the Jump button or Space to jump over gaps and spikes.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.4,h*.52,{face:1,run:1,air:true,t:1,vx:150});spikes(w*.44,h*.78)})},
  {cap:'Zap what bites.',alt:'Hold Zap, or the X key, to fire. Hold up to aim up.',draw:(x,w,h)=>art(x,w,h,()=>{ground(w,h);pilot(w*.22,h*.78,{face:1,run:0,t:1});for(const q of[.42,.54])bolt(w*q,h*.78-28,1,0);alien('snapdisk',w*.78,h*.78,1,{face:-1})})},
