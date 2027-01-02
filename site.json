@@ -5,14 +5,14 @@
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
     "logo": true,
-    "version": "0.9.0",
-    "date": "27 Dec 2026",
-    "changes": "Works offline: opening DIS once online saves its apps on the device, with the Engineering tools and Chaplain Games, and a line on the front page says when they are all saved. New in 0.8.0: Instructions, Saves, Credits, and Share in the bar each have an icon."
+    "version": "0.9.1",
+    "date": "2 Jan 2027",
+    "changes": "The Engineering tile is now Engineeringification, the name of the site it opens, and has a new description. New in 0.9.0: opening DIS once online saves its apps on the device, with Engineeringification and Chaplain Games, so it works offline."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "offline": {
     "also": [
-      {"name": "Engineering", "url": "https://david-i-schwartz.github.io/engineeringification/"},
+      {"name": "Engineeringification", "url": "https://david-i-schwartz.github.io/engineeringification/"},
       {"name": "Chaplain Games", "url": "https://david-i-schwartz.github.io/chaplain-games-site/"}
     ]
   },
@@ -59,7 +59,7 @@
       "blurb": "Games and tools for learning cybersecurity and digital forensics."
     },
     {
-      "name": "Engineering",
+      "name": "Engineeringification",
       "link": "https://david-i-schwartz.github.io/engineeringification/",
       "accent": "#B45309",
       "blurb": "An expanded engineering collection: mechanics, plus graphics, game physics, and more to come that you won’t usually find in classical engineering."

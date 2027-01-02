@@ -339,7 +339,7 @@ header{max-width:760px}body{padding-bottom:28px}
       <p>Most apps list their own credits inside, including anything borrowed from others.</p>
       <p>Contact: <a class="show" href="https://www.rit.edu/directory/disvks-david-schwartz">Dave Schwartz at RIT</a></p>
       <h3>About This Version</h3>
-      <p><b>DIS 0.9.0</b>, 27 Dec 2026. Works offline: opening DIS once online saves its apps on the device, with the Engineering tools and Chaplain Games, and a line on the front page says when they are all saved. New in 0.8.0: Instructions, Saves, Credits, and Share in the bar each have an icon.</p>
+      <p><b>DIS 0.9.1</b>, 2 Jan 2027. The Engineering tile is now Engineeringification, the name of the site it opens, and has a new description. New in 0.9.0: opening DIS once online saves its apps on the device, with Engineeringification and Chaplain Games, so it works offline.</p>
       <p class="sub">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
     </div>
   </section>
@@ -405,7 +405,7 @@ header{max-width:760px}body{padding-bottom:28px}
     if(!b||!on)return;b.hidden=false;
     function say(t){var e=document.getElementById('fresh-toast');if(!e){e=document.createElement('div');e.id='fresh-toast';e.setAttribute('role','status');document.body.appendChild(e)}
       setTimeout(function(){e.textContent=t},50);clearTimeout(say.t);say.t=setTimeout(function(){e.remove()},5000)}
-    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say("DIS is up to date: version 0.9.0.")}}catch(x){}
+    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say("DIS is up to date: version 0.9.1.")}}catch(x){}
     b.addEventListener('click',function(){
       if(navigator.onLine===false){say('You’re offline. Connect to the internet, then try again.');return}
       b.disabled=true;
