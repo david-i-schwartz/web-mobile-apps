@@ -114,6 +114,7 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [DTWIN](https://david-i-schwartz.github.io/engineeringification/digital-twins/): Digital Engineering and Digital Twins, on another site
 - [XRT](https://david-i-schwartz.github.io/engineeringification/xr-tutorial/): XR Tutorial, on another site
 - [DVIZ](https://david-i-schwartz.github.io/engineeringification/data-visualization/): Data Visualization Tutorial, on another site
+- [ROBO](https://david-i-schwartz.github.io/engineeringification/intro-to-robotics/): Intro to Robotics, on another site
 
 ### Websites
 
