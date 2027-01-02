@@ -6,7 +6,7 @@
 const NAME='dis-offline',WAIT=3000,APPS=["fig","big","tig","generator","iso-lab","milspeak","smils","torah-tutor","torah-teacher","seventh","shards","hex-cubes","iso-designer","year-planner","handbook","ipar","jam","shed","viz","z3","shopping-list","chores","rec","hja","turkey","miko","last-call","pablo","fbf","h4ckc0rps-studio","path","kyf","tfg","five-oclock","crypt","vortex","no-cairns","rit-cv-guide","fead","travel","semester-schedule","semester-setup","gccis-seed-grant","tell","six-at-the-scene","todoify","honeydo","where-were-we"];
 /* each file, and a mark made from its contents: only files that changed are fetched again, and each download is checked against its mark */
 const FILES={
- "./": "3f76fb6098a2",
+ "./": "73fb9b225f89",
  "./manifest.webmanifest": "fb02c15ca2a7",
  "./icon-192.png": "70989e243179",
  "./icon-512.png": "2f71a8a6f6da",
@@ -22,7 +22,7 @@ const FILES={
  "./reference/": "7a36da09e925",
  "./rit-stuff/": "86e632bcf4be",
  "./spiritual-games/": "887903f59b85",
- "./teaching/": "52e8b6ea7e64",
+ "./teaching/": "97e40449c434",
  "./install/": "1d2a680a7e87",
  "./fig/": "a203e1c4fa60",
  "./fig/manifest.webmanifest": "307dd422f2f0",
