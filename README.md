@@ -41,6 +41,11 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 - [`tell/`](https://david-i-schwartz.github.io/web-mobile-apps/tell/): TELL, Tell: Who's Typing?
 - [`six-at-the-scene/`](https://david-i-schwartz.github.io/web-mobile-apps/six-at-the-scene/): SIX, Six at the Scene
 
+### Disaster Games
+
+- [`six-at-the-scene/`](https://david-i-schwartz.github.io/web-mobile-apps/six-at-the-scene/): SIX, Six at the Scene
+- [CHAP](https://david-i-schwartz.github.io/chaplain-games-site/chaplain-layer/): The Chaplain Layer, on another site
+
 ### Engineeringification
 
 - [Engineeringification](https://david-i-schwartz.github.io/engineeringification/): another site
@@ -119,7 +124,9 @@ Site: https://david-i-schwartz.github.io/web-mobile-apps/
 
 ### Websites
 
-- [Websites](https://github.com/david-i-schwartz/academic-site-starter): another site
+- [ACAD](https://github.com/david-i-schwartz/academic-site-starter): Academic Website Starter Kit, on another site
+- [BAND](https://github.com/david-i-schwartz/band-site-starter): Band Website Starter Kit, on another site
+- [DEMO](https://david-i-schwartz.github.io/band-site-starter/): Band Website Demo, on another site
 
 ## How it works
 

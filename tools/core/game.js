@@ -13,6 +13,8 @@
    the room above it, and the top bar and the menus stay there too; hud.wide in the spec for a top bar the width of the screen.
    0.9 (Kit request 33): picture instructions (core/pics.js): a game that sets GAME.pics shows How to Play as pictures, on the menu
    and on the pause screen, and its words fold up under In Words.
+   0.10.2 (Kit request 39): the page stays at its own size while playing, so a pinch on the top bar can't zoom it and leave the game stuck.
+   Menus, the pause screen, and a game that is played in a scrolling page of words can still be zoomed.
    The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
    change it in the kit, so every game gets the change. */
 const $=id=>document.getElementById(id);
@@ -321,13 +323,30 @@ function menuHtml(){
 }
 /* game core 0.4.2: inside another page (Manifest's preview, a Claude page) the game doesn't take the focus from that page unless it has it */
 function focusIn(el){try{if(window.top!==window&&!document.hasFocus())return;el.focus({preventScroll:true})}catch(e){}}
+/* 0.10.2 (Kit request 39): hold the page at its own size while playing. A game whose play screen is a scrolling page (words to read, not
+   the canvas) keeps its zoom, for anyone who needs bigger words; pinching back works there. vpWas is the page's own viewport line */
+const vpTag=document.querySelector('meta[name=viewport]'),vpWas=vpTag?vpTag.content:'';let zoomHeld=false;
+function playsInPage(){
+  let e=document.elementFromPoint(view.x+view.w/2,view.y+view.h/2);
+  for(;e&&e!==document.body;e=e.parentElement)if(/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.clientWidth>view.w/2)return true;
+  return false}
+function holdZoom(){
+  const on=!panelName&&!playsInPage();if(on===zoomHeld)return;
+  zoomHeld=on;document.body.classList.toggle('holdzoom',on);
+  if(!vpTag)return;
+  const set=()=>{vpTag.content=zoomHeld?vpWas+',maximum-scale=1,user-scalable=no':vpWas};
+  /* a page zoomed on the menu goes back to its own size: Chrome only looks at the line again when the scale in it changes, so nudge it first */
+  if(on&&window.visualViewport&&visualViewport.scale>1.01){vpTag.content=vpWas.replace(/initial-scale=[\d.]+/,'initial-scale=1.0001')+',maximum-scale=1.0001,user-scalable=no';setTimeout(set,60)}else set()}
+document.addEventListener('gesturestart',e=>{if(zoomHeld)e.preventDefault()},{passive:false});   /* Safari */
+document.addEventListener('touchmove',e=>{if(zoomHeld&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+setInterval(()=>{if(!panelName)holdZoom()},500);   /* a game may show its own page of words a moment after play starts */
 function showPanel(name){
   panelName=name;
   const ov=$('overlay'),pn=$('panel'),on=!!name;
   ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
   document.body.classList.toggle('playing',!on);   /* the site's ribbon hides while playing */
   $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
-  if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
+  holdZoom();if(!on){pn.innerHTML='';placeStick();focusIn(cv);return}
   const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
     +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div>'+(hasPics()?'<details class="howp"><summary>How to Play</summary><div>'+howHtml()+'</div></details>':'')+'<div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
     :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';

@@ -5,9 +5,9 @@
     "name": "Dave's Interesting Stuff",
     "short": "DIS",
     "logo": true,
-    "version": "0.9.1",
+    "version": "0.10.0",
     "date": "2 Jan 2027",
-    "changes": "The Engineering tile is now Engineeringification, the name of the site it opens, and has a new description. New in 0.9.0: opening DIS once online saves its apps on the device, with Engineeringification and Chaplain Games, so it works offline."
+    "changes": "A new tile, Disaster Games, lists Six at the Scene and The Chaplain Layer, which also stay where they were. The Websites tile now opens a page with two starter kits: one for academics, and a new one for bands, with its demo. New in 0.9.1: the Engineering tile is now Engineeringification."
   },
   "base": "https://david-i-schwartz.github.io/web-mobile-apps/",
   "offline": {
@@ -57,6 +57,12 @@
       "folder": "cyber-games",
       "accent": "#0F766E",
       "blurb": "Games and tools for learning cybersecurity and digital forensics."
+    },
+    {
+      "name": "Disaster Games",
+      "folder": "disaster-games",
+      "accent": "#0369A1",
+      "blurb": "Games about disasters, and the people who respond to them."
     },
     {
       "name": "Engineeringification",
@@ -114,9 +120,9 @@
     },
     {
       "name": "Websites",
-      "link": "https://github.com/david-i-schwartz/academic-site-starter",
+      "folder": "websites",
       "accent": "#0E6B6B",
-      "blurb": "A starter kit and complete guide for building your own academic website with a CV that builds itself."
+      "blurb": "Starter kits for building your own website: one for academics, with a CV that builds itself, and one for bands."
     }
   ],
   "sections": [
@@ -664,7 +670,7 @@
       "file": "src/six-at-the-scene.html",
       "folder": "six-at-the-scene",
       "code": "SIX",
-      "category": "Cyber Games",
+      "category": ["Cyber Games", "Disaster Games"],
       "section": "Games"
     },
     {
@@ -687,6 +693,42 @@
       "code": "WERE",
       "section": "Home",
       "category": ["General Apps", "Family Games"]
+    },
+    {
+      "link": "https://david-i-schwartz.github.io/chaplain-games-site/chaplain-layer/",
+      "code": "CHAP",
+      "name": "The Chaplain Layer",
+      "tagline": "A chaplain's layer for a matrix game: hidden moral weight, scarce presence, and what happens when the names go home.",
+      "accent": "#5B4B8A",
+      "section": "Games",
+      "category": "Disaster Games"
+    },
+    {
+      "link": "https://github.com/david-i-schwartz/academic-site-starter",
+      "code": "ACAD",
+      "name": "Academic Website Starter Kit",
+      "tagline": "A starter kit and complete guide for building your own academic website with a CV that builds itself.",
+      "accent": "#0E6B6B",
+      "section": "Websites",
+      "category": "Websites"
+    },
+    {
+      "link": "https://github.com/david-i-schwartz/band-site-starter",
+      "code": "BAND",
+      "name": "Band Website Starter Kit",
+      "tagline": "A free website for a band: shows, music, members, photos, gear, and a press kit, in one of four looks. You and your bandmates edit it in web forms.",
+      "accent": "#B91C1C",
+      "section": "Websites",
+      "category": "Websites"
+    },
+    {
+      "link": "https://david-i-schwartz.github.io/band-site-starter/",
+      "code": "DEMO",
+      "name": "Band Website Demo",
+      "tagline": "See the band starter kit as a finished site, with a made-up band.",
+      "accent": "#B91C1C",
+      "section": "Websites",
+      "category": "Websites"
     }
   ],
   "readme": [

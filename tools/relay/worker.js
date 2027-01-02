@@ -1,4 +1,4 @@
-/* Manifest's rooms relay 1.0: one small service that passes messages between devices in a room, for every game made with
+/* Manifest's rooms relay 1.0.1: one small service that passes messages between devices in a room, for every game made with
    Manifest's rooms add-on (core/rooms.js). GPL-3.0. It runs on Cloudflare Workers: each room is one Durable Object.
    House rules N3 to N7: it keeps no messages, nicknames, or accounts, and writes no logs. While a room is open it remembers only
    what it needs to run it: a hash of the host's key, the player cap, whether it is locked, the made-up ids of who joined and
@@ -26,7 +26,7 @@ const CODE = /^\/v1\/([BCDFGHJKMNPQRSTVWXZ]{5})$/, KEY = /^[A-Za-z0-9_-]{22,64}$
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), m = CODE.exec(url.pathname);
-    if (url.pathname === '/') return new Response('Manifest rooms relay 1.0. It passes messages between devices in a room and keeps none of them.\n');
+    if (url.pathname === '/') return new Response('Manifest rooms relay 1.0.1. It passes messages between devices in a room and keeps none of them.\n');
     if (!m) return new Response('Not found\n', { status: 404 });
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('This address is for games.\n', { status: 426 });
     if (!String(env.ORIGINS || '').split(' ').includes(req.headers.get('Origin') || '-')) return new Response('Not one of our sites\n', { status: 403 });
@@ -89,6 +89,7 @@ export class Room extends DurableObject {
   }
 
   async hello(ws, p) {
+    this.rate.delete(ws);   /* 1.0.1 (Kit request 36): the allowance starts again, full, once the role is known. A connection says hello only once */
     if (p.k !== 'hello' || typeof p.key !== 'string' || !KEY.test(p.key)) return this.shut(ws, 'bad');
     const code = this.who(ws).code, h = await hash((p.role === 'host' ? 'host' : 'player') + ':' + code + ':' + p.key);
     if (p.role === 'host') {

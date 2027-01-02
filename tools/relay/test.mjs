@@ -61,10 +61,15 @@ if (MODE === 'short') {
   h.ws.close(); check(await b2.until(p => p.k === 'host' && p.on === false), 'the players hear when the host drops out');
   b2.got.length = 0; const h2 = await enter(c, 'host', h.key); check(h2.ok && h2.ok.on.length === 2 && await b2.until(p => p.k === 'host' && p.on), 'the host comes back to the same room, with its players');
 
+  // 1.0.1 (Kit request 36): a host that comes back may send its full burst at once, in the same moment as hello
+  h2.ws.close(); await wait(100); const h3 = dev(c); await h3.ready; h3.say({ k: 'hello', role: 'host', key: h.key }); b2.got.length = 0;
+  for (let i = 0; i < 100; i++) h3.say({ k: 'm', t: b2.ok.id, d: { n: i } });
+  check(await b2.until(p => p.d && p.d.n === 99) && !h3.shut, 'a host that comes back can answer everyone at once');
+
   a3.say('x'.repeat(8001)); check(await a3.end() === 4400, 'an oversized message ends the connection');
   for (let i = 0; i < 60; i++) if (b2.ws.readyState === 1) b2.say({ k: 'm', d: i }); check(await b2.end() === 4429, 'a flood ends the connection');
-  const h2n = h2.got.filter(p => p.k === 'm').length; check(h2n <= 35 && !h2.shut, `and the host got at most the burst (${h2n})`);
-  const last = await enter(c, 'player', b.key); h2.say({ k: 'close' }); check(await last.end() === 4410 && await h2.end() === 4410, 'closing the room ends it for everyone');
+  const h2n = h3.got.filter(p => p.k === 'm').length; check(h2n <= 35 && !h3.shut, `and the host got at most the burst (${h2n})`);
+  const last = await enter(c, 'player', b.key); h3.say({ k: 'close' }); check(await last.end() === 4410 && await h3.end() === 4410, 'closing the room ends it for everyone');
   x = await enter(c, 'player', b.key); check(await x.end() === 4404, 'and the relay forgets it');
 }
 console.log(bad ? `${bad} failed.` : 'All checks passed.'); process.exit(bad ? 1 : 0);

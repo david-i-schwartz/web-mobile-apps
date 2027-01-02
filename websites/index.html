@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3D4FB5">
+<title>Websites · Dave&#39;s Interesting Stuff</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="DIS">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon-192.png?i=e80068f8" sizes="192x192">
+<link rel="icon" href="../icon-512.png?i=e80068f8" sizes="512x512">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?i=e80068f8">
+<style>
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+/* 1.10: the app's logo to the left of its title, their middles level however many lines the title takes. A longer title wraps under the title, not under the logo */
+.logo-h{--ls:56px;box-sizing:border-box;min-height:var(--ls);padding:0 0 0 calc(var(--ls) + 12px);display:flex;flex-direction:column;justify-content:center;background:var(--logo) 0 50%/var(--ls) var(--ls) no-repeat;overflow-wrap:break-word}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
+:root{--accent:#3D4FB5;--accent-ink:#FFFFFF}
+.list{display:grid;gap:12px;max-width:760px;margin:0 auto;padding:0 16px}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:44px}
+.app img{border-radius:14px}.app b{display:block;font-size:17px;margin-bottom:2px}
+.app .away{display:block;margin-top:4px;font-size:13px}
+.app:hover,.app:focus-visible{border-color:var(--accent)}
+.app:focus-visible,.jump a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:6px auto 4px;padding:0 16px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:15px}
+.jump a:hover{border-color:var(--accent)}
+.jump .n{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:var(--panel);color:var(--muted);font-size:13px;line-height:22px;text-align:center}
+.sec{max-width:760px;margin:22px auto 0;padding:0}
+.sec>h2,.sec>.sub{padding:0 16px}.sec>.sub{margin:-4px 0 10px}
+.sec>h2{margin-bottom:6px}
+.ic{display:inline-flex;vertical-align:-5px;width:22px;height:22px;margin:0 2px}.ic svg{width:100%;height:100%}
+.howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
+.dev>summary::-webkit-details-marker{display:none}
+.howto{scroll-margin-top:62px}.howto:focus{outline:none}
+#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
+#ribbon *{box-sizing:border-box}#ribbon [hidden]{display:none!important}
+#ribbon.in-app{position:relative}#ribbon.in-game{position:fixed}
+#ribbon .rb-row{display:flex;align-items:center;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px}
+#ribbon.in-app .rb-row{max-width:1180px}
+#ribbon .rb-row>a,#ribbon .rb-row>button,#ribbon-share .rb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--rbi);font:650 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}
+#ribbon .rb-mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--rbm);font-size:15px}#ribbon .rb-mid b{color:var(--rbi)}
+#ribbon svg{width:20px;height:20px;flex:none;display:block}
+#ribbon .rb-row>button[aria-expanded="true"]{background:var(--rbi);color:var(--rb)}
+#ribbon .rb-row>a:hover,#ribbon .rb-row>button[aria-expanded="false"]:hover,#ribbon-share .rb-b:hover{background:var(--rbc)}
+#ribbon a:focus-visible,#ribbon button:focus-visible,#ribbon input:focus-visible{outline:3px solid var(--rba);outline-offset:-2px}
+#ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
+#ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
+#ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-hs{margin:6px 0 0;padding-top:8px;border-top:1px solid var(--rbl)}#ribbon-share .rb-hs a{display:flex;width:max-content;align-items:center;min-height:44px;color:var(--rba);font-weight:700}
+#ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
+#ribbon .rb-sp{flex:1}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:480px){#ribbon .rb-home{padding:0 4px 0 6px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
+@media print{#ribbon{display:none}}
+#ribbon .full>button:not(.rb-new){flex-direction:column;gap:3px;padding:0 5px;font-size:11px;font-weight:600}
+#ribbon .two .rb-back{padding:0 4px 0 6px}#ribbon .two .rb-logo,#ribbon .two .rb-home .rb-logo{height:20px}
+#ribbon .fit1>button:not(.rb-new){padding:0 3px}#ribbon .fit1 .rb-home{padding:0 2px 0 4px}#ribbon .fit1 .rb-home .rb-logo{height:20px}#ribbon .two.fit1 .rb-logo,#ribbon .two.fit1 .rb-home .rb-logo{height:17px}
+#ribbon .fit2>button:not(.rb-new){padding:0 1px}#ribbon .fit2>.rb-back{padding:0 2px 0 4px}#ribbon .two.fit2 .rb-logo,#ribbon .two.fit2 .rb-home .rb-logo{height:15px}
+#ribbon .fit3>.rb-home{display:none}#ribbon .fit3 .rb-back .rb-logo{height:16px}
+#ribbon .fit4>.rb-back .rb-logo{display:none}
+#ribbon .fit5 .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
+.dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+.dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
+.dev>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
+.dev[open]>summary::before{transform:rotate(45deg)}
+.dev .this{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
+.dev ol{margin:0;padding:0 14px 4px 36px}.dev li{margin:6px 0}.dev>.sub{padding:0 14px 12px}
+#credits .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
+.howto summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dis h3{margin:16px 0 4px}.dis select{min-height:44px;max-width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.dis .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.dis .btn{display:inline-flex;align-items:center}
+.dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
+header{max-width:760px}body{padding-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
+.find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
+.app[hidden]{display:none}
+#fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
+</style>
+</head>
+<body>
+<nav id="ribbon" class="sitebar" aria-label="DIS">
+  <div class="rb-row full"><a class="rb-back" href="../" aria-label="Back to DIS">‹ <svg class="rb-logo" viewBox="-.5 -.5 171 71" fill-rule="evenodd" aria-hidden="true"><path style="--c:#B91C1C;--d:#da8787" d="M0 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M10 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#C2410C;--d:#da8d6e" d="M20 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#B34A00;--d:#d19367" d="M30 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#B45309;--d:#cc8a58" d="M40 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#A16207;--d:#bf9556" d="M40 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M40 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M0 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M10 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M70 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#7C5A1E;--d:#b19c78" d="M40 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M20 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#15803D;--d:#60a87b" d="M40 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M30 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M90 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#0F766E;--d:#5ba29c" d="M80 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#0E6B6B;--d:#6ea7a7" d="M80 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#0369A1;--d:#68a5c7" d="M80 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M70 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M80 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M130 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M140 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 25a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#475569;--d:#9099a5" d="M90 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M150 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#1D4ED8;--d:#7795e8" d="M160 5a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M130 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M140 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#3D4FB5;--d:#8b95d3" d="M150 35a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M120 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#5B4B8A;--d:#9c94b9" d="M160 45a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M130 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M140 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/><path style="--c:#6D28D9;--d:#b28eeb" d="M160 55a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0M150 65a5 5 0 1 0 10 0a5 5 0 1 0-10 0m3.8 0a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0"/></svg></a><button type="button" class="rb-new" aria-label="Get the newest version of DIS" hidden>↻</button><span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7z"/><path d="M12 6.5V20"/></svg><span class="rb-w">Instructions</span></button><button type="button" aria-expanded="false" aria-controls="credits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.6-6.3 6.5-6.3s6.5 2.3 6.5 6.3"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3c2.3.8 3.5 2.8 3.5 5.7"/></svg><span class="rb-w">Credits</span></button><button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share Websites" data-url="https://david-i-schwartz.github.io/web-mobile-apps/websites/" data-title="Websites on DIS" data-text="Starter kits for building your own website: one for academics, with a CV that builds itself, and one for bands."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg><span class="rb-w">Share</span></button></div>
+  <div id="ribbon-share" role="group" aria-label="Share Websites" hidden>
+    <p class="rb-h">Share Websites</p>
+    <p>This sends a link to this page and the apps on it.</p>
+    <input type="text" readonly value="https://david-i-schwartz.github.io/web-mobile-apps/websites/" aria-label="Link to Websites">
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="send" hidden>Send This Link</button><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>
+    <p class="rb-hs" hidden>Want DIS on your Home Screen? This button can’t do that. <a href="../install/">Show Me How</a></p>
+  </div>
+</nav>
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>
+<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>Instructions</h2>
+      <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: it gets one icon, DIS, and every app opens from it.</p>
+      <details class="dev" data-dev="ios">
+        <summary>iPhone or iPad</summary>
+        <ol>
+          <li>Open this page in <b>Safari</b> or <b>Chrome</b>. If it opened inside Gmail, Facebook, Instagram or another app, tap that app’s menu (<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></span> three dots or <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/></svg></span> a compass) and choose <b>Open in Safari</b>. It may say Open in Browser.</li>
+          <li>Find <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/></svg></span> <b>Share</b>, a square with an arrow pointing up. It’s in the browser’s own bar. (Share at the top of this page only sends someone a link.)
+            <ul>
+              <li>In the bar at the bottom? Tap it.</li>
+              <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></span> Three dots to the right of the address bar instead? Tap them, then tap <b>Share</b>.</li>
+              <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4.5 8.5v9A2.5 2.5 0 0 0 7 20h9"/></svg></span> A Tabs button there instead? Tap the three lines at the left end of the address bar, then tap <b>Share</b>.</li>
+              <li>On an iPad, Share is at the top right.</li>
+              <li>Using Chrome? Share is at the right end of Chrome’s address bar.</li>
+            </ul>
+          </li>
+          <li>Tap <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10.5l4 4 4-4"/></svg></span> <b>View More</b>, if you see it. Then tap <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span> <b>Add to Home Screen</b>. Not there? Scroll to the bottom, tap <b>Edit Actions</b> and add it.</li>
+          <li>If you see <b>Open as Web App</b>, make sure it is switched on.</li>
+          <li>Tap <b>Add</b>.</li>
+        </ol>
+        <p class="sub"><a class="show" href="../install/">Not sure which screen you have? Show me how, with pictures</a></p>
+        <p class="sub">Best done before you start: on an iPhone or iPad, the Home Screen app keeps its own copy of your work, separate from Safari’s.</p>
+      </details>
+      <details class="dev" data-dev="android">
+        <summary>Android</summary>
+        <ol>
+          <li>Open this page in <b>Chrome</b>. If the link opened inside another app, tap <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/></svg></span> and choose <b>Open in Chrome</b> first.</li>
+          <li>Tap <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/></svg></span> (top right).</li>
+          <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+          <li>Tap <b>Install</b> or <b>Add</b>.</li>
+        </ol>
+        <p class="sub">If you see an <b>Install</b> button near the top of this page, tapping it does the same.</p>
+      </details>
+      <details class="dev" data-dev="computer">
+        <summary>Computer</summary>
+        <ol>
+          <li>Bookmark this page.</li>
+          <li>In Chrome or Edge you can also install it as an app, from the browser’s menu.</li>
+        </ol>
+      </details>
+      <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online. Opening the front page once online also saves the apps on this device, so they work without a connection.</p>
+    </div>
+  </section>
+<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>DIS Credits</h2>
+      <p>DIS is Dave&#39;s Interesting Stuff, made by Dave Schwartz with Claude.</p>
+      <p>These pages, and many of the apps on them, are built with Manifest, Dave’s kit for making apps and games.</p>
+      <p>Most apps list their own credits inside, including anything borrowed from others.</p>
+      <p>Contact: <a class="show" href="https://www.rit.edu/directory/disvks-david-schwartz">Dave Schwartz at RIT</a></p>
+      <h3>About This Version</h3>
+      <p><b>DIS 0.10.0</b>, 2 Jan 2027. A new tile, Disaster Games, lists Six at the Scene and The Chaplain Layer, which also stay where they were. The Websites tile now opens a page with two starter kits: one for academics, and a new one for bands, with its demo. New in 0.9.1: the Engineering tile is now Engineeringification.</p>
+      <p class="sub">Each app is one HTML file that runs in your browser. Nothing you make is uploaded. Code licensed under GPL-3.0.</p>
+    </div>
+  </section>
+<header>
+  <h1>Websites</h1>
+  <p>Starter kits for building your own website: one for academics, with a CV that builds itself, and one for bands.</p>
+</header>
+<main>
+  <nav class="list" aria-label="Apps">
+      <a class="app ext" href="https://github.com/david-i-schwartz/academic-site-starter" data-find="acad academic website starter kit a starter kit and complete guide for building your own academic website with a cv that builds itself.">
+        <img src="data:image/png;base64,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" alt="" width="64" height="64">
+        <span><b>ACAD: Academic Website Starter Kit</b><span class="sub">A starter kit and complete guide for building your own academic website with a CV that builds itself.</span><span class="sub away">Opens another site ↗</span></span>
+      </a>
+      <a class="app ext" href="https://github.com/david-i-schwartz/band-site-starter" data-find="band band website starter kit a free website for a band: shows, music, members, photos, gear, and a press kit, in one of four looks. you and your bandmates edit it in web forms.">
+        <img src="data:image/png;base64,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" alt="" width="64" height="64">
+        <span><b>BAND: Band Website Starter Kit</b><span class="sub">A free website for a band: shows, music, members, photos, gear, and a press kit, in one of four looks. You and your bandmates edit it in web forms.</span><span class="sub away">Opens another site ↗</span></span>
+      </a>
+      <a class="app ext" href="https://david-i-schwartz.github.io/band-site-starter/" data-find="demo band website demo see the band starter kit as a finished site, with a made-up band.">
+        <img src="data:image/png;base64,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" alt="" width="64" height="64">
+        <span><b>DEMO: Band Website Demo</b><span class="sub">See the band starter kit as a finished site, with a made-up band.</span><span class="sub away">Opens another site ↗</span></span>
+      </a>
+  </nav>
+</main>
+<script>
+(function(){
+  /* open the steps for this device */
+  var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+  var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
+  if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
+  /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button[aria-controls]'));
+  function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
+    if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
+  function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
+  window.addEventListener('hashchange',hash);hash();
+  /* 1.20.1: fit the bar to the screen, whatever the phone's font and text size: tighter, then smaller, then without the logo; 1.21.1: then with ‹ alone; 1.22: then icons alone */
+  var row=document.querySelector('#ribbon .rb-row');
+  function fit(){row.classList.remove('fit1','fit2','fit3','fit4','fit5');for(var i=1;i<6&&row.lastElementChild&&[].some.call(row.children,function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>document.documentElement.clientWidth-3||r.left<0)});i++)row.classList.add('fit'+i)}
+
+  (function(){
+    var b=document.querySelector('#ribbon .rb-new'),on=navigator.standalone===true;try{on=on||matchMedia('(display-mode: standalone)').matches}catch(x){}
+    if(!b||!on)return;b.hidden=false;
+    function say(t){var e=document.getElementById('fresh-toast');if(!e){e=document.createElement('div');e.id='fresh-toast';e.setAttribute('role','status');document.body.appendChild(e)}
+      setTimeout(function(){e.textContent=t},50);clearTimeout(say.t);say.t=setTimeout(function(){e.remove()},5000)}
+    try{if(sessionStorage.getItem('dis:fresh')){sessionStorage.removeItem('dis:fresh');say("DIS is up to date: version 0.10.0.")}}catch(x){}
+    b.addEventListener('click',function(){
+      if(navigator.onLine===false){say('You’re offline. Connect to the internet, then try again.');return}
+      b.disabled=true;
+      fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;try{sessionStorage.setItem('dis:fresh','1')}catch(x){}location.reload()})
+        .catch(function(){b.disabled=false;say('That didn’t work. Check your connection, then try again.')});
+    });
+  })();
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+/* ---------- the ribbon: one bar at the top of every page of a site (1.18) ----------
+   The site build (web.js, ribbon()) writes the bar into the front page, the category pages and every app and game, whoever made
+   them; this script runs its Share button and fits the bar to a page it didn't make. It isn't part of an app's own file.
+   Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
+   bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
+   On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message.
+   1.28.2: in a browser on an iPhone or iPad, Share opens the panel first, with Send This Link (the share sheet) and a line that leads to
+   the Home Screen steps, because the sheet a page opens has no Add to Home Screen. Opened from the Home Screen, it goes straight to the sheet. */
+function siteRibbon(){
+  const d=document,bar=d.getElementById('ribbon');if(!bar)return;
+  /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
+  if(bar.classList.contains('in-app')&&!bar.classList.contains('in-game')){
+    const fit=()=>{bar.style.margin=bar.style.width='';const w=d.documentElement.clientWidth,r=bar.getBoundingClientRect(),cs=getComputedStyle(d.body),top=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.marginTop)||0);
+      if(Math.abs(r.left)>0.5||Math.abs(r.width-w)>0.5){bar.style.width=w+'px';bar.style.marginLeft=-r.left+'px'}
+      if(top>0){bar.style.marginTop=-top+'px';bar.style.marginBottom=top+'px'}};
+    fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);   /* the page below isn't drawn yet the first time */
+  }
+  const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
+  const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
+  const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
+  const ua=navigator.userAgent||'',hs=box.querySelector('.rb-hs'),send=box.querySelector('[data-by=send]');
+  let home=navigator.standalone===true;try{home=home||matchMedia('(display-mode: standalone)').matches}catch(x){}
+  const steps=!!hs&&!home&&(/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button:not([hidden]),a:not([hidden])').focus()}};
+  const body=(text?text+'\n\n':'')+url;
+  box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
+  const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  const sheet=async()=>{try{await navigator.share({title,text:text||title,url});return true}catch(e){return!!e&&e.name==='AbortError'}};
+  if(steps){hs.hidden=false;
+    if(navigator.share){send.hidden=false;box.querySelector('[data-by=email]').hidden=sms.hidden=true;   /* the sheet has both */
+      send.addEventListener('click',async()=>{if(await sheet())open(false);else msg.textContent='That didn’t open. Use Copy Link instead.'})}}
+  btn.addEventListener('click',async()=>{
+    if(!box.hidden){open(false);return}
+    if(!steps&&phone&&navigator.share&&await sheet())return;
+    open(true);
+  });
+  box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied. Paste it into an email or a text.'}
+    catch(x){const f=box.querySelector('input');f.focus();f.select();msg.textContent='Copy the link in the box above.'}
+  });
+  box.querySelector('[data-by=close]').addEventListener('click',()=>{open(false);btn.focus()});
+  /* keys typed here are for the panel, not for a game underneath */
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}e.stopPropagation()});
+  d.addEventListener('pointerdown',e=>{if(!box.hidden&&!bar.contains(e.target))open(false)});
+}
+
+siteRibbon();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+</body>
+</html>

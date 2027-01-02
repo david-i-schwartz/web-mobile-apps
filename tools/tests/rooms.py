@@ -49,6 +49,7 @@ def run(b, way):
     def page():
         p = (shared if way == 'tabs' else context(b)).new_page()
         p.on('pageerror', lambda e: errors.append(str(e))); p.on('websocket', lambda w: socks.append(w.url))
+        p.add_init_script('{const O=WebSocket;window.WebSocket=class extends O{constructor(u){super(u);window.__drop=()=>{const f=this.onclose;this.onclose=null;this.close();f.call(this,{code:1006})}}}}')
         p.goto(URL); return p
     h, a, c = page(), page(), page()
     w = json.dumps(way)
@@ -76,6 +77,15 @@ def run(b, way):
     h.evaluate('R.lock(true)'); d = page(); h.wait_for_timeout(150); join(d); check(got(d, has('closed', 'e[1]===4423')), 'a locked room takes no one new, and says so')
     h.evaluate(f"R.out('{ic}')"); check(got(c, has('closed', 'e[1]===4431')) and got(h, 'R.here.length===1'), 'the host can send a player out')
     if way == 'relay':
+        # Kit request 36: the host comes back and answers at once with far more than a new connection may send in one go
+        a.evaluate('L.length=0')
+        h.evaluate("void (window.ON.open=c=>{L.push(['open',c]);for(let i=0;i<60;i++)R.send({n:i},'*')})"); h.evaluate('L.length=0')
+        h.evaluate('window.__drop()')
+        check(got(h, has('lost')) and got(h, has('open'), 15000), 'the host drops out and comes back')
+        check(got(a, "L.filter(e=>e[0]==='msg').length===60", 15000) and a.evaluate("L.filter(e=>e[0]==='msg').every((e,i)=>e[1].n===i)"), 'its 60 messages at once all arrive, in order')
+        check(h.evaluate("L.filter(e=>e[0]==='lost').length") == 1 and h.evaluate('R.up'), 'and it isn’t cut off again')
+        a.evaluate('window.__drop()'); a.evaluate("for(let i=0;i<18;i++)R.send({q:i})"); h.evaluate('L.length=0;void (window.ON.open=()=>{})'); a.evaluate('L.length=0')
+        check(got(h, "L.filter(e=>e[0]==='msg'&&e[1].q>=0).length===18", 20000) and not a.evaluate(has('lost')), 'a player’s 18 waiting moves all arrive, and they stay in')
         a.evaluate('L.length=0'); a.context.set_offline(True)
         a.evaluate("window.__ws=1")
         h.evaluate('L.length=0')

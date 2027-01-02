@@ -1,4 +1,4 @@
-/* ---------- rooms: people on their own devices in one game (rooms add-on 1.0, Kit request 7) ----------
+/* ---------- rooms: people on their own devices in one game (rooms add-on 1.0.1, Kit requests 7 and 36) ----------
    Grown from Know Your Family 0.1's room layer. A game gets it with "rooms": true (or {"max", "relay"}) in its spec. House rules
    N1 to N7: one device, the host, holds the one true game; the others join with a 5-letter code and send it small messages.
    Nothing is sent until the person has seen ROOMS.notice(what) and the game has called ROOMS.agree().
@@ -12,10 +12,12 @@
    ROOMS.invite() -> a link with the code after the #; ROOMS.invited() -> the code this page was opened with, or ''.
    on: open(code) you're connected, the first time and again after a drop; msg(data, id) (id for the host only);
    join(id) and away(id), host only: join comes again when a player reconnects, so answer it by sending their view;
+   after the host's own connection drops, away comes for everyone first and then join as each one returns, so wait a little before
+   counting anyone as gone;
    host(on), players only: the host's device dropped out or came back; lost() the connection dropped and ROOMS is trying again;
    closed(why, words) it's over: words is a sentence to show.
    The game's side: check everything msg gives you (N5, N6), send each player only what they may see, and allow a move to arrive
-   twice, because a move sent while the connection drops is sent again. */
+   twice, because a move sent while the connection drops is sent again. Send as much as you like at once: ROOMS spaces it out (1.0.1). */
 const ROOMS=(()=>{
   const LETTERS='BCDFGHJKMNPQRSTVWXZ',N=5,MAX=SPEC.rooms.max,RELAY=SPEC.rooms.relay,SIZE=7000,BEAT=10000,PATIENCE=2*60000;
   const SAVE=KEY+'room';
@@ -70,13 +72,26 @@ const ROOMS=(()=>{
           beat:()=>{if(over||me==='host')return;if(Date.now()-(heard||born)>BEAT*2.5)end(0);else post('host',{k:'beat'})},
           end:()=>{if(over)return;post(me==='host'?'*':'host',me==='host'?{k:'host',on:false}:{k:'bye'});over=true;setTimeout(()=>ch.close(),50)}}}}};
 
+  /* 1.0.1: the relay cuts off a device that sends too much at once, and a new connection has the least room. So each connection starts with
+     START messages, earns more at a steady rate, under the relay's own limits (LIMITS in worker.js), and the rest wait their turn here. */
+  const START=4,PACE={host:{per:60,most:200},player:{per:8,most:24}};
+  function paced(s,link){
+    if(s.way!=='relay')return link;
+    const r=PACE[s.role],line=[];let n=START,t=Date.now(),timer=0,over=false;
+    const fill=()=>{const now=Date.now();n=Math.min(r.most,n+(now-t)/1000*r.per);t=now};
+    const go=()=>{timer=0;if(over)return;fill();while(line.length&&n>=1){n--;link.send(line.shift())}if(line.length)timer=setTimeout(go,Math.ceil((1-n)/r.per*1000)+1)};
+    return{beat:link.beat,start(){n=START;t=Date.now()},
+      send(o){if(over)return;line.push(o);if(line.length>500)line.shift();if(!timer)go()},
+      last(o){clearTimeout(timer);timer=0;go();line.length=0;link.send(o)},   /* what there is room for, then o, at once */
+      end(){over=true;clearTimeout(timer);line.length=0;link.end()}}}
+
   const ways=()=>['relay','tabs'].filter(w=>WAYS[w].ok());
   const tell=(s,h,...a)=>{if(S===s&&typeof s.on[h]==='function')s.on[h](...a)};
   function stop(s){clearInterval(s.timer);clearTimeout(s.again);if(S===s)S=null}
   function finish(s,code){const on=s.on,live=S===s;stop(s);ss.del();if(live&&on.closed)on.closed(code,WORDS[code]||WORDS[0])}
   function connect(s){
     s.up=false;
-    s.link=WAYS[s.way].open(s,p=>{if(S===s)frame(s,p)},code=>{
+    s.link=paced(s,WAYS[s.way].open(s,p=>{if(S===s)frame(s,p)},code=>{
       if(S!==s)return;const was=s.up;s.up=false;
       if(code===4409&&s.role==='host'&&!s.was&&s.tries++<5){s.code=newCode();s.tab=null;return connect(s)}   /* someone else has that code: take another */
       if((code&&code!==4408&&code!==4429)||!s.was)return finish(s,code);                       /* told no, or never got in */
@@ -84,10 +99,10 @@ const ROOMS=(()=>{
       if(S!==s)return;
       if(Date.now()-s.down>PATIENCE)return finish(s,0);
       s.wait=Math.min(10000,(s.wait||500)*2);s.again=setTimeout(()=>{if(S===s)connect(s)},s.wait*(0.7+Math.random()*0.6));
-    })}
+    }))}
   function frame(s,p){
     if(p.k==='ok'){
-      s.up=s.was=true;s.wait=0;s.id=String(p.id);ss.set({role:s.role,code:s.code,way:s.way,key:s.key,max:s.max});
+      s.up=s.was=true;s.wait=0;if(s.link.start)s.link.start();s.id=String(p.id);ss.set({role:s.role,code:s.code,way:s.way,key:s.key,max:s.max});
       tell(s,'open',s.code);
       if(s.role==='host')present(s,p.on,true);
       for(const o of s.queue.splice(0))s.link.send(o);
@@ -119,7 +134,7 @@ const ROOMS=(()=>{
     if(JSON.stringify(o).length>SIZE)throw new Error('That message is too long.');
     if(S.up)S.link.send(o);else if(S.role==='player'){S.queue.push(o);S.queue.splice(0,S.queue.length-20)}   /* a host sends fresh views after a drop instead */
     return S.up}
-  function leave(){const s=S;if(!s)return;if(s.up&&s.role==='host')s.link.send({k:'close'});stop(s);ss.del();if(s.link)s.link.end()}
+  function leave(){const s=S;if(!s)return;if(s.up&&s.role==='host')(s.link.last||s.link.send)({k:'close'});stop(s);ss.del();if(s.link)s.link.end()}
   const ctl=o=>{if(S&&S.up&&S.role==='host')S.link.send(o)};
   /* a page that is going away lets go of its connection but keeps its place, so a reload can come back */
   addEventListener('pagehide',()=>{if(S&&S.link)S.link.end()});

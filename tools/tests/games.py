@@ -490,6 +490,26 @@ window.__save=saveFile;
     OWNSAVE = make_parts('ownsave', {'kind': 'game', 'code': 'OWNS', 'name': 'Own Save'}, PARTS_CODE + "async function saveFile(name,blob,msg){return'mine'}\nwindow.__save=saveFile;\n")
     c, pg = page(OWNSAVE, 390, 844); check(pg.evaluate("__save('a')") == 'mine', 'a game with its own saveFile still runs, and keeps its own'); c.close()
 
+    # --- Kit request 39: no zooming while playing ---
+    def pinch(pg, x, y, a, z):   # two real touches, a then z px from the middle
+        cd = pg.context.new_cdp_session(pg); ev = lambda t, d: cd.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [] if t == 'touchEnd' else [{'x': x - d, 'y': y, 'id': 0}, {'x': x + d, 'y': y, 'id': 1}]})
+        ev('touchStart', a); [ev('touchMove', a + (z - a) * i / 10) for i in range(1, 11)]; ev('touchEnd', z); pg.wait_for_timeout(200)
+        return round(pg.evaluate('visualViewport.scale'), 2)
+    for w, h in ((390, 844), (844, 390)):
+        c, pg = page(make_parts(f'zoom{w}', {'kind': 'game', 'code': 'ZOOM', 'name': 'Zoom', 'controls': {'stick': True, 'buttons': BTN[:1]}}, PARTS_CODE), w, h)
+        check(pinch(pg, w / 2, h / 2, 10, 120) > 1.2, f'{w} px: the menu can be zoomed'); was = pg.evaluate('visualViewport.scale')
+        check(pinch(pg, w / 2, h / 2, 120, 10) < was, 'and pinched back')
+        pinch(pg, w / 2, h / 2, 10, 120); pg.evaluate("document.querySelector('[data-a=play]').click()"); pg.wait_for_timeout(400)
+        check(pg.evaluate('visualViewport.scale') == 1, 'starting to play brings a zoomed page back to its own size')
+        hb = pg.locator('#hud').bounding_box(); check(pinch(pg, hb['x'] + hb['width'] / 2, hb['y'] + hb['height'] / 2, 10, 120) == 1, 'playing: a pinch on the top bar does not zoom')
+        check(pinch(pg, w / 2, h / 2, 10, 120) == 1, 'nor one on the play area')
+        pg.evaluate("document.getElementById('bP').click()"); pg.wait_for_timeout(200); check(not pg.evaluate("document.body.classList.contains('holdzoom')") and 'maximum-scale' not in pg.evaluate("document.querySelector('meta[name=viewport]').content"), 'paused: zooming is back')
+        c.close()
+    WORDS = PARTS_CODE + "const d=document.createElement('div');d.id='words';d.innerHTML='<p>Words to read</p>'.repeat(60);d.style.cssText='position:fixed;left:0;right:0;top:70px;bottom:0;overflow:auto;z-index:4;background:#fff';document.body.appendChild(d);\n"
+    c, pg = page(make_parts('words', {'kind': 'game', 'code': 'WORDS', 'name': 'Words'}, WORDS), 390, 844)
+    pg.evaluate("document.querySelector('[data-a=play]').click()"); pg.wait_for_timeout(700)
+    check(pinch(pg, 195, 450, 10, 120) > 1.2 and pinch(pg, 195, 450, 120, 10) < 1.2, 'a game played in a page of words can be zoomed, and pinched back'); c.close()
+
     # --- Kit request 24: a wide top bar ---
     for wide in (False, True):
         u = make_parts('wide' + str(wide), {'kind': 'game', 'code': 'WIDE', 'name': 'Wide', 'hud': {'wide': wide}}, PARTS_CODE)
