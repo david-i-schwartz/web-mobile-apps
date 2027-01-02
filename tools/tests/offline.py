@@ -57,7 +57,7 @@ with sync_playwright() as p:
     pg.goto(base + Q); settled(pg); check(True, 'offline: the front page still says every app is saved')
     check(pg.evaluate('''async()=>{const f=document.getElementById("found");if(f)f.hidden=false;const i=[...document.images];await Promise.all(i.map(x=>x.decode().catch(()=>0)));return i.filter(x=>!x.naturalWidth).length}''') == 0, 'offline: every app picture shows')
     pg.goto(base + apps[0]); check(pg.url.endswith(apps[0] + '/'), 'offline: an address without its last slash still opens the app')
-    if hubs: pg.goto(base + hubs[0] + '/'); pg.click('a.app:not(.ext) >> nth=0'); pg.wait_for_selector('#ribbon'); check(hubs[0] not in pg.url, 'offline: a category page opens an app')
+    if hubs: pg.goto(base + hubs[0] + '/'); pg.click('a.app:not(.ext) >> nth=0'); pg.wait_for_selector('#ribbon'); check('/' + hubs[0] + '/' not in pg.url, 'offline: a category page opens an app')
     for f in out: pg.goto(base + f + '/'); check('Needs a Connection' in pg.title(), f'offline: {f}, which is left out, says it needs a connection')
     if live or len(args) > 1:
         for s in also:
